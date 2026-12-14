@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Kitbash viewer</title>
+<style>
+  :root { color-scheme: dark; --bg: #15181e; --panel: rgba(20, 23, 29, 0.88); --line: #2c323c; --text: #e6e9ee; --muted: #8b93a1; --accent: #f28a2e; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text);
+    font: 14px/1.35 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; overflow: hidden; }
+  #view { position: fixed; inset: 0; display: block; width: 100%; height: 100%; touch-action: none; }
+  header { position: fixed; top: 0; left: 0; right: 0; padding: calc(env(safe-area-inset-top) + 10px) 14px 10px;
+    background: linear-gradient(var(--panel), rgba(20, 23, 29, 0)); pointer-events: none; }
+  header h1 { margin: 0; font-size: 17px; font-weight: 600; }
+  header .meta { color: var(--muted); font-size: 13px; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .dl { pointer-events: auto; display: inline-block; margin-top: 8px; padding: 6px 12px; border-radius: 8px;
+    background: var(--accent); color: #1a1208; font-weight: 600; font-size: 13px; text-decoration: none; }
+  .dl[hidden] { display: none; }
+  #tray { position: fixed; left: 0; right: 0; bottom: 0; padding: 8px 8px calc(env(safe-area-inset-bottom) + 8px);
+    background: var(--panel); border-top: 1px solid var(--line); display: flex; gap: 8px; overflow-x: auto;
+    -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  #tray::-webkit-scrollbar { display: none; }
+  .part { flex: 0 0 auto; width: 76px; padding: 4px; border-radius: 10px; border: 1.5px solid transparent;
+    background: #1d2129; color: var(--text); font: inherit; font-size: 11px; text-align: center; cursor: pointer; }
+  .part img { display: block; width: 66px; height: 66px; object-fit: contain; margin: 0 auto 2px; }
+  .part[aria-pressed="true"] { border-color: var(--accent); }
+  #status { position: fixed; left: 50%; top: 45%; transform: translate(-50%, -50%); color: var(--muted); pointer-events: none; }
+  #error { position: fixed; left: 12px; right: 12px; top: calc(env(safe-area-inset-top) + 64px); display: none;
+    padding: 10px 12px; border-radius: 10px; background: #4a1d1d; color: #ffd9d9; font-size: 13px; }
+</style>
+<script type="importmap">
+{ "imports": {
+    "three": "./vendor/three/build/three.module.min.js",
+    "three/addons/": "./vendor/three/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<canvas id="view"></canvas>
+<header><h1 id="title">Kitbash viewer</h1><div class="meta" id="meta">Loading kit…</div>
+  <a id="download" class="dl" href="#" download hidden>Download .glb</a></header>
+<div id="status">Loading…</div>
+<div id="error" role="alert"></div>
+<nav id="tray" aria-label="Parts"></nav>
+
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+
+const KIT_URL = "kit/scifi/kit.json";
+const $ = (id) => document.getElementById(id);
+
+function showError(msg) {
+  const el = $("error");
+  el.textContent = msg;
+  el.style.display = "block";
+  $("status").textContent = "";
+}
+window.addEventListener("error", (e) => showError("Error: " + e.message));
+window.addEventListener("unhandledrejection", (e) => showError("Error: " + (e.reason?.message || e.reason)));
+
+// ---- renderer / scene (PBR settings chosen to sit close to Unreal's default look)
+const canvas = $("view");
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.0;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x15181e);
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.9;
+
+const sun = new THREE.DirectionalLight(0xffffff, 1.6);
+sun.position.set(4, 8, 5);
+scene.add(sun);
+
+const grid = new THREE.GridHelper(10, 20, 0x3a414d, 0x262b34); // 0.5 m cells
+scene.add(grid);
+
+const camera = new THREE.PerspectiveCamera(40, 1, 0.01, 200);
+camera.position.set(3, 2.5, 4);
+const controls = new OrbitControls(camera, canvas);
+controls.enableDamping = true;
+controls.maxPolarAngle = Math.PI * 0.95;
+
+function resize() {
+  const w = window.innerWidth, h = window.innerHeight;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+}
+window.addEventListener("resize", resize);
+resize();
+
+renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera); });
+
+// ---- kit loading
+const loader = new GLTFLoader();
+const cache = new Map();
+let current = null;
+let kit = null;
+
+function frame(obj) {
+  const box = new THREE.Box3().setFromObject(obj);
+  const size = box.getSize(new THREE.Vector3());
+  const center = box.getCenter(new THREE.Vector3());
+  const radius = Math.max(size.length() / 2, 0.25);
+  // fit the bounding sphere inside the narrower of the two FOVs (portrait phones are narrow),
+  // with room for the header and the parts tray
+  const vfov = THREE.MathUtils.degToRad(camera.fov);
+  const hfov = 2 * Math.atan(Math.tan(vfov / 2) * camera.aspect);
+  const dist = radius / Math.sin(Math.min(vfov, hfov) / 2) * 1.0;
+  const dir = new THREE.Vector3(0.55, 0.45, 0.7).normalize();
+  controls.target.copy(center);
+  camera.position.copy(center).addScaledVector(dir, dist);
+  camera.near = dist / 100;
+  camera.far = dist * 50;
+  camera.updateProjectionMatrix();
+  controls.update();
+}
+
+async function showPart(part) {
+  $("status").textContent = "Loading…";
+  for (const b of $("tray").children) b.setAttribute("aria-pressed", String(b.dataset.id === part.id));
+  if (!cache.has(part.id)) {
+    const gltf = await loader.loadAsync("kit/scifi/" + part.file);
+    cache.set(part.id, gltf.scene);
+  }
+  if (current) scene.remove(current);
+  current = cache.get(part.id);
+  scene.add(current);
+  frame(current);
+  const [x, y, z] = part.size.map((m) => Math.round(m * 100));
+  $("title").textContent = part.label;
+  $("meta").textContent = `${x} × ${z} × ${y} cm (W×D×H) · ${part.tris.toLocaleString()} tris`;
+  const dl = $("download");
+  dl.href = "kit/scifi/" + part.file;
+  dl.setAttribute("download", part.file);
+  dl.hidden = false;
+  $("status").textContent = "";
+  history.replaceState(null, "", "#" + part.id);
+}
+
+async function init() {
+  const res = await fetch(KIT_URL);
+  if (!res.ok) throw new Error(`Couldn't load ${KIT_URL} (${res.status})`);
+  kit = await res.json();
+  const tray = $("tray");
+  for (const part of kit.parts) {
+    const b = document.createElement("button");
+    b.className = "part";
+    b.dataset.id = part.id;
+    b.setAttribute("aria-pressed", "false");
+    b.innerHTML = `<img alt="" loading="lazy" src="kit/scifi/${part.thumb}"><span></span>`;
+    b.querySelector("span").textContent = part.label;
+    b.addEventListener("click", () => showPart(part).catch((e) => showError(e.message)));
+    tray.appendChild(b);
+  }
+  const wanted = kit.parts.find((p) => p.id === location.hash.slice(1)) || kit.parts[0];
+  await showPart(wanted);
+  tray.querySelector(`[data-id="${wanted.id}"]`)?.scrollIntoView({ inline: "center", block: "nearest" });
+}
+
+window.viewerReady = init().catch((e) => { showError(e.message); throw e; });
+</script>
+</body>
+</html>

@@ -1,0 +1,244 @@
+{
+  "kit": "scifi",
+  "label": "Sci-fi starter kit",
+  "units": "metres",
+  "grid": 0.5,
+  "pivot": "bottom-centre",
+  "front": "+Z (three.js) / -Y (Blender)",
+  "parts": [
+    {
+      "id": "wall_panel",
+      "label": "Wall panel",
+      "category": "walls",
+      "file": "wall_panel.glb",
+      "thumb": "thumbs/wall_panel.png",
+      "size": [
+        2.0,
+        3.0,
+        0.25
+      ],
+      "tris": 1080
+    },
+    {
+      "id": "wall_vent",
+      "label": "Wall vent",
+      "category": "walls",
+      "file": "wall_vent.glb",
+      "thumb": "thumbs/wall_vent.png",
+      "size": [
+        2.0,
+        3.0,
+        0.25
+      ],
+      "tris": 2376
+    },
+    {
+      "id": "wall_window",
+      "label": "Wall window",
+      "category": "walls",
+      "file": "wall_window.glb",
+      "thumb": "thumbs/wall_window.png",
+      "size": [
+        2.0,
+        3.0,
+        0.32
+      ],
+      "tris": 1188
+    },
+    {
+      "id": "door_frame",
+      "label": "Door frame",
+      "category": "walls",
+      "file": "door_frame.glb",
+      "thumb": "thumbs/door_frame.png",
+      "size": [
+        2.0,
+        3.0,
+        0.34
+      ],
+      "tris": 1404
+    },
+    {
+      "id": "floor_grate",
+      "label": "Floor grate",
+      "category": "floors",
+      "file": "floor_grate.glb",
+      "thumb": "thumbs/floor_grate.png",
+      "size": [
+        2.0,
+        0.15,
+        2.0
+      ],
+      "tris": 2484
+    },
+    {
+      "id": "floor_plate",
+      "label": "Floor plate",
+      "category": "floors",
+      "file": "floor_plate.glb",
+      "thumb": "thumbs/floor_plate.png",
+      "size": [
+        2.0,
+        0.15,
+        2.0
+      ],
+      "tris": 4276
+    },
+    {
+      "id": "stairs",
+      "label": "Stairs",
+      "category": "floors",
+      "file": "stairs.glb",
+      "thumb": "thumbs/stairs.png",
+      "size": [
+        2.0,
+        1.025,
+        2.0
+      ],
+      "tris": 1296
+    },
+    {
+      "id": "pillar",
+      "label": "Pillar",
+      "category": "structure",
+      "file": "pillar.glb",
+      "thumb": "thumbs/pillar.png",
+      "size": [
+        0.5,
+        3.0,
+        0.5
+      ],
+      "tris": 756
+    },
+    {
+      "id": "beam_i",
+      "label": "I-beam",
+      "category": "structure",
+      "file": "beam_i.glb",
+      "thumb": "thumbs/beam_i.png",
+      "size": [
+        2.0,
+        0.3,
+        0.22
+      ],
+      "tris": 864
+    },
+    {
+      "id": "truss",
+      "label": "Truss",
+      "category": "structure",
+      "file": "truss.glb",
+      "thumb": "thumbs/truss.png",
+      "size": [
+        2.013,
+        0.42,
+        0.42
+      ],
+      "tris": 4200
+    },
+    {
+      "id": "pipe_straight",
+      "label": "Pipe",
+      "category": "pipes",
+      "file": "pipe_straight.glb",
+      "thumb": "thumbs/pipe_straight.png",
+      "size": [
+        2.0,
+        0.4,
+        0.4
+      ],
+      "tris": 1636
+    },
+    {
+      "id": "pipe_elbow",
+      "label": "Pipe elbow",
+      "category": "pipes",
+      "file": "pipe_elbow.glb",
+      "thumb": "thumbs/pipe_elbow.png",
+      "size": [
+        0.7,
+        0.4,
+        0.7
+      ],
+      "tris": 1688
+    },
+    {
+      "id": "crate",
+      "label": "Crate",
+      "category": "props",
+      "file": "crate.glb",
+      "thumb": "thumbs/crate.png",
+      "size": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "tris": 1620
+    },
+    {
+      "id": "canister",
+      "label": "Canister",
+      "category": "props",
+      "file": "canister.glb",
+      "thumb": "thumbs/canister.png",
+      "size": [
+        0.6,
+        0.93,
+        0.6
+      ],
+      "tris": 1844
+    },
+    {
+      "id": "console",
+      "label": "Console",
+      "category": "props",
+      "file": "console.glb",
+      "thumb": "thumbs/console.png",
+      "size": [
+        1.02,
+        1.45,
+        0.685
+      ],
+      "tris": 972
+    },
+    {
+      "id": "greeble_box",
+      "label": "Greeble box",
+      "category": "greebles",
+      "file": "greeble_box.glb",
+      "thumb": "thumbs/greeble_box.png",
+      "size": [
+        0.62,
+        0.46,
+        0.42
+      ],
+      "tris": 1144
+    },
+    {
+      "id": "antenna",
+      "label": "Antenna",
+      "category": "greebles",
+      "file": "antenna.glb",
+      "thumb": "thumbs/antenna.png",
+      "size": [
+        0.755,
+        2.5,
+        0.66
+      ],
+      "tris": 1344
+    },
+    {
+      "id": "light_strip",
+      "label": "Light strip",
+      "category": "greebles",
+      "file": "light_strip.glb",
+      "thumb": "thumbs/light_strip.png",
+      "size": [
+        2.0,
+        0.11,
+        0.17
+      ],
+      "tris": 432
+    }
+  ]
+}
