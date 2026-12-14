@@ -1,0 +1,377 @@
+"""Phone-size browser tests for the kitbash editor.
+
+    pip install playwright            # uses an installed Chrome; set CHROME=/path/to/chrome if needed
+    python3 tests/make_fixtures.py    # optional: Fab-style zips for the import tests (needs: pip install bpy)
+    python3 tests/e2e.py              # all scenarios
+    python3 tests/e2e.py crop lock    # just some
+
+Serves site/ on a local port, drives it at 390 x 844 with touch, and checks behaviour through
+window.kitbash (editor state) plus a few screen-space taps and drags.
+"""
+import asyncio
+import functools
+import http.server
+import math
+import os
+import socketserver
+import sys
+import threading
+import traceback
+from pathlib import Path
+
+from playwright.async_api import async_playwright
+
+ROOT = Path(__file__).resolve().parent.parent
+SITE = ROOT / "site"
+FIX = Path(__file__).resolve().parent / "fixtures"
+CHROME = os.environ.get("CHROME", "/usr/bin/google-chrome")
+ED = "window.kitbash.editor"
+
+
+# ---------------------------------------------------------------- helpers
+class QuietHandler(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+
+def serve():
+    handler = functools.partial(QuietHandler, directory=str(SITE))
+    httpd = socketserver.TCPServer(("127.0.0.1", 0), handler)
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    return httpd, f"http://127.0.0.1:{httpd.server_address[1]}/index.html"
+
+
+async def open_app(browser, url, **ctx):
+    context = await browser.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2,
+                                        is_mobile=True, has_touch=True, accept_downloads=True, **ctx)
+    page = await context.new_page()
+    page.errors = []
+    page.on("pageerror", lambda e: page.errors.append(str(e)))
+    page.on("console", lambda m: page.errors.append(m.text) if m.type == "error" else None)
+    await page.goto(url)
+    await page.evaluate("window.kitbash.ready")
+    return page
+
+
+async def add(page, part):
+    await page.click(f'.part[data-part="{part}"]')
+    await page.wait_for_function(f"{ED}.selected?.userData.part === '{part}'")
+
+
+async def screen_of(page, expr):
+    """Screen position of a world point given as a JS expression returning a Vector3."""
+    return await page.evaluate(f"""(() => {{ const v = ({expr}).clone().project({ED}.camera);
+      const r = {ED}.canvas.getBoundingClientRect();
+      return [(v.x + 1) / 2 * r.width + r.left, (1 - v.y) / 2 * r.height + r.top]; }})()""")
+
+
+async def drag(page, a, b, steps=12):
+    await page.mouse.move(*a)
+    await page.mouse.down()
+    for i in range(1, steps + 1):
+        await page.mouse.move(a[0] + (b[0] - a[0]) * i / steps, a[1] + (b[1] - a[1]) * i / steps)
+        await page.wait_for_timeout(16)
+    await page.mouse.up()
+    await page.wait_for_timeout(150)
+
+
+async def state(page):
+    return await page.evaluate(f"{ED}.serialize().objects")
+
+
+async def world_bounds(page):
+    return await page.evaluate(f"""(() => {{ const o = {ED}.selected; o.updateMatrixWorld(true);
+      const mn = [1e9, 1e9, 1e9], mx = [-1e9, -1e9, -1e9], v = o.position.clone();
+      o.traverse(m => {{ if (!m.isMesh) return; const p = m.geometry.attributes.position;
+        for (let i = 0; i < p.count; i++) {{ v.fromBufferAttribute(p, i).applyMatrix4(m.matrixWorld);
+          ['x','y','z'].forEach((k, j) => {{ mn[j] = Math.min(mn[j], v[k]); mx[j] = Math.max(mx[j], v[k]); }}); }} }});
+      return {{ min: mn.map(x => +x.toFixed(3)), max: mx.map(x => +x.toFixed(3)) }}; }})()""")
+
+
+async def undo(page):
+    await page.click("#undoBtn")
+    await page.wait_for_timeout(300)
+
+
+async def export_glb(page, path):
+    await page.click("#exportBtn")
+    await page.wait_for_selector("#sheet:not([hidden])")
+    async with page.expect_download() as dl:
+        await page.click("#sheetGo")
+    await (await dl.value).save_as(path)
+    return path
+
+
+def close(a, b, tol=1e-3):
+    return all(abs(x - y) <= tol for x, y in zip(a, b))
+
+
+# ---------------------------------------------------------------- scenarios
+async def t_editor(page):
+    for part in ["floor_plate", "wall_panel", "crate", "pillar"]:
+        await add(page, part)
+    s = await state(page)
+    assert [o["part"] for o in s] == ["floor_plate", "wall_panel", "crate", "pillar"]
+    assert len({tuple(o["p"]) for o in s}) == 4, "new parts must not stack"
+    # tap-select the crate, then drag it: snapped move, camera untouched
+    await page.click("#doneBtn")
+    xy = await screen_of(page, f"{ED}.objects[2].position.clone().setY(0.5)")
+    await page.mouse.click(*xy)
+    assert await page.evaluate(f"{ED}.selected?.userData.part") == "crate"
+    cam = await page.evaluate(f"{ED}.camera.position.toArray()")
+    before = await page.evaluate(f"{ED}.selected.position.x")
+    await drag(page, xy, (xy[0] + 80, xy[1] + 30))
+    after = await page.evaluate(f"{ED}.selected.position.toArray()")
+    assert after[0] != before and abs(after[0] / 0.5 - round(after[0] / 0.5)) < 1e-6, after
+    assert cam == await page.evaluate(f"{ED}.camera.position.toArray()"), "dragging a part must not orbit"
+    await undo(page)
+    assert (await state(page))[2]["p"][0] == before
+    # export + autosave restore
+    await export_glb(page, "/tmp/kitbash_e2e_scene.glb")
+    assert os.path.getsize("/tmp/kitbash_e2e_scene.glb") > 10_000
+    await page.reload()
+    await page.evaluate("window.kitbash.ready")
+    assert len(await state(page)) == 4
+
+
+async def t_tabs(page):
+    await add(page, "floor_plate")
+    await add(page, "wall_panel")
+    await page.click('[data-tab="move"]')
+    await page.click('[data-act="nudge"][data-axis="x"][data-dir="-1"]')
+    await page.click('[data-act="nudge"][data-axis="y"][data-dir="1"]')
+    p = await page.evaluate(f"{ED}.selected.position.toArray()")
+    await page.click('[data-tab="snap"]')
+    await page.click('.seg[data-setting="snap"] button[data-val="0.1"]')
+    await page.click('.seg[data-setting="scaleStep"] button[data-val="0.5"]')
+    assert await page.evaluate(f"{ED}.snap") == 0.1
+    await page.click('[data-tab="scale"]')
+    await page.click('[data-act="scale"][data-axis="x"][data-dir="1"]')
+    await page.click('[data-act="scale"][data-axis="y"][data-dir="-1"]')
+    await page.click('[data-act="scale"][data-axis="all"][data-dir="1"]')
+    assert (await state(page))[1]["s"] == [2, 1, 1.5]
+    assert [await page.text_content(f"#scale{a}") for a in "XYZ"] == ["2.00", "1.00", "1.50"]
+    await undo(page)
+    assert (await state(page))[1]["s"] == [1.5, 0.5, 1]
+    await page.click('[data-act="multiply"][data-factor="0.01"]')
+    assert close((await state(page))[1]["s"], [0.015, 0.005, 0.01])
+    await page.reload()
+    await page.evaluate("window.kitbash.ready")
+    assert await page.evaluate(f"{ED}.snap") == 0.1, "snap setting must persist"
+    assert close((await state(page))[1]["s"], [0.015, 0.005, 0.01])
+    assert close((await state(page))[1]["p"], p)
+
+
+async def t_center(page):
+    await add(page, "floor_plate")
+    await add(page, "crate")
+    for sel in ['[data-act="nudge"][data-axis="x"][data-dir="1"]', '[data-act="nudge"][data-axis="y"][data-dir="1"]']:
+        await page.click('[data-tab="move"]')
+        await page.click(sel)
+    await page.click('[data-tab="rotate"]')
+    await page.click('[data-act="rotate"][data-axis="y"][data-dir="1"]')
+    await page.click('[data-act="resetRotation"]')
+    await page.click('[data-tab="move"]')
+    await page.click('[data-act="centerPosition"]')
+    o = (await state(page))[1]
+    assert o["p"] == [0, 0, 0] and o["q"] == [0, 0, 0, 1], o
+    await undo(page)
+    assert (await state(page))[1]["p"] != [0, 0, 0]
+
+
+async def gizmo_mode(page, mode):
+    """Pick a handle mode, then hide the panels so the whole viewport is free for dragging."""
+    if await page.is_visible("#showPanels"):
+        await page.click("#showPanels")
+    await page.click(f'[data-gizmo="{mode}"]')
+    await page.click("#panelsBtn")
+
+
+async def t_handles(page):
+    await add(page, "crate")
+    await page.click('[data-tab="snap"]')
+    await page.click('.seg[data-setting="rotStep"] button[data-val="15"]')
+    await page.click('[data-tab="handles"]')
+    cam = await page.evaluate(f"{ED}.camera.position.toArray()")
+    size = f"""(() => {{ const g = {ED}.gizmo, c = {ED}.camera, w = {ED}.selected.position;
+      return w.distanceTo(c.position) * Math.min(1.9 * Math.tan(Math.PI * c.fov / 360) / c.zoom, 7) * g.size / 4; }})()"""
+    await gizmo_mode(page, "translate")
+    s = await page.evaluate(size)
+    a = await screen_of(page, f"{ED}.selected.position.clone().add({{x: {0.45 * s}, y: 0, z: 0}})")
+    b = await screen_of(page, f"{ED}.selected.position.clone().add({{x: {1.6 * s}, y: 0, z: 0}})")
+    await drag(page, a, b)
+    x = await page.evaluate(f"{ED}.selected.position.x")
+    assert x > 0 and await page.evaluate(f"!!{ED}.selected"), "arrow drag moves along X and keeps selection"
+    await undo(page)
+    assert await page.evaluate(f"{ED}.gizmo.object === {ED}.selected && !!{ED}.selected"), "undo keeps the part selected and handled"
+    await gizmo_mode(page, "rotate")
+    s = await page.evaluate(size)
+    c45 = 0.5 * math.cos(math.radians(45)) * s
+    a = await screen_of(page, f"{ED}.selected.position.clone().add({{x: {c45}, y: 0, z: {c45}}})")
+    await drag(page, a, (a[0] + 60, a[1] + 60))
+    yaw = await page.evaluate(f"""(() => {{ const e = {ED}.selected.rotation.clone().setFromQuaternion({ED}.selected.quaternion, 'YXZ');
+      return Math.round(e.y * 180 / Math.PI); }})()""")
+    assert yaw != 0 and yaw % 15 == 0, yaw
+    await gizmo_mode(page, "scale")
+    s = await page.evaluate(size)
+    a = await screen_of(page, f"{ED}.selected.position.clone().add({{x: 0, y: {0.5 * s}, z: 0}})")
+    await drag(page, a, (a[0], a[1] - 80))
+    sy = await page.evaluate(f"{ED}.selected.scale.y")
+    assert sy > 1 and abs(sy * 10 - round(sy * 10)) < 1e-6, sy
+    assert cam == await page.evaluate(f"{ED}.camera.position.toArray()"), "handle drags must not orbit"
+    await drag(page, (60, 200), (160, 230))
+    assert cam != await page.evaluate(f"{ED}.camera.position.toArray()"), "empty-space drag orbits"
+
+
+async def t_crop(page):
+    await add(page, "wall_panel")
+    assert await world_bounds(page) == {"min": [-1, 0, -0.125], "max": [1, 3, 0.125]}
+    await page.click('[data-tab="crop"]')
+    await page.click('[data-act="cropStart"]')
+    assert [await page.text_content(f"#crop{a}") for a in "XYZ"] == ["2.00 m", "3.00 m", "1.00 m"], "box starts outside, on grid"
+    for _ in range(2):
+        await page.click('[data-act="cropFace"][data-axis="x"][data-side="max"][data-dir="-1"]')
+        await page.click('[data-act="cropFace"][data-axis="y"][data-side="max"][data-dir="-1"]')
+    # dragging a face dot
+    dot = await screen_of(page, f"{ED}.crop.handles.find(h => h.userData.axis === 'x' && h.userData.side === 'min').position")
+    cam = await page.evaluate(f"{ED}.camera.position.toArray()")
+    await drag(page, dot, (dot[0] - 48, dot[1]), steps=8)
+    assert await page.text_content("#cropX") == "1.50 m"
+    assert cam == await page.evaluate(f"{ED}.camera.position.toArray()")
+    await page.click('[data-act="cropApply"]')
+    await page.wait_for_function(f"!!{ED}.selected?.userData.crop")
+    b = await world_bounds(page)
+    assert b == {"min": [-1, 0, -0.125], "max": [0, 2, 0.125]}, b
+    assert (await state(page))[0]["p"] == [-0.5, 0, 0], "pivot moves to the piece's bottom centre"
+    await page.click('[data-tab="move"]')
+    await page.click('[data-act="duplicate"]')
+    await page.wait_for_function(f"{ED}.objects.length === 2")
+    assert await world_bounds(page) == {"min": [0, 0, -0.125], "max": [1, 2, 0.125]}, "copies tile on the grid"
+    await undo(page)
+    await undo(page)
+    await page.evaluate(f"{ED}.select({ED}.objects[0])")
+    assert await world_bounds(page) == {"min": [-1, 0, -0.125], "max": [1, 3, 0.125]}
+    await page.click('[data-tab="crop"]')
+    await page.click('[data-act="cropStart"]')
+    for _ in range(2):
+        await page.click('[data-act="cropFace"][data-axis="x"][data-side="max"][data-dir="-1"]')
+    await page.click('[data-act="cropApply"]')
+    await page.wait_for_function(f"!!{ED}.selected?.userData.crop")
+    cropped = await world_bounds(page)
+    await page.reload()
+    await page.evaluate("window.kitbash.ready")
+    await page.evaluate(f"{ED}.select({ED}.objects[0])")
+    assert await world_bounds(page) == cropped, "crop survives reload"
+    await page.click('[data-tab="crop"]')
+    await page.click('[data-act="cropRemove"]')
+    await page.wait_for_function(f"!{ED}.selected?.userData.crop")
+    assert await world_bounds(page) == {"min": [-1, 0, -0.125], "max": [1, 3, 0.125]}
+
+
+async def t_lock(page):
+    for part in ["floor_plate", "crate", "greeble_box"]:
+        await add(page, part)
+    await page.click('[data-tab="scale"]')
+    await page.click('[data-act="multiply"][data-factor="0.01"]')
+    await page.click("#doneBtn")
+    xy = await screen_of(page, f"{ED}.objects[0].position.clone().setY(0.1)")
+    await page.mouse.click(*xy)
+    assert await page.evaluate(f"{ED}.selected?.userData.part") == "floor_plate"
+    await page.click("#lockBtn")
+    assert await page.evaluate(f"{ED}.selected") is None
+    await page.mouse.click(*xy)
+    assert await page.evaluate(f"{ED}.selected?.userData.part ?? null") != "floor_plate", "locked parts can't be tapped"
+    await page.click("#menuBtn")
+    rows = await page.evaluate("[...document.querySelectorAll('#objList .obj')].map(b => b.className)")
+    assert rows == ["obj locked", "obj", "obj tiny"], rows
+    await page.click("#objList li:nth-child(3) .obj")
+    assert await page.evaluate(f"{ED}.selected?.userData.part") == "greeble_box"
+    await page.click("#menuBtn")
+    await page.click("#objList li:nth-child(1) .obj-lock")
+    assert not await page.evaluate(f"!!{ED}.objects[0].userData.locked")
+    await page.click("#objList li:nth-child(1) .obj-lock")
+    await page.reload()
+    await page.evaluate("window.kitbash.ready")
+    assert [o.get("l", 0) for o in await state(page)] == [1, 0, 0]
+
+
+async def t_panels(page):
+    await add(page, "crate")
+    await page.click("#panelsBtn")
+    assert not await page.is_visible("#bottom") and await page.is_visible("#showPanels")
+    await page.reload()
+    await page.evaluate("window.kitbash.ready")
+    assert not await page.is_visible("#bottom"), "hidden panels are remembered"
+    await page.click("#showPanels")
+    assert await page.is_visible("#bottom")
+
+
+async def import_zip(page, name):
+    await page.set_input_files("#importInput", str(FIX / name))
+    await page.wait_for_function("(t => t.textContent.startsWith('Imported') || t.classList.contains('error'))(document.getElementById('toast'))",
+                                 timeout=60000)
+    msg = await page.text_content("#toast")
+    assert msg.startswith("Imported"), msg
+    return await page.evaluate("""(async () => { const id = localStorage.getItem('kitbash.kit').replaceAll('"', '');
+      const db = await new Promise(r => { const q = indexedDB.open('kitbash', 1); q.onsuccess = () => r(q.result); });
+      const k = await new Promise(r => { const q = db.transaction('kits').objectStore('kits').get(id); q.onsuccess = () => r(q.result); });
+      return k.parts.map(p => [p.id, p.size, p.tris]); })()""")
+
+
+async def t_import(page):
+    if not (FIX / "Rock_Mossy_glTF.zip").exists():
+        print("   (skipped: run tests/make_fixtures.py first)")
+        return
+    assert await import_zip(page, "Rock_Mossy_glTF.zip") == [["rock_mossy", [1.713, 1.023, 1.325], 1280]], "glTF, LOD0 only"
+    assert (await import_zip(page, "Barrel_Old_FBX.zip"))[0][1] == [0.6, 0.9, 0.6], "cm FBX"
+    assert (await import_zip(page, "Crate_Wood_OBJ.zip"))[0][1] == [1, 1, 1]
+    assert sorted(p[1] for p in await import_zip(page, "Construction_FBX.zip")) == [[0.04, 0.2, 0.04], [6, 0.2, 0.2]]
+    assert sorted(p[1] for p in await import_zip(page, "Construction_OBJ.zip")) == [[0.04, 0.2, 0.04], [6, 0.2, 0.2]], "pack-wide cm guess"
+    for part in ["a_bolt", "b_beam"]:
+        await add(page, part)
+    await page.click("#menuBtn")
+    names = await page.evaluate("[...document.querySelectorAll('.kit .name')].map(e => e.textContent)")
+    assert names[0] == "Sci-fi" and len(names) == 6, names
+    await page.reload()
+    await page.evaluate("window.kitbash.ready")
+    assert len(await state(page)) == 2, "scene with imported parts restores"
+    await page.click("#menuBtn")
+    btn = page.locator(".kit-remove").first
+    await btn.click()
+    await btn.click()
+    await page.wait_for_function("document.querySelectorAll('.kit-remove').length === 4")
+    assert len(await state(page)) == 0, "removing a kit removes its placed parts"
+
+
+SCENARIOS = {"editor": t_editor, "tabs": t_tabs, "center": t_center, "handles": t_handles,
+             "crop": t_crop, "lock": t_lock, "panels": t_panels, "import": t_import}
+
+
+async def main(names):
+    httpd, url = serve()
+    failed = 0
+    async with async_playwright() as p:
+        browser = await p.chromium.launch(executable_path=CHROME if os.path.exists(CHROME) else None,
+                                          args=["--use-angle=swiftshader", "--enable-unsafe-swiftshader"])
+        for name in names:
+            page = await open_app(browser, url)
+            try:
+                await SCENARIOS[name](page)
+                errs = [e for e in page.errors if "favicon" not in e]
+                assert not errs, f"page errors: {errs}"
+                print(f"PASS {name}")
+            except Exception:
+                failed += 1
+                print(f"FAIL {name}")
+                traceback.print_exc()
+                await page.screenshot(path=f"/tmp/kitbash_fail_{name}.png")
+            await page.context.close()
+        await browser.close()
+    httpd.shutdown()
+    print(f"\n{len(names) - failed}/{len(names)} passed")
+    return failed
+
+
+if __name__ == "__main__":
+    picked = sys.argv[1:] or list(SCENARIOS)
+    sys.exit(1 if asyncio.run(main(picked)) else 0)
