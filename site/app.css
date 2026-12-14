@@ -39,6 +39,12 @@ button { cursor: pointer; }
 .kit img { width: 40px; height: 40px; object-fit: contain; }
 .kit small { display: block; color: var(--muted); }
 .kit[aria-current="true"] { border-color: var(--accent); }
+#kitList li { display: flex; gap: 6px; align-items: stretch; }
+#kitList .kit { flex: 1; min-width: 0; }
+.kit .name { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kit-remove { flex: 0 0 auto; font-size: 12px; color: #ffb4ae; padding: 4px 8px; }
+.import-btn { display: block; margin-top: 8px; text-align: center; }
+.hint.small { margin-top: 6px; font-size: 12px; }
 .stack { display: grid; gap: 8px; }
 .stack .btn { width: 100%; text-align: left; }
 .field { display: flex; justify-content: space-between; align-items: center; gap: 8px; }

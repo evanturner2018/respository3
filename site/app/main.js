@@ -3,7 +3,9 @@ import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { TransformControls } from "three/addons/controls/TransformControls.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
-import { loadKitIndex, loadKit } from "./kits.js";
+import { loadKitIndex, loadKit, forgetKit } from "./kits.js";
+import { saveLocalKit, deleteLocalKit } from "./localkits.js";
+import { importFiles } from "./importer.js";
 import { Editor } from "./editor.js";
 import { exportSceneGlb, shareOrDownload } from "./exporter.js";
 
@@ -13,13 +15,13 @@ const KIT_KEY = "kitbash.kit";
 
 // ---------------------------------------------------------------- feedback
 let toastTimer;
-function toast(msg, error = false) {
+function toast(msg, error = false, ms = error ? 7000 : 2500) {
   const t = $("toast");
   t.textContent = msg;
   t.classList.toggle("error", error);
   t.classList.add("show");
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => t.classList.remove("show"), error ? 6000 : 2200);
+  toastTimer = setTimeout(() => t.classList.remove("show"), ms);
 }
 const fail = (e) => { console.error(e); toast(e?.message || String(e), true); };
 window.addEventListener("error", (e) => fail(e.error || e.message));
@@ -107,6 +109,13 @@ function renderKitList() {
     if (k?.parts[0]) b.querySelector("img").src = k.base + k.parts[0].thumb;
     b.onclick = () => selectKit(entry.id).then(() => setSidebar(false)).catch(fail);
     li.appendChild(b);
+    if (entry.local) {
+      const rm = document.createElement("button");
+      rm.className = "btn kit-remove";
+      rm.textContent = "Remove";
+      rm.onclick = () => removeKit(entry, rm).catch(fail);
+      li.appendChild(rm);
+    }
     list.appendChild(li);
   }
 }
@@ -117,9 +126,51 @@ async function selectKit(id) {
   currentKit = await loadKit(entry);
   kitIndexLoaded.set(entry.id, currentKit);
   storage.set(KIT_KEY, entry.id);
-  $("kitTitle").textContent = entry.label + (entry.note ? ` · ${entry.note}` : "");
+  $("kitTitle").textContent = entry.label + (entry.local ? " · On this device" : entry.note ? ` · ${entry.note}` : "");
   renderKitList();
   renderTray();
+}
+
+// ---------------------------------------------------------------- importing (Fab zips, .glb/.gltf/.fbx/.obj)
+async function runImport(files) {
+  setSidebar(false);
+  const result = await importFiles(files, {
+    renderer, environment: scene.environment,
+    onProgress: (msg) => toast(msg),
+  });
+  toast("Saving to this device…");
+  const kit = await saveLocalKit(result);
+  kitIndex = await loadKitIndex();
+  await selectKit(kit.id);
+  const n = result.parts.length;
+  const extra = result.notes.length ? ` Note: ${result.notes.join(" ")}` : "";
+  toast(`Imported ${n} part${n === 1 ? "" : "s"} into "${kit.label}".${extra}`, false, result.notes.length ? 9000 : 3500);
+}
+$("importInput").onchange = (e) => {
+  const files = [...e.target.files];
+  e.target.value = ""; // allow picking the same file again
+  if (files.length) runImport(files).catch(fail);
+};
+
+async function removeKit(entry, btn) {
+  if (btn.dataset.armed !== "1") { // two taps, so a stray tap can't delete a kit
+    btn.dataset.armed = "1";
+    btn.textContent = "Tap to confirm";
+    setTimeout(() => { btn.dataset.armed = ""; btn.textContent = "Remove"; }, 3000);
+    return;
+  }
+  const inScene = editor.objects.filter((o) => o.userData.kit === entry.id);
+  inScene.forEach((o) => o.removeFromParent());
+  editor.select(null);
+  await deleteLocalKit(entry.id);
+  forgetKit(entry.id);
+  kitIndexLoaded.delete(entry.id);
+  kitIndex = await loadKitIndex();
+  editor.history = []; // older undo steps would refer to the removed kit
+  editor.commit();
+  if (currentKit?.id === entry.id) await selectKit(kitIndex[0].id);
+  else renderKitList();
+  toast(`Removed "${entry.label}"${inScene.length ? ` and its ${inScene.length} placed part(s)` : ""}.`);
 }
 
 function renderTray() {

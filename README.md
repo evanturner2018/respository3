@@ -38,6 +38,17 @@ phone   download .glb → arrange in Nomad → export .glb → hand back to Clau
 - **Export:** builds `kitbash_scene.glb` (metres, Y-up, shared materials), then opens the share sheet,
   so you can send it to Claude or save it to Files. The layout is embedded, so it can be rebuilt exactly.
 
+## Importing models (Fab and others)
+
+☰ → **Import models…** accepts a Fab download (.zip) or loose .glb / .gltf / .fbx / .obj files.
+In Fab, choose the **glTF** format if offered (FBX works too). USD isn't supported.
+
+- Each model becomes a part in a new kit that is **stored only on this device** (browser storage). ☰ → **Remove** deletes it.
+- Only LOD0 is kept. If a zip has the same asset in several formats, glTF is preferred.
+- Centimetre models are converted to metres. Pivots go to bottom centre. Textures are capped at 2048 px.
+- FBX/OBJ textures that aren't linked are matched by name (`_BaseColor`, `_Normal`, `_Roughness`, `_Metallic`, `_AO`).
+- Limits: 400 MB per picked file, 200 MB per file inside a zip, 600 MB unpacked, 60 models.
+
 ## Local preview
 
 ```

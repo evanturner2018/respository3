@@ -18,6 +18,9 @@ in mobile Safari and keep changes small and reliable. Prototype stage: prefer si
 ## Working rules
 - `site/` is deployed as-is to GitHub Pages by `.github/workflows/pages.yml` on push to main. No build step.
 - Viewer code: `site/app/main.js` (UI wiring), `editor.js` (placement, drag, undo), `kits.js` (loading), `exporter.js`.
+  `importer.js` turns picked files (Fab .zip, .glb/.gltf/.fbx/.obj) into normalised parts (metres, bottom-centre
+  pivot, PBR, textures capped at 2048 px, LOD0 only) saved as .glb in IndexedDB by `localkits.js`. Imported kits
+  never leave the device. Kit ids starting `local_` are device-only.
   Pointer handler order matters: TransformControls (touch handles), then the Editor, then OrbitControls. Create them in that order.
 - three.js is vendored in `site/vendor/three/` (r170). Import it via the importmap in `index.html`; don't add CDN links.
 - Generate geometry with `tools/*.py` using the `bpy` pip module (`import bpy` before `bmesh`/`mathutils`).
