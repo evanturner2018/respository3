@@ -115,11 +115,17 @@ async function loadModel(files, path) {
       case "gltf": {
         const gltf = await new GLTFLoader(manager).parseAsync(ext(path) === "glb" ? data.buffer.slice(data.byteOffset, data.byteOffset + data.byteLength) : text(), "");
         root = gltf.scene;
+        root.userData.unitsKnown = true; // glTF is metres by definition
         break;
       }
-      case "fbx":
+      case "fbx": {
         root = new FBXLoader(manager).parse(data.buffer.slice(data.byteOffset, data.byteOffset + data.byteLength), "");
+        // FBXLoader reads UnitScaleFactor (centimetres per unit) but doesn't apply it, so Unreal/Fab FBX
+        // (1 unit = 1 cm) would load 100x too big. Apply it here.
+        const cmPerUnit = Number(root.userData.unitScaleFactor);
+        if (cmPerUnit > 0) { root.scale.multiplyScalar(cmPerUnit / 100); root.userData.unitsKnown = true; }
         break;
+      }
       case "obj": {
         const src = text();
         const loader = new OBJLoader(manager);
@@ -209,26 +215,48 @@ function cleanUp(root, fallback) {
   drop.forEach((o) => o.removeFromParent());
 }
 
-/** Metres, bottom-centre pivot. Returns the wrapper group and its size. */
-function normalise(root, notes) {
-  root.updateMatrixWorld(true);
-  let box = new THREE.Box3().setFromObject(root);
+const CM_GUESS = 50; // a file with no unit info whose model is over 50 units across is taken to be centimetres
+
+const measure = (obj) => {
+  obj.updateMatrixWorld(true);
+  const box = new THREE.Box3().setFromObject(obj);
+  return { box, size: box.getSize(new THREE.Vector3()) };
+};
+
+/**
+ * Metres and a bottom-centre pivot. Units come from the file when it says (glTF, most FBX);
+ * otherwise `unitScale` is the pack-wide guess (1 or 0.01).
+ */
+function normalise(root, unitScale) {
+  const unitsKnown = !!root.userData.unitsKnown;
+  let { box, size } = measure(root);
   if (box.isEmpty()) throw new Error("no visible geometry");
-  let size = box.getSize(new THREE.Vector3());
-  // Over 50 m is almost certainly centimetres (FBX from Unreal/Fab). Some exporters double the
-  // unit scale, so allow the conversion twice.
-  for (let i = 0; i < 2 && Math.max(size.x, size.y, size.z) > 50; i++) {
-    root.scale.multiplyScalar(0.01);
-    root.updateMatrixWorld(true);
-    box = new THREE.Box3().setFromObject(root);
-    size = box.getSize(new THREE.Vector3());
-    notes.add("Some models were in centimetres and were converted to metres.");
+  const rawMax = Math.max(size.x, size.y, size.z);
+  const applied = unitsKnown ? 1 : unitScale;
+  if (applied !== 1) {
+    root.scale.multiplyScalar(applied);
+    ({ box, size } = measure(root));
   }
   const center = box.getCenter(new THREE.Vector3());
   root.position.sub(new THREE.Vector3(center.x, box.min.y, center.z));
   const wrap = new THREE.Group();
   wrap.add(root);
-  return { wrap, size };
+  return { wrap, size, unitsKnown, rawMax, applied };
+}
+
+/** Re-scales an already converted part (used when a later file in the pack shows it's in cm). */
+async function rescalePart(part, factor, thumb, exporter) {
+  const gltf = await new GLTFLoader().parseAsync(await part.glb.arrayBuffer(), "");
+  const inner = new THREE.Group();
+  inner.add(gltf.scene);
+  inner.scale.setScalar(factor);
+  const wrap = new THREE.Group();
+  wrap.add(inner); // pivot stays bottom-centre: scaling about the origin keeps it there
+  wrap.name = part.id;
+  const glb = await exporter.parseAsync(wrap, { binary: true, maxTextureSize: LIMITS.texture });
+  const { size } = measure(wrap);
+  return { ...part, glb: new Blob([glb], { type: "model/gltf-binary" }), thumb: thumb(wrap),
+    size: [size.x, size.y, size.z].map((v) => Math.round(v * 1000) / 1000) };
 }
 
 function countTris(obj) {
@@ -300,6 +328,9 @@ export async function importFiles(fileList, { renderer, environment, onProgress 
   const exporter = new GLTFExporter();
   const parts = [];
   const used = new Set();
+  // Files without unit info share one guess for the whole pack: a set is authored in one unit, so if
+  // any of them is clearly centimetres (a 6 m beam = 600 units), the small ones (a 20 cm bolt = 20 units) are too.
+  let packScale = 1;
   for (const [i, path] of models.entries()) {
     onProgress(`Converting ${i + 1} of ${models.length}: ${base(path)}`);
     let loaded;
@@ -308,7 +339,10 @@ export async function importFiles(fileList, { renderer, environment, onProgress 
       const fallback = ["fbx", "obj"].includes(ext(path)) ? textureFallback(files, path, loaded.urlFor, loaded.manager) : {};
       cleanUp(loaded.root, fallback);
       await loaded.manager.settled();
-      const { wrap, size } = normalise(loaded.root, notes);
+      if (!loaded.root.userData.unitsKnown && packScale === 1 && measure(loaded.root).size.toArray().some((v) => v > CM_GUESS)) {
+        packScale = 0.01;
+      }
+      const { wrap, size, unitsKnown, applied } = normalise(loaded.root, packScale);
       const label = pretty(stem(path));
       let id = slug(label);
       while (used.has(id)) id += "_";
@@ -318,6 +352,7 @@ export async function importFiles(fileList, { renderer, environment, onProgress 
       parts.push({
         id, label, glb: new Blob([glb], { type: "model/gltf-binary" }), thumb: thumb(wrap),
         size: [size.x, size.y, size.z].map((v) => Math.round(v * 1000) / 1000), tris: countTris(wrap), source: path,
+        guessed: !unitsKnown, applied,
       });
     } catch (e) {
       notes.add(e.message || String(e));
@@ -325,6 +360,17 @@ export async function importFiles(fileList, { renderer, environment, onProgress 
       loaded?.manager.dispose();
     }
   }
+  if (packScale !== 1) {
+    // parts converted before the pack turned out to be centimetres
+    for (const [i, p] of parts.entries()) {
+      if (p.guessed && p.applied === 1) {
+        onProgress(`Fixing units: ${p.label}`);
+        parts[i] = await rescalePart(p, packScale, thumb, exporter);
+      }
+    }
+    notes.add("Files without unit info were taken to be centimetres and converted to metres.");
+  }
+  for (const p of parts) { delete p.guessed; delete p.applied; }
   if (!parts.length) throw new Error([...notes].pop() || "Nothing could be imported.");
   const first = list[0].name.replace(/\.[^.]+$/, "");
   return { label: pretty(list.length === 1 ? first : "Imported"), parts, notes: [...notes] };

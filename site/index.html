@@ -20,6 +20,7 @@
 <header class="topbar">
   <button id="menuBtn" class="btn icon" aria-label="Kits and scene">☰</button>
   <div class="title"><h1 id="kitTitle">Kitbash</h1><div class="meta" id="sceneMeta">Loading…</div></div>
+  <button id="panelsBtn" class="btn icon" aria-label="Hide panels" aria-pressed="false">▾</button>
   <button id="undoBtn" class="btn" disabled>Undo</button>
   <button id="exportBtn" class="btn primary">Export</button>
 </header>
@@ -106,6 +107,10 @@
       <button class="btn" data-act="scale" data-axis="all" data-dir="-1">−</button>
       <button class="btn" data-act="resetScale">Reset</button>
       <button class="btn" data-act="scale" data-axis="all" data-dir="1">+</button>
+      <span class="lbl">Units</span>
+      <button class="btn small" data-act="multiply" data-factor="0.01">÷100</button>
+      <span class="readout">cm ↔ m</span>
+      <button class="btn small" data-act="multiply" data-factor="100">×100</button>
     </div>
 
     <div class="panel snap-grid" data-panel="snap">
@@ -130,6 +135,8 @@
   </div>
   <nav id="tray" aria-label="Parts"></nav>
 </div>
+
+<button id="showPanels" class="btn" hidden>▴ Parts &amp; tools</button>
 
 <div id="sheet" hidden>
   <p id="sheetText"></p>

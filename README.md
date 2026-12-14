@@ -34,6 +34,7 @@ phone   download .glb → arrange in Nomad → export .glb → hand back to Clau
   - **Handles:** on-part touch handles. **Move** (arrows), **Gyro** (rings to rotate), **Stretch** (cubes to scale
     along one axis, centre cube for all). Off by default. Dragging empty space still orbits.
   - **Snap:** move grid (0.5 / 0.25 / 0.1 m / off), turn step (90 / 45 / 15 / 5°), scale step. Remembered on the device.
+- **▾ / ▴** in the top bar hides or shows the tray and tools for a full-screen view (handles still work).
 - **Undo** in the top bar. The scene autosaves on the device.
 - **Export:** builds `kitbash_scene.glb` (metres, Y-up, shared materials), then opens the share sheet,
   so you can send it to Claude or save it to Files. The layout is embedded, so it can be rebuilt exactly.
@@ -45,7 +46,10 @@ In Fab, choose the **glTF** format if offered (FBX works too). USD isn't support
 
 - Each model becomes a part in a new kit that is **stored only on this device** (browser storage). ☰ → **Remove** deletes it.
 - Only LOD0 is kept. If a zip has the same asset in several formats, glTF is preferred.
-- Centimetre models are converted to metres. Pivots go to bottom centre. Textures are capped at 2048 px.
+- Units: glTF is metres; FBX units come from the file itself (Unreal/Fab FBX are centimetres). Files without
+  unit info (OBJ) share one guess per pack: if any model is over 50 units across, all are treated as centimetres.
+  Pivots go to bottom centre. Textures are capped at 2048 px.
+- If a placed part is still 100x off, Scale tab → **Units ÷100 / ×100**.
 - FBX/OBJ textures that aren't linked are matched by name (`_BaseColor`, `_Normal`, `_Roughness`, `_Metallic`, `_AO`).
 - Limits: 400 MB per picked file, 200 MB per file inside a zip, 600 MB unpacked, 60 models.
 

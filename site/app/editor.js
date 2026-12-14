@@ -4,6 +4,7 @@ import { instantiate, findPart } from "./kits.js";
 
 const TAP_SLOP = 8; // px a finger may move and still count as a tap
 const round = (v, n = 4) => Math.round(v * 10 ** n) / 10 ** n;
+const clampScale = (v) => Math.min(1000, Math.max(0.001, round(v, 4)));
 
 export class Editor {
   /**
@@ -32,7 +33,7 @@ export class Editor {
       });
       gizmo.addEventListener("objectChange", () => {
         const s = this.selected;
-        if (s) for (const a of ["x", "y", "z"]) s.scale[a] = Math.min(20, Math.max(0.05, round(s.scale[a], 3)));
+        if (s) for (const a of ["x", "y", "z"]) s.scale[a] = clampScale(s.scale[a]);
         this.#changed();
       });
     }
@@ -176,8 +177,16 @@ export class Editor {
   scaleBy(axis, delta) {
     const s = this.selected;
     if (!s) return;
-    const clamp = (v) => Math.min(20, Math.max(0.05, round(v, 3)));
-    for (const a of axis === "all" ? ["x", "y", "z"] : [axis]) s.scale[a] = clamp(s.scale[a] + delta);
+    for (const a of axis === "all" ? ["x", "y", "z"] : [axis]) s.scale[a] = clampScale(s.scale[a] + delta);
+    this.#changed();
+    this.commit();
+  }
+
+  /** Multiplies all three axes, e.g. ×0.01 to fix a part that came in as centimetres. */
+  multiplyScale(factor) {
+    const s = this.selected;
+    if (!s) return;
+    for (const a of ["x", "y", "z"]) s.scale[a] = clampScale(s.scale[a] * factor);
     this.#changed();
     this.commit();
   }
@@ -295,7 +304,7 @@ export class Editor {
         q: o.quaternion.toArray().map((v) => round(v, 6)),
         // a single number when uniform (v1 layouts), otherwise [x, y, z] along the part's own axes
         s: o.scale.x === o.scale.y && o.scale.y === o.scale.z
-          ? round(o.scale.x, 3) : o.scale.toArray().map((v) => round(v, 3)),
+          ? round(o.scale.x, 4) : o.scale.toArray().map((v) => round(v, 4)),
       })),
     };
   }

@@ -220,9 +220,10 @@ function updateInspector(obj) {
   $("selInfo").textContent =
     `${cm(obj.position.x)}, ${cm(obj.position.y)}, ${cm(obj.position.z)} cm · ` +
     `turn ${deg(e.y)}° tilt ${deg(e.x)}°/${deg(e.z)}°`;
-  $("scaleX").textContent = obj.scale.x.toFixed(2);
-  $("scaleY").textContent = obj.scale.y.toFixed(2);
-  $("scaleZ").textContent = obj.scale.z.toFixed(2);
+  const fmt = (v) => (v < 0.1 ? v.toPrecision(2) : v.toFixed(2));
+  $("scaleX").textContent = fmt(obj.scale.x);
+  $("scaleY").textContent = fmt(obj.scale.y);
+  $("scaleZ").textContent = fmt(obj.scale.z);
 }
 
 const actions = {
@@ -231,6 +232,7 @@ const actions = {
   scale: ({ axis, dir }) => editor.scaleBy(axis, Number(dir) * settings.scaleStep),
   resetRotation: () => editor.resetRotation(),
   resetScale: () => editor.resetScale(),
+  multiply: ({ factor }) => editor.multiplyScale(Number(factor)),
   snapToGrid: () => editor.objects.length && (editor.snap ? editor.snapToGrid() : toast("Turn the move grid on first.")),
   duplicate: () => editor.duplicate(),
   delete: () => editor.remove(),
@@ -257,6 +259,20 @@ $("inspector").addEventListener("click", (ev) => {
 });
 $("doneBtn").onclick = () => editor.select(null);
 renderSettings();
+
+// hide the tray + selection panel for a full-screen viewport (handles still work)
+function setPanelsHidden(hidden) {
+  settings.panelsHidden = hidden;
+  saveSettings();
+  document.body.classList.toggle("panels-hidden", hidden);
+  $("showPanels").hidden = !hidden;
+  $("panelsBtn").setAttribute("aria-pressed", String(hidden));
+  $("panelsBtn").textContent = hidden ? "▴" : "▾";
+  $("panelsBtn").setAttribute("aria-label", hidden ? "Show panels" : "Hide panels");
+}
+$("panelsBtn").onclick = () => setPanelsHidden(!settings.panelsHidden);
+$("showPanels").onclick = () => setPanelsHidden(false);
+setPanelsHidden(!!settings.panelsHidden);
 
 // ---------------------------------------------------------------- scene meta, undo, autosave
 function updateMeta() {

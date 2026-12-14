@@ -78,6 +78,7 @@ button { cursor: pointer; }
 .tools .btn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #1a1208; font-weight: 600; }
 .handles-hint { margin: 6px 2px 0; color: var(--muted); font-size: 12px; }
 /* scale: label, -, value, + per axis */
+.scale-grid .btn.small { font-size: 12.5px; }
 .scale-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 5px; }
 .scale-grid .btn { min-height: 36px; padding: 4px; font-size: 16px; }
 .scale-grid [data-act="resetScale"] { font-size: 12px; }
@@ -93,6 +94,12 @@ button { cursor: pointer; }
   background: var(--raised); font-size: 11px; text-align: center; }
 .part img { display: block; width: 64px; height: 64px; object-fit: contain; margin: 0 auto 2px; }
 .part:active { border-color: var(--accent); }
+
+/* ---- hidden panels: full-screen viewport */
+body.panels-hidden #bottom { display: none; }
+#showPanels { position: fixed; z-index: 12; left: 50%; transform: translateX(-50%);
+  bottom: calc(env(safe-area-inset-bottom) + 12px); border-radius: 999px; padding: 8px 16px;
+  background: rgba(31, 36, 45, 0.92); box-shadow: 0 4px 18px rgba(0, 0, 0, 0.4); }
 
 /* ---- toast + export sheet */
 #toast { position: fixed; z-index: 40; left: 50%; top: calc(env(safe-area-inset-top) + 64px); transform: translateX(-50%);
