@@ -1,6 +1,7 @@
 // Kit loading: the kit index, each kit's manifest, and cached part models.
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { listLocalKits, getLocalKit } from "./localkits.js";
+import { disposeTree } from "./dispose.js";
 
 const KIT_ROOT = "kit/";
 const loader = new GLTFLoader();
@@ -40,12 +41,16 @@ export function getKit(kitId) {
   return manifests.get(kitId);
 }
 
-/** Drops a kit from memory (after it's deleted from the device). */
-export function forgetKit(kitId) {
+/** Drops a kit from memory (after it's deleted from the device). Its parts must already be out of the scene. */
+export async function forgetKit(kitId) {
   const kit = manifests.get(kitId);
   if (kit?.local) kit.parts.forEach((p) => URL.revokeObjectURL(p.file));
   manifests.delete(kitId);
-  for (const key of models.keys()) if (key.startsWith(kitId + "/")) models.delete(key);
+  for (const [key, model] of models) {
+    if (!key.startsWith(kitId + "/")) continue;
+    models.delete(key);
+    await model.then(disposeTree, () => {});
+  }
 }
 
 export function findPart(kitId, partId) {

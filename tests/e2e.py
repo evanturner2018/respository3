@@ -9,10 +9,13 @@ Serves site/ on a local port, drives it at 390 x 844 with touch, and checks beha
 window.kitbash (editor state) plus a few screen-space taps and drags.
 """
 import asyncio
+import base64
 import functools
+import hashlib
 import http.server
 import math
 import os
+import re
 import socketserver
 import sys
 import threading
@@ -53,9 +56,18 @@ async def open_app(browser, url, **ctx):
     return page
 
 
+async def wait_for(page, expr, timeout=30000):
+    """Polls a JS expression (page.wait_for_function would need eval, which the page's CSP rightly forbids)."""
+    for _ in range(timeout // 50):
+        if await page.evaluate(expr):
+            return
+        await page.wait_for_timeout(50)
+    raise TimeoutError(f"timed out waiting for: {expr}")
+
+
 async def add(page, part):
     await page.click(f'.part[data-part="{part}"]')
-    await page.wait_for_function(f"{ED}.selected?.userData.part === '{part}'")
+    await wait_for(page, f"{ED}.selected?.userData.part === '{part}'")
 
 
 async def screen_of(page, expr):
@@ -239,13 +251,13 @@ async def t_crop(page):
     assert await page.text_content("#cropX") == "1.50 m"
     assert cam == await page.evaluate(f"{ED}.camera.position.toArray()")
     await page.click('[data-act="cropApply"]')
-    await page.wait_for_function(f"!!{ED}.selected?.userData.crop")
+    await wait_for(page, f"!!{ED}.selected?.userData.crop")
     b = await world_bounds(page)
     assert b == {"min": [-1, 0, -0.125], "max": [0, 2, 0.125]}, b
     assert (await state(page))[0]["p"] == [-0.5, 0, 0], "pivot moves to the piece's bottom centre"
     await page.click('[data-tab="move"]')
     await page.click('[data-act="duplicate"]')
-    await page.wait_for_function(f"{ED}.objects.length === 2")
+    await wait_for(page, f"{ED}.objects.length === 2")
     assert await world_bounds(page) == {"min": [0, 0, -0.125], "max": [1, 2, 0.125]}, "copies tile on the grid"
     await undo(page)
     await undo(page)
@@ -256,7 +268,7 @@ async def t_crop(page):
     for _ in range(2):
         await page.click('[data-act="cropFace"][data-axis="x"][data-side="max"][data-dir="-1"]')
     await page.click('[data-act="cropApply"]')
-    await page.wait_for_function(f"!!{ED}.selected?.userData.crop")
+    await wait_for(page, f"!!{ED}.selected?.userData.crop")
     cropped = await world_bounds(page)
     await page.reload()
     await page.evaluate("window.kitbash.ready")
@@ -264,7 +276,7 @@ async def t_crop(page):
     assert await world_bounds(page) == cropped, "crop survives reload"
     await page.click('[data-tab="crop"]')
     await page.click('[data-act="cropRemove"]')
-    await page.wait_for_function(f"!{ED}.selected?.userData.crop")
+    await wait_for(page, f"!{ED}.selected?.userData.crop")
     assert await world_bounds(page) == {"min": [-1, 0, -0.125], "max": [1, 3, 0.125]}
 
 
@@ -307,9 +319,10 @@ async def t_panels(page):
 
 
 async def import_zip(page, name):
+    await page.evaluate("document.getElementById('toast').textContent = ''")
     await page.set_input_files("#importInput", str(FIX / name))
-    await page.wait_for_function("(t => t.textContent.startsWith('Imported') || t.classList.contains('error'))(document.getElementById('toast'))",
-                                 timeout=60000)
+    await wait_for(page, "(t => t.textContent.startsWith('Imported') || t.classList.contains('error'))(document.getElementById('toast'))",
+                   timeout=60000)
     msg = await page.text_content("#toast")
     assert msg.startswith("Imported"), msg
     return await page.evaluate("""(async () => { const id = localStorage.getItem('kitbash.kit').replaceAll('"', '');
@@ -339,15 +352,64 @@ async def t_import(page):
     btn = page.locator(".kit-remove").first
     await btn.click()
     await btn.click()
-    await page.wait_for_function("document.querySelectorAll('.kit-remove').length === 4")
+    await wait_for(page, "document.querySelectorAll('.kit-remove').length === 4")
     assert len(await state(page)) == 0, "removing a kit removes its placed parts"
 
 
+async def t_race(page):
+    """Rapid taps: adds, undos and duplicates fired together must apply in order, without ghost parts."""
+    await page.evaluate(f"""Promise.all([{ED}.add('scifi', 'crate'), {ED}.add('scifi', 'pillar'), {ED}.undo(),
+                                         {ED}.duplicate(), {ED}.undo(), {ED}.undo()])""")
+    assert await state(page) == [], await state(page)
+    await page.evaluate(f"Promise.all([{ED}.add('scifi', 'crate'), {ED}.duplicate(), {ED}.duplicate()])")
+    assert [o["part"] for o in await state(page)] == ["crate"] * 3
+    assert await page.evaluate(f"{ED}.history.length") == 4
+
+
+def check_csp():
+    """The CSP in index.html allows the inline import map by hash; editing the map without updating it breaks the app."""
+    html = (SITE / "index.html").read_text()
+    body = re.search(r'<script type="importmap">(.*?)</script>', html, re.S).group(1)
+    want = base64.b64encode(hashlib.sha256(body.encode()).digest()).decode()
+    assert f"'sha256-{want}'" in html, f"update the CSP hash in index.html to 'sha256-{want}'"
+
+
+async def t_memory(page):
+    """Undo/redo of cropped parts and re-imports must not pile up GPU geometry."""
+    await add(page, "wall_panel")
+    await page.click('[data-tab="crop"]')
+    await page.click('[data-act="cropStart"]')
+    await page.click('[data-act="cropFace"][data-axis="x"][data-side="max"][data-dir="-1"]')
+    await page.click('[data-act="cropApply"]')
+    await wait_for(page, f"!!{ED}.selected?.userData.crop")
+    await page.wait_for_timeout(300)
+    geos = "window.kitbash.renderer.info.memory.geometries"
+    base = await page.evaluate(geos)
+    for _ in range(4):
+        await page.click('[data-tab="move"]')
+        await page.click('[data-act="duplicate"]')
+        await wait_for(page, f"{ED}.objects.length === 2")
+        await page.wait_for_timeout(200)
+        await undo(page)
+        await page.evaluate(f"{ED}.select({ED}.objects[0])")
+        await page.wait_for_timeout(200)
+    after = await page.evaluate(geos)
+    assert after <= base + 2, f"GPU geometries grew from {base} to {after}"
+    if (FIX / "Rock_Mossy_glTF.zip").exists():
+        before = await page.evaluate("window.kitbash.renderer.info.memory")
+        for _ in range(2):
+            await import_zip(page, "Rock_Mossy_glTF.zip")
+        mem = await page.evaluate("window.kitbash.renderer.info.memory")
+        assert mem["textures"] <= before["textures"] + 1, f"textures leaked by import: {before} -> {mem}"
+
+
 SCENARIOS = {"editor": t_editor, "tabs": t_tabs, "center": t_center, "handles": t_handles,
-             "crop": t_crop, "lock": t_lock, "panels": t_panels, "import": t_import}
+             "crop": t_crop, "lock": t_lock, "panels": t_panels, "import": t_import, "memory": t_memory,
+             "race": t_race}
 
 
 async def main(names):
+    check_csp()
     httpd, url = serve()
     failed = 0
     async with async_playwright() as p:

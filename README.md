@@ -16,12 +16,13 @@ phone   download .glb → arrange in Nomad → export .glb → hand back to Clau
 
 | Path | What it is |
 | --- | --- |
-| `site/index.html`, `site/app/` | Placement editor: add parts, move/turn/tilt/scale them, undo, export the scene as one .glb |
+| `site/index.html`, `site/app/` | Placement editor: add parts, move/turn/tilt/scale/crop/lock them, undo, import kits, export the scene as one .glb |
 | `site/kit/index.json` | List of kits shown in the sidebar |
 | `site/kit/scifi/` | Sci-fi sample kit: one `.glb` per part, `thumbs/`, `kit.json` manifest |
 | `site/vendor/three/` | three.js r170, vendored so the site has no CDN dependency |
 | `tools/build_scifi_kit.py` | Regenerates the sci-fi kit (`pip install bpy`, then run it) |
 | `.github/workflows/pages.yml` | Deploys `site/` to GitHub Pages |
+| `tests/` | Phone-size browser tests (`e2e.py`) and a builder for Fab-style import fixtures |
 
 ## Using the editor (phone)
 
@@ -59,6 +60,14 @@ In Fab, choose the **glTF** format if offered (FBX works too). USD isn't support
 - If a placed part is still 100x off, Scale tab → **Units ÷100 / ×100**.
 - FBX/OBJ textures that aren't linked are matched by name (`_BaseColor`, `_Normal`, `_Roughness`, `_Metallic`, `_AO`).
 - Limits: 400 MB per picked file, 200 MB per file inside a zip, 600 MB unpacked, 60 models.
+
+## Tests
+
+```
+pip install playwright bpy           # Chrome must be installed (or set CHROME=/path/to/chrome)
+python3 tests/make_fixtures.py       # once: builds Fab-style zips for the import tests
+python3 tests/e2e.py                 # all scenarios at 390 x 844 with touch; or name some: e2e.py crop lock
+```
 
 ## Local preview
 

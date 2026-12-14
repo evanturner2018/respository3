@@ -9,9 +9,10 @@ import { OBJLoader } from "three/addons/loaders/OBJLoader.js";
 import { MTLLoader } from "three/addons/loaders/MTLLoader.js";
 import { TGALoader } from "three/addons/loaders/TGALoader.js";
 import { GLTFExporter } from "three/addons/exporters/GLTFExporter.js";
+import { disposeTree } from "./dispose.js";
 
 const MB = 1024 * 1024;
-export const LIMITS = { input: 400 * MB, file: 200 * MB, total: 600 * MB, parts: 60, texture: 2048 };
+export const LIMITS = { input: 400 * MB, file: 200 * MB, total: 600 * MB, entries: 5000, parts: 60, texture: 2048 };
 const FORMAT_RANK = { glb: 0, gltf: 1, fbx: 2, obj: 3 }; // preferred first when an asset comes in several formats
 const UNSUPPORTED = /\.(usdz?|blend|max|ma|mb|c4d|uasset|umap|3ds|dae|stl|ply)$/i;
 
@@ -29,7 +30,7 @@ async function collectFiles(fileList, notes) {
   const files = new Map();
   let total = 0;
   const add = (path, data) => {
-    if (/(^|\/)(__MACOSX|\.)/.test(path) || base(path).startsWith(".")) return;
+    if (/(^|\/)(__MACOSX\/|\.)/.test(path)) return; // macOS metadata and hidden files
     total += data.byteLength;
     if (total > LIMITS.total) throw new Error("That's more than 600 MB once unpacked. Try a smaller download or a lower quality tier.");
     files.set(path, data);
@@ -38,9 +39,10 @@ async function collectFiles(fileList, notes) {
     if (f.size > LIMITS.input) throw new Error(`${f.name} is over 400 MB, which is too big to open on a phone.`);
     const data = new Uint8Array(await f.arrayBuffer());
     if (ext(f.name) !== "zip") { add(f.name, data); continue; }
-    let skippedBig = 0;
+    let skippedBig = 0, count = 0;
     const entries = unzipSync(data, {
       filter: (e) => {
+        if (++count > LIMITS.entries) throw new Error(`${f.name} holds more than ${LIMITS.entries} files, which is too many to open here.`);
         if (e.name.endsWith("/")) return false;
         if (ext(e.name) === "zip") { notes.add("Zips inside the zip were skipped."); return false; }
         if (e.originalSize > LIMITS.file) { skippedBig++; return false; }
@@ -84,17 +86,19 @@ function makeManager(files, modelPath) {
     return urls.get(p);
   };
   const manager = new THREE.LoadingManager();
+  // Every reference resolves to a file from the pick, or to nothing: an imported model can never make
+  // this page fetch something from the network.
   manager.setURLModifier((url) => {
     if (/^(blob|data):/.test(url)) return url;
-    const name = base(decodeURIComponent(url.split(/[?#]/)[0]).replace(/\\/g, "/")).toLowerCase();
-    const hit = byName.get(name);
-    return hit ? urlFor(hit) : "data:,"; // missing files resolve to nothing instead of a network request
+    let name = url.split(/[?#]/)[0];
+    try { name = decodeURIComponent(name); } catch { /* keep it encoded */ }
+    const hit = byName.get(base(name.replace(/\\/g, "/")).toLowerCase());
+    return hit ? urlFor(hit) : "data:,";
   });
   manager.addHandler(/\.tga$/i, new TGALoader(manager));
   let pending = 0;
   manager.itemStart = ((orig) => (u) => { pending++; orig(u); })(manager.itemStart.bind(manager));
   manager.itemEnd = ((orig) => (u) => { pending--; orig(u); })(manager.itemEnd.bind(manager));
-  manager.itemError = ((orig) => (u) => { orig(u); })(manager.itemError.bind(manager));
   manager.settled = async (timeout = 30000) => {
     const t0 = performance.now();
     await new Promise((r) => setTimeout(r, 0));
@@ -198,6 +202,12 @@ function toStandard(m, fallback) {
   return s;
 }
 
+function convert(m, fallback) {
+  const s = toStandard(m, fallback);
+  if (s !== m) m.dispose(); // textures moved to the new material, so only the old shell goes
+  return s;
+}
+
 function cleanUp(root, fallback) {
   const drop = [];
   const names = new Set();
@@ -209,7 +219,7 @@ function cleanUp(root, fallback) {
     const esc = m && m[1].replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     if (m && [...names].some((n) => new RegExp(`^${esc}_?LOD0$`, "i").test(n))) drop.push(o);
     if (o.isMesh) {
-      o.material = Array.isArray(o.material) ? o.material.map((x) => toStandard(x, fallback)) : toStandard(o.material, fallback);
+      o.material = Array.isArray(o.material) ? o.material.map((x) => convert(x, fallback)) : convert(o.material, fallback);
     }
   });
   drop.forEach((o) => o.removeFromParent());
@@ -253,10 +263,14 @@ async function rescalePart(part, factor, thumb, exporter) {
   const wrap = new THREE.Group();
   wrap.add(inner); // pivot stays bottom-centre: scaling about the origin keeps it there
   wrap.name = part.id;
-  const glb = await exporter.parseAsync(wrap, { binary: true, maxTextureSize: LIMITS.texture });
-  const { size } = measure(wrap);
-  return { ...part, glb: new Blob([glb], { type: "model/gltf-binary" }), thumb: thumb(wrap),
-    size: [size.x, size.y, size.z].map((v) => Math.round(v * 1000) / 1000) };
+  try {
+    const glb = await exporter.parseAsync(wrap, { binary: true, maxTextureSize: LIMITS.texture });
+    const { size } = measure(wrap);
+    return { ...part, glb: new Blob([glb], { type: "model/gltf-binary" }), thumb: thumb.render(wrap),
+      size: [size.x, size.y, size.z].map((v) => Math.round(v * 1000) / 1000) };
+  } finally {
+    disposeTree(wrap);
+  }
 }
 
 function countTris(obj) {
@@ -282,7 +296,7 @@ function makeThumbnailer(renderer, environment) {
   const pixels = new Uint8Array(size * size * 4);
   const canvas = Object.assign(document.createElement("canvas"), { width: size, height: size });
   const ctx = canvas.getContext("2d");
-  return (obj) => {
+  const render = (obj) => {
     scene.add(obj);
     const box = new THREE.Box3().setFromObject(obj);
     const c = box.getCenter(new THREE.Vector3());
@@ -307,6 +321,7 @@ function makeThumbnailer(renderer, environment) {
     ctx.putImageData(img, 0, 0);
     return canvas.toDataURL("image/png");
   };
+  return { render, dispose: () => rt.dispose() };
 }
 
 // ---------------------------------------------------------------- entry point
@@ -350,25 +365,32 @@ export async function importFiles(fileList, { renderer, environment, onProgress 
       wrap.name = id;
       const glb = await exporter.parseAsync(wrap, { binary: true, maxTextureSize: LIMITS.texture });
       parts.push({
-        id, label, glb: new Blob([glb], { type: "model/gltf-binary" }), thumb: thumb(wrap),
+        id, label, glb: new Blob([glb], { type: "model/gltf-binary" }), thumb: thumb.render(wrap),
         size: [size.x, size.y, size.z].map((v) => Math.round(v * 1000) / 1000), tris: countTris(wrap), source: path,
         guessed: !unitsKnown, applied,
       });
     } catch (e) {
       notes.add(e.message || String(e));
     } finally {
-      loaded?.manager.dispose();
-    }
-  }
-  if (packScale !== 1) {
-    // parts converted before the pack turned out to be centimetres
-    for (const [i, p] of parts.entries()) {
-      if (p.guessed && p.applied === 1) {
-        onProgress(`Fixing units: ${p.label}`);
-        parts[i] = await rescalePart(p, packScale, thumb, exporter);
+      if (loaded) {
+        disposeTree(loaded.root); // its GPU copies were made for the thumbnail; the .glb has everything now
+        loaded.manager.dispose();
       }
     }
-    notes.add("Files without unit info were taken to be centimetres and converted to metres.");
+  }
+  try {
+    if (packScale !== 1) {
+      // parts converted before the pack turned out to be centimetres
+      for (const [i, p] of parts.entries()) {
+        if (p.guessed && p.applied === 1) {
+          onProgress(`Fixing units: ${p.label}`);
+          parts[i] = await rescalePart(p, packScale, thumb, exporter);
+        }
+      }
+      notes.add("Files without unit info were taken to be centimetres and converted to metres.");
+    }
+  } finally {
+    thumb.dispose();
   }
   for (const p of parts) { delete p.guessed; delete p.applied; }
   if (!parts.length) throw new Error([...notes].pop() || "Nothing could be imported.");

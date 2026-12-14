@@ -58,8 +58,6 @@ button { cursor: pointer; }
 .obj-lock { flex: 0 0 40px; padding: 0; font-size: 15px; }
 #objCount { color: var(--muted); font-weight: 400; }
 .stack .btn { width: 100%; text-align: left; }
-.field { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-.field select { background: var(--raised); border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; }
 .hint { color: var(--muted); font-size: 12.5px; margin-top: 18px; }
 
 /* ---- bottom: inspector + parts tray */

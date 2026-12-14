@@ -1,0 +1,124 @@
+// Kits in the sidebar, the parts tray, importing kits and removing them.
+import { loadKitIndex, loadKit, getKit, forgetKit } from "../kits.js";
+import { saveLocalKit, deleteLocalKit } from "../localkits.js";
+import { importFiles } from "../importer.js";
+import { toast, fail } from "../feedback.js";
+import * as store from "../store.js";
+
+const $ = (id) => document.getElementById(id);
+const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
+
+export function initLibrary(app) {
+  const { editor, viewport } = app;
+  let index = [];   // kit entries: built-in, then device-only
+  let current = null;
+
+  function renderKits() {
+    const list = $("kitList");
+    list.replaceChildren();
+    for (const entry of index) {
+      const li = document.createElement("li");
+      const b = document.createElement("button");
+      b.className = "kit";
+      b.setAttribute("aria-current", String(entry.id === current?.id));
+      b.innerHTML = `<img alt=""><span><span class="name"></span><small></small></span>`;
+      b.querySelector(".name").textContent = entry.label;
+      b.querySelector("small").textContent = entry.note || "";
+      const kit = getKit(entry.id);
+      if (kit?.parts[0]) b.querySelector("img").src = kit.base + kit.parts[0].thumb;
+      b.onclick = () => select(entry.id).then(() => app.sidebar.close()).catch(fail);
+      li.appendChild(b);
+      if (entry.local) {
+        const rm = document.createElement("button");
+        rm.className = "btn kit-remove";
+        rm.textContent = "Remove";
+        rm.onclick = () => remove(entry, rm).catch(fail);
+        li.appendChild(rm);
+      }
+      list.appendChild(li);
+    }
+  }
+
+  function renderTray() {
+    const tray = $("tray");
+    tray.replaceChildren();
+    for (const part of current.parts) {
+      const b = document.createElement("button");
+      b.className = "part";
+      b.dataset.part = part.id;
+      b.innerHTML = `<img alt="" loading="lazy"><span></span>`;
+      b.querySelector("img").src = current.base + part.thumb;
+      b.querySelector("span").textContent = part.label;
+      b.onclick = () => editor.add(current.id, part.id).catch(fail);
+      tray.appendChild(b);
+    }
+    tray.scrollLeft = 0;
+  }
+
+  async function select(id) {
+    const entry = index.find((k) => k.id === id) || index[0];
+    current = await loadKit(entry);
+    store.save("kit", entry.id);
+    $("kitTitle").textContent = entry.label + (entry.local ? " · On this device" : entry.note ? ` · ${entry.note}` : "");
+    renderKits();
+    renderTray();
+  }
+
+  async function refreshIndex() { index = await loadKitIndex(); }
+
+  // ---- import (Fab zips, .glb/.gltf/.fbx/.obj)
+  async function runImport(files) {
+    app.sidebar.close();
+    const result = await importFiles(files, { renderer: viewport.renderer, environment: viewport.scene.environment, onProgress: toast });
+    toast("Saving to this device…");
+    const kit = await saveLocalKit(result);
+    await refreshIndex();
+    await select(kit.id);
+    const notes = result.notes.length ? ` Note: ${result.notes.join(" ")}` : "";
+    toast(`Imported ${plural(result.parts.length, "part")} into "${kit.label}".${notes}`, { ms: notes ? 9000 : 3500 });
+  }
+  $("importInput").onchange = (e) => {
+    const files = [...e.target.files];
+    e.target.value = ""; // so the same file can be picked again
+    if (files.length) runImport(files).catch(fail);
+  };
+
+  async function remove(entry, btn) {
+    if (btn.dataset.armed !== "1") { // two taps, so a stray tap can't delete a kit
+      btn.dataset.armed = "1";
+      btn.textContent = "Tap to confirm";
+      setTimeout(() => { btn.dataset.armed = ""; btn.textContent = "Remove"; }, 3000);
+      return;
+    }
+    const placed = editor.removeWhere((o) => o.userData.kit === entry.id);
+    editor.resetHistory(); // older undo steps would bring back parts of a kit that no longer exists
+    await deleteLocalKit(entry.id);
+    await forgetKit(entry.id);
+    await refreshIndex();
+    if (current?.id === entry.id) await select(index[0].id);
+    else renderKits();
+    toast(`Removed "${entry.label}"${placed ? ` and its ${plural(placed, "placed part")}` : ""}.`);
+  }
+
+  return {
+    /** Loads the kit list and the last-used kit (falling back to the first if it's gone). */
+    async init() {
+      await refreshIndex();
+      if (!index.length) throw new Error("No kits listed in kit/index.json");
+      try {
+        await select(store.load("kit", index[0].id));
+      } catch (e) {
+        fail(e);
+        await select(index[0].id);
+      }
+    },
+    /** Loads every kit a saved layout uses, so its parts can be placed. Missing kits are skipped. */
+    async loadKitsFor(layout) {
+      for (const id of new Set((layout?.objects || []).map((o) => o.kit))) {
+        const entry = index.find((k) => k.id === id);
+        if (entry) await loadKit(entry).catch(() => {});
+      }
+      renderKits();
+    },
+  };
+}

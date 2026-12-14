@@ -65,6 +65,7 @@ export function clipGeometry(geometry, planes) {
   if (geometry.groups.length) groupsOut.forEach((g) => geo.addGroup(g.start, g.count, g.materialIndex));
   geo.computeBoundingBox();
   geo.computeBoundingSphere();
+  geo.userData.owned = true; // made for one placed part: freed when that part goes (see dispose.js)
   return geo;
 }
 

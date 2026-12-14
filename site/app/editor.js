@@ -2,6 +2,7 @@
 import * as THREE from "three";
 import { instantiate, findPart } from "./kits.js";
 import { clipObject, planesFromArrays, boxPlanes } from "./crop.js";
+import { disposeOwnedGeometry } from "./dispose.js";
 
 const TAP_SLOP = 8; // px a finger may move and still count as a tap
 const round = (v, n = 4) => Math.round(v * 10 ** n) / 10 ** n;
@@ -9,11 +10,14 @@ const clampScale = (v) => Math.min(1000, Math.max(0.001, round(v, 4)));
 
 export class Editor {
   /**
-   * `gizmo` is a TransformControls created *before* the editor, so its pointerdown runs first:
-   * when a finger lands on a handle the editor leaves the gesture alone.
+   * `gizmo` (TransformControls) and `crop` (CropTool) must be created *before* the editor, so their
+   * pointerdown runs first: when a finger lands on one of their handles the editor leaves the gesture alone.
+   * `onChange()` fires after every committed edit; `onSelection(obj)` when the selection or its transform changes.
    */
-  constructor({ scene, camera, canvas, controls, gizmo, crop, onChange, onSelect }) {
-    Object.assign(this, { scene, camera, canvas, controls, gizmo, crop, onChange, onSelect });
+  #queue = Promise.resolve();
+
+  constructor({ scene, camera, canvas, controls, gizmo, crop, onChange, onSelection }) {
+    Object.assign(this, { scene, camera, canvas, controls, gizmo, crop, onChange, onSelection });
     this.root = new THREE.Group();
     this.root.name = "kitbash_scene";
     scene.add(this.root);
@@ -51,8 +55,17 @@ export class Editor {
 
   get objects() { return this.root.children; }
 
+  /** Async edits run one at a time, so e.g. Undo can't interleave with a part still loading. */
+  #run(fn) {
+    const p = this.#queue.then(fn);
+    this.#queue = p.catch(() => {});
+    return p;
+  }
+
   // ---------------------------------------------------------------- adding / removing
-  async add(kitId, partId, { position, quaternion, scale, crop, offset, locked } = {}, { select = true, commit = true } = {}) {
+  add(kitId, partId, placement) { return this.#run(() => this.#add(kitId, partId, placement)); }
+
+  async #add(kitId, partId, { position, quaternion, scale, crop, offset, locked } = {}, { select = true, commit = true } = {}) {
     const model = await instantiate(kitId, partId);
     if (crop?.length) clipObject(model, planesFromArrays(crop));
     if (offset) model.position.fromArray(offset);
@@ -101,30 +114,47 @@ export class Editor {
     this.controls.update();
   }
 
+  #detach(obj) {
+    obj.removeFromParent();
+    disposeOwnedGeometry(obj);
+  }
+
   remove() {
     if (!this.selected) return;
-    this.root.remove(this.selected);
+    const s = this.selected;
     this.select(null);
+    this.#detach(s);
     this.commit();
   }
 
-  async duplicate() {
-    const s = this.selected;
-    if (!s) return;
-    const step = this.snap || 0.5;
-    const size = new THREE.Box3().setFromObject(s).getSize(new THREE.Vector3());
-    const offset = Math.max(step, Math.ceil(size.x / step) * step);
-    await this.add(s.userData.kit, s.userData.part, {
-      position: s.position.clone().add(new THREE.Vector3(offset, 0, 0)).toArray(),
-      quaternion: s.quaternion.toArray(),
-      scale: s.scale.toArray(),
-      crop: s.userData.crop, offset: s.userData.offset,
+  /** Removes every part matching `test` (e.g. all parts of a deleted kit). Returns how many. */
+  removeWhere(test) {
+    const gone = this.objects.filter(test);
+    if (gone.includes(this.selected)) this.select(null);
+    gone.forEach((o) => this.#detach(o));
+    if (gone.length) this.commit();
+    return gone.length;
+  }
+
+  duplicate() {
+    return this.#run(async () => {
+      const s = this.selected;
+      if (!s) return;
+      const step = this.snap || 0.5;
+      const size = new THREE.Box3().setFromObject(s).getSize(new THREE.Vector3());
+      const shift = Math.max(step, Math.ceil(size.x / step) * step);
+      await this.#add(s.userData.kit, s.userData.part, {
+        position: s.position.clone().add(new THREE.Vector3(shift, 0, 0)).toArray(),
+        quaternion: s.quaternion.toArray(),
+        scale: s.scale.toArray(),
+        crop: s.userData.crop, offset: s.userData.offset,
+      });
     });
   }
 
   clear({ commit = true } = {}) {
     this.select(null);
-    this.root.clear();
+    [...this.objects].forEach((o) => this.#detach(o));
     this.counter = 0;
     if (commit) this.commit();
   }
@@ -135,7 +165,7 @@ export class Editor {
     this.helper.visible = !!obj;
     if (obj) { this.helper.setFromObject(obj); }
     this.#syncGizmo();
-    this.onSelect?.(obj);
+    this.onSelection?.(obj);
   }
 
   // ---------------------------------------------------------------- touch handles (gizmo)
@@ -169,7 +199,7 @@ export class Editor {
 
   #changed() {
     if (this.selected) this.helper.setFromObject(this.selected);
-    this.onSelect?.(this.selected);
+    this.onSelection?.(this.selected);
   }
 
   rotate(axis, degrees) {
@@ -211,8 +241,6 @@ export class Editor {
     this.commit();
   }
 
-  raise(direction) { this.nudge("y", direction); }
-
   /** Puts the selected part back on the current grid (cropped parts: by their edges). */
   snapToGrid() {
     const s = this.selected;
@@ -246,7 +274,7 @@ export class Editor {
     // keep the part where it is in the world while its pivot moves
     s.position.add(model.position.clone().sub(newOffset).multiply(s.scale).applyQuaternion(s.quaternion));
     fresh.position.copy(newOffset);
-    s.remove(model);
+    this.#detach(model);
     s.add(fresh);
     s.userData.crop = crop?.length ? crop : undefined;
     s.userData.offset = crop?.length ? newOffset.toArray().map((v) => round(v, 5)) : undefined;
@@ -255,19 +283,23 @@ export class Editor {
   }
 
   /** Cuts the selected part to a world-space box (adds to any earlier crop). */
-  async applyCrop(worldBox) {
-    const s = this.selected;
-    if (!s) return;
-    const model = s.children[0];
-    model.updateMatrixWorld(true);
-    const toModel = model.matrixWorld.clone().invert();
-    const planes = boxPlanes(worldBox).map((p) => p.applyMatrix4(toModel))
-      .map((p) => [...p.normal.toArray(), p.constant].map((v) => round(v, 6)));
-    await this.#rebuild(s, [...(s.userData.crop || []), ...planes]);
+  applyCrop(worldBox) {
+    return this.#run(async () => {
+      const s = this.selected;
+      if (!s) return;
+      const model = s.children[0];
+      model.updateMatrixWorld(true);
+      const toModel = model.matrixWorld.clone().invert();
+      const planes = boxPlanes(worldBox).map((p) => p.applyMatrix4(toModel))
+        .map((p) => [...p.normal.toArray(), p.constant].map((v) => round(v, 6)));
+      await this.#rebuild(s, [...(s.userData.crop || []), ...planes]);
+    });
   }
 
-  async removeCrop() {
-    if (this.#isCropped(this.selected)) await this.#rebuild(this.selected, null);
+  removeCrop() {
+    return this.#run(async () => {
+      if (this.#isCropped(this.selected)) await this.#rebuild(this.selected, null);
+    });
   }
 
   /** Locked parts become background: taps in the viewport go straight through them. */
@@ -342,7 +374,7 @@ export class Editor {
   }
 
   #move(e) {
-    if (!this.drag || e.pointerId !== this.drag.id) return;
+    if (!this.drag || e.pointerId !== this.drag.id || !this.selected) return;
     const s = this.selected;
     const p = this.#planePoint(e, s.position.y);
     if (!p) return;
@@ -359,6 +391,7 @@ export class Editor {
 
   #endDrag(cancel) {
     if (!this.drag) return;
+    if (!this.selected) { this.drag = null; this.controls.enabled = true; return; }
     const moved = !this.drag.start.equals(this.selected.position);
     if (cancel) this.selected.position.copy(this.drag.start);
     this.drag = null;
@@ -393,16 +426,18 @@ export class Editor {
     };
   }
 
-  async load(data, { commit = false } = {}) {
+  /** Replaces the scene with a saved layout. Resolves to a list of parts that couldn't be loaded. */
+  load(data) { return this.#run(() => this.#load(data)); }
+
+  async #load(data) {
     this.clear({ commit: false });
     const errors = [];
-    for (const o of data?.objects || []) {
+    for (const o of Array.isArray(data?.objects) ? data.objects : []) {
       try {
-        await this.add(o.kit, o.part, { position: o.p, quaternion: o.q, scale: o.s, crop: o.c, offset: o.o, locked: !!o.l },
+        await this.#add(o.kit, o.part, { position: o.p, quaternion: o.q, scale: o.s, crop: o.c, offset: o.o, locked: !!o.l },
           { select: false, commit: false });
       } catch (e) { errors.push(e.message); }
     }
-    if (commit) this.commit();
     this.onChange?.();
     return errors;
   }
@@ -418,11 +453,19 @@ export class Editor {
 
   get canUndo() { return this.history.length > 1; }
 
-  async undo() {
-    if (!this.canUndo) return;
-    const index = this.selected ? this.objects.indexOf(this.selected) : -1;
-    this.history.pop();
-    await this.load(JSON.parse(this.history[this.history.length - 1]));
-    if (index >= 0 && this.objects[index]) this.select(this.objects[index]); // keep working on the same part
+  /** Forgets undo steps (e.g. after deleting a kit that older steps refer to). */
+  resetHistory() {
+    this.history = [];
+    this.commit();
+  }
+
+  undo() {
+    return this.#run(async () => {
+      if (!this.canUndo) return;
+      const index = this.selected ? this.objects.indexOf(this.selected) : -1;
+      this.history.pop();
+      await this.#load(JSON.parse(this.history[this.history.length - 1]));
+      if (index >= 0 && this.objects[index]) this.select(this.objects[index]); // keep working on the same part
+    });
   }
 }
