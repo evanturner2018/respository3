@@ -52,7 +52,7 @@ export class Editor {
   get objects() { return this.root.children; }
 
   // ---------------------------------------------------------------- adding / removing
-  async add(kitId, partId, { position, quaternion, scale, crop, offset } = {}, { select = true, commit = true } = {}) {
+  async add(kitId, partId, { position, quaternion, scale, crop, offset, locked } = {}, { select = true, commit = true } = {}) {
     const model = await instantiate(kitId, partId);
     if (crop?.length) clipObject(model, planesFromArrays(crop));
     if (offset) model.position.fromArray(offset);
@@ -60,7 +60,7 @@ export class Editor {
     obj.add(model);
     obj.name = `${partId}_${++this.counter}`;
     obj.userData = { kit: kitId, part: partId, label: findPart(kitId, partId)?.label || partId,
-      crop: crop?.length ? crop : undefined, offset: offset || undefined };
+      crop: crop?.length ? crop : undefined, offset: offset || undefined, locked: locked || undefined };
     if (position) obj.position.fromArray(position);
     else obj.position.copy(this.#spawnPoint());
     if (quaternion) obj.quaternion.fromArray(quaternion);
@@ -270,6 +270,14 @@ export class Editor {
     if (this.#isCropped(this.selected)) await this.#rebuild(this.selected, null);
   }
 
+  /** Locked parts become background: taps in the viewport go straight through them. */
+  setLocked(obj, locked) {
+    if (!obj) return;
+    obj.userData.locked = locked || undefined;
+    if (locked && this.selected === obj) this.select(null);
+    this.commit();
+  }
+
   /** Back to the middle of the grid, standing on the ground. */
   centerPosition() {
     const s = this.selected;
@@ -304,10 +312,12 @@ export class Editor {
 
   #pick(e) {
     this.ray.setFromCamera(this.#ndc(e), this.camera);
-    const hit = this.ray.intersectObjects(this.objects, true)[0];
-    let o = hit?.object;
-    while (o && o.parent !== this.root) o = o.parent;
-    return o || null;
+    for (const hit of this.ray.intersectObjects(this.objects.filter((o) => !o.userData.locked), true)) {
+      let o = hit.object;
+      while (o && o.parent !== this.root) o = o.parent;
+      if (o) return o;
+    }
+    return null;
   }
 
   #planePoint(e, y) {
@@ -378,6 +388,7 @@ export class Editor {
         s: o.scale.x === o.scale.y && o.scale.y === o.scale.z
           ? round(o.scale.x, 4) : o.scale.toArray().map((v) => round(v, 4)),
         ...(o.userData.crop ? { c: o.userData.crop, o: o.userData.offset } : {}),
+        ...(o.userData.locked ? { l: 1 } : {}),
       })),
     };
   }
@@ -387,7 +398,7 @@ export class Editor {
     const errors = [];
     for (const o of data?.objects || []) {
       try {
-        await this.add(o.kit, o.part, { position: o.p, quaternion: o.q, scale: o.s, crop: o.c, offset: o.o },
+        await this.add(o.kit, o.part, { position: o.p, quaternion: o.q, scale: o.s, crop: o.c, offset: o.o, locked: !!o.l },
           { select: false, commit: false });
       } catch (e) { errors.push(e.message); }
     }

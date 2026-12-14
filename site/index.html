@@ -40,6 +40,10 @@
     <button id="exportBtn2" class="btn">Export scene .glb</button>
     <button id="clearBtn" class="btn danger">Clear scene</button>
   </div>
+  <h2>Objects <span id="objCount"></span></h2>
+  <ul id="objList"></ul>
+  <p class="hint small" id="objHint">Tap a name to select it and zoom to it. 🔒 parts can't be tapped in the
+    viewport: they're background. Tap the lock to change it.</p>
   <p class="hint">Tap a part in the tray to add it. Tap a placed part to select it, then drag it to move it.
     The Move, Rotate, Scale and Snap tabs adjust it precisely. Drag empty space to orbit, pinch to zoom.
     The scene saves on this device automatically.</p>
@@ -48,6 +52,7 @@
 <div id="bottom">
   <div id="inspector" hidden>
     <div class="insp-head"><strong id="selName"></strong><span id="selInfo"></span>
+      <button id="lockBtn" class="btn">🔒 Lock</button>
       <button id="doneBtn" class="btn">Done</button></div>
     <div class="tabs" role="tablist">
       <button role="tab" data-tab="move">Move</button>

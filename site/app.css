@@ -46,6 +46,17 @@ button { cursor: pointer; }
 .import-btn { display: block; margin-top: 8px; text-align: center; }
 .hint.small { margin-top: 6px; font-size: 12px; }
 .stack { display: grid; gap: 8px; }
+#objList { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+#objList li { display: flex; gap: 4px; }
+.obj { flex: 1; min-width: 0; display: flex; justify-content: space-between; gap: 6px; align-items: baseline;
+  text-align: left; padding: 7px 9px; border-radius: 8px; border: 1px solid var(--line); background: var(--raised); }
+.obj .n { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.obj small { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.obj.tiny small { color: #ffcf6b; }
+.obj[aria-current="true"] { border-color: var(--accent); }
+.obj.locked .n { color: var(--muted); }
+.obj-lock { flex: 0 0 40px; padding: 0; font-size: 15px; }
+#objCount { color: var(--muted); font-weight: 400; }
 .stack .btn { width: 100%; text-align: left; }
 .field { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .field select { background: var(--raised); border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; }

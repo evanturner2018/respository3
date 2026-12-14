@@ -73,14 +73,16 @@ new ResizeObserver(resize).observe(canvas);
 resize();
 renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera); });
 
-function frameScene() {
-  const box = new THREE.Box3().setFromObject(editor.root);
+function frameScene(target = editor.root, minRadius = 1) {
+  const box = new THREE.Box3().setFromObject(target);
   if (box.isEmpty()) box.set(new THREE.Vector3(-1, 0, -1), new THREE.Vector3(1, 1.5, 1));
   const center = box.getCenter(new THREE.Vector3());
-  const radius = Math.max(box.getSize(new THREE.Vector3()).length() / 2, 1);
+  const radius = Math.max(box.getSize(new THREE.Vector3()).length() / 2, minRadius);
   const vfov = THREE.MathUtils.degToRad(camera.fov);
   const hfov = 2 * Math.atan(Math.tan(vfov / 2) * camera.aspect);
   const dist = (radius / Math.sin(Math.min(vfov, hfov) / 2)) * 1.05;
+  camera.near = Math.max(0.005, dist / 200);
+  camera.updateProjectionMatrix();
   const dir = camera.position.clone().sub(controls.target).normalize();
   controls.target.copy(center);
   camera.position.copy(center).addScaledVector(dir, dist);
@@ -218,11 +220,14 @@ function updateInspector(obj) {
   if (crop.active && crop.target !== obj) endCrop();
   $("inspector").hidden = !obj;
   updateCropPanel();
+  [...$("objList").children].forEach((li, i) => li.firstChild.setAttribute("aria-current", String(editor.objects[i] === obj)));
   if (!obj) return;
   const e = new THREE.Euler().setFromQuaternion(obj.quaternion, "YXZ");
   const deg = (r) => Math.round(THREE.MathUtils.radToDeg(r)) || 0;
   const cm = (m) => Math.round(m * 100);
   $("selName").textContent = obj.userData.label;
+  $("lockBtn").textContent = obj.userData.locked ? "🔓 Unlock" : "🔒 Lock";
+
   $("selInfo").textContent =
     `${cm(obj.position.x)}, ${cm(obj.position.y)}, ${cm(obj.position.z)} cm · ` +
     `turn ${deg(e.y)}° tilt ${deg(e.x)}°/${deg(e.z)}°`;
@@ -311,8 +316,46 @@ $("panelsBtn").onclick = () => setPanelsHidden(!settings.panelsHidden);
 $("showPanels").onclick = () => setPanelsHidden(false);
 setPanelsHidden(!!settings.panelsHidden);
 
+// ---------------------------------------------------------------- objects list (sidebar) + lock
+function renderObjectList() {
+  const list = $("objList");
+  list.replaceChildren();
+  const objs = editor.objects;
+  $("objCount").textContent = objs.length ? `(${objs.length})` : "";
+  $("objHint").hidden = !objs.length;
+  objs.forEach((o, i) => {
+    const size = new THREE.Box3().setFromObject(o).getSize(new THREE.Vector3());
+    const big = Math.max(size.x, size.y, size.z);
+    const li = document.createElement("li");
+    const b = document.createElement("button");
+    b.className = "obj" + (o.userData.locked ? " locked" : "") + (big < 0.05 ? " tiny" : "");
+    b.setAttribute("aria-current", String(o === editor.selected));
+    b.innerHTML = `<span class="n"></span><small></small>`;
+    b.querySelector(".n").textContent = `${i + 1}. ${o.userData.label}`;
+    b.querySelector("small").textContent = big < 1 ? `${Math.round(big * 100) || "<1"} cm` : `${big.toFixed(1)} m`;
+    b.onclick = () => { editor.select(o); frameScene(o, 0.05); setSidebar(false); };
+    const lock = document.createElement("button");
+    lock.className = "btn obj-lock";
+    lock.textContent = o.userData.locked ? "🔒" : "🔓";
+    lock.setAttribute("aria-label", o.userData.locked ? "Unlock" : "Lock");
+    lock.onclick = () => editor.setLocked(o, !o.userData.locked);
+    li.append(b, lock);
+    list.appendChild(li);
+  });
+}
+
+$("lockBtn").onclick = () => {
+  const o = editor.selected;
+  if (!o) return;
+  const locking = !o.userData.locked;
+  editor.setLocked(o, locking);
+  if (locking) toast("Locked: it's background now. Unlock it from ☰ → Objects.");
+  else updateInspector(o);
+};
+
 // ---------------------------------------------------------------- scene meta, undo, autosave
 function updateMeta() {
+  renderObjectList();
   const n = editor.objects.length;
   $("sceneMeta").textContent = n ? `${n} part${n === 1 ? "" : "s"} in scene` : "Tap a part below to add it";
   $("undoBtn").disabled = !editor.canUndo;

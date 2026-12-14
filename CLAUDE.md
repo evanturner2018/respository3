@@ -14,6 +14,7 @@ in mobile Safari and keep changes small and reliable. Prototype stage: prefer si
   `s` is a number when uniform, else `[x, y, z]` along the part's own axes (width, height, depth).
   Cropped parts also carry `c` (clip planes `[nx, ny, nz, constant]` in the part model's own space, inside = positive)
   and `o` (model offset that puts the pivot at the cropped piece's bottom centre). `crop.js` re-cuts them on load.
+  Locked parts carry `l: 1` (not pickable in the viewport; still exported).
   The editor autosaves it in localStorage. Exported `.glb` scenes carry it in the root node's extras as `kitbashScene`,
   so a returned export can be rebuilt or edited exactly.
 

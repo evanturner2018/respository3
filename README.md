@@ -39,6 +39,9 @@ phone   download .glb → arrange in Nomad → export .glb → hand back to Clau
     **Uncrop** restores the original. Cut openings are left open (no cap faces).
   - **Snap:** move grid (0.5 / 0.25 / 0.1 m / off), turn step (90 / 45 / 15 / 5°), scale step. Remembered on the device.
 - **▾ / ▴** in the top bar hides or shows the tray and tools for a full-screen view (handles still work).
+- **🔒 Lock** (next to Done) turns a part into background: viewport taps go straight through it.
+- **☰ → Objects** lists every part with its size (tiny ones in yellow). Tap a name to select it and zoom to it;
+  tap 🔒/🔓 to lock or unlock it.
 - **Undo** in the top bar. The scene autosaves on the device.
 - **Export:** builds `kitbash_scene.glb` (metres, Y-up, shared materials), then opens the share sheet,
   so you can send it to Claude or save it to Files. The layout is embedded, so it can be rebuilt exactly.
