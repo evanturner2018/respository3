@@ -73,6 +73,7 @@ button { cursor: pointer; }
 .lbl i { font-style: normal; font-weight: 700; }
 /* move / rotate: 4 x 2 buttons */
 .tools { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.tools.five { grid-template-columns: repeat(5, 1fr); }
 .tools .btn { padding: 5px 2px; min-height: 46px; font-size: 12px; line-height: 1.15; }
 .tools .btn b { display: block; font-size: 16px; font-weight: 500; }
 .tools .btn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #1a1208; font-weight: 600; }

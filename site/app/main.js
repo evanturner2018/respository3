@@ -237,6 +237,7 @@ const actions = {
   rotate: ({ axis, dir }) => editor.rotate(axis, Number(dir) * settings.rotStep),
   scale: ({ axis, dir }) => editor.scaleBy(axis, Number(dir) * settings.scaleStep),
   resetRotation: () => editor.resetRotation(),
+  centerPosition: () => editor.centerPosition(),
   resetScale: () => editor.resetScale(),
   multiply: ({ factor }) => editor.multiplyScale(Number(factor)),
   cropStart: () => {

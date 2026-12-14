@@ -28,8 +28,8 @@ phone   download .glb → arrange in Nomad → export .glb → hand back to Clau
 - **Add:** tap a part in the bottom tray. It lands near the centre of the view, clear of other parts.
 - **Select:** tap a placed part (orange box). **Move:** drag it, and it snaps to the grid.
 - **Tabs** in the selection panel:
-  - **Move:** step along X / Z, up / down, duplicate, delete.
-  - **Rotate:** turn, tilt X, tilt Z (both directions), reset.
+  - **Move:** step along X / Z, up / down, **Center** (back to the middle of the grid), duplicate, delete.
+  - **Rotate:** turn, tilt X, tilt Z (both directions), **Center** (back to the original orientation).
   - **Scale:** width (X), height (Y) and depth (Z) separately, or all together, plus reset.
   - **Handles:** on-part touch handles. **Move** (arrows), **Gyro** (rings to rotate), **Stretch** (cubes to scale
     along one axis, centre cube for all). Off by default. Dragging empty space still orbits.

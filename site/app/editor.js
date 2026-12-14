@@ -270,6 +270,16 @@ export class Editor {
     if (this.#isCropped(this.selected)) await this.#rebuild(this.selected, null);
   }
 
+  /** Back to the middle of the grid, standing on the ground. */
+  centerPosition() {
+    const s = this.selected;
+    if (!s) return;
+    s.position.set(0, 0, 0);
+    if (this.#isCropped(s)) this.#snapEdges(s, ["x", "z"]);
+    this.#changed();
+    this.commit();
+  }
+
   resetRotation() {
     if (!this.selected) return;
     this.selected.quaternion.identity();
