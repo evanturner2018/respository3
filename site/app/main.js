@@ -8,6 +8,7 @@ import { saveLocalKit, deleteLocalKit } from "./localkits.js";
 import { importFiles } from "./importer.js";
 import { Editor } from "./editor.js";
 import { exportSceneGlb, shareOrDownload } from "./exporter.js";
+import { CropTool } from "./crop.js";
 
 const $ = (id) => document.getElementById(id);
 const SAVE_KEY = "kitbash.scene.v1";
@@ -37,6 +38,7 @@ const canvas = $("view");
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.localClippingEnabled = true; // crop preview
 
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x15181e);
@@ -50,10 +52,12 @@ scene.add(new THREE.GridHelper(20, 40, 0x3a414d, 0x262b34)); // 0.5 m cells
 const camera = new THREE.PerspectiveCamera(45, 1, 0.05, 500);
 camera.position.set(6, 5, 8);
 
-// Pointer handler order matters: touch handles (gizmo) first, then the editor's tap/drag, then orbiting.
+// Pointer handler order matters: touch handles (gizmo, crop box) first, then the editor's tap/drag, then orbiting.
 const gizmo = new TransformControls(camera, canvas);
-const editor = new Editor({ scene, camera, canvas, controls: null, gizmo, onChange: updateMeta, onSelect: updateInspector });
+const crop = new CropTool({ scene, camera, canvas, onChange: () => updateCropPanel() });
+const editor = new Editor({ scene, camera, canvas, controls: null, gizmo, crop, onChange: updateMeta, onSelect: updateInspector });
 const controls = new OrbitControls(camera, canvas);
+crop.controls = controls;
 controls.enableDamping = true;
 controls.maxPolarAngle = Math.PI * 0.49; // stay above the ground
 controls.target.set(0, 0.75, 0);
@@ -211,7 +215,9 @@ function renderSettings() {
 }
 
 function updateInspector(obj) {
+  if (crop.active && crop.target !== obj) endCrop();
   $("inspector").hidden = !obj;
+  updateCropPanel();
   if (!obj) return;
   const e = new THREE.Euler().setFromQuaternion(obj.quaternion, "YXZ");
   const deg = (r) => Math.round(THREE.MathUtils.radToDeg(r)) || 0;
@@ -233,6 +239,20 @@ const actions = {
   resetRotation: () => editor.resetRotation(),
   resetScale: () => editor.resetScale(),
   multiply: ({ factor }) => editor.multiplyScale(Number(factor)),
+  cropStart: () => {
+    crop.start(editor.selected, editor.snap || 0.1);
+    editor.refreshGizmo(); // handles hide while the crop box is up
+  },
+  cropFace: ({ axis, side, dir }) => crop.nudge(axis, side, Number(dir)),
+  cropFit: () => crop.fitOutside(),
+  cropCancel: () => endCrop(),
+  cropApply: async () => {
+    const box = crop.box.clone();
+    endCrop();
+    await editor.applyCrop(box);
+    toast("Cropped. The cut is in the exported .glb too.");
+  },
+  cropRemove: () => editor.removeCrop(),
   snapToGrid: () => editor.objects.length && (editor.snap ? editor.snapToGrid() : toast("Turn the move grid on first.")),
   duplicate: () => editor.duplicate(),
   delete: () => editor.remove(),
@@ -259,6 +279,22 @@ $("inspector").addEventListener("click", (ev) => {
 });
 $("doneBtn").onclick = () => editor.select(null);
 renderSettings();
+
+function endCrop() {
+  if (!crop.active) return;
+  crop.cancel();
+  editor.refreshGizmo();
+}
+
+function updateCropPanel() {
+  const on = crop.active;
+  $("cropIdle").hidden = on;
+  $("cropEdit").hidden = !on;
+  $("cropRemoveBtn").disabled = !editor.selected?.userData.crop;
+  if (!on) return;
+  const size = crop.box.getSize(new THREE.Vector3());
+  for (const a of ["x", "y", "z"]) $("crop" + a.toUpperCase()).textContent = size[a].toFixed(2) + " m";
+}
 
 // hide the tray + selection panel for a full-screen viewport (handles still work)
 function setPanelsHidden(hidden) {

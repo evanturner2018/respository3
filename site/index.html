@@ -54,6 +54,7 @@
       <button role="tab" data-tab="rotate">Rotate</button>
       <button role="tab" data-tab="scale">Scale</button>
       <button role="tab" data-tab="handles">Handles</button>
+      <button role="tab" data-tab="crop">Crop</button>
       <button role="tab" data-tab="snap">Snap</button>
     </div>
 
@@ -111,6 +112,36 @@
       <button class="btn small" data-act="multiply" data-factor="0.01">÷100</button>
       <span class="readout">cm ↔ m</span>
       <button class="btn small" data-act="multiply" data-factor="100">×100</button>
+    </div>
+
+    <div class="panel" data-panel="crop">
+      <div id="cropIdle">
+        <div class="tools crop-actions">
+          <button class="btn wide3" data-act="cropStart"><b>⬚</b>Start crop</button>
+          <button class="btn" id="cropRemoveBtn" data-act="cropRemove"><b>↺</b>Uncrop</button>
+        </div>
+        <p class="handles-hint">Puts a box on the grid around the part. Move its faces with the dots or buttons.
+          Everything outside is cut off, in the exported .glb too.</p>
+      </div>
+      <div id="cropEdit" hidden>
+        <div class="crop-grid">
+          <span></span><span class="hdr">Start face</span><span class="hdr">End face</span>
+          <span class="lbl"><i class="ax-x">X</i> <span id="cropX"></span></span>
+          <span class="pair"><button class="btn" data-act="cropFace" data-axis="x" data-side="min" data-dir="-1">−</button><button class="btn" data-act="cropFace" data-axis="x" data-side="min" data-dir="1">+</button></span>
+          <span class="pair"><button class="btn" data-act="cropFace" data-axis="x" data-side="max" data-dir="-1">−</button><button class="btn" data-act="cropFace" data-axis="x" data-side="max" data-dir="1">+</button></span>
+          <span class="lbl"><i class="ax-y">Y</i> <span id="cropY"></span></span>
+          <span class="pair"><button class="btn" data-act="cropFace" data-axis="y" data-side="min" data-dir="-1">−</button><button class="btn" data-act="cropFace" data-axis="y" data-side="min" data-dir="1">+</button></span>
+          <span class="pair"><button class="btn" data-act="cropFace" data-axis="y" data-side="max" data-dir="-1">−</button><button class="btn" data-act="cropFace" data-axis="y" data-side="max" data-dir="1">+</button></span>
+          <span class="lbl"><i class="ax-z">Z</i> <span id="cropZ"></span></span>
+          <span class="pair"><button class="btn" data-act="cropFace" data-axis="z" data-side="min" data-dir="-1">−</button><button class="btn" data-act="cropFace" data-axis="z" data-side="min" data-dir="1">+</button></span>
+          <span class="pair"><button class="btn" data-act="cropFace" data-axis="z" data-side="max" data-dir="-1">−</button><button class="btn" data-act="cropFace" data-axis="z" data-side="max" data-dir="1">+</button></span>
+        </div>
+        <div class="tools crop-actions">
+          <button class="btn" data-act="cropFit">Fit outside</button>
+          <button class="btn" data-act="cropCancel">Cancel</button>
+          <button class="btn primary wide2" data-act="cropApply">Apply crop</button>
+        </div>
+      </div>
     </div>
 
     <div class="panel snap-grid" data-panel="snap">

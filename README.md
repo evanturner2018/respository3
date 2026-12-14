@@ -33,6 +33,10 @@ phone   download .glb → arrange in Nomad → export .glb → hand back to Clau
   - **Scale:** width (X), height (Y) and depth (Z) separately, or all together, plus reset.
   - **Handles:** on-part touch handles. **Move** (arrows), **Gyro** (rings to rotate), **Stretch** (cubes to scale
     along one axis, centre cube for all). Off by default. Dragging empty space still orbits.
+  - **Crop:** **Start crop** puts a grid-aligned box around the part. Move each face with the coloured dots
+    or the −/+ buttons, then **Apply crop**. Everything outside is really cut away (also in the exported .glb),
+    the pivot moves to the bottom centre of the piece, and cropped parts snap by their edges so they tile.
+    **Uncrop** restores the original. Cut openings are left open (no cap faces).
   - **Snap:** move grid (0.5 / 0.25 / 0.1 m / off), turn step (90 / 45 / 15 / 5°), scale step. Remembered on the device.
 - **▾ / ▴** in the top bar hides or shows the tray and tools for a full-screen view (handles still work).
 - **Undo** in the top bar. The scene autosaves on the device.

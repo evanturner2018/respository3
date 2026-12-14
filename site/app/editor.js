@@ -1,6 +1,7 @@
 // Placement editor: placed parts, selection, touch dragging on the grid, transforms, undo.
 import * as THREE from "three";
 import { instantiate, findPart } from "./kits.js";
+import { clipObject, planesFromArrays, boxPlanes } from "./crop.js";
 
 const TAP_SLOP = 8; // px a finger may move and still count as a tap
 const round = (v, n = 4) => Math.round(v * 10 ** n) / 10 ** n;
@@ -11,8 +12,8 @@ export class Editor {
    * `gizmo` is a TransformControls created *before* the editor, so its pointerdown runs first:
    * when a finger lands on a handle the editor leaves the gesture alone.
    */
-  constructor({ scene, camera, canvas, controls, gizmo, onChange, onSelect }) {
-    Object.assign(this, { scene, camera, canvas, controls, gizmo, onChange, onSelect });
+  constructor({ scene, camera, canvas, controls, gizmo, crop, onChange, onSelect }) {
+    Object.assign(this, { scene, camera, canvas, controls, gizmo, crop, onChange, onSelect });
     this.root = new THREE.Group();
     this.root.name = "kitbash_scene";
     scene.add(this.root);
@@ -34,6 +35,7 @@ export class Editor {
       gizmo.addEventListener("objectChange", () => {
         const s = this.selected;
         if (s) for (const a of ["x", "y", "z"]) s.scale[a] = clampScale(s.scale[a]);
+        if (s && this.gizmoMode === "translate" && this.#isCropped(s)) this.#snapEdges(s, ["x", "y", "z"]);
         this.#changed();
       });
     }
@@ -50,12 +52,15 @@ export class Editor {
   get objects() { return this.root.children; }
 
   // ---------------------------------------------------------------- adding / removing
-  async add(kitId, partId, { position, quaternion, scale } = {}, { select = true, commit = true } = {}) {
+  async add(kitId, partId, { position, quaternion, scale, crop, offset } = {}, { select = true, commit = true } = {}) {
     const model = await instantiate(kitId, partId);
+    if (crop?.length) clipObject(model, planesFromArrays(crop));
+    if (offset) model.position.fromArray(offset);
     const obj = new THREE.Group();
     obj.add(model);
     obj.name = `${partId}_${++this.counter}`;
-    obj.userData = { kit: kitId, part: partId, label: findPart(kitId, partId)?.label || partId };
+    obj.userData = { kit: kitId, part: partId, label: findPart(kitId, partId)?.label || partId,
+      crop: crop?.length ? crop : undefined, offset: offset || undefined };
     if (position) obj.position.fromArray(position);
     else obj.position.copy(this.#spawnPoint());
     if (quaternion) obj.quaternion.fromArray(quaternion);
@@ -113,6 +118,7 @@ export class Editor {
       position: s.position.clone().add(new THREE.Vector3(offset, 0, 0)).toArray(),
       quaternion: s.quaternion.toArray(),
       scale: s.scale.toArray(),
+      crop: s.userData.crop, offset: s.userData.offset,
     });
   }
 
@@ -138,6 +144,8 @@ export class Editor {
     this.#syncGizmo();
   }
 
+  refreshGizmo() { this.#syncGizmo(); }
+
   /** Keeps the handles' snapping in step with the Snap tab. */
   setGizmoSnaps({ rotStep, scaleStep }) {
     if (!this.gizmo) return;
@@ -149,7 +157,8 @@ export class Editor {
   #syncGizmo() {
     const g = this.gizmo;
     if (!g) return;
-    if (this.selected && this.gizmoMode !== "off") {
+    if (this.selected && this.gizmoMode !== "off" && !this.crop?.active) {
+      g.setTranslationSnap(this.#isCropped(this.selected) ? null : this.snap || null);
       g.setMode(this.gizmoMode);
       g.setSpace(this.gizmoMode === "translate" ? "world" : "local");
       g.attach(this.selected);
@@ -204,13 +213,61 @@ export class Editor {
 
   raise(direction) { this.nudge("y", direction); }
 
-  /** Puts the selected part back on the current grid. */
+  /** Puts the selected part back on the current grid (cropped parts: by their edges). */
   snapToGrid() {
     const s = this.selected;
     if (!s || !this.snap) return;
-    s.position.set(this.#snapV(s.position.x), this.#snapV(s.position.y), this.#snapV(s.position.z));
+    if (this.#isCropped(s)) this.#snapEdges(s, ["x", "y", "z"]);
+    else s.position.set(this.#snapV(s.position.x), this.#snapV(s.position.y), this.#snapV(s.position.z));
     this.#changed();
     this.commit();
+  }
+
+  // ---------------------------------------------------------------- cropping
+  #isCropped(o) { return !!o?.userData.crop; }
+
+  /** Moves a part so its world-box minimum corner sits on grid lines (keeps cropped pieces tiling). */
+  #snapEdges(o, axes) {
+    if (!this.snap) return;
+    const min = new THREE.Box3().setFromObject(o).min;
+    for (const a of axes) o.position[a] = round(o.position[a] + this.#snapV(min[a]) - min[a], 4);
+  }
+
+  /** Rebuilds a part's model with the given crop and moves its pivot to the piece's bottom centre. */
+  async #rebuild(s, crop) {
+    const model = s.children[0];
+    const fresh = await instantiate(s.userData.kit, s.userData.part);
+    if (crop?.length) clipObject(fresh, planesFromArrays(crop));
+    const box = new THREE.Box3().setFromObject(fresh); // fresh is unparented: this is model space
+    if (box.isEmpty()) throw new Error("Nothing is left inside the crop box.");
+    const newOffset = crop?.length
+      ? new THREE.Vector3(-(box.min.x + box.max.x) / 2, -box.min.y, -(box.min.z + box.max.z) / 2)
+      : new THREE.Vector3();
+    // keep the part where it is in the world while its pivot moves
+    s.position.add(model.position.clone().sub(newOffset).multiply(s.scale).applyQuaternion(s.quaternion));
+    fresh.position.copy(newOffset);
+    s.remove(model);
+    s.add(fresh);
+    s.userData.crop = crop?.length ? crop : undefined;
+    s.userData.offset = crop?.length ? newOffset.toArray().map((v) => round(v, 5)) : undefined;
+    this.#changed();
+    this.commit();
+  }
+
+  /** Cuts the selected part to a world-space box (adds to any earlier crop). */
+  async applyCrop(worldBox) {
+    const s = this.selected;
+    if (!s) return;
+    const model = s.children[0];
+    model.updateMatrixWorld(true);
+    const toModel = model.matrixWorld.clone().invert();
+    const planes = boxPlanes(worldBox).map((p) => p.applyMatrix4(toModel))
+      .map((p) => [...p.normal.toArray(), p.constant].map((v) => round(v, 6)));
+    await this.#rebuild(s, [...(s.userData.crop || []), ...planes]);
+  }
+
+  async removeCrop() {
+    if (this.#isCropped(this.selected)) await this.#rebuild(this.selected, null);
   }
 
   resetRotation() {
@@ -250,10 +307,10 @@ export class Editor {
   }
 
   #down(e) {
-    const onHandle = !!this.gizmo?.dragging; // the gizmo saw this pointer first
+    const onHandle = !!this.gizmo?.dragging || !!this.crop?.dragging; // they saw this pointer first
     this.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY, t: performance.now(), onHandle });
     if (this.pointers.size > 1) { this.#endDrag(true); return; }
-    if (onHandle) return;
+    if (onHandle || this.crop?.active) return;
     const s = this.selected;
     if (s && this.#pick(e) === s) {
       const p = this.#planePoint(e, s.position.y);
@@ -270,8 +327,13 @@ export class Editor {
     const p = this.#planePoint(e, s.position.y);
     if (!p) return;
     p.add(this.drag.offset);
-    s.position.x = this.#snapV(p.x);
-    s.position.z = this.#snapV(p.z);
+    if (this.#isCropped(s)) {
+      s.position.x = p.x; s.position.z = p.z;
+      this.#snapEdges(s, ["x", "z"]);
+    } else {
+      s.position.x = this.#snapV(p.x);
+      s.position.z = this.#snapV(p.z);
+    }
     this.#changed();
   }
 
@@ -305,6 +367,7 @@ export class Editor {
         // a single number when uniform (v1 layouts), otherwise [x, y, z] along the part's own axes
         s: o.scale.x === o.scale.y && o.scale.y === o.scale.z
           ? round(o.scale.x, 4) : o.scale.toArray().map((v) => round(v, 4)),
+        ...(o.userData.crop ? { c: o.userData.crop, o: o.userData.offset } : {}),
       })),
     };
   }
@@ -314,7 +377,8 @@ export class Editor {
     const errors = [];
     for (const o of data?.objects || []) {
       try {
-        await this.add(o.kit, o.part, { position: o.p, quaternion: o.q, scale: o.s }, { select: false, commit: false });
+        await this.add(o.kit, o.part, { position: o.p, quaternion: o.q, scale: o.s, crop: o.c, offset: o.o },
+          { select: false, commit: false });
       } catch (e) { errors.push(e.message); }
     }
     if (commit) this.commit();

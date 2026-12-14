@@ -12,6 +12,8 @@ in mobile Safari and keep changes small and reliable. Prototype stage: prefer si
   To add a kit, also list it in `site/kit/index.json`. It then shows up in the sidebar.
 - Scene layout format (`kitbash-scene` v1): `{objects: [{kit, part, p: [x,y,z], q: [x,y,z,w], s}]}`, metres, Y-up.
   `s` is a number when uniform, else `[x, y, z]` along the part's own axes (width, height, depth).
+  Cropped parts also carry `c` (clip planes `[nx, ny, nz, constant]` in the part model's own space, inside = positive)
+  and `o` (model offset that puts the pivot at the cropped piece's bottom centre). `crop.js` re-cuts them on load.
   The editor autosaves it in localStorage. Exported `.glb` scenes carry it in the root node's extras as `kitbashScene`,
   so a returned export can be rebuilt or edited exactly.
 
@@ -21,7 +23,8 @@ in mobile Safari and keep changes small and reliable. Prototype stage: prefer si
   `importer.js` turns picked files (Fab .zip, .glb/.gltf/.fbx/.obj) into normalised parts (metres, bottom-centre
   pivot, PBR, textures capped at 2048 px, LOD0 only) saved as .glb in IndexedDB by `localkits.js`. Imported kits
   never leave the device. Kit ids starting `local_` are device-only.
-  Pointer handler order matters: TransformControls (touch handles), then the Editor, then OrbitControls. Create them in that order.
+  Pointer handler order matters: TransformControls (touch handles) and CropTool, then the Editor, then OrbitControls.
+  Create them in that order.
 - three.js is vendored in `site/vendor/three/` (r170). Import it via the importmap in `index.html`; don't add CDN links.
 - Generate geometry with `tools/*.py` using the `bpy` pip module (`import bpy` before `bmesh`/`mathutils`).
   Regenerate kits from the script rather than editing `.glb` files by hand.
