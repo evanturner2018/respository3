@@ -31,6 +31,8 @@ phone   download .glb → arrange in Nomad → export .glb → hand back to Clau
   - **Move:** step along X / Z, up / down, duplicate, delete.
   - **Rotate:** turn, tilt X, tilt Z (both directions), reset.
   - **Scale:** width (X), height (Y) and depth (Z) separately, or all together, plus reset.
+  - **Handles:** on-part touch handles. **Move** (arrows), **Gyro** (rings to rotate), **Stretch** (cubes to scale
+    along one axis, centre cube for all). Off by default. Dragging empty space still orbits.
   - **Snap:** move grid (0.5 / 0.25 / 0.1 m / off), turn step (90 / 45 / 15 / 5°), scale step. Remembered on the device.
 - **Undo** in the top bar. The scene autosaves on the device.
 - **Export:** builds `kitbash_scene.glb` (metres, Y-up, shared materials), then opens the share sheet,

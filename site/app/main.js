@@ -1,6 +1,7 @@
 // App wiring: renderer, kits sidebar, parts tray, inspector, export.
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { TransformControls } from "three/addons/controls/TransformControls.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { loadKitIndex, loadKit } from "./kits.js";
 import { Editor } from "./editor.js";
@@ -47,8 +48,9 @@ scene.add(new THREE.GridHelper(20, 40, 0x3a414d, 0x262b34)); // 0.5 m cells
 const camera = new THREE.PerspectiveCamera(45, 1, 0.05, 500);
 camera.position.set(6, 5, 8);
 
-// the editor's pointer handler must be registered before OrbitControls'
-const editor = new Editor({ scene, camera, canvas, controls: null, onChange: updateMeta, onSelect: updateInspector });
+// Pointer handler order matters: touch handles (gizmo) first, then the editor's tap/drag, then orbiting.
+const gizmo = new TransformControls(camera, canvas);
+const editor = new Editor({ scene, camera, canvas, controls: null, gizmo, onChange: updateMeta, onSelect: updateInspector });
 const controls = new OrbitControls(camera, canvas);
 controls.enableDamping = true;
 controls.maxPolarAngle = Math.PI * 0.49; // stay above the ground
@@ -139,16 +141,19 @@ function renderTray() {
 // ---------------------------------------------------------------- inspector
 // settings shown in the Snap tab, remembered on this device
 const SETTINGS_KEY = "kitbash.settings";
-const settings = { snap: 0.5, rotStep: 90, scaleStep: 0.1, tab: "move",
+const settings = { snap: 0.5, rotStep: 90, scaleStep: 0.1, tab: "move", gizmo: "off",
   ...JSON.parse(storage.get(SETTINGS_KEY) || "{}") };
-editor.snap = settings.snap;
 
 function saveSettings() { storage.set(SETTINGS_KEY, JSON.stringify(settings)); }
 
 function renderSettings() {
+  editor.snap = settings.snap;
+  editor.setGizmoSnaps(settings);
+  editor.setGizmoMode(settings.gizmo);
   for (const seg of document.querySelectorAll(".seg[data-setting]")) {
     for (const b of seg.children) b.setAttribute("aria-pressed", String(Number(b.dataset.val) === settings[seg.dataset.setting]));
   }
+  for (const b of document.querySelectorAll("[data-gizmo]")) b.setAttribute("aria-pressed", String(b.dataset.gizmo === settings.gizmo));
   for (const el of document.querySelectorAll(".rotStepVal")) el.textContent = settings.rotStep + "°";
   for (const t of document.querySelectorAll("[data-tab]")) t.setAttribute("aria-selected", String(t.dataset.tab === settings.tab));
   for (const p of document.querySelectorAll("[data-panel]")) p.hidden = p.dataset.panel !== settings.tab;
@@ -184,9 +189,14 @@ $("inspector").addEventListener("click", (ev) => {
   if (tab) { settings.tab = tab.dataset.tab; saveSettings(); renderSettings(); return; }
   const segBtn = ev.target.closest(".seg[data-setting] button");
   if (segBtn) {
-    const key = segBtn.parentElement.dataset.setting;
-    settings[key] = Number(segBtn.dataset.val);
-    if (key === "snap") editor.snap = settings.snap;
+    settings[segBtn.parentElement.dataset.setting] = Number(segBtn.dataset.val);
+    saveSettings();
+    renderSettings();
+    return;
+  }
+  const gizmoBtn = ev.target.closest("[data-gizmo]");
+  if (gizmoBtn) {
+    settings.gizmo = gizmoBtn.dataset.gizmo;
     saveSettings();
     renderSettings();
     return;

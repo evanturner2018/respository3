@@ -55,7 +55,7 @@ button { cursor: pointer; }
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .insp-head .btn { min-height: 30px; padding: 4px 10px; }
 /* tabs */
-.tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; padding: 2px; margin-bottom: 6px;
+.tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; padding: 2px; margin-bottom: 6px;
   background: #13161b; border-radius: 9px; }
 .tabs button { border: 0; background: none; border-radius: 7px; padding: 6px 0; font-size: 13px; color: var(--muted); }
 .tabs button[aria-selected="true"] { background: var(--raised); color: var(--text); font-weight: 600; }
@@ -69,6 +69,8 @@ button { cursor: pointer; }
 .tools { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
 .tools .btn { padding: 5px 2px; min-height: 46px; font-size: 12px; line-height: 1.15; }
 .tools .btn b { display: block; font-size: 16px; font-weight: 500; }
+.tools .btn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #1a1208; font-weight: 600; }
+.handles-hint { margin: 6px 2px 0; color: var(--muted); font-size: 12px; }
 /* scale: label, -, value, + per axis */
 .scale-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 5px; }
 .scale-grid .btn { min-height: 36px; padding: 4px; font-size: 16px; }

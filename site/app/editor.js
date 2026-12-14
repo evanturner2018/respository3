@@ -6,18 +6,36 @@ const TAP_SLOP = 8; // px a finger may move and still count as a tap
 const round = (v, n = 4) => Math.round(v * 10 ** n) / 10 ** n;
 
 export class Editor {
-  constructor({ scene, camera, canvas, controls, onChange, onSelect }) {
-    Object.assign(this, { scene, camera, canvas, controls, onChange, onSelect });
+  /**
+   * `gizmo` is a TransformControls created *before* the editor, so its pointerdown runs first:
+   * when a finger lands on a handle the editor leaves the gesture alone.
+   */
+  constructor({ scene, camera, canvas, controls, gizmo, onChange, onSelect }) {
+    Object.assign(this, { scene, camera, canvas, controls, gizmo, onChange, onSelect });
     this.root = new THREE.Group();
     this.root.name = "kitbash_scene";
     scene.add(this.root);
     this.selected = null;
     this.snap = 0.5;          // metres, 0 = off
+    this.gizmoMode = "off";   // off | translate | rotate | scale
     this.history = [];
     this.counter = 0;
     this.helper = new THREE.BoxHelper(undefined, 0xf28a2e);
     this.helper.visible = false;
     scene.add(this.helper);
+    if (gizmo) {
+      scene.add(gizmo.getHelper());
+      gizmo.size = matchMedia("(pointer: coarse)").matches ? 1.35 : 1;
+      gizmo.addEventListener("dragging-changed", (e) => {
+        if (this.controls) this.controls.enabled = !e.value;
+        if (!e.value) this.commit();
+      });
+      gizmo.addEventListener("objectChange", () => {
+        const s = this.selected;
+        if (s) for (const a of ["x", "y", "z"]) s.scale[a] = Math.min(20, Math.max(0.05, round(s.scale[a], 3)));
+        this.#changed();
+      });
+    }
     this.ray = new THREE.Raycaster();
     this.pointers = new Map();
     this.drag = null;
@@ -109,7 +127,34 @@ export class Editor {
     this.selected = obj;
     this.helper.visible = !!obj;
     if (obj) { this.helper.setFromObject(obj); }
+    this.#syncGizmo();
     this.onSelect?.(obj);
+  }
+
+  // ---------------------------------------------------------------- touch handles (gizmo)
+  setGizmoMode(mode) {
+    this.gizmoMode = mode;
+    this.#syncGizmo();
+  }
+
+  /** Keeps the handles' snapping in step with the Snap tab. */
+  setGizmoSnaps({ rotStep, scaleStep }) {
+    if (!this.gizmo) return;
+    this.gizmo.setTranslationSnap(this.snap || null);
+    this.gizmo.setRotationSnap(rotStep ? THREE.MathUtils.degToRad(rotStep) : null);
+    this.gizmo.setScaleSnap(scaleStep || null);
+  }
+
+  #syncGizmo() {
+    const g = this.gizmo;
+    if (!g) return;
+    if (this.selected && this.gizmoMode !== "off") {
+      g.setMode(this.gizmoMode);
+      g.setSpace(this.gizmoMode === "translate" ? "world" : "local");
+      g.attach(this.selected);
+    } else {
+      g.detach();
+    }
   }
 
   #changed() {
@@ -196,8 +241,10 @@ export class Editor {
   }
 
   #down(e) {
-    this.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY, t: performance.now() });
+    const onHandle = !!this.gizmo?.dragging; // the gizmo saw this pointer first
+    this.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY, t: performance.now(), onHandle });
     if (this.pointers.size > 1) { this.#endDrag(true); return; }
+    if (onHandle) return;
     const s = this.selected;
     if (s && this.#pick(e) === s) {
       const p = this.#planePoint(e, s.position.y);
@@ -233,7 +280,7 @@ export class Editor {
     const start = this.pointers.get(e.pointerId);
     this.pointers.delete(e.pointerId);
     if (this.drag && e.pointerId === this.drag.id) { this.#endDrag(cancelled); return; }
-    if (!start || cancelled || this.pointers.size) return;
+    if (!start || start.onHandle || cancelled || this.pointers.size) return;
     const tap = Math.hypot(e.clientX - start.x, e.clientY - start.y) < TAP_SLOP && performance.now() - start.t < 600;
     if (tap && e.target === this.canvas) this.select(this.#pick(e));
   }
@@ -279,7 +326,9 @@ export class Editor {
 
   async undo() {
     if (!this.canUndo) return;
+    const index = this.selected ? this.objects.indexOf(this.selected) : -1;
     this.history.pop();
     await this.load(JSON.parse(this.history[this.history.length - 1]));
+    if (index >= 0 && this.objects[index]) this.select(this.objects[index]); // keep working on the same part
   }
 }
