@@ -1,0 +1,263 @@
+// Placement editor: placed parts, selection, touch dragging on the grid, transforms, undo.
+import * as THREE from "three";
+import { instantiate, findPart } from "./kits.js";
+
+const TAP_SLOP = 8; // px a finger may move and still count as a tap
+const round = (v, n = 4) => Math.round(v * 10 ** n) / 10 ** n;
+
+export class Editor {
+  constructor({ scene, camera, canvas, controls, onChange, onSelect }) {
+    Object.assign(this, { scene, camera, canvas, controls, onChange, onSelect });
+    this.root = new THREE.Group();
+    this.root.name = "kitbash_scene";
+    scene.add(this.root);
+    this.selected = null;
+    this.snap = 0.5;          // metres, 0 = off
+    this.history = [];
+    this.counter = 0;
+    this.helper = new THREE.BoxHelper(undefined, 0xf28a2e);
+    this.helper.visible = false;
+    scene.add(this.helper);
+    this.ray = new THREE.Raycaster();
+    this.pointers = new Map();
+    this.drag = null;
+    // must be registered before OrbitControls so we can disable it for object drags
+    canvas.addEventListener("pointerdown", (e) => this.#down(e));
+    window.addEventListener("pointermove", (e) => this.#move(e));
+    window.addEventListener("pointerup", (e) => this.#up(e));
+    window.addEventListener("pointercancel", (e) => this.#up(e, true));
+  }
+
+  get objects() { return this.root.children; }
+
+  // ---------------------------------------------------------------- adding / removing
+  async add(kitId, partId, { position, quaternion, scale } = {}, { select = true, commit = true } = {}) {
+    const model = await instantiate(kitId, partId);
+    const obj = new THREE.Group();
+    obj.add(model);
+    obj.name = `${partId}_${++this.counter}`;
+    obj.userData = { kit: kitId, part: partId, label: findPart(kitId, partId)?.label || partId };
+    if (position) obj.position.fromArray(position);
+    else obj.position.copy(this.#spawnPoint());
+    if (quaternion) obj.quaternion.fromArray(quaternion);
+    if (scale) obj.scale.setScalar(scale);
+    this.root.add(obj);
+    if (!position) { this.#findFreeSpot(obj); this.#keepInView(obj); }
+    if (select) this.select(obj);
+    if (commit) this.commit();
+    return obj;
+  }
+
+  #spawnPoint() {
+    const t = this.controls.target;
+    return new THREE.Vector3(this.#snapV(t.x), 0, this.#snapV(t.z));
+  }
+
+  /** Nudges a new part along +X until its footprint doesn't overlap another part. */
+  #findFreeSpot(obj) {
+    const step = this.snap || 0.5;
+    const others = this.objects.filter((o) => o !== obj).map((o) => new THREE.Box3().setFromObject(o).expandByScalar(-0.01));
+    const box = new THREE.Box3();
+    for (let i = 0; i < 60; i++) {
+      box.setFromObject(obj).expandByScalar(-0.01);
+      if (!others.some((b) => b.intersectsBox(box))) return;
+      obj.position.x = round(obj.position.x + step, 3);
+    }
+  }
+
+  /** Pans the camera (keeping its angle and distance) if a new part landed off screen. */
+  #keepInView(obj) {
+    const c = new THREE.Box3().setFromObject(obj).getCenter(new THREE.Vector3());
+    const ndc = c.clone().project(this.camera);
+    if (Math.abs(ndc.x) < 0.8 && Math.abs(ndc.y) < 0.6 && ndc.z < 1) return;
+    const delta = new THREE.Vector3(c.x, this.controls.target.y, c.z).sub(this.controls.target);
+    this.controls.target.add(delta);
+    this.camera.position.add(delta);
+    this.controls.update();
+  }
+
+  remove() {
+    if (!this.selected) return;
+    this.root.remove(this.selected);
+    this.select(null);
+    this.commit();
+  }
+
+  async duplicate() {
+    const s = this.selected;
+    if (!s) return;
+    const step = this.snap || 0.5;
+    const size = new THREE.Box3().setFromObject(s).getSize(new THREE.Vector3());
+    const offset = Math.max(step, Math.ceil(size.x / step) * step);
+    await this.add(s.userData.kit, s.userData.part, {
+      position: s.position.clone().add(new THREE.Vector3(offset, 0, 0)).toArray(),
+      quaternion: s.quaternion.toArray(),
+      scale: s.scale.x,
+    });
+  }
+
+  clear({ commit = true } = {}) {
+    this.select(null);
+    this.root.clear();
+    this.counter = 0;
+    if (commit) this.commit();
+  }
+
+  // ---------------------------------------------------------------- selection / transforms
+  select(obj) {
+    this.selected = obj;
+    this.helper.visible = !!obj;
+    if (obj) { this.helper.setFromObject(obj); }
+    this.onSelect?.(obj);
+  }
+
+  #changed() {
+    if (this.selected) this.helper.setFromObject(this.selected);
+    this.onSelect?.(this.selected);
+  }
+
+  rotate(axis, degrees) {
+    const s = this.selected;
+    if (!s) return;
+    const v = { x: [1, 0, 0], y: [0, 1, 0], z: [0, 0, 1] }[axis];
+    const q = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(...v), THREE.MathUtils.degToRad(degrees));
+    s.quaternion.premultiply(q).normalize();
+    this.#changed();
+    this.commit();
+  }
+
+  scaleBy(delta) {
+    const s = this.selected;
+    if (!s) return;
+    s.scale.setScalar(Math.min(10, Math.max(0.1, round(s.scale.x + delta, 2))));
+    this.#changed();
+    this.commit();
+  }
+
+  raise(direction) {
+    const s = this.selected;
+    if (!s) return;
+    const step = this.snap || 0.1;
+    s.position.y = round(Math.max(-10, s.position.y + direction * step), 3);
+    this.#changed();
+    this.commit();
+  }
+
+  /** Clears rotation and scale (keeps position). */
+  resetTransform() {
+    const s = this.selected;
+    if (!s) return;
+    s.quaternion.identity();
+    s.scale.setScalar(1);
+    this.#changed();
+    this.commit();
+  }
+
+  #snapV(v) { return this.snap ? round(Math.round(v / this.snap) * this.snap, 3) : round(v, 3); }
+
+  // ---------------------------------------------------------------- pointer handling
+  #ndc(e) {
+    const r = this.canvas.getBoundingClientRect();
+    return new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+  }
+
+  #pick(e) {
+    this.ray.setFromCamera(this.#ndc(e), this.camera);
+    const hit = this.ray.intersectObjects(this.objects, true)[0];
+    let o = hit?.object;
+    while (o && o.parent !== this.root) o = o.parent;
+    return o || null;
+  }
+
+  #planePoint(e, y) {
+    this.ray.setFromCamera(this.#ndc(e), this.camera);
+    const plane = new THREE.Plane(new THREE.Vector3(0, 1, 0), -y);
+    return this.ray.ray.intersectPlane(plane, new THREE.Vector3());
+  }
+
+  #down(e) {
+    this.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY, t: performance.now() });
+    if (this.pointers.size > 1) { this.#endDrag(true); return; }
+    const s = this.selected;
+    if (s && this.#pick(e) === s) {
+      const p = this.#planePoint(e, s.position.y);
+      if (p) {
+        this.drag = { id: e.pointerId, offset: s.position.clone().sub(p), start: s.position.clone() };
+        this.controls.enabled = false;
+      }
+    }
+  }
+
+  #move(e) {
+    if (!this.drag || e.pointerId !== this.drag.id) return;
+    const s = this.selected;
+    const p = this.#planePoint(e, s.position.y);
+    if (!p) return;
+    p.add(this.drag.offset);
+    s.position.x = this.#snapV(p.x);
+    s.position.z = this.#snapV(p.z);
+    this.#changed();
+  }
+
+  #endDrag(cancel) {
+    if (!this.drag) return;
+    const moved = !this.drag.start.equals(this.selected.position);
+    if (cancel) this.selected.position.copy(this.drag.start);
+    this.drag = null;
+    this.controls.enabled = true;
+    this.#changed();
+    if (moved && !cancel) this.commit();
+  }
+
+  #up(e, cancelled) {
+    const start = this.pointers.get(e.pointerId);
+    this.pointers.delete(e.pointerId);
+    if (this.drag && e.pointerId === this.drag.id) { this.#endDrag(cancelled); return; }
+    if (!start || cancelled || this.pointers.size) return;
+    const tap = Math.hypot(e.clientX - start.x, e.clientY - start.y) < TAP_SLOP && performance.now() - start.t < 600;
+    if (tap && e.target === this.canvas) this.select(this.#pick(e));
+  }
+
+  // ---------------------------------------------------------------- save / load / undo
+  serialize() {
+    return {
+      format: "kitbash-scene", version: 1, units: "metres", up: "+Y",
+      objects: this.objects.map((o) => ({
+        kit: o.userData.kit, part: o.userData.part,
+        p: o.position.toArray().map((v) => round(v)),
+        q: o.quaternion.toArray().map((v) => round(v, 6)),
+        s: round(o.scale.x, 3),
+      })),
+    };
+  }
+
+  async load(data, { commit = false } = {}) {
+    this.clear({ commit: false });
+    const errors = [];
+    for (const o of data?.objects || []) {
+      try {
+        await this.add(o.kit, o.part, { position: o.p, quaternion: o.q, scale: o.s }, { select: false, commit: false });
+      } catch (e) { errors.push(e.message); }
+    }
+    if (commit) this.commit();
+    this.onChange?.();
+    return errors;
+  }
+
+  commit() {
+    const state = JSON.stringify(this.serialize());
+    if (this.history[this.history.length - 1] !== state) {
+      this.history.push(state);
+      if (this.history.length > 100) this.history.shift();
+    }
+    this.onChange?.();
+  }
+
+  get canUndo() { return this.history.length > 1; }
+
+  async undo() {
+    if (!this.canUndo) return;
+    this.history.pop();
+    await this.load(JSON.parse(this.history[this.history.length - 1]));
+  }
+}

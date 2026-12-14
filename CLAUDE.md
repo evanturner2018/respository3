@@ -9,9 +9,14 @@ in mobile Safari and keep changes small and reliable. Prototype stage: prefer si
 - Modular sizes snap to a 0.5 m grid; walls are 2 m wide x 3 m tall.
 - Shared PBR materials (`scifi_hull`, `scifi_dark`, `scifi_accent`, `scifi_glow`, `scifi_glass`), no textures yet.
 - Every kit lives in `site/kit/<kit>/` with a `kit.json` manifest (`size` is [x, y, z] in three.js axes, metres).
+  To add a kit, also list it in `site/kit/index.json`. It then shows up in the sidebar.
+- Scene layout format (`kitbash-scene` v1): `{objects: [{kit, part, p: [x,y,z], q: [x,y,z,w], s}]}`, metres, Y-up.
+  The editor autosaves it in localStorage. Exported `.glb` scenes carry it in the root node's extras as `kitbashScene`,
+  so a returned export can be rebuilt or edited exactly.
 
 ## Working rules
 - `site/` is deployed as-is to GitHub Pages by `.github/workflows/pages.yml` on push to main. No build step.
+- Viewer code: `site/app/main.js` (UI wiring), `editor.js` (placement, drag, undo), `kits.js` (loading), `exporter.js`.
 - three.js is vendored in `site/vendor/three/` (r170). Import it via the importmap in `index.html`; don't add CDN links.
 - Generate geometry with `tools/*.py` using the `bpy` pip module (`import bpy` before `bmesh`/`mathutils`).
   Regenerate kits from the script rather than editing `.glb` files by hand.

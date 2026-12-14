@@ -1,0 +1,238 @@
+// App wiring: renderer, kits sidebar, parts tray, inspector, export.
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { loadKitIndex, loadKit } from "./kits.js";
+import { Editor } from "./editor.js";
+import { exportSceneGlb, shareOrDownload } from "./exporter.js";
+
+const $ = (id) => document.getElementById(id);
+const SAVE_KEY = "kitbash.scene.v1";
+const KIT_KEY = "kitbash.kit";
+
+// ---------------------------------------------------------------- feedback
+let toastTimer;
+function toast(msg, error = false) {
+  const t = $("toast");
+  t.textContent = msg;
+  t.classList.toggle("error", error);
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), error ? 6000 : 2200);
+}
+const fail = (e) => { console.error(e); toast(e?.message || String(e), true); };
+window.addEventListener("error", (e) => fail(e.error || e.message));
+window.addEventListener("unhandledrejection", (e) => fail(e.reason));
+
+const storage = {
+  get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch { /* private mode etc. */ } },
+};
+
+// ---------------------------------------------------------------- 3D setup (PBR settings close to Unreal's default look)
+const canvas = $("view");
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x15181e);
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.9;
+const sun = new THREE.DirectionalLight(0xffffff, 1.6);
+sun.position.set(4, 8, 5);
+scene.add(sun);
+scene.add(new THREE.GridHelper(20, 40, 0x3a414d, 0x262b34)); // 0.5 m cells
+
+const camera = new THREE.PerspectiveCamera(45, 1, 0.05, 500);
+camera.position.set(6, 5, 8);
+
+// the editor's pointer handler must be registered before OrbitControls'
+const editor = new Editor({ scene, camera, canvas, controls: null, onChange: updateMeta, onSelect: updateInspector });
+const controls = new OrbitControls(camera, canvas);
+controls.enableDamping = true;
+controls.maxPolarAngle = Math.PI * 0.49; // stay above the ground
+controls.target.set(0, 0.75, 0);
+editor.controls = controls;
+
+function resize() {
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+}
+new ResizeObserver(resize).observe(canvas);
+resize();
+renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera); });
+
+function frameScene() {
+  const box = new THREE.Box3().setFromObject(editor.root);
+  if (box.isEmpty()) box.set(new THREE.Vector3(-1, 0, -1), new THREE.Vector3(1, 1.5, 1));
+  const center = box.getCenter(new THREE.Vector3());
+  const radius = Math.max(box.getSize(new THREE.Vector3()).length() / 2, 1);
+  const vfov = THREE.MathUtils.degToRad(camera.fov);
+  const hfov = 2 * Math.atan(Math.tan(vfov / 2) * camera.aspect);
+  const dist = (radius / Math.sin(Math.min(vfov, hfov) / 2)) * 1.05;
+  const dir = camera.position.clone().sub(controls.target).normalize();
+  controls.target.copy(center);
+  camera.position.copy(center).addScaledVector(dir, dist);
+  controls.update();
+}
+
+// ---------------------------------------------------------------- sidebar + kits
+let kitIndex = [];
+let currentKit = null;
+
+function setSidebar(open) {
+  $("sidebar").classList.toggle("open", open);
+  $("scrim").hidden = !open;
+}
+$("menuBtn").onclick = () => setSidebar(true);
+$("scrim").onclick = () => setSidebar(false);
+
+function renderKitList() {
+  const list = $("kitList");
+  list.replaceChildren();
+  for (const entry of kitIndex) {
+    const li = document.createElement("li");
+    const b = document.createElement("button");
+    b.className = "kit";
+    b.setAttribute("aria-current", String(entry.id === currentKit?.id));
+    b.innerHTML = `<img alt=""><span><span class="name"></span><small></small></span>`;
+    b.querySelector(".name").textContent = entry.label;
+    b.querySelector("small").textContent = entry.note || "";
+    const k = kitIndexLoaded.get(entry.id);
+    if (k?.parts[0]) b.querySelector("img").src = k.base + k.parts[0].thumb;
+    b.onclick = () => selectKit(entry.id).then(() => setSidebar(false)).catch(fail);
+    li.appendChild(b);
+    list.appendChild(li);
+  }
+}
+const kitIndexLoaded = new Map();
+
+async function selectKit(id) {
+  const entry = kitIndex.find((k) => k.id === id) || kitIndex[0];
+  currentKit = await loadKit(entry);
+  kitIndexLoaded.set(entry.id, currentKit);
+  storage.set(KIT_KEY, entry.id);
+  $("kitTitle").textContent = entry.label + (entry.note ? ` · ${entry.note}` : "");
+  renderKitList();
+  renderTray();
+}
+
+function renderTray() {
+  const tray = $("tray");
+  tray.replaceChildren();
+  for (const part of currentKit.parts) {
+    const b = document.createElement("button");
+    b.className = "part";
+    b.dataset.part = part.id;
+    b.innerHTML = `<img alt="" loading="lazy"><span></span>`;
+    b.querySelector("img").src = currentKit.base + part.thumb;
+    b.querySelector("span").textContent = part.label;
+    b.onclick = () => editor.add(currentKit.id, part.id).catch(fail);
+    tray.appendChild(b);
+  }
+  tray.scrollLeft = 0;
+}
+
+// ---------------------------------------------------------------- inspector
+const ROT_STEPS = [90, 45, 15];
+let rotStep = 90;
+
+function updateInspector(obj) {
+  $("inspector").hidden = !obj;
+  if (!obj) return;
+  const e = new THREE.Euler().setFromQuaternion(obj.quaternion, "YXZ");
+  const deg = (r) => Math.round(THREE.MathUtils.radToDeg(r)) || 0;
+  const cm = (m) => Math.round(m * 100);
+  $("selName").textContent = obj.userData.label;
+  $("selInfo").textContent =
+    `${cm(obj.position.x)}, ${cm(obj.position.y)}, ${cm(obj.position.z)} cm · ` +
+    `turn ${deg(e.y)}° tilt ${deg(e.x)}°/${deg(e.z)}°`;
+  $("scaleVal").textContent = obj.scale.x.toFixed(2) + "×";
+  $("stepVal").textContent = rotStep + "°";
+}
+
+const actions = {
+  rotL: () => editor.rotate("y", rotStep),
+  rotR: () => editor.rotate("y", -rotStep),
+  rotStep: () => { rotStep = ROT_STEPS[(ROT_STEPS.indexOf(rotStep) + 1) % ROT_STEPS.length]; updateInspector(editor.selected); },
+  tiltX: () => editor.rotate("x", rotStep),
+  tiltZ: () => editor.rotate("z", rotStep),
+  scaleDown: () => editor.scaleBy(-0.1),
+  scaleUp: () => editor.scaleBy(0.1),
+  lower: () => editor.raise(-1),
+  raise: () => editor.raise(1),
+  duplicate: () => editor.duplicate(),
+  reset: () => editor.resetTransform(),
+  delete: () => editor.remove(),
+};
+$("inspector").addEventListener("click", (ev) => {
+  const act = ev.target.closest("[data-act]")?.dataset.act;
+  if (act) Promise.resolve(actions[act]()).catch(fail);
+});
+$("doneBtn").onclick = () => editor.select(null);
+
+// ---------------------------------------------------------------- scene meta, undo, autosave
+function updateMeta() {
+  const n = editor.objects.length;
+  $("sceneMeta").textContent = n ? `${n} part${n === 1 ? "" : "s"} in scene` : "Tap a part below to add it";
+  $("undoBtn").disabled = !editor.canUndo;
+  storage.set(SAVE_KEY, JSON.stringify(editor.serialize()));
+}
+$("undoBtn").onclick = () => editor.undo().catch(fail);
+$("frameBtn").onclick = () => { frameScene(); setSidebar(false); };
+$("clearBtn").onclick = () => {
+  if (!editor.objects.length) return;
+  editor.clear();
+  setSidebar(false);
+  toast("Scene cleared. Tap Undo to bring it back.");
+};
+$("snapSel").onchange = (e) => { editor.snap = Number(e.target.value); };
+
+// ---------------------------------------------------------------- export
+let pendingFile = null;
+async function startExport() {
+  setSidebar(false);
+  if (!editor.objects.length) { toast("Add some parts first."); return; }
+  editor.select(null);
+  pendingFile = await exportSceneGlb(editor);
+  const kb = Math.max(1, Math.round(pendingFile.size / 1024));
+  const n = editor.objects.length;
+  $("sheetText").textContent = `${pendingFile.name} is ready: ${n} part${n === 1 ? "" : "s"}, ${kb} KB. ` +
+    "Share it to Claude, or save it to Files.";
+  $("sheet").hidden = false;
+}
+$("exportBtn").onclick = () => startExport().catch(fail);
+$("exportBtn2").onclick = () => startExport().catch(fail);
+$("sheetCancel").onclick = () => { $("sheet").hidden = true; };
+$("sheetGo").onclick = () => {
+  if (!pendingFile) return;
+  shareOrDownload(pendingFile).then((how) => {
+    if (how !== "cancelled") $("sheet").hidden = true;
+  }).catch(fail);
+};
+
+// ---------------------------------------------------------------- start up
+async function init() {
+  kitIndex = await loadKitIndex();
+  if (!kitIndex.length) throw new Error("No kits listed in kit/index.json");
+  await selectKit(storage.get(KIT_KEY) || kitIndex[0].id);
+
+  const saved = JSON.parse(storage.get(SAVE_KEY) || "null");
+  if (saved?.objects?.length) {
+    // load every kit the saved scene uses before placing its parts
+    for (const id of new Set(saved.objects.map((o) => o.kit))) {
+      const entry = kitIndex.find((k) => k.id === id);
+      if (entry) kitIndexLoaded.set(id, await loadKit(entry));
+    }
+    const errors = await editor.load(saved);
+    if (errors.length) toast(`Some saved parts couldn't load: ${errors[0]}`, true);
+    frameScene();
+  }
+  editor.commit(); // base state for undo
+  renderKitList();
+}
+
+window.kitbash = { editor, ready: init().catch((e) => { fail(e); throw e; }) };

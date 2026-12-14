@@ -1,0 +1,5 @@
+{
+  "kits": [
+    { "id": "scifi", "label": "Sci-fi", "note": "Sample kit", "manifest": "scifi/kit.json" }
+  ]
+}
