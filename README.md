@@ -26,8 +26,12 @@ phone   download .glb → arrange in Nomad → export .glb → hand back to Clau
 ## Using the editor (phone)
 
 - **Add:** tap a part in the bottom tray. It lands near the centre of the view, clear of other parts.
-- **Select:** tap a placed part (orange box). **Move:** drag it, and it snaps to the grid (0.5 m by default, set in ☰).
-- **Turn / Tilt / Scale / Raise:** buttons in the panel. **Step** switches between 90°, 45° and 15°.
+- **Select:** tap a placed part (orange box). **Move:** drag it, and it snaps to the grid.
+- **Tabs** in the selection panel:
+  - **Move:** step along X / Z, up / down, duplicate, delete.
+  - **Rotate:** turn, tilt X, tilt Z (both directions), reset.
+  - **Scale:** width (X), height (Y) and depth (Z) separately, or all together, plus reset.
+  - **Snap:** move grid (0.5 / 0.25 / 0.1 m / off), turn step (90 / 45 / 15 / 5°), scale step. Remembered on the device.
 - **Undo** in the top bar. The scene autosaves on the device.
 - **Export:** builds `kitbash_scene.glb` (metres, Y-up, shared materials), then opens the share sheet,
   so you can send it to Claude or save it to Files. The layout is embedded, so it can be rebuilt exactly.

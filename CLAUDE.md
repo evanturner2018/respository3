@@ -11,6 +11,7 @@ in mobile Safari and keep changes small and reliable. Prototype stage: prefer si
 - Every kit lives in `site/kit/<kit>/` with a `kit.json` manifest (`size` is [x, y, z] in three.js axes, metres).
   To add a kit, also list it in `site/kit/index.json`. It then shows up in the sidebar.
 - Scene layout format (`kitbash-scene` v1): `{objects: [{kit, part, p: [x,y,z], q: [x,y,z,w], s}]}`, metres, Y-up.
+  `s` is a number when uniform, else `[x, y, z]` along the part's own axes (width, height, depth).
   The editor autosaves it in localStorage. Exported `.glb` scenes carry it in the root node's extras as `kitbashScene`,
   so a returned export can be rebuilt or edited exactly.
 

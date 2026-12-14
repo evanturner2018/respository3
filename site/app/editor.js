@@ -40,7 +40,8 @@ export class Editor {
     if (position) obj.position.fromArray(position);
     else obj.position.copy(this.#spawnPoint());
     if (quaternion) obj.quaternion.fromArray(quaternion);
-    if (scale) obj.scale.setScalar(scale);
+    if (Array.isArray(scale)) obj.scale.fromArray(scale);
+    else if (scale) obj.scale.setScalar(scale);
     this.root.add(obj);
     if (!position) { this.#findFreeSpot(obj); this.#keepInView(obj); }
     if (select) this.select(obj);
@@ -92,7 +93,7 @@ export class Editor {
     await this.add(s.userData.kit, s.userData.part, {
       position: s.position.clone().add(new THREE.Vector3(offset, 0, 0)).toArray(),
       quaternion: s.quaternion.toArray(),
-      scale: s.scale.x,
+      scale: s.scale.toArray(),
     });
   }
 
@@ -126,29 +127,48 @@ export class Editor {
     this.commit();
   }
 
-  scaleBy(delta) {
+  /** Scales along the part's own axis ("x" width, "y" height, "z" depth) or "all" three. */
+  scaleBy(axis, delta) {
     const s = this.selected;
     if (!s) return;
-    s.scale.setScalar(Math.min(10, Math.max(0.1, round(s.scale.x + delta, 2))));
+    const clamp = (v) => Math.min(20, Math.max(0.05, round(v, 3)));
+    for (const a of axis === "all" ? ["x", "y", "z"] : [axis]) s.scale[a] = clamp(s.scale[a] + delta);
     this.#changed();
     this.commit();
   }
 
-  raise(direction) {
+  /** Moves along a world axis by one grid step (0.1 m when snapping is off). */
+  nudge(axis, direction) {
     const s = this.selected;
     if (!s) return;
     const step = this.snap || 0.1;
-    s.position.y = round(Math.max(-10, s.position.y + direction * step), 3);
+    s.position[axis] = round(s.position[axis] + direction * step, 3);
+    if (axis === "y") s.position.y = Math.max(-10, s.position.y);
     this.#changed();
     this.commit();
   }
 
-  /** Clears rotation and scale (keeps position). */
-  resetTransform() {
+  raise(direction) { this.nudge("y", direction); }
+
+  /** Puts the selected part back on the current grid. */
+  snapToGrid() {
     const s = this.selected;
-    if (!s) return;
-    s.quaternion.identity();
-    s.scale.setScalar(1);
+    if (!s || !this.snap) return;
+    s.position.set(this.#snapV(s.position.x), this.#snapV(s.position.y), this.#snapV(s.position.z));
+    this.#changed();
+    this.commit();
+  }
+
+  resetRotation() {
+    if (!this.selected) return;
+    this.selected.quaternion.identity();
+    this.#changed();
+    this.commit();
+  }
+
+  resetScale() {
+    if (!this.selected) return;
+    this.selected.scale.setScalar(1);
     this.#changed();
     this.commit();
   }
@@ -226,7 +246,9 @@ export class Editor {
         kit: o.userData.kit, part: o.userData.part,
         p: o.position.toArray().map((v) => round(v)),
         q: o.quaternion.toArray().map((v) => round(v, 6)),
-        s: round(o.scale.x, 3),
+        // a single number when uniform (v1 layouts), otherwise [x, y, z] along the part's own axes
+        s: o.scale.x === o.scale.y && o.scale.y === o.scale.z
+          ? round(o.scale.x, 3) : o.scale.toArray().map((v) => round(v, 3)),
       })),
     };
   }

@@ -33,37 +33,82 @@
     <button id="frameBtn" class="btn">Frame scene</button>
     <button id="exportBtn2" class="btn">Export scene .glb</button>
     <button id="clearBtn" class="btn danger">Clear scene</button>
-    <label class="field">Grid snap
-      <select id="snapSel">
-        <option value="0.5">0.5 m</option><option value="0.25">0.25 m</option>
-        <option value="0.1">0.1 m</option><option value="0">Off</option>
-      </select>
-    </label>
   </div>
   <p class="hint">Tap a part in the tray to add it. Tap a placed part to select it, then drag it to move it.
-    Drag empty space to orbit, pinch to zoom. The scene saves on this device automatically.</p>
+    The Move, Rotate, Scale and Snap tabs adjust it precisely. Drag empty space to orbit, pinch to zoom.
+    The scene saves on this device automatically.</p>
 </aside>
 
 <div id="bottom">
   <div id="inspector" hidden>
     <div class="insp-head"><strong id="selName"></strong><span id="selInfo"></span>
       <button id="doneBtn" class="btn">Done</button></div>
-    <div class="tools">
-      <button class="btn" data-act="rotL"><b>⟲</b>Turn</button>
-      <button class="btn" data-act="rotR"><b>⟳</b>Turn</button>
-      <button class="btn" data-act="rotStep"><b id="stepVal">90°</b>Step</button>
-      <button class="btn" data-act="tiltX"><b>↕</b>Tilt X</button>
-      <button class="btn" data-act="tiltZ"><b>↔</b>Tilt Z</button>
+    <div class="tabs" role="tablist">
+      <button role="tab" data-tab="move">Move</button>
+      <button role="tab" data-tab="rotate">Rotate</button>
+      <button role="tab" data-tab="scale">Scale</button>
+      <button role="tab" data-tab="snap">Snap</button>
+    </div>
 
-      <button class="btn" data-act="scaleDown"><b>−</b>Scale</button>
-      <div class="readout" id="scaleVal">1.00×</div>
-      <button class="btn" data-act="scaleUp"><b>+</b>Scale</button>
-      <button class="btn" data-act="lower"><b>▼</b>Lower</button>
-      <button class="btn" data-act="raise"><b>▲</b>Raise</button>
+    <div class="panel tools" data-panel="move">
+      <button class="btn" data-act="nudge" data-axis="x" data-dir="-1"><b class="ax-x">←</b>X −</button>
+      <button class="btn" data-act="nudge" data-axis="x" data-dir="1"><b class="ax-x">→</b>X +</button>
+      <button class="btn" data-act="nudge" data-axis="z" data-dir="-1"><b class="ax-z">↑</b>Z −</button>
+      <button class="btn" data-act="nudge" data-axis="z" data-dir="1"><b class="ax-z">↓</b>Z +</button>
+      <button class="btn" data-act="nudge" data-axis="y" data-dir="-1"><b class="ax-y">▼</b>Down</button>
+      <button class="btn" data-act="nudge" data-axis="y" data-dir="1"><b class="ax-y">▲</b>Up</button>
+      <button class="btn" data-act="duplicate"><b>⧉</b>Duplicate</button>
+      <button class="btn danger" data-act="delete"><b>✕</b>Delete</button>
+    </div>
 
-      <button class="btn wide2" data-act="duplicate">Duplicate</button>
-      <button class="btn" data-act="reset">Reset</button>
-      <button class="btn danger wide2" data-act="delete">Delete</button>
+    <div class="panel tools" data-panel="rotate">
+      <button class="btn" data-act="rotate" data-axis="y" data-dir="1"><b class="ax-y">⟲</b>Turn</button>
+      <button class="btn" data-act="rotate" data-axis="y" data-dir="-1"><b class="ax-y">⟳</b>Turn</button>
+      <button class="btn" data-act="rotate" data-axis="x" data-dir="1"><b class="ax-x">⤴</b>Tilt X</button>
+      <button class="btn" data-act="rotate" data-axis="x" data-dir="-1"><b class="ax-x">⤵</b>Tilt X</button>
+      <button class="btn" data-act="rotate" data-axis="z" data-dir="1"><b class="ax-z">⤴</b>Tilt Z</button>
+      <button class="btn" data-act="rotate" data-axis="z" data-dir="-1"><b class="ax-z">⤵</b>Tilt Z</button>
+      <div class="readout">Step <span class="rotStepVal">90°</span></div>
+      <button class="btn" data-act="resetRotation"><b>↺</b>Reset</button>
+    </div>
+
+    <div class="panel scale-grid" data-panel="scale">
+      <span class="lbl"><i class="ax-x">X</i> Width</span>
+      <button class="btn" data-act="scale" data-axis="x" data-dir="-1">−</button>
+      <span class="readout" id="scaleX">1.00</span>
+      <button class="btn" data-act="scale" data-axis="x" data-dir="1">+</button>
+      <span class="lbl"><i class="ax-y">Y</i> Height</span>
+      <button class="btn" data-act="scale" data-axis="y" data-dir="-1">−</button>
+      <span class="readout" id="scaleY">1.00</span>
+      <button class="btn" data-act="scale" data-axis="y" data-dir="1">+</button>
+      <span class="lbl"><i class="ax-z">Z</i> Depth</span>
+      <button class="btn" data-act="scale" data-axis="z" data-dir="-1">−</button>
+      <span class="readout" id="scaleZ">1.00</span>
+      <button class="btn" data-act="scale" data-axis="z" data-dir="1">+</button>
+      <span class="lbl">All</span>
+      <button class="btn" data-act="scale" data-axis="all" data-dir="-1">−</button>
+      <button class="btn" data-act="resetScale">Reset</button>
+      <button class="btn" data-act="scale" data-axis="all" data-dir="1">+</button>
+    </div>
+
+    <div class="panel snap-grid" data-panel="snap">
+      <span class="lbl">Move grid</span>
+      <div class="seg" data-setting="snap">
+        <button data-val="0.5">0.5 m</button><button data-val="0.25">0.25</button>
+        <button data-val="0.1">0.1</button><button data-val="0">Off</button>
+      </div>
+      <span class="lbl">Turn step</span>
+      <div class="seg" data-setting="rotStep">
+        <button data-val="90">90°</button><button data-val="45">45°</button>
+        <button data-val="15">15°</button><button data-val="5">5°</button>
+      </div>
+      <span class="lbl">Scale step</span>
+      <div class="seg" data-setting="scaleStep">
+        <button data-val="0.5">0.5</button><button data-val="0.25">0.25</button>
+        <button data-val="0.1">0.1</button><button data-val="0.05">0.05</button>
+      </div>
+      <span class="lbl"></span>
+      <button class="btn" data-act="snapToGrid">Snap this part to the grid</button>
     </div>
   </div>
   <nav id="tray" aria-label="Parts"></nav>

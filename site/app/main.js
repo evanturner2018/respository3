@@ -137,8 +137,22 @@ function renderTray() {
 }
 
 // ---------------------------------------------------------------- inspector
-const ROT_STEPS = [90, 45, 15];
-let rotStep = 90;
+// settings shown in the Snap tab, remembered on this device
+const SETTINGS_KEY = "kitbash.settings";
+const settings = { snap: 0.5, rotStep: 90, scaleStep: 0.1, tab: "move",
+  ...JSON.parse(storage.get(SETTINGS_KEY) || "{}") };
+editor.snap = settings.snap;
+
+function saveSettings() { storage.set(SETTINGS_KEY, JSON.stringify(settings)); }
+
+function renderSettings() {
+  for (const seg of document.querySelectorAll(".seg[data-setting]")) {
+    for (const b of seg.children) b.setAttribute("aria-pressed", String(Number(b.dataset.val) === settings[seg.dataset.setting]));
+  }
+  for (const el of document.querySelectorAll(".rotStepVal")) el.textContent = settings.rotStep + "°";
+  for (const t of document.querySelectorAll("[data-tab]")) t.setAttribute("aria-selected", String(t.dataset.tab === settings.tab));
+  for (const p of document.querySelectorAll("[data-panel]")) p.hidden = p.dataset.panel !== settings.tab;
+}
 
 function updateInspector(obj) {
   $("inspector").hidden = !obj;
@@ -150,29 +164,38 @@ function updateInspector(obj) {
   $("selInfo").textContent =
     `${cm(obj.position.x)}, ${cm(obj.position.y)}, ${cm(obj.position.z)} cm · ` +
     `turn ${deg(e.y)}° tilt ${deg(e.x)}°/${deg(e.z)}°`;
-  $("scaleVal").textContent = obj.scale.x.toFixed(2) + "×";
-  $("stepVal").textContent = rotStep + "°";
+  $("scaleX").textContent = obj.scale.x.toFixed(2);
+  $("scaleY").textContent = obj.scale.y.toFixed(2);
+  $("scaleZ").textContent = obj.scale.z.toFixed(2);
 }
 
 const actions = {
-  rotL: () => editor.rotate("y", rotStep),
-  rotR: () => editor.rotate("y", -rotStep),
-  rotStep: () => { rotStep = ROT_STEPS[(ROT_STEPS.indexOf(rotStep) + 1) % ROT_STEPS.length]; updateInspector(editor.selected); },
-  tiltX: () => editor.rotate("x", rotStep),
-  tiltZ: () => editor.rotate("z", rotStep),
-  scaleDown: () => editor.scaleBy(-0.1),
-  scaleUp: () => editor.scaleBy(0.1),
-  lower: () => editor.raise(-1),
-  raise: () => editor.raise(1),
+  nudge: ({ axis, dir }) => editor.nudge(axis, Number(dir)),
+  rotate: ({ axis, dir }) => editor.rotate(axis, Number(dir) * settings.rotStep),
+  scale: ({ axis, dir }) => editor.scaleBy(axis, Number(dir) * settings.scaleStep),
+  resetRotation: () => editor.resetRotation(),
+  resetScale: () => editor.resetScale(),
+  snapToGrid: () => editor.objects.length && (editor.snap ? editor.snapToGrid() : toast("Turn the move grid on first.")),
   duplicate: () => editor.duplicate(),
-  reset: () => editor.resetTransform(),
   delete: () => editor.remove(),
 };
 $("inspector").addEventListener("click", (ev) => {
-  const act = ev.target.closest("[data-act]")?.dataset.act;
-  if (act) Promise.resolve(actions[act]()).catch(fail);
+  const tab = ev.target.closest("[data-tab]");
+  if (tab) { settings.tab = tab.dataset.tab; saveSettings(); renderSettings(); return; }
+  const segBtn = ev.target.closest(".seg[data-setting] button");
+  if (segBtn) {
+    const key = segBtn.parentElement.dataset.setting;
+    settings[key] = Number(segBtn.dataset.val);
+    if (key === "snap") editor.snap = settings.snap;
+    saveSettings();
+    renderSettings();
+    return;
+  }
+  const el = ev.target.closest("[data-act]");
+  if (el) Promise.resolve(actions[el.dataset.act](el.dataset)).catch(fail);
 });
 $("doneBtn").onclick = () => editor.select(null);
+renderSettings();
 
 // ---------------------------------------------------------------- scene meta, undo, autosave
 function updateMeta() {
@@ -189,7 +212,6 @@ $("clearBtn").onclick = () => {
   setSidebar(false);
   toast("Scene cleared. Tap Undo to bring it back.");
 };
-$("snapSel").onchange = (e) => { editor.snap = Number(e.target.value); };
 
 // ---------------------------------------------------------------- export
 let pendingFile = null;

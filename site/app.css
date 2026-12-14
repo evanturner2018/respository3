@@ -54,12 +54,31 @@ button { cursor: pointer; }
 .insp-head span { flex: 1; color: var(--muted); font-size: 11.5px; font-variant-numeric: tabular-nums;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .insp-head .btn { min-height: 30px; padding: 4px 10px; }
-.tools { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 6px; }
-.tools .btn { padding: 6px 2px; min-height: 44px; font-size: 12px; line-height: 1.15; }
-.tools .btn b { display: block; font-size: 16px; font-weight: 500; }
-.tools .wide2 { grid-column: span 2; }
-.tools .readout { display: flex; align-items: center; justify-content: center; color: var(--muted);
+/* tabs */
+.tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; padding: 2px; margin-bottom: 6px;
+  background: #13161b; border-radius: 9px; }
+.tabs button { border: 0; background: none; border-radius: 7px; padding: 6px 0; font-size: 13px; color: var(--muted); }
+.tabs button[aria-selected="true"] { background: var(--raised); color: var(--text); font-weight: 600; }
+.panel { margin-bottom: 6px; }
+.readout { display: flex; align-items: center; justify-content: center; gap: 4px; color: var(--muted);
   font-size: 12px; font-variant-numeric: tabular-nums; }
+.lbl { display: flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--muted); }
+.ax-x { color: #ff6b6b; } .ax-y { color: #7bd88f; } .ax-z { color: #6cb6ff; }
+.lbl i { font-style: normal; font-weight: 700; }
+/* move / rotate: 4 x 2 buttons */
+.tools { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.tools .btn { padding: 5px 2px; min-height: 46px; font-size: 12px; line-height: 1.15; }
+.tools .btn b { display: block; font-size: 16px; font-weight: 500; }
+/* scale: label, -, value, + per axis */
+.scale-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 5px; }
+.scale-grid .btn { min-height: 36px; padding: 4px; font-size: 16px; }
+.scale-grid [data-act="resetScale"] { font-size: 12px; }
+/* snap: label + segmented control per setting */
+.snap-grid { display: grid; grid-template-columns: 78px 1fr; gap: 6px; }
+.snap-grid > .btn { min-height: 36px; font-size: 12.5px; }
+.seg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; padding: 2px; background: #13161b; border-radius: 9px; }
+.seg button { border: 0; background: none; border-radius: 7px; min-height: 32px; font-size: 12.5px; color: var(--muted); }
+.seg button[aria-pressed="true"] { background: var(--accent); color: #1a1208; font-weight: 600; }
 #tray { display: flex; gap: 8px; overflow-x: auto; padding: 8px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 #tray::-webkit-scrollbar { display: none; }
 .part { flex: 0 0 auto; width: 74px; padding: 4px; border-radius: 10px; border: 1px solid var(--line);
