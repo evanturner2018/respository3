@@ -1,5 +1,16 @@
 {
   "kits": [
-    { "id": "scifi", "label": "Sci-fi", "note": "Sample kit", "manifest": "scifi/kit.json" }
+    {
+      "id": "scifi",
+      "label": "Sci-fi",
+      "note": "Sample kit",
+      "manifest": "scifi/kit.json"
+    },
+    {
+      "id": "alley",
+      "label": "Alley",
+      "note": "Used future \u00b7 3 looks",
+      "manifest": "alley/kit.json"
+    }
   ]
 }

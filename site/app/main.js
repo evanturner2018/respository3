@@ -12,7 +12,7 @@ import { initInspector } from "./ui/inspector.js";
 import { initToolbar } from "./ui/toolbar.js";
 
 const SCENE_KEY = "scene.v1";
-const DEFAULTS = { snap: 0.5, rotStep: 90, scaleStep: 0.1, tab: "move", gizmo: "off", panelsHidden: false };
+const DEFAULTS = { snap: 0.5, rotStep: 90, scaleStep: 0.1, tab: "move", gizmo: "off", panelsHidden: false, lighting: "day" };
 
 /** Saved settings, keeping only known keys whose type matches the default. */
 function loadSettings() {
@@ -58,7 +58,7 @@ app.sidebar = initSidebar(app);
 app.library = initLibrary(app);
 ui.inspector = initInspector(app);
 ui.toolbar = initToolbar(app);
-ui.sceneChanged = () => { ui.toolbar.sceneChanged(); app.sidebar.sceneChanged(); autosave(); };
+ui.sceneChanged = () => { ui.toolbar.sceneChanged(); app.sidebar.sceneChanged(); app.library.sceneChanged(); autosave(); };
 ui.selectionChanged = (obj) => { ui.inspector.selectionChanged(obj); app.sidebar.selectionChanged(obj); };
 
 viewport.start(() => controls.update());

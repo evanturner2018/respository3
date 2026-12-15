@@ -45,6 +45,16 @@ export function initSidebar(app) {
   }
 
   $("frameBtn").onclick = () => { app.frame(); setOpen(false); };
+
+  // lighting is a viewing aid only: it isn't exported
+  function setLighting(mode) {
+    app.settings.lighting = mode;
+    app.saveSettings();
+    app.viewport.setLighting(mode);
+    for (const b of $("lightSeg").children) b.setAttribute("aria-pressed", String(b.dataset.light === mode));
+  }
+  $("lightSeg").onclick = (e) => { const b = e.target.closest("[data-light]"); if (b) setLighting(b.dataset.light); };
+  setLighting(app.settings.lighting);
   $("clearBtn").onclick = () => {
     if (!editor.objects.length) return;
     editor.clear();

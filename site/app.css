@@ -106,6 +106,9 @@ button { cursor: pointer; }
 .seg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; padding: 2px; background: #13161b; border-radius: 9px; }
 .seg button { border: 0; background: none; border-radius: 7px; min-height: 32px; font-size: 12.5px; color: var(--muted); }
 .seg button[aria-pressed="true"] { background: var(--accent); color: #1a1208; font-weight: 600; }
+#lightSeg { grid-template-columns: 1fr 1fr; }
+.seg.looks { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 1fr; }
+.seg.looks button { min-height: 40px; padding: 4px; line-height: 1.15; }
 #tray { display: flex; gap: 8px; overflow-x: auto; padding: 8px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 #tray::-webkit-scrollbar { display: none; }
 .part { flex: 0 0 auto; width: 74px; padding: 4px; border-radius: 10px; border: 1px solid var(--line);

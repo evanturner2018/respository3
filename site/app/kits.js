@@ -58,9 +58,10 @@ export function findPart(kitId, partId) {
 }
 
 // Parts are separate files, so each arrives with its own copy of the kit's materials.
-// For built-in kits, swap in one shared material per name so exported scenes carry e.g. a single "scifi_hull".
+// For built-in kits, swap in one shared material per name so exported scenes carry e.g. a single "scifi_hull",
+// and so a kit's look can restyle every placed part at once.
 // (Imported kits keep their own: names like "Material" mean different things in different files.)
-const materialsByName = new Map();
+const materialsByName = new Map(); // "kit/material name" -> material
 function shareMaterials(root, kit) {
   if (kit.local) return root;
   root.traverse((o) => {
@@ -68,12 +69,63 @@ function shareMaterials(root, kit) {
     const swap = (m) => {
       if (!m.name) return m;
       const key = kit.id + "/" + m.name;
-      if (!materialsByName.has(key)) materialsByName.set(key, m);
+      if (!materialsByName.has(key)) {
+        materialsByName.set(key, m);
+        styleMaterial(kit, m);
+      }
       return materialsByName.get(key);
     };
     o.material = Array.isArray(o.material) ? o.material.map(swap) : swap(o.material);
   });
   return root;
+}
+
+// ---------------------------------------------------------------- looks (style presets from kit.json "looks")
+// A look overrides a few PBR values on the kit's shared materials, matched by name ("prefix_*" matches any
+// ending). The first look is the kit as built. Exports carry whichever look is active.
+const LOOK_PROPS = ["roughness", "metalness", "emissiveIntensity", "opacity", "envMapIntensity"];
+const activeLooks = new Map(); // kitId -> look id (only when not the first/default look)
+
+function styleMaterial(kit, m) {
+  m.userData.base ??= Object.fromEntries(LOOK_PROPS.map((k) => [k, m[k]]).concat([["transparent", m.transparent]]));
+  const base = m.userData.base;
+  for (const k of LOOK_PROPS) m[k] = base[k];
+  const look = kit.looks?.find((l) => l.id === activeLooks.get(kit.id));
+  for (const [pattern, values] of Object.entries(look?.materials || {})) {
+    const hit = pattern.endsWith("*") ? m.name.startsWith(pattern.slice(0, -1)) : m.name === pattern;
+    if (!hit) continue;
+    for (const k of LOOK_PROPS) if (typeof values[k] === "number") m[k] = values[k];
+  }
+  const transparent = base.transparent || m.opacity < 1;
+  if (transparent !== m.transparent) { m.transparent = transparent; m.needsUpdate = true; }
+}
+
+/** Switches a kit's look; restyles every material of that kit already loaded. */
+export function setLook(kitId, lookId) {
+  const kit = manifests.get(kitId);
+  if (!kit?.looks?.length) return;
+  if (!lookId || lookId === kit.looks[0].id) activeLooks.delete(kitId);
+  else if (kit.looks.some((l) => l.id === lookId)) activeLooks.set(kitId, lookId);
+  for (const [key, m] of materialsByName) if (key.startsWith(kitId + "/")) styleMaterial(kit, m);
+}
+
+export function getLook(kitId) {
+  const kit = manifests.get(kitId);
+  return activeLooks.get(kitId) || kit?.looks?.[0]?.id || null;
+}
+
+/** Non-default looks, for saving in a layout: { kitId: lookId }. */
+export function looksInUse() { return Object.fromEntries(activeLooks); }
+
+/** Restores saved looks (kits not listed go back to their default). */
+export function applyLooks(looks = {}) {
+  for (const kitId of [...activeLooks.keys()]) if (!(kitId in looks)) setLook(kitId, null);
+  for (const [kitId, lookId] of Object.entries(looks || {})) setLook(kitId, lookId);
+}
+
+/** Starts loading many parts at once (a saved scene), instead of one file after another. Never rejects. */
+export function prefetch(refs) {
+  return Promise.all(refs.map(({ kit, part }) => instantiate(kit, part).then(() => {}, () => {})));
 }
 
 /** Resolves to a fresh copy of the part's model (geometry and materials are shared). */

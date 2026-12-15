@@ -1,5 +1,5 @@
 // Kits in the sidebar, the parts tray, importing kits and removing them.
-import { loadKitIndex, loadKit, getKit, forgetKit } from "../kits.js";
+import { loadKitIndex, loadKit, getKit, forgetKit, getLook, setLook } from "../kits.js";
 import { saveLocalKit, deleteLocalKit } from "../localkits.js";
 import { importFiles } from "../importer.js";
 import { toast, fail } from "../feedback.js";
@@ -39,6 +39,26 @@ export function initLibrary(app) {
     }
   }
 
+  /** The current kit's looks (style presets), if it has any. */
+  function renderLooks() {
+    const looks = current?.looks || [];
+    $("lookBox").hidden = looks.length < 2;
+    const seg = $("lookSeg");
+    seg.replaceChildren();
+    const active = getLook(current?.id);
+    for (const look of looks) {
+      const b = document.createElement("button");
+      b.textContent = look.label;
+      b.setAttribute("aria-pressed", String(look.id === active));
+      b.onclick = () => {
+        setLook(current.id, look.id);
+        editor.commit(); // an undo step, and saved with the scene
+        renderLooks();
+      };
+      seg.appendChild(b);
+    }
+  }
+
   function renderTray() {
     const tray = $("tray");
     tray.replaceChildren();
@@ -61,6 +81,7 @@ export function initLibrary(app) {
     store.save("kit", entry.id);
     $("kitTitle").textContent = entry.label + (entry.local ? " · On this device" : entry.note ? ` · ${entry.note}` : "");
     renderKits();
+    renderLooks();
     renderTray();
   }
 
@@ -101,6 +122,7 @@ export function initLibrary(app) {
   }
 
   return {
+    sceneChanged: renderLooks, // undo can change the look
     /** Loads the kit list and the last-used kit (falling back to the first if it's gone). */
     async init() {
       await refreshIndex();

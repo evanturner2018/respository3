@@ -1,0 +1,639 @@
+{
+  "kit": "alley",
+  "label": "Used-future alley",
+  "units": "metres",
+  "grid": 0.5,
+  "pivot": "bottom-centre",
+  "front": "+Z (three.js) / -Y (Blender)",
+  "looks": [
+    {
+      "id": "grimy",
+      "label": "Grimy"
+    },
+    {
+      "id": "rain",
+      "label": "Rain-slick neon",
+      "materials": {
+        "alley_*": {
+          "envMapIntensity": 2.2
+        },
+        "alley_concrete": {
+          "roughness": 0.3
+        },
+        "alley_ground": {
+          "roughness": 0.12
+        },
+        "alley_paint_*": {
+          "roughness": 0.25
+        },
+        "alley_metal": {
+          "roughness": 0.18
+        },
+        "alley_rust": {
+          "roughness": 0.5
+        },
+        "alley_trash": {
+          "roughness": 0.08
+        },
+        "alley_dark": {
+          "roughness": 0.2
+        },
+        "alley_glass": {
+          "opacity": 0.22,
+          "roughness": 0.0
+        },
+        "alley_wet": {
+          "roughness": 0.0
+        },
+        "alley_neon_*": {
+          "emissiveIntensity": 2
+        },
+        "alley_window": {
+          "emissiveIntensity": 1.5
+        },
+        "alley_screen": {
+          "emissiveIntensity": 1.8
+        }
+      }
+    },
+    {
+      "id": "chrome",
+      "label": "Chrome & glass",
+      "materials": {
+        "alley_*": {
+          "envMapIntensity": 3
+        },
+        "alley_concrete": {
+          "roughness": 0.12,
+          "metalness": 0.5
+        },
+        "alley_ground": {
+          "roughness": 0.06,
+          "metalness": 0.4
+        },
+        "alley_paint_*": {
+          "roughness": 0.08,
+          "metalness": 0.85
+        },
+        "alley_metal": {
+          "roughness": 0.04,
+          "metalness": 1
+        },
+        "alley_rust": {
+          "roughness": 0.2,
+          "metalness": 0.9
+        },
+        "alley_dark": {
+          "roughness": 0.1,
+          "metalness": 0.8
+        },
+        "alley_trash": {
+          "roughness": 0.05,
+          "metalness": 0.6
+        },
+        "alley_cardboard": {
+          "roughness": 0.3,
+          "metalness": 0.4
+        },
+        "alley_glass": {
+          "opacity": 0.15,
+          "roughness": 0.0
+        },
+        "alley_wet": {
+          "roughness": 0.0
+        },
+        "alley_neon_*": {
+          "emissiveIntensity": 2.6
+        },
+        "alley_window": {
+          "emissiveIntensity": 1.8
+        },
+        "alley_screen": {
+          "emissiveIntensity": 2.2
+        }
+      }
+    }
+  ],
+  "parts": [
+    {
+      "id": "wall_concrete",
+      "label": "Concrete wall",
+      "category": "walls",
+      "file": "wall_concrete.gltf",
+      "thumb": "thumbs/wall_concrete.png",
+      "size": [
+        2.0,
+        3.0,
+        0.452
+      ],
+      "tris": 1856
+    },
+    {
+      "id": "wall_shutter",
+      "label": "Shutter front",
+      "category": "walls",
+      "file": "wall_shutter.gltf",
+      "thumb": "thumbs/wall_shutter.png",
+      "size": [
+        2.06,
+        3.0,
+        0.56
+      ],
+      "tris": 5292
+    },
+    {
+      "id": "wall_window",
+      "label": "Lit window",
+      "category": "walls",
+      "file": "wall_window.gltf",
+      "thumb": "thumbs/wall_window.png",
+      "size": [
+        2.06,
+        3.0,
+        0.41
+      ],
+      "tris": 2592
+    },
+    {
+      "id": "wall_door",
+      "label": "Back door",
+      "category": "walls",
+      "file": "wall_door.gltf",
+      "thumb": "thumbs/wall_door.png",
+      "size": [
+        2.0,
+        3.0,
+        0.755
+      ],
+      "tris": 2320
+    },
+    {
+      "id": "wall_vent",
+      "label": "Vent wall",
+      "category": "walls",
+      "file": "wall_vent.gltf",
+      "thumb": "thumbs/wall_vent.png",
+      "size": [
+        2.0,
+        3.0,
+        0.445
+      ],
+      "tris": 4132
+    },
+    {
+      "id": "pillar",
+      "label": "Pillar",
+      "category": "walls",
+      "file": "pillar.gltf",
+      "thumb": "thumbs/pillar.png",
+      "size": [
+        0.569,
+        3.0,
+        0.56
+      ],
+      "tris": 760
+    },
+    {
+      "id": "floor_ground",
+      "label": "Ground",
+      "category": "ground",
+      "file": "floor_ground.gltf",
+      "thumb": "thumbs/floor_ground.png",
+      "size": [
+        2.0,
+        0.115,
+        2.0
+      ],
+      "tris": 1636
+    },
+    {
+      "id": "floor_drain",
+      "label": "Drain",
+      "category": "ground",
+      "file": "floor_drain.gltf",
+      "thumb": "thumbs/floor_drain.png",
+      "size": [
+        2.0,
+        0.108,
+        2.0
+      ],
+      "tris": 1634
+    },
+    {
+      "id": "puddle",
+      "label": "Puddle",
+      "category": "ground",
+      "file": "puddle.gltf",
+      "thumb": "thumbs/puddle.png",
+      "size": [
+        1.479,
+        0.009,
+        0.972
+      ],
+      "tris": 320
+    },
+    {
+      "id": "manhole",
+      "label": "Manhole",
+      "category": "ground",
+      "file": "manhole.gltf",
+      "thumb": "thumbs/manhole.png",
+      "size": [
+        0.84,
+        0.039,
+        0.84
+      ],
+      "tris": 4268
+    },
+    {
+      "id": "cables_hanging",
+      "label": "Hanging cables",
+      "category": "cables",
+      "file": "cables_hanging.gltf",
+      "thumb": "thumbs/cables_hanging.png",
+      "size": [
+        4.06,
+        1.023,
+        0.251
+      ],
+      "tris": 1460
+    },
+    {
+      "id": "cables_wall",
+      "label": "Wall cables",
+      "category": "cables",
+      "file": "cables_wall.gltf",
+      "thumb": "thumbs/cables_wall.png",
+      "size": [
+        2.05,
+        0.247,
+        0.106
+      ],
+      "tris": 948
+    },
+    {
+      "id": "pipe_run",
+      "label": "Pipe run",
+      "category": "pipes",
+      "file": "pipe_run.gltf",
+      "thumb": "thumbs/pipe_run.png",
+      "size": [
+        2.0,
+        0.6,
+        0.325
+      ],
+      "tris": 2236
+    },
+    {
+      "id": "drainpipe",
+      "label": "Drainpipe",
+      "category": "pipes",
+      "file": "drainpipe.gltf",
+      "thumb": "thumbs/drainpipe.png",
+      "size": [
+        0.178,
+        3.118,
+        0.421
+      ],
+      "tris": 1532
+    },
+    {
+      "id": "duct",
+      "label": "Duct",
+      "category": "pipes",
+      "file": "duct.gltf",
+      "thumb": "thumbs/duct.png",
+      "size": [
+        2.0,
+        0.47,
+        0.6
+      ],
+      "tris": 1296
+    },
+    {
+      "id": "ac_unit",
+      "label": "AC unit",
+      "category": "pipes",
+      "file": "ac_unit.gltf",
+      "thumb": "thumbs/ac_unit.png",
+      "size": [
+        0.85,
+        0.611,
+        0.469
+      ],
+      "tris": 3848
+    },
+    {
+      "id": "junction_box",
+      "label": "Junction box",
+      "category": "pipes",
+      "file": "junction_box.gltf",
+      "thumb": "thumbs/junction_box.png",
+      "size": [
+        0.5,
+        1.2,
+        0.26
+      ],
+      "tris": 1324
+    },
+    {
+      "id": "fire_escape",
+      "label": "Fire escape",
+      "category": "structure",
+      "file": "fire_escape.gltf",
+      "thumb": "thumbs/fire_escape.png",
+      "size": [
+        2.0,
+        1.523,
+        1.0
+      ],
+      "tris": 5656
+    },
+    {
+      "id": "ladder",
+      "label": "Ladder",
+      "category": "structure",
+      "file": "ladder.gltf",
+      "thumb": "thumbs/ladder.png",
+      "size": [
+        0.482,
+        3.0,
+        0.171
+      ],
+      "tris": 3520
+    },
+    {
+      "id": "neon_blade",
+      "label": "Blade sign",
+      "category": "neon",
+      "file": "neon_blade.gltf",
+      "thumb": "thumbs/neon_blade.png",
+      "size": [
+        0.86,
+        2.02,
+        0.18
+      ],
+      "tris": 5416
+    },
+    {
+      "id": "neon_sign",
+      "label": "Neon sign",
+      "category": "neon",
+      "file": "neon_sign.gltf",
+      "thumb": "thumbs/neon_sign.png",
+      "size": [
+        1.6,
+        0.75,
+        0.127
+      ],
+      "tris": 3588
+    },
+    {
+      "id": "neon_arrow",
+      "label": "Neon arrow",
+      "category": "neon",
+      "file": "neon_arrow.gltf",
+      "thumb": "thumbs/neon_arrow.png",
+      "size": [
+        1.256,
+        0.634,
+        0.098
+      ],
+      "tris": 148
+    },
+    {
+      "id": "neon_ring",
+      "label": "Neon ring",
+      "category": "neon",
+      "file": "neon_ring.gltf",
+      "thumb": "thumbs/neon_ring.png",
+      "size": [
+        0.96,
+        0.96,
+        0.095
+      ],
+      "tris": 5396
+    },
+    {
+      "id": "holo_ad",
+      "label": "Glass ad",
+      "category": "neon",
+      "file": "holo_ad.gltf",
+      "thumb": "thumbs/holo_ad.png",
+      "size": [
+        1.218,
+        0.821,
+        0.29
+      ],
+      "tris": 3248
+    },
+    {
+      "id": "hanging_lamp",
+      "label": "Hanging lamp",
+      "category": "lights",
+      "file": "hanging_lamp.gltf",
+      "thumb": "thumbs/hanging_lamp.png",
+      "size": [
+        0.437,
+        1.12,
+        0.437
+      ],
+      "tris": 728
+    },
+    {
+      "id": "lantern_string",
+      "label": "Bulb string",
+      "category": "lights",
+      "file": "lantern_string.gltf",
+      "thumb": "thumbs/lantern_string.png",
+      "size": [
+        3.006,
+        0.59,
+        0.07
+      ],
+      "tris": 1000
+    },
+    {
+      "id": "light_strip",
+      "label": "Light strip",
+      "category": "lights",
+      "file": "light_strip.gltf",
+      "thumb": "thumbs/light_strip.png",
+      "size": [
+        2.0,
+        0.07,
+        0.115
+      ],
+      "tris": 216
+    },
+    {
+      "id": "bollard",
+      "label": "Bollard",
+      "category": "lights",
+      "file": "bollard.gltf",
+      "thumb": "thumbs/bollard.png",
+      "size": [
+        0.26,
+        0.94,
+        0.26
+      ],
+      "tris": 752
+    },
+    {
+      "id": "dumpster",
+      "label": "Dumpster",
+      "category": "props",
+      "file": "dumpster.gltf",
+      "thumb": "thumbs/dumpster.png",
+      "size": [
+        1.7,
+        1.518,
+        1.126
+      ],
+      "tris": 2058
+    },
+    {
+      "id": "trash_bags",
+      "label": "Trash bags",
+      "category": "props",
+      "file": "trash_bags.gltf",
+      "thumb": "thumbs/trash_bags.png",
+      "size": [
+        1.431,
+        0.646,
+        1.115
+      ],
+      "tris": 1752
+    },
+    {
+      "id": "crates",
+      "label": "Crates",
+      "category": "props",
+      "file": "crates.gltf",
+      "thumb": "thumbs/crates.png",
+      "size": [
+        1.763,
+        0.7,
+        0.519
+      ],
+      "tris": 1404
+    },
+    {
+      "id": "boxes",
+      "label": "Boxes",
+      "category": "props",
+      "file": "boxes.gltf",
+      "thumb": "thumbs/boxes.png",
+      "size": [
+        0.587,
+        1.079,
+        0.527
+      ],
+      "tris": 864
+    },
+    {
+      "id": "barrel_fire",
+      "label": "Burn barrel",
+      "category": "props",
+      "file": "barrel_fire.gltf",
+      "thumb": "thumbs/barrel_fire.png",
+      "size": [
+        0.62,
+        1.098,
+        0.62
+      ],
+      "tris": 3940
+    },
+    {
+      "id": "gas_cans",
+      "label": "Power cells",
+      "category": "props",
+      "file": "gas_cans.gltf",
+      "thumb": "thumbs/gas_cans.png",
+      "size": [
+        0.696,
+        0.98,
+        0.695
+      ],
+      "tris": 2316
+    },
+    {
+      "id": "vending",
+      "label": "Vending machine",
+      "category": "props",
+      "file": "vending.gltf",
+      "thumb": "thumbs/vending.png",
+      "size": [
+        1.02,
+        2.025,
+        0.86
+      ],
+      "tris": 3888
+    },
+    {
+      "id": "food_stall",
+      "label": "Noodle stall",
+      "category": "props",
+      "file": "food_stall.gltf",
+      "thumb": "thumbs/food_stall.png",
+      "size": [
+        2.0,
+        2.356,
+        1.365
+      ],
+      "tris": 5404
+    },
+    {
+      "id": "awning",
+      "label": "Awning",
+      "category": "props",
+      "file": "awning.gltf",
+      "thumb": "thumbs/awning.png",
+      "size": [
+        2.0,
+        0.5,
+        1.01
+      ],
+      "tris": 872
+    },
+    {
+      "id": "dish",
+      "label": "Dish",
+      "category": "roof",
+      "file": "dish.gltf",
+      "thumb": "thumbs/dish.png",
+      "size": [
+        0.697,
+        0.807,
+        0.57
+      ],
+      "tris": 988
+    },
+    {
+      "id": "antennas",
+      "label": "Antennas",
+      "category": "roof",
+      "file": "antennas.gltf",
+      "thumb": "thumbs/antennas.png",
+      "size": [
+        0.703,
+        1.169,
+        0.609
+      ],
+      "tris": 3984
+    },
+    {
+      "id": "kiosk",
+      "label": "Info kiosk",
+      "category": "props",
+      "file": "kiosk.gltf",
+      "thumb": "thumbs/kiosk.png",
+      "size": [
+        0.7,
+        1.84,
+        0.42
+      ],
+      "tris": 1944
+    }
+  ]
+}

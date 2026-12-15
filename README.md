@@ -19,8 +19,10 @@ phone   download .glb → arrange in Nomad → export .glb → hand back to Clau
 | `site/index.html`, `site/app/` | Placement editor: add parts, move/turn/tilt/scale/crop/lock them, undo, import kits, export the scene as one .glb |
 | `site/kit/index.json` | List of kits shown in the sidebar |
 | `site/kit/scifi/` | Sci-fi sample kit: one `.glb` per part, `thumbs/`, `kit.json` manifest |
+| `site/kit/alley/` | Used-future alley kit: 40 parts, shared grime `textures/`, three looks |
 | `site/vendor/three/` | three.js r170, vendored so the site has no CDN dependency |
-| `tools/build_scifi_kit.py` | Regenerates the sci-fi kit (`pip install bpy`, then run it) |
+| `tools/build_scifi_kit.py`, `tools/build_alley_kit.py` | Regenerate the kits (`pip install bpy`, then run them) |
+| `tools/kitlib.py`, `tools/textures.py` | Shared kit-building code and seamless procedural textures |
 | `.github/workflows/pages.yml` | Deploys `site/` to GitHub Pages |
 | `tests/` | Phone-size browser tests (`e2e.py`) and a builder for Fab-style import fixtures |
 
@@ -46,6 +48,19 @@ phone   download .glb → arrange in Nomad → export .glb → hand back to Clau
 - **Undo** in the top bar. The scene autosaves on the device.
 - **Export:** builds `kitbash_scene.glb` (metres, Y-up, shared materials), then opens the share sheet,
   so you can send it to Claude or save it to Files. The layout is embedded, so it can be rebuilt exactly.
+
+## Kits
+
+- **Sci-fi** (sample): 18 modular parts, plain PBR.
+- **Alley** (used future): 40 parts for a lived-in back alley: walls (shutter front, lit window, back door,
+  vents), ground, drains, puddles, manholes, hanging and wall cables, pipes, ducts, AC units, junction boxes,
+  fire escape, ladder, neon signs with made-up glyphs, a glass ad, lamps, bulb strings, dumpster, trash, crates,
+  boxes, burn barrel, power cells, vending machine, noodle stall, awning, dishes, antennas, kiosk.
+  Cables and bulb strings hang from their top, so raise them with Move → Up.
+- **Looks** (☰ → Look): the alley comes as *Grimy*, *Rain-slick neon* or *Chrome & glass*. A look restyles every
+  part of the kit at once, is saved with the scene (and undoable), and is what the export carries.
+- **Lighting** (☰ → Day / Night): night is dark with neon-coloured reflections, for judging the neon looks.
+  It's only for viewing; exports don't include it.
 
 ## Importing models (Fab and others)
 

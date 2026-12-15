@@ -344,7 +344,7 @@ async def t_import(page):
         await add(page, part)
     await page.click("#menuBtn")
     names = await page.evaluate("[...document.querySelectorAll('.kit .name')].map(e => e.textContent)")
-    assert names[0] == "Sci-fi" and len(names) == 6, names
+    assert names[:2] == ["Sci-fi", "Alley"] and len(names) == 7, names
     await page.reload()
     await page.evaluate("window.kitbash.ready")
     assert len(await state(page)) == 2, "scene with imported parts restores"
@@ -354,6 +354,44 @@ async def t_import(page):
     await btn.click()
     await wait_for(page, "document.querySelectorAll('.kit-remove').length === 4")
     assert len(await state(page)) == 0, "removing a kit removes its placed parts"
+
+
+async def t_looks(page):
+    """Kit looks restyle shared materials, are an undo step, persist, and reach the exported file."""
+    await page.click("#menuBtn")
+    await page.click("#kitList li:nth-child(2) .kit")  # Alley
+    await page.click("#menuBtn")
+    assert await page.evaluate("[...document.querySelectorAll('#lookSeg button')].map(b => b.textContent)") == \
+        ["Grimy", "Rain-slick neon", "Chrome & glass"]
+    await page.mouse.click(375, 300)  # close the drawer
+    await add(page, "vending")
+    await add(page, "neon_sign")
+    neon = f"""(() => {{ let v = null; {ED}.root.traverse(o => {{ for (const m of [o.material].flat())
+      if (m?.name === 'alley_neon_cyan') v = m.emissiveIntensity; }}); return +v.toFixed(3); }})()"""
+    base = await page.evaluate(neon)
+    await page.click("#menuBtn")
+    await page.click("#lookSeg button:nth-child(2)")
+    await page.mouse.click(375, 300)
+    assert await page.evaluate(neon) == 2 and await page.evaluate(f"{ED}.serialize().looks") == {"alley": "rain"}
+    await undo(page)
+    assert await page.evaluate(neon) == base and await page.evaluate(f"{ED}.serialize().looks") is None
+    await page.click("#menuBtn")
+    await page.click("#lookSeg button:nth-child(3)")
+    await page.click('#lightSeg [data-light="night"]')
+    await page.mouse.click(375, 300)
+    await page.reload()
+    await page.evaluate("window.kitbash.ready")
+    assert await page.evaluate(neon) == 2.6, "look survives reload"
+    await page.click("#menuBtn")
+    assert await page.get_attribute('#lightSeg [data-light="night"]', "aria-pressed") == "true"
+    await page.mouse.click(375, 300)
+    path = await export_glb(page, "/tmp/kitbash_e2e_looks.glb")
+    data = open(path, "rb").read()
+    import json as _json, struct
+    n = struct.unpack_from("<I", data, 12)[0]
+    gltf = _json.loads(data[20:20 + n])
+    mats = {m["name"]: m for m in gltf["materials"]}
+    assert mats["alley_neon_cyan"]["extensions"]["KHR_materials_emissive_strength"]["emissiveStrength"] == 2.6
 
 
 async def t_race(page):
@@ -405,7 +443,7 @@ async def t_memory(page):
 
 SCENARIOS = {"editor": t_editor, "tabs": t_tabs, "center": t_center, "handles": t_handles,
              "crop": t_crop, "lock": t_lock, "panels": t_panels, "import": t_import, "memory": t_memory,
-             "race": t_race}
+             "race": t_race, "looks": t_looks}
 
 
 async def main(names):

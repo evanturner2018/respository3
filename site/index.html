@@ -32,6 +32,11 @@
 <aside id="sidebar" aria-label="Kits and scene">
   <h2>Kits</h2>
   <ul id="kitList"></ul>
+  <div id="lookBox" hidden>
+    <h2>Look</h2>
+    <div class="seg looks" id="lookSeg" role="group" aria-label="Look"></div>
+    <p class="hint small">Restyles every part of this kit at once. Exports use the look you pick.</p>
+  </div>
   <label class="btn import-btn">Import models…
     <input id="importInput" type="file" multiple hidden>
   </label>
@@ -42,6 +47,9 @@
     <button id="frameBtn" class="btn">Frame scene</button>
     <button id="exportBtn2" class="btn">Export scene .glb</button>
     <button id="clearBtn" class="btn danger">Clear scene</button>
+    <div class="seg" id="lightSeg" role="group" aria-label="Lighting">
+      <button data-light="day">☀ Day</button><button data-light="night">☾ Night</button>
+    </div>
   </div>
   <h2>Objects <span id="objCount"></span></h2>
   <ul id="objList"></ul>

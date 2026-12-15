@@ -1,6 +1,6 @@
 // Placement editor: placed parts, selection, touch dragging on the grid, transforms, undo.
 import * as THREE from "three";
-import { instantiate, findPart } from "./kits.js";
+import { instantiate, findPart, looksInUse, applyLooks, prefetch } from "./kits.js";
 import { clipObject, planesFromArrays, boxPlanes } from "./crop.js";
 import { disposeOwnedGeometry } from "./dispose.js";
 
@@ -411,8 +411,10 @@ export class Editor {
 
   // ---------------------------------------------------------------- save / load / undo
   serialize() {
+    const looks = looksInUse();
     return {
       format: "kitbash-scene", version: 1, units: "metres", up: "+Y",
+      ...(Object.keys(looks).length ? { looks } : {}),
       objects: this.objects.map((o) => ({
         kit: o.userData.kit, part: o.userData.part,
         p: o.position.toArray().map((v) => round(v)),
@@ -431,8 +433,11 @@ export class Editor {
 
   async #load(data) {
     this.clear({ commit: false });
+    applyLooks(data?.looks && typeof data.looks === "object" ? data.looks : {});
+    const list = Array.isArray(data?.objects) ? data.objects : [];
+    await prefetch(list); // fetch every distinct part in parallel; the adds below then use the cache
     const errors = [];
-    for (const o of Array.isArray(data?.objects) ? data.objects : []) {
+    for (const o of list) {
       try {
         await this.#add(o.kit, o.part, { position: o.p, quaternion: o.q, scale: o.s, crop: o.c, offset: o.o, locked: !!o.l },
           { select: false, commit: false });
