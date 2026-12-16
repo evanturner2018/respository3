@@ -10,6 +10,8 @@ in mobile Safari and keep changes small and reliable. Prototype stage: prefer si
 - Materials are named `<kit>_<name>` and shared by name across a kit's parts in the viewer.
   Sci-fi: plain PBR (`scifi_hull`, `scifi_dark`, `scifi_accent`, `scifi_glow`, `scifi_glass`).
   Alley: tiling procedural grime textures (concrete, ground, worn paint, rust, metal) + neon/glass/wet materials.
+  Masonry: composite parts (ImmSim's recipe + deltas model): `tools/data/masonry.json` holds the brick, material numbers and
+  bays; `tools/masonry_layout.py` lays bricks out in integer mm and checks the bay tiles exactly. Brick ids are `<bay>/c<course>s<slot>`.
 - A kit.json may carry `looks`: style presets the viewer applies to the kit's shared materials
   (`{id, label, materials: {"<name or prefix*>": {roughness, metalness, emissiveIntensity, opacity, envMapIntensity}}}`).
   The first look is the kit as built. Keep emission modest (about 1-2.5): the viewer has no bloom, so strong values clip to white.

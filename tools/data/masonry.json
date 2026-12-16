@@ -1,0 +1,119 @@
+{
+  "about": "Composite parts, first step (DESIGN.md §9 Composite parts, recipe plus deltas): a material table, one brick kit entry, and wall bays that are that brick plus a layout rule. All sizes are integer millimetres. Read by tools/build_masonry_kit.py; tools/masonry_layout.py lays the bricks out and proves the layout tiles exactly. x runs along the wall from the bay's left edge, z up from its foot; the front face is the brick face. Material numbers are starting values to tune.",
+  "materials": {
+    "Material.Brick": {
+      "density_kg_m3": 1900,
+      "break_energy_j": 60,
+      "conductivity_s_m": 0.0001,
+      "sleep_linear_cm_s": 1.0,
+      "sleep_angular_deg_s": 2.0
+    },
+    "Material.Mortar": {
+      "density_kg_m3": 1800,
+      "break_energy_j": 15,
+      "conductivity_s_m": 0.001,
+      "sleep_linear_cm_s": 1.0,
+      "sleep_angular_deg_s": 2.0
+    },
+    "Material.Limestone": {
+      "density_kg_m3": 2300,
+      "break_energy_j": 400,
+      "conductivity_s_m": 0.0001,
+      "sleep_linear_cm_s": 1.0,
+      "sleep_angular_deg_s": 2.0
+    }
+  },
+  "brick": {
+    "size_mm": [
+      240,
+      115,
+      65
+    ],
+    "chamfer_mm": 4,
+    "tags": [
+      "Is.Brick",
+      "Material.Brick",
+      "Property.Breakable",
+      "Property.Movable"
+    ],
+    "state": {
+      "Health": 1.0,
+      "Wet": 0.0,
+      "Temp_c": 15
+    },
+    "material": "Material.Brick"
+  },
+  "mortar": {
+    "joint_mm": 10,
+    "recess_mm": 8
+  },
+  "backing_mm": 115,
+  "bond": {
+    "kind": "running",
+    "offset_mm": 125
+  },
+  "bays": [
+    {
+      "id": "bay_plain",
+      "label": "Wall bay",
+      "width_mm": 4000,
+      "height_mm": 3000,
+      "openings": []
+    },
+    {
+      "id": "bay_window",
+      "label": "Window bay",
+      "width_mm": 4000,
+      "height_mm": 3000,
+      "openings": [
+        {
+          "x_mm": 1500,
+          "z_mm": 900,
+          "w_mm": 1000,
+          "h_mm": 1500,
+          "sill": {
+            "bear_mm": 125,
+            "courses": 1,
+            "proud_mm": 30
+          },
+          "lintel": {
+            "bear_mm": 125,
+            "courses": 3,
+            "proud_mm": 0
+          }
+        }
+      ]
+    }
+  ],
+  "states": {
+    "damaged": {
+      "seed": 7,
+      "missing": 0.025,
+      "loose": 0.03,
+      "loose_out_mm": [
+        4,
+        22
+      ],
+      "loose_turn_deg": 4,
+      "fallen_keep": 0.6,
+      "edge_bias": 3.0
+    },
+    "ruined": {
+      "seed": 11,
+      "top_courses": [
+        14,
+        34
+      ],
+      "walk_courses": 3,
+      "missing": 0.06,
+      "loose": 0.05,
+      "loose_out_mm": [
+        6,
+        30
+      ],
+      "loose_turn_deg": 7,
+      "fallen_keep": 0.35,
+      "edge_bias": 3.0
+    }
+  }
+}

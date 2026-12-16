@@ -344,7 +344,8 @@ async def t_import(page):
         await add(page, part)
     await page.click("#menuBtn")
     names = await page.evaluate("[...document.querySelectorAll('.kit .name')].map(e => e.textContent)")
-    assert names[:2] == ["Sci-fi", "Alley"] and len(names) == 7, names
+    built_in = [k["label"] for k in __import__("json").loads((SITE / "kit" / "index.json").read_text())["kits"]]
+    assert names[:len(built_in)] == built_in and len(names) == len(built_in) + 5, names
     await page.reload()
     await page.evaluate("window.kitbash.ready")
     assert len(await state(page)) == 2, "scene with imported parts restores"
@@ -441,9 +442,24 @@ async def t_memory(page):
         assert mem["textures"] <= before["textures"] + 1, f"textures leaked by import: {before} -> {mem}"
 
 
+async def t_masonry(page):
+    """The brick-up kit: every part loads, bays are 4 x 3 m, and the layout check passed when it was built."""
+    kit = __import__("json").loads((SITE / "kit" / "masonry" / "kit.json").read_text())
+    assert all(len(c["check"]) == 4 for c in kit["composites"].values()), "layout check facts"
+    await page.click("#menuBtn")
+    await page.click("#kitList li:nth-child(3) .kit")  # Masonry
+    for part in [p["id"] for p in kit["parts"]]:
+        await add(page, part)
+    assert [o["part"] for o in await state(page)] == [p["id"] for p in kit["parts"]]
+    await page.evaluate(f"{ED}.select({ED}.objects.find(o => o.userData.part === 'bay_plain'))")
+    b = await world_bounds(page)
+    assert close([b["max"][0] - b["min"][0], b["max"][1] - b["min"][1]], [4, 3]), b
+    assert not page.errors, page.errors
+
+
 SCENARIOS = {"editor": t_editor, "tabs": t_tabs, "center": t_center, "handles": t_handles,
              "crop": t_crop, "lock": t_lock, "panels": t_panels, "import": t_import, "memory": t_memory,
-             "race": t_race, "looks": t_looks}
+             "race": t_race, "looks": t_looks, "masonry": t_masonry}
 
 
 async def main(names):

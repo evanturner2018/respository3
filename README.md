@@ -20,8 +20,10 @@ phone   download .glb → arrange in Nomad → export .glb → hand back to Clau
 | `site/kit/index.json` | List of kits shown in the sidebar |
 | `site/kit/scifi/` | Sci-fi sample kit: one `.glb` per part, `thumbs/`, `kit.json` manifest |
 | `site/kit/alley/` | Used-future alley kit: 40 parts, shared grime `textures/`, three looks |
+| `site/kit/masonry/` | Brick-up kit: a brick and 4 m wall bays built brick by brick from data, with Damaged and Ruined states |
 | `site/vendor/three/` | three.js r170, vendored so the site has no CDN dependency |
 | `tools/build_scifi_kit.py`, `tools/build_alley_kit.py` | Regenerate the kits (`pip install bpy`, then run them) |
+| `tools/build_masonry_kit.py`, `tools/masonry_layout.py`, `tools/data/masonry.json` | The masonry kit: data, brick layout and the check that it tiles exactly |
 | `tools/kitlib.py`, `tools/textures.py` | Shared kit-building code and seamless procedural textures |
 | `.github/workflows/pages.yml` | Deploys `site/` to GitHub Pages |
 | `tests/` | Phone-size browser tests (`e2e.py`) and a builder for Fab-style import fixtures |
@@ -57,6 +59,12 @@ phone   download .glb → arrange in Nomad → export .glb → hand back to Clau
   fire escape, ladder, neon signs with made-up glyphs, a glass ad, lamps, bulb strings, dumpster, trash, crates,
   boxes, burn barrel, power cells, vending machine, noodle stall, awning, dishes, antennas, kiosk.
   Cables and bulb strings hang from their top, so raise them with Move → Up.
+- **Masonry** (brick up): a brick, a plain wall bay, a window bay (stone sill and lintel), and the window bay
+  Damaged and Ruined. Every brick is modelled (about 20 triangles) and laid by `tools/data/masonry.json`: a 250 x 125 x 75 mm
+  module in running bond, so a 4 x 3 m bay is 16 bricks by 40 courses and bays tile side by side and stack.
+  `python3 tools/masonry_layout.py` proves it (no gaps or overlaps). Damaged and Ruined are seeded: missing, loose and
+  fallen bricks, a broken top, and anything left unconnected to the ground falls into a rubble pile in front.
+  Pivot is the wall's bottom centre, so the rubble sticks out in front. Looks: *Dry* and *Rain-soaked*.
 - **Looks** (☰ → Look): the alley comes as *Grimy*, *Rain-slick neon* or *Chrome & glass*. A look restyles every
   part of the kit at once, is saved with the scene (and undoable), and is what the export carries.
 - **Lighting** (☰ → Day / Night): night is dark with neon-coloured reflections, for judging the neon looks.

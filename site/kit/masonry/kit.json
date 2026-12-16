@@ -1,0 +1,279 @@
+{
+  "kit": "masonry",
+  "label": "Masonry (brick up)",
+  "units": "metres",
+  "grid": 0.5,
+  "pivot": "bottom-centre",
+  "front": "+Z (three.js) / -Y (Blender)",
+  "looks": [
+    {
+      "id": "dry",
+      "label": "Dry",
+      "materials": {}
+    },
+    {
+      "id": "wet",
+      "label": "Rain-soaked",
+      "materials": {
+        "masonry_brick_*": {
+          "roughness": 0.3,
+          "envMapIntensity": 1.6
+        },
+        "masonry_mortar": {
+          "roughness": 0.45
+        },
+        "masonry_stone": {
+          "roughness": 0.25,
+          "envMapIntensity": 1.6
+        }
+      }
+    }
+  ],
+  "model": "recipe + deltas (DESIGN.md \u00a79 Composite parts); data in tools/data/masonry.json",
+  "materials_table": {
+    "Material.Brick": {
+      "density_kg_m3": 1900,
+      "break_energy_j": 60,
+      "conductivity_s_m": 0.0001,
+      "sleep_linear_cm_s": 1.0,
+      "sleep_angular_deg_s": 2.0
+    },
+    "Material.Mortar": {
+      "density_kg_m3": 1800,
+      "break_energy_j": 15,
+      "conductivity_s_m": 0.001,
+      "sleep_linear_cm_s": 1.0,
+      "sleep_angular_deg_s": 2.0
+    },
+    "Material.Limestone": {
+      "density_kg_m3": 2300,
+      "break_energy_j": 400,
+      "conductivity_s_m": 0.0001,
+      "sleep_linear_cm_s": 1.0,
+      "sleep_angular_deg_s": 2.0
+    }
+  },
+  "brick": {
+    "size_mm": [
+      240,
+      115,
+      65
+    ],
+    "chamfer_mm": 4,
+    "tags": [
+      "Is.Brick",
+      "Material.Brick",
+      "Property.Breakable",
+      "Property.Movable"
+    ],
+    "state": {
+      "Health": 1.0,
+      "Wet": 0.0,
+      "Temp_c": 15
+    },
+    "material": "Material.Brick",
+    "mass_kg": 3.41
+  },
+  "composites": {
+    "bay_plain": {
+      "child": "brick",
+      "child_id": "bay_plain/c<course>s<slot>",
+      "bond": "running",
+      "size_mm": [
+        4000,
+        3000
+      ],
+      "openings": [],
+      "bricks": 660,
+      "check": [
+        "4000 mm = 16 modules of 250 mm, 3000 mm = 40 courses of 75 mm (even, so bays stack)",
+        "every opening, sill and lintel edge is on the half-brick grid and on a course line",
+        "each of the 40 courses is covered once, end to end, by bricks, mortar and voids (total 12.00 m\u00b2 = the bay)",
+        "brick pieces are whole (240 mm) or halves (120 mm at a bay edge, 115 mm at a jamb); the halves at the two bay edges add up to one brick, so bays tile side by side"
+      ]
+    },
+    "bay_window": {
+      "child": "brick",
+      "child_id": "bay_window/c<course>s<slot>",
+      "bond": "running",
+      "size_mm": [
+        4000,
+        3000
+      ],
+      "openings": [
+        {
+          "x_mm": 1500,
+          "z_mm": 900,
+          "w_mm": 1000,
+          "h_mm": 1500,
+          "sill": {
+            "bear_mm": 125,
+            "courses": 1,
+            "proud_mm": 30
+          },
+          "lintel": {
+            "bear_mm": 125,
+            "courses": 3,
+            "proud_mm": 0
+          }
+        }
+      ],
+      "bricks": 572,
+      "check": [
+        "4000 mm = 16 modules of 250 mm, 3000 mm = 40 courses of 75 mm (even, so bays stack)",
+        "every opening, sill and lintel edge is on the half-brick grid and on a course line",
+        "each of the 40 courses is covered once, end to end, by bricks, mortar and voids (total 12.00 m\u00b2 = the bay)",
+        "brick pieces are whole (240 mm) or halves (120 mm at a bay edge, 115 mm at a jamb); the halves at the two bay edges add up to one brick, so bays tile side by side"
+      ]
+    },
+    "bay_window_damaged": {
+      "child": "brick",
+      "child_id": "bay_window/c<course>s<slot>",
+      "bond": "running",
+      "size_mm": [
+        4000,
+        3000
+      ],
+      "openings": [
+        {
+          "x_mm": 1500,
+          "z_mm": 900,
+          "w_mm": 1000,
+          "h_mm": 1500,
+          "sill": {
+            "bear_mm": 125,
+            "courses": 1,
+            "proud_mm": 30
+          },
+          "lintel": {
+            "bear_mm": 125,
+            "courses": 3,
+            "proud_mm": 0
+          }
+        }
+      ],
+      "bricks": 572,
+      "check": [
+        "4000 mm = 16 modules of 250 mm, 3000 mm = 40 courses of 75 mm (even, so bays stack)",
+        "every opening, sill and lintel edge is on the half-brick grid and on a course line",
+        "each of the 40 courses is covered once, end to end, by bricks, mortar and voids (total 12.00 m\u00b2 = the bay)",
+        "brick pieces are whole (240 mm) or halves (120 mm at a bay edge, 115 mm at a jamb); the halves at the two bay edges add up to one brick, so bays tile side by side"
+      ],
+      "state": "damaged",
+      "seed": 7,
+      "delta": {
+        "gone": 54,
+        "loose": 59,
+        "fallen_shown": 32
+      }
+    },
+    "bay_window_ruined": {
+      "child": "brick",
+      "child_id": "bay_window/c<course>s<slot>",
+      "bond": "running",
+      "size_mm": [
+        4000,
+        3000
+      ],
+      "openings": [
+        {
+          "x_mm": 1500,
+          "z_mm": 900,
+          "w_mm": 1000,
+          "h_mm": 1500,
+          "sill": {
+            "bear_mm": 125,
+            "courses": 1,
+            "proud_mm": 30
+          },
+          "lintel": {
+            "bear_mm": 125,
+            "courses": 3,
+            "proud_mm": 0
+          }
+        }
+      ],
+      "bricks": 572,
+      "check": [
+        "4000 mm = 16 modules of 250 mm, 3000 mm = 40 courses of 75 mm (even, so bays stack)",
+        "every opening, sill and lintel edge is on the half-brick grid and on a course line",
+        "each of the 40 courses is covered once, end to end, by bricks, mortar and voids (total 12.00 m\u00b2 = the bay)",
+        "brick pieces are whole (240 mm) or halves (120 mm at a bay edge, 115 mm at a jamb); the halves at the two bay edges add up to one brick, so bays tile side by side"
+      ],
+      "state": "ruined",
+      "seed": 11,
+      "delta": {
+        "gone": 248,
+        "loose": 61,
+        "fallen_shown": 86
+      }
+    }
+  },
+  "parts": [
+    {
+      "id": "brick",
+      "label": "Brick",
+      "category": "parts",
+      "file": "brick.glb",
+      "thumb": "thumbs/brick.png",
+      "size": [
+        0.24,
+        0.065,
+        0.115
+      ],
+      "tris": 20
+    },
+    {
+      "id": "bay_plain",
+      "label": "Wall bay",
+      "category": "walls",
+      "file": "bay_plain.glb",
+      "thumb": "thumbs/bay_plain.png",
+      "size": [
+        4.0,
+        3.0,
+        0.23
+      ],
+      "tris": 17972
+    },
+    {
+      "id": "bay_window",
+      "label": "Window bay",
+      "category": "walls",
+      "file": "bay_window.glb",
+      "thumb": "thumbs/bay_window.png",
+      "size": [
+        4.0,
+        3.0,
+        0.26
+      ],
+      "tris": 16384
+    },
+    {
+      "id": "bay_window_damaged",
+      "label": "Window bay, damaged",
+      "category": "walls",
+      "file": "bay_window_damaged.glb",
+      "thumb": "thumbs/bay_window_damaged.png",
+      "size": [
+        4.005,
+        3.0,
+        1.274
+      ],
+      "tris": 16012
+    },
+    {
+      "id": "bay_window_ruined",
+      "label": "Window bay, ruined",
+      "category": "walls",
+      "file": "bay_window_ruined.glb",
+      "thumb": "thumbs/bay_window_ruined.png",
+      "size": [
+        4.012,
+        2.55,
+        1.647
+      ],
+      "tris": 12094
+    }
+  ]
+}

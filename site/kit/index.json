@@ -11,6 +11,12 @@
       "label": "Alley",
       "note": "Used future \u00b7 3 looks",
       "manifest": "alley/kit.json"
+    },
+    {
+      "id": "masonry",
+      "label": "Masonry",
+      "note": "Brick up \u00b7 every brick modelled",
+      "manifest": "masonry/kit.json"
     }
   ]
 }
