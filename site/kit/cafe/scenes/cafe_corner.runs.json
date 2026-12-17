@@ -1,0 +1,2995 @@
+{
+ "place": "cafe_corner",
+ "runs": [
+  {
+   "id": "water_service",
+   "service": "cold",
+   "size_in": 1.5,
+   "material": "copper",
+   "axis": "z",
+   "path": [
+    [
+     6.6,
+     -1.75,
+     8.0
+    ],
+    [
+     6.6,
+     -1.75,
+     -1.75
+    ]
+   ],
+   "why": "The building's one water service: tapped off the main under the avenue, through the curb valve and the front wall to the house valve, meter and backflow preventer.",
+   "source": "cafe.md \u00a76, rcny20, pc6 603.4",
+   "kind": "main",
+   "part": "run_water_service"
+  },
+  {
+   "id": "cold_main",
+   "service": "cold",
+   "size_in": 1.5,
+   "material": "copper",
+   "axis": "z",
+   "from": "water_service",
+   "path": [
+    [
+     6.6,
+     -1.75,
+     -1.75
+    ],
+    [
+     6.6,
+     -1.75,
+     -1.75
+    ],
+    [
+     6.6,
+     -0.25,
+     -1.75
+    ],
+    [
+     6.6,
+     -0.25,
+     -13.0
+    ],
+    [
+     5.33,
+     -0.25,
+     -13.0
+    ]
+   ],
+   "why": "The building's cold main along the cellar ceiling, from the backflow preventer to the riser in the toilet chase.",
+   "source": "pc6 606.1",
+   "kind": "main",
+   "part": "run_cold_main"
+  },
+  {
+   "id": "cold_riser",
+   "service": "cold",
+   "size_in": 1.25,
+   "material": "copper",
+   "axis": "y",
+   "from": "cold_main",
+   "path": [
+    [
+     5.33,
+     -0.25,
+     -13.0
+    ],
+    [
+     5.33,
+     -0.25,
+     -13.0
+    ],
+    [
+     5.33,
+     4.42,
+     -13.0
+    ]
+   ],
+   "why": "Cold water to the flats: their bathrooms stack over the caf\u00e9's toilet chase, so the riser shares it with the soil stack.",
+   "kind": "main",
+   "part": "run_cold_riser"
+  },
+  {
+   "id": "cafe_cold",
+   "service": "cold",
+   "size_in": 1.0,
+   "material": "copper",
+   "axis": "z",
+   "from": "cold_main",
+   "path": [
+    [
+     6.6,
+     -0.25,
+     -2.4
+    ],
+    [
+     6.0,
+     -0.25,
+     -2.4
+    ],
+    [
+     6.0,
+     -0.4,
+     -2.4
+    ],
+    [
+     6.0,
+     -0.4,
+     -20.4
+    ]
+   ],
+   "why": "The caf\u00e9's own cold main, teed off the building main with its own valve, running under the bar, the toilets and the kitchen.",
+   "source": "pc6 606.1(2)",
+   "kind": "main",
+   "part": "run_cafe_cold"
+  },
+  {
+   "id": "hot_kitchen",
+   "service": "hot",
+   "size_in": 0.75,
+   "material": "copper",
+   "axis": "x",
+   "start": {
+    "row": "water_heater",
+    "port": "hot_out"
+   },
+   "path": [
+    [
+     5.684,
+     -0.99,
+     -20.315
+    ],
+    [
+     5.684,
+     -0.55,
+     -20.315
+    ],
+    [
+     5.684,
+     -0.55,
+     -20.5
+    ],
+    [
+     3.4,
+     -0.55,
+     -20.5
+    ]
+   ],
+   "why": "Hot water from the heater west under the pot and prep sinks.",
+   "kind": "main",
+   "serves": "cafe_corner/water_heater/00",
+   "part": "run_hot_kitchen"
+  },
+  {
+   "id": "hot_east",
+   "service": "hot",
+   "size_in": 0.75,
+   "material": "copper",
+   "axis": "x",
+   "from": "hot_kitchen",
+   "path": [
+    [
+     5.684,
+     -0.55,
+     -20.5
+    ],
+    [
+     5.684,
+     -0.55,
+     -20.5
+    ],
+    [
+     7.4,
+     -0.55,
+     -20.5
+    ]
+   ],
+   "why": "And east under the mop basin and the kitchen hand sink.",
+   "kind": "main",
+   "part": "run_hot_east"
+  },
+  {
+   "id": "bar_tempered",
+   "service": "hot",
+   "size_in": 0.5,
+   "material": "copper",
+   "axis": "y",
+   "start": {
+    "row": "pou_bar",
+    "port": "hot_out"
+   },
+   "why": "The bar hand sink's point-of-use heater outlet.",
+   "kind": "main",
+   "serves": "cafe_corner/pou_bar/00",
+   "path": [
+    [
+     7.62,
+     0.685,
+     -9.6561
+    ],
+    [
+     7.62,
+     0.735,
+     -9.6561
+    ]
+   ],
+   "part": "run_bar_tempered"
+  },
+  {
+   "id": "lav_a_tempered",
+   "service": "hot",
+   "size_in": 0.5,
+   "material": "copper",
+   "axis": "y",
+   "start": {
+    "row": "pou_lav_a",
+    "port": "hot_out"
+   },
+   "why": "Toilet A's point-of-use heater outlet.",
+   "kind": "main",
+   "serves": "cafe_corner/pou_lav_a/00",
+   "path": [
+    [
+     3.06,
+     0.685,
+     -13.0939
+    ],
+    [
+     3.06,
+     0.735,
+     -13.0939
+    ]
+   ],
+   "part": "run_lav_a_tempered"
+  },
+  {
+   "id": "lav_b_tempered",
+   "service": "hot",
+   "size_in": 0.5,
+   "material": "copper",
+   "axis": "y",
+   "start": {
+    "row": "pou_lav_b",
+    "port": "hot_out"
+   },
+   "why": "Toilet B's point-of-use heater outlet.",
+   "kind": "main",
+   "serves": "cafe_corner/pou_lav_b/00",
+   "path": [
+    [
+     7.62,
+     0.685,
+     -13.0061
+    ],
+    [
+     7.62,
+     0.735,
+     -13.0061
+    ]
+   ],
+   "part": "run_lav_b_tempered"
+  },
+  {
+   "id": "stack",
+   "service": "drain",
+   "size_in": 4,
+   "material": "cast_iron",
+   "axis": "y",
+   "path": [
+    [
+     5.33,
+     -2.65,
+     -15.1
+    ],
+    [
+     5.33,
+     4.42,
+     -15.1
+    ]
+   ],
+   "why": "The building's 4 in soil stack in the toilet chase: the flats' toilets above and the caf\u00e9's toilets and lavatories all drain into it, and it vents through the roof.",
+   "source": "bathroom.md (4 in stack, 3 in toilet branches)",
+   "kind": "main",
+   "part": "run_stack"
+  },
+  {
+   "id": "building_drain",
+   "service": "drain",
+   "size_in": 4,
+   "material": "cast_iron",
+   "axis": "z",
+   "path": [
+    [
+     5.33,
+     -2.65,
+     -15.1
+    ],
+    [
+     5.33,
+     -2.65,
+     -1.4
+    ],
+    [
+     4.1,
+     -2.65,
+     -1.4
+    ],
+    [
+     4.1,
+     -2.65,
+     0.0
+    ]
+   ],
+   "why": "The house drain under the cellar slab, from the base of the stack to the front wall, jogging west so it leaves 8 ft from the water service.",
+   "source": "pc6 603.2 (water service and sewer 5 ft apart)",
+   "kind": "main",
+   "part": "run_building_drain"
+  },
+  {
+   "id": "house_sewer",
+   "service": "drain",
+   "size_in": 6,
+   "material": "cast_iron",
+   "axis": "z",
+   "from": "building_drain",
+   "path": [
+    [
+     4.1,
+     -2.65,
+     0.0
+    ],
+    [
+     4.1,
+     -2.65,
+     0.45
+    ],
+    [
+     4.1,
+     -2.7,
+     0.45
+    ],
+    [
+     4.1,
+     -3.2,
+     11.4
+    ]
+   ],
+   "why": "From the house trap inside the front wall, under the sidewalk to the combined sewer on the avenue's centreline.",
+   "kind": "main",
+   "part": "run_house_sewer"
+  },
+  {
+   "id": "fai",
+   "service": "vent",
+   "size_in": 4,
+   "material": "cast_iron",
+   "axis": "y",
+   "from": "building_drain",
+   "path": [
+    [
+     4.1,
+     -2.65,
+     -1.0
+    ],
+    [
+     4.1,
+     -0.3,
+     -1.0
+    ],
+    [
+     4.1,
+     -0.3,
+     0.05
+    ],
+    [
+     4.1,
+     0.335,
+     0.05
+    ],
+    [
+     4.1,
+     0.335,
+     0.0808
+    ]
+   ],
+   "end": {
+    "row": "fai_grille",
+    "port": "pipe"
+   },
+   "why": "The fresh-air inlet: tees off the house drain just upstream of the house trap and rises in the front wall to the grille in the bulkhead.",
+   "source": "cafe.md \u00a76",
+   "kind": "main",
+   "part": "run_fai"
+  },
+  {
+   "id": "kitchen_drain",
+   "service": "drain",
+   "size_in": 3,
+   "material": "cast_iron",
+   "axis": "z",
+   "start": {
+    "row": "interceptor",
+    "port": "outlet"
+   },
+   "path": [
+    [
+     4.97,
+     0.385,
+     -20.6581
+    ],
+    [
+     4.97,
+     -2.65,
+     -20.658
+    ],
+    [
+     4.97,
+     -2.65,
+     -15.4
+    ],
+    [
+     5.33,
+     -2.65,
+     -15.4
+    ],
+    [
+     5.33,
+     -2.65,
+     -15.1
+    ]
+   ],
+   "to": "building_drain",
+   "why": "The kitchen's drain: from the grease interceptor down under the slab to the base of the stack, collecting the kitchen floor sink, the mop basin and the kitchen hand sink.",
+   "kind": "main",
+   "serves": "cafe_corner/interceptor/00",
+   "part": "run_kitchen_drain"
+  },
+  {
+   "id": "fs_bar",
+   "service": "drain",
+   "size_in": 3,
+   "material": "cast_iron",
+   "at": {
+    "row": "floor_sink_bar",
+    "port": "rim"
+   },
+   "why": "The bar floor sink's rim: indirect wastes end above it.",
+   "kind": "receptor",
+   "axis": "y",
+   "serves": "cafe_corner/floor_sink_bar/00",
+   "path": [
+    [
+     5.75,
+     0.165,
+     -6.9
+    ],
+    [
+     5.75,
+     0.215,
+     -6.9
+    ]
+   ],
+   "part": "run_fs_bar"
+  },
+  {
+   "id": "fs_kitchen",
+   "service": "drain",
+   "size_in": 3,
+   "material": "cast_iron",
+   "at": {
+    "row": "floor_sink_kitchen",
+    "port": "rim"
+   },
+   "why": "The kitchen floor sink's rim.",
+   "kind": "receptor",
+   "axis": "y",
+   "serves": "cafe_corner/floor_sink_kitchen/00",
+   "path": [
+    [
+     4.3,
+     0.165,
+     -20.7
+    ],
+    [
+     4.3,
+     0.215,
+     -20.7
+    ]
+   ],
+   "part": "run_fs_kitchen"
+  },
+  {
+   "id": "interceptor_in",
+   "service": "drain",
+   "size_in": 2,
+   "material": "cast_iron",
+   "at": {
+    "row": "interceptor",
+    "port": "inlet"
+   },
+   "rise": [
+    0,
+    0.1,
+    0
+   ],
+   "why": "The interceptor's inlet.",
+   "kind": "receptor",
+   "axis": "y",
+   "serves": "cafe_corner/interceptor/00",
+   "path": [
+    [
+     4.97,
+     0.465,
+     -21.2781
+    ],
+    [
+     4.97,
+     0.565,
+     -21.2781
+    ]
+   ],
+   "part": "run_interceptor_in"
+  },
+  {
+   "id": "gas_service",
+   "service": "gas",
+   "size_in": 1.25,
+   "material": "steel",
+   "axis": "z",
+   "path": [
+    [
+     0.7,
+     -1.3,
+     8.0
+    ],
+    [
+     0.7,
+     -1.3,
+     0.45
+    ],
+    [
+     0.7,
+     -1.3,
+     -0.4025
+    ]
+   ],
+   "end": {
+    "row": "gas_meter",
+    "port": "inlet"
+   },
+   "why": "Gas from the avenue main through the front wall at the side-street end, away from the water service and the sewer.",
+   "kind": "main",
+   "part": "run_gas_service"
+  },
+  {
+   "id": "gas_house",
+   "service": "gas",
+   "size_in": 1.0,
+   "material": "steel",
+   "axis": "z",
+   "start": {
+    "row": "gas_meter",
+    "port": "outlet"
+   },
+   "path": [
+    [
+     0.9,
+     -1.3,
+     -0.4025
+    ],
+    [
+     0.9,
+     -0.3,
+     -0.4025
+    ],
+    [
+     0.9,
+     -0.3,
+     -9.06
+    ],
+    [
+     2.467,
+     -0.3,
+     -9.06
+    ],
+    [
+     2.4672,
+     -2.1,
+     -9.06
+    ]
+   ],
+   "end": {
+    "row": "boiler",
+    "port": "gas"
+   },
+   "why": "Black-iron gas pipe along the cellar ceiling from the meter to the boiler's burner.",
+   "kind": "main",
+   "serves": "cafe_corner/gas_meter/00",
+   "part": "run_gas_house"
+  },
+  {
+   "id": "steam_main",
+   "service": "steam",
+   "size_in": 2.5,
+   "material": "steel",
+   "axis": "z",
+   "start": {
+    "row": "boiler",
+    "port": "steam"
+   },
+   "path": [
+    [
+     2.1672,
+     -0.49,
+     -9.61
+    ],
+    [
+     2.167,
+     -0.4,
+     -9.61
+    ],
+    [
+     0.35,
+     -0.4,
+     -9.61
+    ],
+    [
+     0.35,
+     -0.4,
+     -1.2
+    ]
+   ],
+   "why": "One-pipe steam main from the boiler header along the side wall under the caf\u00e9's radiators.",
+   "kind": "main",
+   "serves": "cafe_corner/boiler/00",
+   "part": "run_steam_main"
+  },
+  {
+   "id": "steam_riser",
+   "service": "steam",
+   "size_in": 2.0,
+   "material": "steel",
+   "axis": "y",
+   "from": "steam_main",
+   "path": [
+    [
+     0.35,
+     -0.4,
+     -9.61
+    ],
+    [
+     0.1,
+     -0.4,
+     -9.61
+    ],
+    [
+     0.1,
+     -0.4,
+     -10.4
+    ],
+    [
+     0.1,
+     4.42,
+     -10.4
+    ]
+   ],
+   "why": "The riser to the flats' radiators: an exposed pipe climbing the caf\u00e9's side wall, as in most pre-war storefronts.",
+   "kind": "main",
+   "part": "run_steam_riser"
+  },
+  {
+   "id": "elec_utility",
+   "service": "power",
+   "size_in": 3,
+   "material": "steel",
+   "axis": "z",
+   "path": [
+    [
+     1.9,
+     -1.2,
+     6.0
+    ],
+    [
+     1.9,
+     -1.2,
+     0.45
+    ],
+    [
+     1.9,
+     -0.93,
+     0.45
+    ],
+    [
+     1.9,
+     -0.93,
+     0.0
+    ]
+   ],
+   "end": {
+    "row": "elec_service",
+    "port": "service"
+   },
+   "why": "The utility's service cable from the street into the cellar.",
+   "kind": "main",
+   "part": "run_elec_utility"
+  },
+  {
+   "id": "feeder",
+   "service": "power",
+   "size_in": 1.5,
+   "material": "steel",
+   "axis": "z",
+   "start": {
+    "row": "elec_service",
+    "port": "feeder"
+   },
+   "path": [
+    [
+     1.35,
+     -0.35,
+     -0.1
+    ],
+    [
+     1.35,
+     -0.25,
+     -0.1
+    ],
+    [
+     0.6,
+     -0.25,
+     -0.1
+    ],
+    [
+     0.6,
+     -0.25,
+     -15.6
+    ],
+    [
+     0.6,
+     -0.5,
+     -15.6
+    ],
+    [
+     4.6,
+     -0.5,
+     -15.6
+    ],
+    [
+     4.6,
+     -0.5,
+     -15.36
+    ],
+    [
+     4.6,
+     1.315,
+     -15.36
+    ]
+   ],
+   "end": {
+    "row": "panel",
+    "port": "bus_bottom"
+   },
+   "why": "The caf\u00e9's feeder in conduit along the cellar ceiling, up into the panel.",
+   "kind": "main",
+   "serves": "cafe_corner/elec_service/00",
+   "part": "run_feeder"
+  },
+  {
+   "id": "panel_bus",
+   "service": "power",
+   "size_in": 1,
+   "material": "copper",
+   "axis": "y",
+   "draw": false,
+   "start": {
+    "row": "panel",
+    "port": "bus_bottom"
+   },
+   "end": {
+    "row": "panel",
+    "port": "bus_top"
+   },
+   "why": "The panel's bus: every caf\u00e9 circuit starts here.",
+   "kind": "main",
+   "serves": "cafe_corner/panel/00",
+   "path": [
+    [
+     4.6,
+     1.315,
+     -15.36
+    ],
+    [
+     4.6,
+     1.365,
+     -15.36
+    ],
+    [
+     4.6,
+     2.115,
+     -15.36
+    ]
+   ],
+   "part": "run_panel_bus"
+  },
+  {
+   "id": "cafe_corner/espresso_machine/00/cold_espresso",
+   "kind": "branch",
+   "service": "cold",
+   "size_in": 0.5,
+   "material": "copper",
+   "path": [
+    [
+     6.0,
+     -0.4,
+     -6.4
+    ],
+    [
+     5.3942,
+     -0.4,
+     -6.4
+    ],
+    [
+     5.3942,
+     1.135,
+     -6.4
+    ]
+   ],
+   "main": "cafe_cold",
+   "serves": "cafe_corner/espresso_machine/00",
+   "end": "stop",
+   "drain": false,
+   "why": "Up through the counter under the machine, ending in a stop (the dual check and filter aren't modelled).",
+   "source": "cafe.md \u00a76, pc6 608.16.10",
+   "row": "cold_espresso",
+   "part": "run_espresso_machine_00_cold_espresso"
+  },
+  {
+   "id": "cafe_corner/dipper_well/00/cold_dipper",
+   "kind": "branch",
+   "service": "cold",
+   "size_in": 0.375,
+   "material": "copper",
+   "path": [
+    [
+     6.0,
+     -0.4,
+     -7.05
+    ],
+    [
+     5.8658,
+     -0.4,
+     -7.05
+    ],
+    [
+     5.8658,
+     1.135,
+     -7.05
+    ]
+   ],
+   "main": "cafe_cold",
+   "serves": "cafe_corner/dipper_well/00",
+   "end": "stop",
+   "drain": false,
+   "why": "The dipper well's own supply and stop.",
+   "source": "",
+   "row": "cold_dipper",
+   "part": "run_dipper_well_00_cold_dipper"
+  },
+  {
+   "id": "cafe_corner/ice_maker/00/cold_ice",
+   "kind": "branch",
+   "service": "cold",
+   "size_in": 0.375,
+   "material": "copper",
+   "path": [
+    [
+     6.0,
+     -0.4,
+     -7.38
+    ],
+    [
+     5.4275,
+     -0.4,
+     -7.38
+    ],
+    [
+     5.4275,
+     0.285,
+     -7.38
+    ]
+   ],
+   "main": "cafe_cold",
+   "serves": "cafe_corner/ice_maker/00",
+   "end": "stop",
+   "drain": false,
+   "why": "The ice maker's own supply and stop.",
+   "source": "",
+   "row": "cold_ice",
+   "part": "run_ice_maker_00_cold_ice"
+  },
+  {
+   "id": "cafe_corner/batch_brewer/00/cold_brewer",
+   "kind": "branch",
+   "service": "cold",
+   "size_in": 0.375,
+   "material": "copper",
+   "path": [
+    [
+     6.0,
+     -0.4,
+     -3.8
+    ],
+    [
+     7.54,
+     -0.4,
+     -3.8
+    ],
+    [
+     7.54,
+     1.075,
+     -3.8
+    ]
+   ],
+   "main": "cafe_cold",
+   "serves": "cafe_corner/batch_brewer/00",
+   "end": "stop",
+   "drain": false,
+   "why": "Up the party wall behind the back bar to the brewer.",
+   "source": "",
+   "row": "cold_brewer",
+   "part": "run_batch_brewer_00_cold_brewer"
+  },
+  {
+   "id": "cafe_corner/hand_sink_bar/00/cold_bar_sink",
+   "kind": "branch",
+   "service": "cold",
+   "size_in": 0.5,
+   "material": "copper",
+   "path": [
+    [
+     6.0,
+     -0.4,
+     -9.17
+    ],
+    [
+     7.62,
+     -0.4,
+     -9.17
+    ],
+    [
+     7.62,
+     0.665,
+     -9.17
+    ]
+   ],
+   "main": "cafe_cold",
+   "serves": "cafe_corner/hand_sink_bar/00",
+   "end": "stop",
+   "drain": false,
+   "why": "Cold to the bar hand sink.",
+   "source": "",
+   "row": "cold_bar_sink",
+   "part": "run_hand_sink_bar_00_cold_bar_sink"
+  },
+  {
+   "id": "cafe_corner/pou_bar/00/cold_pou_bar",
+   "kind": "branch",
+   "service": "cold",
+   "size_in": 0.5,
+   "material": "copper",
+   "path": [
+    [
+     6.0,
+     -0.4,
+     -9.7761
+    ],
+    [
+     7.62,
+     -0.4,
+     -9.7761
+    ],
+    [
+     7.62,
+     0.665,
+     -9.7761
+    ]
+   ],
+   "main": "cafe_cold",
+   "serves": "cafe_corner/pou_bar/00",
+   "end": "stop",
+   "drain": false,
+   "why": "Cold into its heater.",
+   "source": "",
+   "row": "cold_pou_bar",
+   "part": "run_pou_bar_00_cold_pou_bar"
+  },
+  {
+   "id": "cafe_corner/lav_a/00/cold_lav",
+   "kind": "branch",
+   "service": "cold",
+   "size_in": 0.5,
+   "material": "copper",
+   "path": [
+    [
+     6.0,
+     -0.4,
+     -13.68
+    ],
+    [
+     6.0,
+     -0.45,
+     -13.68
+    ],
+    [
+     3.0871,
+     -0.45,
+     -13.68
+    ],
+    [
+     3.0871,
+     0.715,
+     -13.68
+    ]
+   ],
+   "main": "cafe_cold",
+   "serves": "cafe_corner/lav_a/00",
+   "end": "stop",
+   "drain": false,
+   "why": "Each lavatory's cold rises through the floor under it (below the girder to cross the cellar).",
+   "source": "",
+   "row": "cold_lav",
+   "part": "run_lav_a_00_cold_lav"
+  },
+  {
+   "id": "cafe_corner/lav_b/00/cold_lav",
+   "kind": "branch",
+   "service": "cold",
+   "size_in": 0.5,
+   "material": "copper",
+   "path": [
+    [
+     6.0,
+     -0.4,
+     -13.52
+    ],
+    [
+     6.0,
+     -0.45,
+     -13.52
+    ],
+    [
+     7.5929,
+     -0.45,
+     -13.52
+    ],
+    [
+     7.5929,
+     0.715,
+     -13.52
+    ]
+   ],
+   "main": "cafe_cold",
+   "serves": "cafe_corner/lav_b/00",
+   "end": "stop",
+   "drain": false,
+   "why": "Each lavatory's cold rises through the floor under it (below the girder to cross the cellar).",
+   "source": "",
+   "row": "cold_lav",
+   "part": "run_lav_b_00_cold_lav"
+  },
+  {
+   "id": "cafe_corner/pou_lav_a/00/cold_pou_lav",
+   "kind": "branch",
+   "service": "cold",
+   "size_in": 0.5,
+   "material": "copper",
+   "path": [
+    [
+     6.0,
+     -0.4,
+     -12.9739
+    ],
+    [
+     6.0,
+     -0.45,
+     -12.9739
+    ],
+    [
+     3.06,
+     -0.45,
+     -12.9739
+    ],
+    [
+     3.06,
+     0.665,
+     -12.9739
+    ]
+   ],
+   "main": "cafe_cold",
+   "serves": "cafe_corner/pou_lav_a/00",
+   "end": "stop",
+   "drain": false,
+   "why": "Cold into each lavatory's heater.",
+   "source": "",
+   "row": "cold_pou_lav",
+   "part": "run_pou_lav_a_00_cold_pou_lav"
+  },
+  {
+   "id": "cafe_corner/pou_lav_b/00/cold_pou_lav",
+   "kind": "branch",
+   "service": "cold",
+   "size_in": 0.5,
+   "material": "copper",
+   "path": [
+    [
+     6.0,
+     -0.4,
+     -13.1261
+    ],
+    [
+     6.0,
+     -0.45,
+     -13.1261
+    ],
+    [
+     7.62,
+     -0.45,
+     -13.1261
+    ],
+    [
+     7.62,
+     0.665,
+     -13.1261
+    ]
+   ],
+   "main": "cafe_cold",
+   "serves": "cafe_corner/pou_lav_b/00",
+   "end": "stop",
+   "drain": false,
+   "why": "Cold into each lavatory's heater.",
+   "source": "",
+   "row": "cold_pou_lav",
+   "part": "run_pou_lav_b_00_cold_pou_lav"
+  },
+  {
+   "id": "cafe_corner/wcs/00/cold_wc",
+   "kind": "branch",
+   "service": "cold",
+   "size_in": 0.5,
+   "material": "copper",
+   "path": [
+    [
+     6.0,
+     -0.4,
+     -14.9325
+    ],
+    [
+     5.1797,
+     -0.4,
+     -14.9325
+    ],
+    [
+     5.1797,
+     0.345,
+     -14.9325
+    ]
+   ],
+   "main": "cafe_cold",
+   "serves": "cafe_corner/wcs/00",
+   "end": "stop",
+   "drain": false,
+   "why": "Each toilet's own supply and stop, up the chase face: the toilet's water pipe doesn't share with the lavatory, but both come off the same main.",
+   "source": "",
+   "row": "cold_wc",
+   "part": "run_wcs_00_cold_wc"
+  },
+  {
+   "id": "cafe_corner/wcs/01/cold_wc",
+   "kind": "branch",
+   "service": "cold",
+   "size_in": 0.5,
+   "material": "copper",
+   "path": [
+    [
+     6.0,
+     -0.4,
+     -14.6275
+    ],
+    [
+     5.4803,
+     -0.4,
+     -14.6275
+    ],
+    [
+     5.4803,
+     0.345,
+     -14.6275
+    ]
+   ],
+   "main": "cafe_cold",
+   "serves": "cafe_corner/wcs/01",
+   "end": "stop",
+   "drain": false,
+   "why": "Each toilet's own supply and stop, up the chase face: the toilet's water pipe doesn't share with the lavatory, but both come off the same main.",
+   "source": "",
+   "row": "cold_wc",
+   "part": "run_wcs_01_cold_wc"
+  },
+  {
+   "id": "cafe_corner/hand_sink_boh/00/cold_boh_sink",
+   "kind": "branch",
+   "service": "cold",
+   "size_in": 0.5,
+   "material": "copper",
+   "path": [
+    [
+     6.0,
+     -0.4,
+     -19.12
+    ],
+    [
+     7.62,
+     -0.4,
+     -19.12
+    ],
+    [
+     7.62,
+     0.665,
+     -19.12
+    ]
+   ],
+   "main": "cafe_cold",
+   "serves": "cafe_corner/hand_sink_boh/00",
+   "end": "stop",
+   "drain": false,
+   "why": "Cold to the kitchen hand sink.",
+   "source": "",
+   "row": "cold_boh_sink",
+   "part": "run_hand_sink_boh_00_cold_boh_sink"
+  },
+  {
+   "id": "cafe_corner/sink_3comp/00/cold_3comp",
+   "kind": "branch",
+   "service": "cold",
+   "size_in": 0.75,
+   "material": "copper",
+   "path": [
+    [
+     6.0,
+     -0.4,
+     -20.4
+    ],
+    [
+     5.9,
+     -0.4,
+     -20.4
+    ],
+    [
+     5.9,
+     -0.4,
+     -21.34
+    ],
+    [
+     5.9,
+     1.215,
+     -21.34
+    ]
+   ],
+   "main": "cafe_cold",
+   "serves": "cafe_corner/sink_3comp/00",
+   "end": "stop",
+   "drain": false,
+   "why": "Up the rear wall to the pot sink's faucet.",
+   "source": "",
+   "row": "cold_3comp",
+   "part": "run_sink_3comp_00_cold_3comp"
+  },
+  {
+   "id": "cafe_corner/prep_sink/00/cold_prep",
+   "kind": "branch",
+   "service": "cold",
+   "size_in": 0.5,
+   "material": "copper",
+   "path": [
+    [
+     6.0,
+     -0.4,
+     -20.4
+    ],
+    [
+     6.0,
+     -0.45,
+     -20.4
+    ],
+    [
+     3.77,
+     -0.45,
+     -20.4
+    ],
+    [
+     3.77,
+     -0.45,
+     -21.34
+    ],
+    [
+     3.77,
+     1.215,
+     -21.34
+    ]
+   ],
+   "main": "cafe_cold",
+   "serves": "cafe_corner/prep_sink/00",
+   "end": "stop",
+   "drain": false,
+   "why": "Up the rear wall to the prep sink.",
+   "source": "",
+   "row": "cold_prep",
+   "part": "run_prep_sink_00_cold_prep"
+  },
+  {
+   "id": "cafe_corner/mop_sink/00/cold_mop",
+   "kind": "branch",
+   "service": "cold",
+   "size_in": 0.5,
+   "material": "copper",
+   "path": [
+    [
+     6.0,
+     -0.4,
+     -20.4
+    ],
+    [
+     7.34,
+     -0.4,
+     -20.4
+    ],
+    [
+     7.34,
+     -0.4,
+     -21.34
+    ],
+    [
+     7.34,
+     1.165,
+     -21.34
+    ]
+   ],
+   "main": "cafe_cold",
+   "serves": "cafe_corner/mop_sink/00",
+   "end": "stop",
+   "drain": false,
+   "why": "To the mop basin's faucet (with a vacuum breaker, pc6 608.15.4.2).",
+   "source": "",
+   "row": "cold_mop",
+   "part": "run_mop_sink_00_cold_mop"
+  },
+  {
+   "id": "cafe_corner/water_heater/00/cold_heater",
+   "kind": "branch",
+   "service": "cold",
+   "size_in": 0.75,
+   "material": "copper",
+   "path": [
+    [
+     6.0,
+     -0.4,
+     -20.315
+    ],
+    [
+     5.444,
+     -0.4,
+     -20.315
+    ],
+    [
+     5.444,
+     -0.99,
+     -20.315
+    ]
+   ],
+   "main": "cafe_cold",
+   "serves": "cafe_corner/water_heater/00",
+   "end": "valve",
+   "drain": false,
+   "why": "Into the heater, through its shutoff (pc6 606.1(7)).",
+   "source": "",
+   "row": "cold_heater",
+   "part": "run_water_heater_00_cold_heater"
+  },
+  {
+   "id": "cafe_corner/sink_3comp/00/hot_3comp",
+   "kind": "branch",
+   "service": "hot",
+   "size_in": 0.75,
+   "material": "copper",
+   "path": [
+    [
+     5.6,
+     -0.55,
+     -20.5
+    ],
+    [
+     5.6,
+     -0.55,
+     -21.34
+    ],
+    [
+     5.6,
+     1.215,
+     -21.34
+    ]
+   ],
+   "main": "hot_kitchen",
+   "serves": "cafe_corner/sink_3comp/00",
+   "end": "stop",
+   "drain": false,
+   "why": "Hot to the pot sink.",
+   "source": "",
+   "row": "hot_3comp",
+   "part": "run_sink_3comp_00_hot_3comp"
+  },
+  {
+   "id": "cafe_corner/prep_sink/00/hot_prep",
+   "kind": "branch",
+   "service": "hot",
+   "size_in": 0.5,
+   "material": "copper",
+   "path": [
+    [
+     3.61,
+     -0.55,
+     -20.5
+    ],
+    [
+     3.61,
+     -0.55,
+     -21.34
+    ],
+    [
+     3.61,
+     1.215,
+     -21.34
+    ]
+   ],
+   "main": "hot_kitchen",
+   "serves": "cafe_corner/prep_sink/00",
+   "end": "stop",
+   "drain": false,
+   "why": "Hot to the prep sink.",
+   "source": "",
+   "row": "hot_prep",
+   "part": "run_prep_sink_00_hot_prep"
+  },
+  {
+   "id": "cafe_corner/mop_sink/00/hot_mop",
+   "kind": "branch",
+   "service": "hot",
+   "size_in": 0.5,
+   "material": "copper",
+   "path": [
+    [
+     7.14,
+     -0.55,
+     -20.5
+    ],
+    [
+     7.14,
+     -0.55,
+     -21.34
+    ],
+    [
+     7.14,
+     1.165,
+     -21.34
+    ]
+   ],
+   "main": "hot_east",
+   "serves": "cafe_corner/mop_sink/00",
+   "end": "stop",
+   "drain": false,
+   "why": "Hot to the mop basin.",
+   "source": "",
+   "row": "hot_mop",
+   "part": "run_mop_sink_00_hot_mop"
+  },
+  {
+   "id": "cafe_corner/hand_sink_boh/00/hot_boh_sink",
+   "kind": "branch",
+   "service": "hot",
+   "size_in": 0.5,
+   "material": "copper",
+   "path": [
+    [
+     7.4,
+     -0.55,
+     -20.5
+    ],
+    [
+     7.4,
+     -0.55,
+     -19.28
+    ],
+    [
+     7.62,
+     -0.55,
+     -19.28
+    ],
+    [
+     7.62,
+     0.665,
+     -19.28
+    ]
+   ],
+   "main": "hot_east",
+   "serves": "cafe_corner/hand_sink_boh/00",
+   "end": "stop",
+   "drain": false,
+   "why": "Tempered to the kitchen hand sink.",
+   "source": "",
+   "row": "hot_boh_sink",
+   "part": "run_hand_sink_boh_00_hot_boh_sink"
+  },
+  {
+   "id": "cafe_corner/hand_sink_bar/00/temp_bar_sink",
+   "kind": "branch",
+   "service": "hot",
+   "size_in": 0.5,
+   "material": "copper",
+   "path": [
+    [
+     7.62,
+     0.685,
+     -9.6561
+    ],
+    [
+     7.62,
+     0.685,
+     -9.33
+    ],
+    [
+     7.62,
+     0.665,
+     -9.33
+    ]
+   ],
+   "main": "bar_tempered",
+   "serves": "cafe_corner/hand_sink_bar/00",
+   "end": "stop",
+   "drain": false,
+   "why": "From its heater to the bar hand sink.",
+   "source": "",
+   "row": "temp_bar_sink",
+   "part": "run_hand_sink_bar_00_temp_bar_sink"
+  },
+  {
+   "id": "cafe_corner/lav_a/00/temp_lav_a",
+   "kind": "branch",
+   "service": "hot",
+   "size_in": 0.5,
+   "material": "copper",
+   "path": [
+    [
+     3.06,
+     0.715,
+     -13.0939
+    ],
+    [
+     3.0871,
+     0.715,
+     -13.0939
+    ],
+    [
+     3.0871,
+     0.715,
+     -13.52
+    ]
+   ],
+   "main": "lav_a_tempered",
+   "serves": "cafe_corner/lav_a/00",
+   "end": "stop",
+   "drain": false,
+   "why": "From its heater to lavatory A.",
+   "source": "",
+   "row": "temp_lav_a",
+   "part": "run_lav_a_00_temp_lav_a"
+  },
+  {
+   "id": "cafe_corner/lav_b/00/temp_lav_b",
+   "kind": "branch",
+   "service": "hot",
+   "size_in": 0.5,
+   "material": "copper",
+   "path": [
+    [
+     7.62,
+     0.715,
+     -13.0061
+    ],
+    [
+     7.5929,
+     0.715,
+     -13.0061
+    ],
+    [
+     7.5929,
+     0.715,
+     -13.68
+    ]
+   ],
+   "main": "lav_b_tempered",
+   "serves": "cafe_corner/lav_b/00",
+   "end": "stop",
+   "drain": false,
+   "why": "From its heater to lavatory B.",
+   "source": "",
+   "row": "temp_lav_b",
+   "part": "run_lav_b_00_temp_lav_b"
+  },
+  {
+   "id": "cafe_corner/wcs/00/waste_wc",
+   "kind": "branch",
+   "service": "drain",
+   "size_in": 3,
+   "material": "cast_iron",
+   "path": [
+    [
+     4.8747,
+     0.165,
+     -14.7825
+    ],
+    [
+     4.8747,
+     -0.03,
+     -14.7825
+    ],
+    [
+     4.8747,
+     -0.03,
+     -15.1
+    ],
+    [
+     5.33,
+     -0.03,
+     -15.1
+    ]
+   ],
+   "main": "stack",
+   "serves": "cafe_corner/wcs/00",
+   "end": "direct",
+   "drain": true,
+   "why": "Each toilet's own 3 in branch through the floor to the stack.",
+   "source": "",
+   "row": "waste_wc",
+   "part": "run_wcs_00_waste_wc"
+  },
+  {
+   "id": "cafe_corner/wcs/01/waste_wc",
+   "kind": "branch",
+   "service": "drain",
+   "size_in": 3,
+   "material": "cast_iron",
+   "path": [
+    [
+     5.7853,
+     0.165,
+     -14.7775
+    ],
+    [
+     5.7853,
+     -0.03,
+     -14.7775
+    ],
+    [
+     5.7853,
+     -0.03,
+     -15.1
+    ],
+    [
+     5.33,
+     -0.03,
+     -15.1
+    ]
+   ],
+   "main": "stack",
+   "serves": "cafe_corner/wcs/01",
+   "end": "direct",
+   "drain": true,
+   "why": "Each toilet's own 3 in branch through the floor to the stack.",
+   "source": "",
+   "row": "waste_wc",
+   "part": "run_wcs_01_waste_wc"
+  },
+  {
+   "id": "cafe_corner/lav_a/00/waste_lav_a",
+   "kind": "branch",
+   "service": "drain",
+   "size_in": 1.5,
+   "material": "cast_iron",
+   "path": [
+    [
+     3.0871,
+     0.805,
+     -13.6
+    ],
+    [
+     3.0871,
+     -0.42,
+     -13.6
+    ],
+    [
+     5.33,
+     -0.42,
+     -13.6
+    ],
+    [
+     5.33,
+     -0.42,
+     -15.1
+    ]
+   ],
+   "main": "stack",
+   "serves": "cafe_corner/lav_a/00",
+   "end": "trap",
+   "drain": true,
+   "why": "Lavatory A's trap arm into the wall, down below the girder and across to the stack: its own pipe, joining the toilet's only at the stack.",
+   "source": "",
+   "row": "waste_lav_a",
+   "part": "run_lav_a_00_waste_lav_a"
+  },
+  {
+   "id": "cafe_corner/lav_b/00/waste_lav_b",
+   "kind": "branch",
+   "service": "drain",
+   "size_in": 1.5,
+   "material": "cast_iron",
+   "path": [
+    [
+     7.5929,
+     0.805,
+     -13.6
+    ],
+    [
+     7.5929,
+     -0.05,
+     -13.6
+    ],
+    [
+     5.33,
+     -0.05,
+     -13.6
+    ],
+    [
+     5.33,
+     -0.05,
+     -15.1
+    ]
+   ],
+   "main": "stack",
+   "serves": "cafe_corner/lav_b/00",
+   "end": "trap",
+   "drain": true,
+   "why": "Lavatory B's waste between the joists to the stack.",
+   "source": "",
+   "row": "waste_lav_b",
+   "part": "run_lav_b_00_waste_lav_b"
+  },
+  {
+   "id": "cafe_corner/hand_sink_bar/00/waste_bar_sink",
+   "kind": "branch",
+   "service": "drain",
+   "size_in": 1.5,
+   "material": "cast_iron",
+   "path": [
+    [
+     7.62,
+     0.765,
+     -9.25
+    ],
+    [
+     7.62,
+     -0.12,
+     -9.25
+    ],
+    [
+     5.33,
+     -0.12,
+     -9.25
+    ],
+    [
+     5.33,
+     -2.65,
+     -9.25
+    ]
+   ],
+   "main": "building_drain",
+   "serves": "cafe_corner/hand_sink_bar/00",
+   "end": "trap",
+   "drain": true,
+   "why": "The bar hand sink drains directly (hand sinks need no air gap), between the joists and down to the house drain.",
+   "source": "",
+   "row": "waste_bar_sink",
+   "part": "run_hand_sink_bar_00_waste_bar_sink"
+  },
+  {
+   "id": "cafe_corner/floor_sink_bar/00/waste_fs_bar",
+   "kind": "branch",
+   "service": "drain",
+   "size_in": 3,
+   "material": "cast_iron",
+   "path": [
+    [
+     5.75,
+     -0.135,
+     -6.95
+    ],
+    [
+     5.75,
+     -2.65,
+     -6.95
+    ],
+    [
+     5.33,
+     -2.65,
+     -6.95
+    ]
+   ],
+   "main": "building_drain",
+   "serves": "cafe_corner/floor_sink_bar/00",
+   "end": "trap",
+   "drain": true,
+   "why": "The bar floor sink's trap drops through the cellar to the house drain.",
+   "source": "",
+   "row": "waste_fs_bar",
+   "part": "run_floor_sink_bar_00_waste_fs_bar"
+  },
+  {
+   "id": "cafe_corner/espresso_machine/00/indirect_espresso",
+   "kind": "branch",
+   "service": "drain",
+   "size_in": 0.75,
+   "material": "copper",
+   "path": [
+    [
+     5.4142,
+     1.135,
+     -6.55
+    ],
+    [
+     5.4142,
+     0.215,
+     -6.55
+    ],
+    [
+     5.4142,
+     0.215,
+     -6.9
+    ],
+    [
+     5.75,
+     0.215,
+     -6.9
+    ]
+   ],
+   "main": "fs_bar",
+   "serves": "cafe_corner/espresso_machine/00",
+   "end": "airgap",
+   "drain": true,
+   "why": "The machine's drip tray drain ends over the floor sink with an air gap.",
+   "source": "pc8 802.1",
+   "row": "indirect_espresso",
+   "part": "run_espresso_machine_00_indirect_espresso"
+  },
+  {
+   "id": "cafe_corner/dipper_well/00/indirect_dipper",
+   "kind": "branch",
+   "service": "drain",
+   "size_in": 0.75,
+   "material": "copper",
+   "path": [
+    [
+     5.9558,
+     1.135,
+     -7.05
+    ],
+    [
+     5.9558,
+     0.215,
+     -7.05
+    ],
+    [
+     5.9558,
+     0.215,
+     -6.9
+    ],
+    [
+     5.75,
+     0.215,
+     -6.9
+    ]
+   ],
+   "main": "fs_bar",
+   "serves": "cafe_corner/dipper_well/00",
+   "end": "airgap",
+   "drain": true,
+   "why": "The dipper well's overflow, over the same floor sink.",
+   "source": "",
+   "row": "indirect_dipper",
+   "part": "run_dipper_well_00_indirect_dipper"
+  },
+  {
+   "id": "cafe_corner/ice_maker/00/indirect_ice",
+   "kind": "branch",
+   "service": "drain",
+   "size_in": 0.75,
+   "material": "copper",
+   "path": [
+    [
+     5.4275,
+     0.265,
+     -7.5
+    ],
+    [
+     5.4275,
+     0.215,
+     -7.5
+    ],
+    [
+     5.4275,
+     0.215,
+     -6.9
+    ],
+    [
+     5.75,
+     0.215,
+     -6.9
+    ]
+   ],
+   "main": "fs_bar",
+   "serves": "cafe_corner/ice_maker/00",
+   "end": "airgap",
+   "drain": true,
+   "why": "Ice-maker melt water, over the same floor sink.",
+   "source": "",
+   "row": "indirect_ice",
+   "part": "run_ice_maker_00_indirect_ice"
+  },
+  {
+   "id": "cafe_corner/sink_3comp/00/waste_3comp",
+   "kind": "branch",
+   "service": "drain",
+   "size_in": 2,
+   "material": "cast_iron",
+   "path": [
+    [
+     4.8,
+     0.515,
+     -21.01
+    ],
+    [
+     4.8,
+     0.515,
+     -21.2781
+    ],
+    [
+     4.97,
+     0.515,
+     -21.2781
+    ]
+   ],
+   "main": "interceptor_in",
+   "serves": "cafe_corner/sink_3comp/00",
+   "end": "direct",
+   "drain": true,
+   "why": "The pot sink's three bowls into the grease interceptor.",
+   "source": "",
+   "row": "waste_3comp",
+   "part": "run_sink_3comp_00_waste_3comp"
+  },
+  {
+   "id": "cafe_corner/prep_sink/00/indirect_prep",
+   "kind": "branch",
+   "service": "drain",
+   "size_in": 1.5,
+   "material": "copper",
+   "path": [
+    [
+     3.69,
+     0.465,
+     -21.01
+    ],
+    [
+     3.69,
+     0.215,
+     -21.01
+    ],
+    [
+     3.69,
+     0.215,
+     -20.7
+    ],
+    [
+     4.3,
+     0.215,
+     -20.7
+    ]
+   ],
+   "main": "fs_kitchen",
+   "serves": "cafe_corner/prep_sink/00",
+   "end": "airgap",
+   "drain": true,
+   "why": "The prep sink drains through an air gap into the floor sink beside it.",
+   "source": "pc8 802.1",
+   "row": "indirect_prep",
+   "part": "run_prep_sink_00_indirect_prep"
+  },
+  {
+   "id": "cafe_corner/floor_sink_kitchen/00/waste_fs_kitchen",
+   "kind": "branch",
+   "service": "drain",
+   "size_in": 3,
+   "material": "cast_iron",
+   "path": [
+    [
+     4.3,
+     -0.135,
+     -20.75
+    ],
+    [
+     4.3,
+     -0.3,
+     -20.75
+    ],
+    [
+     4.3,
+     -0.3,
+     -20.6581
+    ],
+    [
+     4.97,
+     -0.3,
+     -20.6581
+    ],
+    [
+     4.97,
+     0.385,
+     -20.6581
+    ]
+   ],
+   "main": "kitchen_drain",
+   "serves": "cafe_corner/floor_sink_kitchen/00",
+   "end": "trap",
+   "drain": true,
+   "why": "The kitchen floor sink's trap to the kitchen drain.",
+   "source": "",
+   "row": "waste_fs_kitchen",
+   "part": "run_floor_sink_kitchen_00_waste_fs_kitchen"
+  },
+  {
+   "id": "cafe_corner/mop_sink/00/waste_mop",
+   "kind": "branch",
+   "service": "drain",
+   "size_in": 3,
+   "material": "cast_iron",
+   "path": [
+    [
+     7.24,
+     0.165,
+     -21.035
+    ],
+    [
+     7.24,
+     -0.3,
+     -21.035
+    ],
+    [
+     7.24,
+     -0.3,
+     -20.6581
+    ],
+    [
+     4.97,
+     -0.3,
+     -20.6581
+    ],
+    [
+     4.97,
+     0.385,
+     -20.6581
+    ]
+   ],
+   "main": "kitchen_drain",
+   "serves": "cafe_corner/mop_sink/00",
+   "end": "trap",
+   "drain": true,
+   "why": "The mop basin's 3 in trap to the kitchen drain.",
+   "source": "",
+   "row": "waste_mop",
+   "part": "run_mop_sink_00_waste_mop"
+  },
+  {
+   "id": "cafe_corner/hand_sink_boh/00/waste_boh_sink",
+   "kind": "branch",
+   "service": "drain",
+   "size_in": 1.5,
+   "material": "cast_iron",
+   "path": [
+    [
+     7.62,
+     0.765,
+     -19.2
+    ],
+    [
+     7.62,
+     -0.3,
+     -19.2
+    ],
+    [
+     4.97,
+     -0.3,
+     -19.2
+    ],
+    [
+     4.97,
+     -2.65,
+     -19.2
+    ]
+   ],
+   "main": "kitchen_drain",
+   "serves": "cafe_corner/hand_sink_boh/00",
+   "end": "trap",
+   "drain": true,
+   "why": "The kitchen hand sink, directly.",
+   "source": "",
+   "row": "waste_boh_sink",
+   "part": "run_hand_sink_boh_00_waste_boh_sink"
+  },
+  {
+   "id": "cafe_corner/sump/00/pumped_sump",
+   "kind": "branch",
+   "service": "drain",
+   "size_in": 1.5,
+   "material": "pvc",
+   "path": [
+    [
+     6.72,
+     -2.05,
+     -1.35
+    ],
+    [
+     6.72,
+     -1.45,
+     -1.35
+    ],
+    [
+     6.72,
+     -1.45,
+     -1.4
+    ],
+    [
+     5.33,
+     -1.45,
+     -1.4
+    ],
+    [
+     5.33,
+     -2.65,
+     -1.4
+    ]
+   ],
+   "main": "building_drain",
+   "serves": "cafe_corner/sump/00",
+   "end": "check",
+   "drain": true,
+   "why": "The sump pump lifts over the backflow preventer and drops into the house drain.",
+   "source": "",
+   "row": "pumped_sump",
+   "part": "run_sump_00_pumped_sump"
+  },
+  {
+   "id": "cafe_corner/radiators/00/steam_rad",
+   "kind": "branch",
+   "service": "steam",
+   "size_in": 1.25,
+   "material": "steel",
+   "path": [
+    [
+     0.35,
+     -0.4,
+     -1.9833
+    ],
+    [
+     0.08,
+     -0.4,
+     -1.9833
+    ],
+    [
+     0.08,
+     0.165,
+     -1.9833
+    ]
+   ],
+   "main": "steam_main",
+   "serves": "cafe_corner/radiators/00",
+   "end": "valve",
+   "drain": false,
+   "why": "Each radiator's one pipe up through the floor from the steam main; condensate runs back down the same pipe.",
+   "source": "",
+   "row": "steam_rad",
+   "part": "run_radiators_00_steam_rad"
+  },
+  {
+   "id": "cafe_corner/radiators/01/steam_rad",
+   "kind": "branch",
+   "service": "steam",
+   "size_in": 1.25,
+   "material": "steel",
+   "path": [
+    [
+     0.35,
+     -0.4,
+     -4.9833
+    ],
+    [
+     0.08,
+     -0.4,
+     -4.9833
+    ],
+    [
+     0.08,
+     0.165,
+     -4.9833
+    ]
+   ],
+   "main": "steam_main",
+   "serves": "cafe_corner/radiators/01",
+   "end": "valve",
+   "drain": false,
+   "why": "Each radiator's one pipe up through the floor from the steam main; condensate runs back down the same pipe.",
+   "source": "",
+   "row": "steam_rad",
+   "part": "run_radiators_01_steam_rad"
+  },
+  {
+   "id": "cafe_corner/radiators/02/steam_rad",
+   "kind": "branch",
+   "service": "steam",
+   "size_in": 1.25,
+   "material": "steel",
+   "path": [
+    [
+     0.35,
+     -0.4,
+     -7.9833
+    ],
+    [
+     0.08,
+     -0.4,
+     -7.9833
+    ],
+    [
+     0.08,
+     0.165,
+     -7.9833
+    ]
+   ],
+   "main": "steam_main",
+   "serves": "cafe_corner/radiators/02",
+   "end": "valve",
+   "drain": false,
+   "why": "Each radiator's one pipe up through the floor from the steam main; condensate runs back down the same pipe.",
+   "source": "",
+   "row": "steam_rad",
+   "part": "run_radiators_02_steam_rad"
+  },
+  {
+   "id": "cafe_corner/rc_pos/00/circuit",
+   "kind": "branch",
+   "service": "power",
+   "size_in": 0.5,
+   "material": "steel",
+   "path": [
+    [
+     4.6,
+     1.315,
+     -15.36
+    ],
+    [
+     4.6,
+     -0.65,
+     -15.36
+    ],
+    [
+     4.6,
+     -0.65,
+     -3.5
+    ],
+    [
+     5.36,
+     -0.65,
+     -3.5
+    ],
+    [
+     5.36,
+     0.772,
+     -3.5
+    ]
+   ],
+   "main": "panel_bus",
+   "serves": "cafe_corner/rc_pos/00",
+   "end": "box",
+   "drain": false,
+   "why": "Every outlet on its own circuit from the panel: down into the cellar, along the ceiling in conduit, up through the floor to the box.",
+   "source": "",
+   "row": "circuit",
+   "part": "run_rc_pos_00_circuit"
+  },
+  {
+   "id": "cafe_corner/rc_pastry/00/circuit",
+   "kind": "branch",
+   "service": "power",
+   "size_in": 0.5,
+   "material": "steel",
+   "path": [
+    [
+     4.6,
+     1.315,
+     -15.36
+    ],
+    [
+     4.6,
+     -0.65,
+     -15.36
+    ],
+    [
+     4.6,
+     -0.65,
+     -4.4
+    ],
+    [
+     5.36,
+     -0.65,
+     -4.4
+    ],
+    [
+     5.36,
+     0.772,
+     -4.4
+    ]
+   ],
+   "main": "panel_bus",
+   "serves": "cafe_corner/rc_pastry/00",
+   "end": "box",
+   "drain": false,
+   "why": "Every outlet on its own circuit from the panel: down into the cellar, along the ceiling in conduit, up through the floor to the box.",
+   "source": "",
+   "row": "circuit",
+   "part": "run_rc_pastry_00_circuit"
+  },
+  {
+   "id": "cafe_corner/rc_grind/00/circuit",
+   "kind": "branch",
+   "service": "power",
+   "size_in": 0.5,
+   "material": "steel",
+   "path": [
+    [
+     4.6,
+     1.315,
+     -15.36
+    ],
+    [
+     4.6,
+     -0.65,
+     -15.36
+    ],
+    [
+     4.6,
+     -0.65,
+     -5.5
+    ],
+    [
+     5.36,
+     -0.65,
+     -5.5
+    ],
+    [
+     5.36,
+     0.772,
+     -5.5
+    ]
+   ],
+   "main": "panel_bus",
+   "serves": "cafe_corner/rc_grind/00",
+   "end": "box",
+   "drain": false,
+   "why": "Every outlet on its own circuit from the panel: down into the cellar, along the ceiling in conduit, up through the floor to the box.",
+   "source": "",
+   "row": "circuit",
+   "part": "run_rc_grind_00_circuit"
+  },
+  {
+   "id": "cafe_corner/rc_espresso/00/circuit",
+   "kind": "branch",
+   "service": "power",
+   "size_in": 0.5,
+   "material": "steel",
+   "path": [
+    [
+     4.6,
+     1.315,
+     -15.36
+    ],
+    [
+     4.6,
+     -0.65,
+     -15.36
+    ],
+    [
+     4.6,
+     -0.65,
+     -6.05
+    ],
+    [
+     5.36,
+     -0.65,
+     -6.05
+    ],
+    [
+     5.36,
+     0.775,
+     -6.05
+    ]
+   ],
+   "main": "panel_bus",
+   "serves": "cafe_corner/rc_espresso/00",
+   "end": "box",
+   "drain": false,
+   "why": "Every outlet on its own circuit from the panel: down into the cellar, along the ceiling in conduit, up through the floor to the box.",
+   "source": "",
+   "row": "circuit",
+   "part": "run_rc_espresso_00_circuit"
+  },
+  {
+   "id": "cafe_corner/rc_ice/00/circuit",
+   "kind": "branch",
+   "service": "power",
+   "size_in": 0.5,
+   "material": "steel",
+   "path": [
+    [
+     4.6,
+     1.315,
+     -15.36
+    ],
+    [
+     4.6,
+     -0.65,
+     -15.36
+    ],
+    [
+     4.6,
+     -0.65,
+     -7.95
+    ],
+    [
+     5.36,
+     -0.65,
+     -7.95
+    ],
+    [
+     5.36,
+     0.772,
+     -7.95
+    ]
+   ],
+   "main": "panel_bus",
+   "serves": "cafe_corner/rc_ice/00",
+   "end": "box",
+   "drain": false,
+   "why": "Every outlet on its own circuit from the panel: down into the cellar, along the ceiling in conduit, up through the floor to the box.",
+   "source": "",
+   "row": "circuit",
+   "part": "run_rc_ice_00_circuit"
+  },
+  {
+   "id": "cafe_corner/rc_fridge/00/circuit",
+   "kind": "branch",
+   "service": "power",
+   "size_in": 0.5,
+   "material": "steel",
+   "path": [
+    [
+     4.6,
+     1.315,
+     -15.36
+    ],
+    [
+     4.6,
+     -0.65,
+     -15.36
+    ],
+    [
+     4.6,
+     -0.65,
+     -6.05
+    ],
+    [
+     7.62,
+     -0.65,
+     -6.05
+    ],
+    [
+     7.62,
+     0.522,
+     -6.05
+    ]
+   ],
+   "main": "panel_bus",
+   "serves": "cafe_corner/rc_fridge/00",
+   "end": "box",
+   "drain": false,
+   "why": "Every outlet on its own circuit from the panel: down into the cellar, along the ceiling in conduit, up through the floor to the box.",
+   "source": "",
+   "row": "circuit",
+   "part": "run_rc_fridge_00_circuit"
+  },
+  {
+   "id": "cafe_corner/rc_brewer/00/circuit",
+   "kind": "branch",
+   "service": "power",
+   "size_in": 0.5,
+   "material": "steel",
+   "path": [
+    [
+     4.6,
+     1.315,
+     -15.36
+    ],
+    [
+     4.6,
+     -0.65,
+     -15.36
+    ],
+    [
+     4.6,
+     -0.65,
+     -3.5
+    ],
+    [
+     7.62,
+     -0.65,
+     -3.5
+    ],
+    [
+     7.62,
+     1.322,
+     -3.5
+    ]
+   ],
+   "main": "panel_bus",
+   "serves": "cafe_corner/rc_brewer/00",
+   "end": "box",
+   "drain": false,
+   "why": "Every outlet on its own circuit from the panel: down into the cellar, along the ceiling in conduit, up through the floor to the box.",
+   "source": "",
+   "row": "circuit",
+   "part": "run_rc_brewer_00_circuit"
+  },
+  {
+   "id": "cafe_corner/rc_reach/00/circuit",
+   "kind": "branch",
+   "service": "power",
+   "size_in": 0.5,
+   "material": "steel",
+   "path": [
+    [
+     4.6,
+     1.315,
+     -15.36
+    ],
+    [
+     4.6,
+     -0.65,
+     -15.36
+    ],
+    [
+     6.95,
+     -0.65,
+     -15.36
+    ],
+    [
+     6.95,
+     0.672,
+     -15.36
+    ]
+   ],
+   "main": "panel_bus",
+   "serves": "cafe_corner/rc_reach/00",
+   "end": "box",
+   "drain": false,
+   "why": "Every outlet on its own circuit from the panel: down into the cellar, along the ceiling in conduit, up through the floor to the box.",
+   "source": "",
+   "row": "circuit",
+   "part": "run_rc_reach_00_circuit"
+  },
+  {
+   "id": "cafe_corner/rc_oven/00/circuit",
+   "kind": "branch",
+   "service": "power",
+   "size_in": 0.5,
+   "material": "steel",
+   "path": [
+    [
+     4.6,
+     1.315,
+     -15.36
+    ],
+    [
+     4.6,
+     -0.65,
+     -15.36
+    ],
+    [
+     4.6,
+     -0.65,
+     -16.85
+    ],
+    [
+     7.62,
+     -0.65,
+     -16.85
+    ],
+    [
+     7.62,
+     1.372,
+     -16.85
+    ]
+   ],
+   "main": "panel_bus",
+   "serves": "cafe_corner/rc_oven/00",
+   "end": "box",
+   "drain": false,
+   "why": "Every outlet on its own circuit from the panel: down into the cellar, along the ceiling in conduit, up through the floor to the box.",
+   "source": "",
+   "row": "circuit",
+   "part": "run_rc_oven_00_circuit"
+  },
+  {
+   "id": "cafe_corner/rc_dining/00/circuit",
+   "kind": "branch",
+   "service": "power",
+   "size_in": 0.5,
+   "material": "steel",
+   "path": [
+    [
+     4.6,
+     1.315,
+     -15.36
+    ],
+    [
+     4.6,
+     -0.65,
+     -15.36
+    ],
+    [
+     4.6,
+     -0.65,
+     -4.3
+    ],
+    [
+     0.0,
+     -0.65,
+     -4.3
+    ],
+    [
+     0.0,
+     0.672,
+     -4.3
+    ]
+   ],
+   "main": "panel_bus",
+   "serves": "cafe_corner/rc_dining/00",
+   "end": "box",
+   "drain": false,
+   "why": "Every outlet on its own circuit from the panel: down into the cellar, along the ceiling in conduit, up through the floor to the box.",
+   "source": "",
+   "row": "circuit",
+   "part": "run_rc_dining_00_circuit"
+  },
+  {
+   "id": "cafe_corner/rc_dining/01/circuit",
+   "kind": "branch",
+   "service": "power",
+   "size_in": 0.5,
+   "material": "steel",
+   "path": [
+    [
+     4.6,
+     1.315,
+     -15.36
+    ],
+    [
+     4.6,
+     -0.65,
+     -15.36
+    ],
+    [
+     4.6,
+     -0.65,
+     -7.8
+    ],
+    [
+     0.0,
+     -0.65,
+     -7.8
+    ],
+    [
+     0.0,
+     0.672,
+     -7.8
+    ]
+   ],
+   "main": "panel_bus",
+   "serves": "cafe_corner/rc_dining/01",
+   "end": "box",
+   "drain": false,
+   "why": "Every outlet on its own circuit from the panel: down into the cellar, along the ceiling in conduit, up through the floor to the box.",
+   "source": "",
+   "row": "circuit",
+   "part": "run_rc_dining_01_circuit"
+  },
+  {
+   "id": "cafe_corner/rc_sump/00/circuit",
+   "kind": "branch",
+   "service": "power",
+   "size_in": 0.5,
+   "material": "steel",
+   "path": [
+    [
+     4.6,
+     1.315,
+     -15.36
+    ],
+    [
+     4.6,
+     -0.65,
+     -15.36
+    ],
+    [
+     4.6,
+     -0.65,
+     -1.35
+    ],
+    [
+     7.62,
+     -0.65,
+     -1.35
+    ],
+    [
+     7.62,
+     -1.293,
+     -1.35
+    ]
+   ],
+   "main": "panel_bus",
+   "serves": "cafe_corner/rc_sump/00",
+   "end": "box",
+   "drain": false,
+   "why": "Every outlet on its own circuit from the panel: down into the cellar, along the ceiling in conduit, up through the floor to the box.",
+   "source": "",
+   "row": "circuit",
+   "part": "run_rc_sump_00_circuit"
+  },
+  {
+   "id": "cafe_corner/water_heater/00/power_hardwired",
+   "kind": "branch",
+   "service": "power",
+   "size_in": 0.5,
+   "material": "steel",
+   "path": [
+    [
+     4.6,
+     1.315,
+     -15.36
+    ],
+    [
+     4.6,
+     -0.65,
+     -15.36
+    ],
+    [
+     4.6,
+     -0.65,
+     -20.015
+    ],
+    [
+     5.564,
+     -0.65,
+     -20.015
+    ],
+    [
+     5.564,
+     -1.37,
+     -20.015
+    ]
+   ],
+   "main": "panel_bus",
+   "serves": "cafe_corner/water_heater/00",
+   "end": "box",
+   "drain": false,
+   "why": "Hardwired loads on their own circuits: the water heater, the three point-of-use heaters and the window bar's outlet strip.",
+   "source": "",
+   "row": "power_hardwired",
+   "part": "run_water_heater_00_power_hardwired"
+  },
+  {
+   "id": "cafe_corner/pou_bar/00/power_hardwired",
+   "kind": "branch",
+   "service": "power",
+   "size_in": 0.5,
+   "material": "steel",
+   "path": [
+    [
+     4.6,
+     1.315,
+     -15.36
+    ],
+    [
+     4.6,
+     -0.65,
+     -15.36
+    ],
+    [
+     4.6,
+     -0.65,
+     -9.5461
+    ],
+    [
+     7.47,
+     -0.65,
+     -9.5461
+    ],
+    [
+     7.47,
+     0.445,
+     -9.5461
+    ]
+   ],
+   "main": "panel_bus",
+   "serves": "cafe_corner/pou_bar/00",
+   "end": "box",
+   "drain": false,
+   "why": "Hardwired loads on their own circuits: the water heater, the three point-of-use heaters and the window bar's outlet strip.",
+   "source": "",
+   "row": "power_hardwired",
+   "part": "run_pou_bar_00_power_hardwired"
+  },
+  {
+   "id": "cafe_corner/pou_lav_a/00/power_hardwired",
+   "kind": "branch",
+   "service": "power",
+   "size_in": 0.5,
+   "material": "steel",
+   "path": [
+    [
+     4.6,
+     1.315,
+     -15.36
+    ],
+    [
+     4.6,
+     -0.65,
+     -15.36
+    ],
+    [
+     4.6,
+     -0.65,
+     -13.2039
+    ],
+    [
+     3.21,
+     -0.65,
+     -13.2039
+    ],
+    [
+     3.21,
+     0.445,
+     -13.2039
+    ]
+   ],
+   "main": "panel_bus",
+   "serves": "cafe_corner/pou_lav_a/00",
+   "end": "box",
+   "drain": false,
+   "why": "Hardwired loads on their own circuits: the water heater, the three point-of-use heaters and the window bar's outlet strip.",
+   "source": "",
+   "row": "power_hardwired",
+   "part": "run_pou_lav_a_00_power_hardwired"
+  },
+  {
+   "id": "cafe_corner/pou_lav_b/00/power_hardwired",
+   "kind": "branch",
+   "service": "power",
+   "size_in": 0.5,
+   "material": "steel",
+   "path": [
+    [
+     4.6,
+     1.315,
+     -15.36
+    ],
+    [
+     4.6,
+     -0.65,
+     -15.36
+    ],
+    [
+     4.6,
+     -0.65,
+     -12.8961
+    ],
+    [
+     7.47,
+     -0.65,
+     -12.8961
+    ],
+    [
+     7.47,
+     0.445,
+     -12.8961
+    ]
+   ],
+   "main": "panel_bus",
+   "serves": "cafe_corner/pou_lav_b/00",
+   "end": "box",
+   "drain": false,
+   "why": "Hardwired loads on their own circuits: the water heater, the three point-of-use heaters and the window bar's outlet strip.",
+   "source": "",
+   "row": "power_hardwired",
+   "part": "run_pou_lav_b_00_power_hardwired"
+  },
+  {
+   "id": "cafe_corner/window_bar/00/power_hardwired",
+   "kind": "branch",
+   "service": "power",
+   "size_in": 0.5,
+   "material": "steel",
+   "path": [
+    [
+     4.6,
+     1.315,
+     -15.36
+    ],
+    [
+     4.6,
+     -0.65,
+     -15.36
+    ],
+    [
+     4.6,
+     -0.65,
+     0.0002
+    ],
+    [
+     3.5,
+     -0.65,
+     0.0002
+    ],
+    [
+     3.5,
+     1.155,
+     0.0002
+    ]
+   ],
+   "main": "panel_bus",
+   "serves": "cafe_corner/window_bar/00",
+   "end": "box",
+   "drain": false,
+   "why": "Hardwired loads on their own circuits: the water heater, the three point-of-use heaters and the window bar's outlet strip.",
+   "source": "",
+   "row": "power_hardwired",
+   "part": "run_window_bar_00_power_hardwired"
+  }
+ ]
+}

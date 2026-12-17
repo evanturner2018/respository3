@@ -20,6 +20,7 @@ Writes site/kit/<kit>/scenes/<place>_<state>.json (kitbash-scene layouts the vie
 <place>.records.json (the world records: id, part, what it serves, why, the source; per state only the deltas)
 and <place>.runs.json (the service runs, read by tools/build_runs_kit.py). Exits non-zero if a check fails.
 """
+import copy
 import hashlib
 import json
 import math
@@ -76,8 +77,8 @@ class Rec:
         self.gone, self.state, self.events = False, {}, []
 
     def copy(self):
-        r = Rec(self.id, self.kit, self.part, self.p, self.q, self.row, self.serves, self.s, self.why, self.locked)
-        r.gone, r.state, r.events = self.gone, dict(self.state), list(self.events)
+        r = copy.copy(self)
+        r.p, r.q, r.state, r.events = list(self.p), list(self.q), dict(self.state), list(self.events)
         return r
 
 
@@ -99,11 +100,17 @@ class Place:
             self.kits[kid] = {p["id"]: p for p in k["parts"]}
         return self.kits[kid]
 
-    def meta(self, part):
-        return self.data["parts"].get(part, {})
+    def meta(self, part, kid=None):
+        """What the layout knows about a part: kit.json's ports, surfaces, mount and pivot_at, then the data file's
+        entry (material, tags, mass) on top."""
+        kid = kid or self.kit_of(part)
+        e = self.kit(kid).get(part, {})
+        m = {k: e[k] for k in ("ports", "surfaces", "mount", "pivot_at", "size", "origin") if k in e}
+        m.update(self.data["parts"].get(part, {}))
+        return m
 
     def kit_of(self, part):
-        return self.meta(part).get("kit", self.data["place"]["kit"])
+        return self.data["parts"].get(part, {}).get("kit", self.data["place"]["kit"])
 
     def size(self, kid, part):
         e = self.kit(kid).get(part)
@@ -129,11 +136,31 @@ class Place:
         return add(r.p, qrot(r.q, local))
 
     # ---- placement
+    def install(self, row, part, p, q, floor=True):
+        """Where a part goes: rows give the floor (or the face of the wall, with "wall": true) it belongs to.
+        Wall-hung parts rise by their mount height; with "wall" the part comes forward by half its depth."""
+        p = list(p)
+        m = self.meta(part)
+        if floor and "mount" in m:
+            p[1] += m["mount"]
+        if m.get("place_by") == "origin" and "origin" in m:   # the spot is the builder's origin (a pole's foot)
+            o = qrot(q, m["origin"])
+            p = [p[0] - o[0], p[1], p[2] - o[2]]
+        if row.get("wall"):
+            d = self.size(self.kit_of(part), part)[2] / 2
+            f = qrot(q, [0, 0, 1])
+            p = [p[0] + f[0] * d, p[1], p[2] + f[2] * d]
+        return p
+
     def new(self, row, part, p, q, serves=None, n=None, s=1.0, rid=None):
         n = len(self.by_row.get(row["id"], [])) if n is None else n
         rid = rid or (f"{serves.id}/{row['id']}{n:02d}" if serves is not None else f"{self.pid}/{row['id']}/{n:02d}")
-        r = Rec(rid, self.kit_of(part), part, p, q, row["id"], serves.id if serves else row.get("serves", "place"),
+        ref = None
+        if serves is None and isinstance(row.get("serves"), dict):  # serves a record of another row (resolved at the end)
+            ref = dict(row["serves"], i=n)
+        r = Rec(rid, self.kit_of(part), part, p, q, row["id"], serves.id if serves else (None if ref else row.get("serves", "place")),
                 row.get("scale", s), row.get("why", ""), bool(row.get("locked")))
+        r.serves_ref = ref
         self.size(r.kit, part)  # fails early on unknown parts
         self.recs.append(r)
         self.by_row.setdefault(row["id"], []).append(r)
@@ -152,13 +179,22 @@ class Place:
         return parts[-1][0]
 
     def place_row(self, row):
-        kind = next(k for k in ("at", "line", "on", "attach", "scatter") if k in row)
+        kind = next(k for k in ("fixed", "at", "line", "on", "attach", "scatter") if k in row)
         rng = rng_for(self.pid, row["id"])
-        if kind == "at":
+        if kind == "fixed":   # parts modelled in the place's frame sit at their pivot_at
+            for i, part in enumerate(row["fixed"]):
+                pa = self.meta(part).get("pivot_at")
+                if pa is None:
+                    raise SystemExit(f"{part} has no pivot_at: it isn't modelled in the place's frame")
+                r = self.new(dict(row, locked=True), part, pa, [0, 0, 0, 1], n=i, rid=f"{self.pid}/{part}")
+                r.fixed = True
+        elif kind == "at":
             for i, spot in enumerate(row["at"]):
-                x, y, z, yaw = (spot + [0])[:4]
+                x, y, z, yaw, tilt = (spot + [0, 0])[:5]   # tilt: lean about the part's own x axis (a ladder)
                 if rng.random() <= row.get("chance", 1):
-                    self.new(row, self.pick_part(row, rng), [x, y, z], yaw_q(yaw), n=i)
+                    part = self.pick_part(row, rng)
+                    q = qmul(yaw_q(yaw), qaxis((1, 0, 0), tilt))
+                    self.new(row, part, self.install(row, part, [x, y, z], q), q, n=i)
         elif kind == "line":
             ln = row["line"]
             a, b = ln["from"], ln["to"]
@@ -171,7 +207,9 @@ class Place:
                 if i in ln.get("skip", []) or rng.random() > row.get("chance", 1):
                     continue
                 yaw = ln.get("yaw", 0) + rng.uniform(-1, 1) * ln.get("jitter", 0)
-                self.new(row, self.pick_part(row, rng), [a[j] + (b[j] - a[j]) * t for j in range(3)], yaw_q(yaw), n=i)
+                part = self.pick_part(row, rng)
+                q = yaw_q(yaw)
+                self.new(row, part, self.install(row, part, [a[j] + (b[j] - a[j]) * t for j in range(3)], q), q, n=i)
         elif kind == "attach":
             at = row["attach"]
             for parent in [r for k in self.listify(at["to"]) for r in self.by_row.get(k, [])]:
@@ -184,8 +222,10 @@ class Place:
                         continue
                     yaw += prng.uniform(-1, 1) * at.get("jitter", 0)
                     shift = [prng.uniform(-1, 1) * at.get("slide", 0), 0, prng.uniform(-1, 1) * at.get("slide", 0)]
-                    self.new(row, self.pick_part(row, prng), self.world(parent, add([x, y, z], shift)),
-                             qmul(parent.q, yaw_q(yaw)), serves=parent, n=i)
+                    part = self.pick_part(row, prng)
+                    q = qmul(parent.q, yaw_q(yaw))
+                    floor = self.world(parent, add([x, y - self.meta(parent.part).get("mount", 0), z], shift))
+                    self.new(row, part, self.install(row, part, floor, q), q, serves=parent, n=i)
         elif kind == "on":
             self.place_on(row)
         elif kind == "scatter":
@@ -262,56 +302,121 @@ class Place:
             raise SystemExit(f"{rec.part} has no port '{name}' (needed by a run)")
         return self.world(rec, ports[name])
 
-    def main_point(self, main, near):
-        """The point on a main's polyline closest to `near` (where a branch tees off)."""
+    def main_point(self, main, near, axis=None):
+        """Where a branch tees off a main: the nearest point in plan on a horizontal main, the nearest in height on
+        a vertical one (a stack, a riser, a panel's bus, a floor sink's air gap)."""
+        axis = axis or main.get("axis", "z")
+        w = (0.0, 1.0, 0.0) if axis == "y" else (1.0, 0.0, 1.0)
         best, bd = None, 1e9
         for a, b in zip(main["path"], main["path"][1:]):
             ab = [b[i] - a[i] for i in range(3)]
-            L2 = sum(c * c for c in ab) or 1e-9
-            t = max(0.0, min(1.0, sum((near[i] - a[i]) * ab[i] for i in range(3)) / L2))
+            den = sum(w[i] * ab[i] * ab[i] for i in range(3))
+            if den < 1e-9:   # segment runs across the metric (a riser on a horizontal main): plain 3D
+                den, ww = sum(c * c for c in ab) or 1e-9, (1, 1, 1)
+            else:
+                ww = w
+            t = max(0.0, min(1.0, sum(ww[i] * (near[i] - a[i]) * ab[i] for i in range(3)) / den))
             p = [a[i] + ab[i] * t for i in range(3)]
-            d = math.dist(p, near)
-            if d < bd:
+            d = math.sqrt(sum(w[i] * (p[i] - near[i]) ** 2 for i in range(3))) + 1e-3 * math.dist(p, near)
+            if d < bd - 1e-9:
                 best, bd = p, d
         return best
 
+    @staticmethod
+    def along(main, point):
+        """Length of pipe from a main's start to a point on it."""
+        L = 0.0
+        for a, b in zip(main["path"], main["path"][1:]):
+            ab = math.dist(a, b)
+            if ab and abs(math.dist(a, point) + math.dist(point, b) - ab) < 1e-4:
+                return L + math.dist(a, point)
+            L += ab
+        return L
+
+    @staticmethod
+    def route(a, b, level, first):
+        """Square-cornered route from a to b: to the run level, along `first` (x or z), along the other, to b."""
+        y = a[1] if level is None else level
+        pts = [list(a), [a[0], y, a[2]]]
+        if first == "x":
+            pts += [[b[0], y, a[2]], [b[0], y, b[2]]]
+        else:
+            pts += [[a[0], y, b[2]], [b[0], y, b[2]]]
+        pts.append(list(b))
+        out = [pts[0]]
+        for p in pts[1:]:
+            if math.dist(p, out[-1]) > 1e-4:
+                out.append(p)
+        tidy = [out[0]]
+        for i in range(1, len(out) - 1):    # drop points in the middle of a straight run
+            u = [out[i][k] - tidy[-1][k] for k in range(3)]
+            v = [out[i + 1][k] - out[i][k] for k in range(3)]
+            cross = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]]
+            if max(abs(c) for c in cross) > 1e-6:
+                tidy.append(out[i])
+        tidy.append(out[-1])
+        return tidy
+
+    def anchor(self, ref):
+        rec = self.by_row[ref["row"]][ref.get("n", 0)]
+        return self.port(rec, ref["port"]), rec
+
     def build_runs(self):
         mains = {}
+        perp = {"x": "z", "z": "x"}
         for m in self.data.get("mains", []):
-            run = dict(m, kind="main", path=[list(p) for p in m["path"]])
+            path = [list(p) for p in m.get("path", [])]
+            run = dict(m, kind="main")
+            if "at" in m:   # a receptor: a fixture's own inlet (floor sink rim, interceptor, heater outlet)
+                pt, rec = self.anchor(m["at"])
+                rise = m.get("rise", [0, 0.05, 0])
+                path = [pt, add(pt, rise)] + path
+                run.update(kind="receptor", axis="y", serves=rec.id)
+            if "start" in m:
+                pt, rec = self.anchor(m["start"])
+                path = [pt] + (path or [add(pt, m.get("rise", [0, 0.05, 0]))])
+                run.setdefault("serves", rec.id)
+            if "end" in m:
+                pt, _ = self.anchor(m["end"])
+                path = path + [pt]
             if m.get("from"):
                 parent = mains[m["from"]]
-                run["path"] = [self.main_point(parent, run["path"][0])] + run["path"]
+                tee = self.main_point(parent, path[0])
+                path = self.route(tee, path[0], None, perp.get(parent.get("axis", "z"), "x"))[:-1] + path
+            if m.get("to"):
+                parent = mains[m["to"]]
+                tee = self.main_point(parent, path[-1])
+                path = path + ([tee] if m.get("straight") else self.route(path[-1], tee, None, m.get("first", "x"))[1:])
+            run["path"] = path
             mains[m["id"]] = run
             self.runs.append(run)
         for b in self.data.get("branches", []):
             for rec in [r for k in self.listify(b["to"]) for r in self.by_row.get(k, [])]:
                 end = self.port(rec, b["port"])
                 main = mains[b["main"]]
-                level = b.get("level", main["path"][0][1])
-                if b.get("drain"):  # drains fall from the fixture to the main: path runs fixture -> main
-                    tee = self.main_point(main, [end[0], main["path"][0][1], end[2]])
-                    path = [end, [end[0], level, end[2]], [tee[0] if main.get("axis") == "x" else end[0], level, tee[2]], tee]
+                axis = main.get("axis", "z")
+                level = b.get("level")
+                tee = self.main_point(main, [end[0], end[1] if level is None else level, end[2]])
+                if b.get("drain"):   # waste falls from the fixture to the main: the path runs fixture -> main
+                    first = b.get("first", axis if axis in ("x", "z") else "z")
+                    path = self.route(end, tee, tee[1] if level is None else level, first)
                 else:
-                    tee = self.main_point(main, [end[0], main["path"][0][1], end[2]])
-                    path = [tee, [tee[0], level, tee[2]], [end[0], level, end[2]] if main.get("axis") != "x" else [end[0], level, end[2]], end]
-                clean = [path[0]]
-                for p in path[1:]:
-                    if math.dist(p, clean[-1]) > 1e-4:
-                        clean.append(p)
+                    first = b.get("first", perp.get(axis, "x"))
+                    path = self.route(tee, end, level, first)
                 rid = f"{rec.id}/{b['id']}"
                 self.runs.append(dict(id=rid, kind="branch", service=b["service"], size_in=b["size_in"],
-                                      material=b.get("material", main.get("material")), path=[r4(p) for p in clean],
-                                      main=main["id"], serves=rec.id, end=b.get("end", "stop"),
+                                      material=b.get("material", main.get("material")), path=[r4(p) for p in path],
+                                      main=main["id"], serves=rec.id, end=b.get("end", "stop"), drain=bool(b.get("drain")),
                                       why=b.get("why", ""), source=b.get("source", ""), row=b["id"]))
         for r in self.runs:
-            r["part"] = "run_" + r["id"].replace(self.pid + "/", "").replace("/", "_")
+            r["part"] = "run_" + r["id"].replace(self.pid + "/", "").replace("/", "_").replace(".", "_")
             r["path"] = [r4(p) for p in r["path"]]
 
     # ---- checks
     def check(self):
         notes = []
         cd = self.data.get("checks", {})
+        mains = {r["id"]: r for r in self.runs if r["kind"] != "branch"}
         live = [r for r in self.recs if not r.gone]
         for z in cd.get("clear", []):
             x0, z0, x1, z1 = z["rect"]
@@ -348,16 +453,20 @@ class Place:
         for k in cd.get("run_length", []):
             for run in [r for r in self.runs if r.get("row") == k["branch"]]:
                 L = sum(math.dist(a, b) for a, b in zip(run["path"], run["path"][1:]))
+                if k.get("from_source"):   # count the mains back to their source (the heater) too
+                    m, at = mains[run["main"]], run["path"][-1] if run.get("drain") else run["path"][0]
+                    while m is not None:
+                        L += self.along(m, at)
+                        at, m = m["path"][0], mains.get(m.get("from"))
                 ok = L <= k["max"]
                 (notes if ok else self.fail).append(f"run {run['id']} ({k['why']}): {L:.2f} m of pipe, limit {k['max']} m")
         # every branch starts on its main and ends at its fixture's port
-        mains = {r["id"]: r for r in self.runs if r["kind"] == "main"}
         bad = []
         for run in self.runs:
             if run["kind"] != "branch":
                 continue
             m = mains[run["main"]]
-            tee = run["path"][-1] if run["end"] == "drain" else run["path"][0]
+            tee = run["path"][-1] if run.get("drain") else run["path"][0]
             if math.dist(self.main_point(m, tee), tee) > 1e-3:
                 bad.append(run["id"])
         (self.fail if bad else notes).append(
@@ -390,7 +499,10 @@ class Place:
             if r.gone:
                 continue
             rtags = set(self.meta(r.part).get("tags", []))
-            if not ((r.row in rows) or (r.part in parts) or (rtags & tags) or (prefix and r.id.startswith(prefix))):
+            run = getattr(r, "run", None)
+            by_run = run is not None and (run.get("service") in sel.get("services", []) or
+                                          run.get("material") in sel.get("materials", []))
+            if not ((r.row in rows) or (r.part in parts) or (rtags & tags) or (prefix and r.id.startswith(prefix)) or by_run):
                 continue
             rng = rng_for(r.id, ev["id"])
             if rng.random() > ev.get("chance", 1):
@@ -401,6 +513,8 @@ class Place:
             elif "swap" in do:
                 if r.part in do["swap"]:
                     r.part = do["swap"][r.part]
+                    if getattr(r, "fixed", False):   # place-frame parts sit at their own pivot_at
+                        r.p = list(self.meta(r.part)["pivot_at"])
                 else:
                     continue
             elif "fall" in do:
@@ -431,8 +545,8 @@ class Place:
                 if t.get("drop"):
                     lo, _ = self.aabb(r)
                     r.p[1] += self.floor_y(r.p[0], r.p[2]) - lo[1]
-            if "state" in ev:
-                r.state.update(ev["state"])
+            if "sets" in ev:   # record state the game reads (e.g. {"power": false})
+                r.state.update(ev["sets"])
             r.events.append(ev["id"])
             hit += 1
         return hit
@@ -459,8 +573,17 @@ class Place:
             for row in layer["rows"]:
                 row.setdefault("layer", layer["id"])
                 self.place_row(row)
+        for r in self.recs:   # rows may serve rows placed later (an outlet before the oven it feeds)
+            ref = getattr(r, "serves_ref", None)
+            if ref:
+                pool = self.by_row.get(ref["row"], [])
+                if not pool:
+                    raise SystemExit(f"{r.id}: serves row '{ref['row']}', which placed nothing")
+                r.serves = (pool[min(ref["i"], len(pool) - 1)] if ref.get("each") else pool[ref.get("n", 0)]).id
         self.build_runs()
         for run in self.runs:
+            if run["kind"] == "receptor" or run.get("draw") is False:
+                continue
             row = {"id": run["row"] if run["kind"] == "branch" else run["id"], "why": run.get("why", ""), "locked": 1}
             pa = run.get("pivot")
             rec = Rec(f"{self.pid}/{run['id']}" if run["kind"] == "main" else run["id"], d["place"]["runs_kit"],

@@ -616,7 +616,7 @@ def p_cellar(bm):
         Cy(bm, 0.05, GIRDER_BOT - CELLAR, (gx, CELLAR, z), "primer", segs=12)
         B(bm, (gx - 0.1, gx + 0.1), (GIRDER_BOT - 0.012, GIRDER_BOT), (z - 0.1, z + 0.1), "primer")
         B(bm, (gx - 0.12, gx + 0.12), (CELLAR, CELLAR + 0.012), (z - 0.12, z + 0.12), "primer")
-    Cx(bm, 0.11, 0.04, (0.0, -0.8, -9.25), "black", segs=16)                              # chimney thimble
+    Cx(bm, 0.11, 0.04, (0.0, CELLAR + 1.8, -9.25), "black", segs=16)                      # chimney thimble
     # vault under the side-street sidewalk (its roof is the sidewalk and the cellar doors, in the street kit)
     vz0, vz1 = CHUTE_Z[0] + 0.1, CHUTE_Z[1] - 0.1
     B(bm, (-1.75, -1.6), (CELLAR, 0.0), (vz0, vz1), "concrete")
@@ -925,7 +925,7 @@ def p_espresso(bm):
 
 
 META["espresso_machine"] = {"surfaces": {"warmer": [-0.32, 0.32, -0.25, 0.15, 0.475]},
-                            "ports": {"water": [-0.25, 0.0, -0.27], "drain": [-0.1, 0.0, -0.25], "power": [0.25, 0.0, -0.27]}}
+                            "ports": {"water": [0.1, 0.0, -0.27], "drain": [0.25, 0.0, -0.25], "power": [-0.25, 0.0, -0.27]}}
 
 
 def p_grinder(bm):
@@ -1342,26 +1342,26 @@ def p_coat_hooks(bm):
 
 
 def p_awning(bm, state="as_left"):
-    """Retractable storefront awning, 6.9 m wide, 1.5 m projection, striped canvas, scalloped valance."""
+    """Retractable storefront awning, 6.9 m wide, 1.5 m projection, striped canvas, scalloped valance. Every state
+    keeps the steel frame and the end valance strips, so the variants share one bounding box and swap in place."""
     w = 6.9
-    B(bm, (-w / 2, w / 2), (0.0, 0.12), (-0.08, 0.04), "castiron")                     # roller box (at the wall)
-    if state == "ruined":
-        for x in (-w / 2 + 0.2, w / 2 - 0.2):
-            R(bm, (x, 0.05, -0.02), (x, -0.4, 1.3), 0.02, "rust")
-        return
-    tears = state == "damaged"
     n = 14
     sw = w / n
     rng = random.Random(21)
+    frame = "rust" if state == "ruined" else "castiron"
+    B(bm, (-w / 2, w / 2), (0.0, 0.12), (-0.08, 0.04), frame)                          # roller box (at the wall)
     for i in range(n):
-        if tears and rng.random() < 0.25:
-            continue
         x0 = -w / 2 + i * sw
-        Bc(bm, (sw, 0.008, 1.55), (x0 + sw / 2, -0.35, 0.7), "canvas_green" if i % 2 else "canvas_cream", tilt=25)
-        Bc(bm, (sw, 0.22, 0.008), (x0 + sw / 2, -0.82, 1.43), "canvas_green" if i % 2 else "canvas_cream")
-    R(bm, (-w / 2, -0.7, 1.43), (w / 2, -0.7, 1.43), 0.02, "castiron")
+        cloth = "canvas_green" if i % 2 else "canvas_cream"
+        end = i in (0, n - 1)
+        torn = (state == "damaged" and rng.random() < 0.25) or (state == "ruined" and rng.random() < 0.85)
+        if not torn and state != "ruined":
+            Bc(bm, (sw, 0.008, 1.55), (x0 + sw / 2, -0.35, 0.7), cloth, tilt=25)
+        if end or not torn:
+            Bc(bm, (sw, 0.22, 0.008), (x0 + sw / 2, -0.82, 1.43), cloth)
+    R(bm, (-w / 2, -0.7, 1.43), (w / 2, -0.7, 1.43), 0.02, frame)
     for x in (-w / 2 + 0.2, w / 2 - 0.2):
-        R(bm, (x, 0.05, -0.02), (x, -0.68, 1.4), 0.02, "castiron")
+        R(bm, (x, 0.05, -0.02), (x, -0.68, 1.4), 0.02, frame)
 
 
 def p_awning_damaged(bm):
@@ -1576,7 +1576,7 @@ def p_interceptor(bm):
     Cy(bm, 0.025, 0.2, (-0.31, 0.3, 0.0), "castiron", segs=10)
 
 
-META["interceptor"] = {"ports": {"inlet": [-0.31, 0.5, 0.0], "outlet": [0.31, 0.22, 0.0]}}
+META["interceptor"] = {"ports": {"inlet": [-0.31, 0.3, 0.0], "outlet": [0.31, 0.22, 0.0]}}
 
 
 def p_mop_sink(bm):
@@ -1859,10 +1859,27 @@ def p_rpz(bm):
 META["rpz"] = {"ports": {"axis": [0, 0.45, 0], "relief": [0, 0.0, 0]}}
 
 
-def p_floor_drain(bm):
-    B(bm, (-0.1, 0.1), (0, 0.006), (-0.1, 0.1), "brass")
-    for i in range(5):
-        B(bm, (-0.08, 0.08), (0.006, 0.008), (-0.08 + i * 0.04 - 0.008, -0.08 + i * 0.04 + 0.008), "black")
+def p_sump(bm):
+    """Sump pit in the cellar slab under the backflow preventer: a basin liner with a submersible pump, its float,
+    and the discharge riser with a check valve. The RPZ's relief water lands on the grate; groundwater seeps in."""
+    Lathe(bm, [(0.0, -0.6), (0.23, -0.6), (0.23, 0.0), (0.27, 0.0), (0.27, 0.012)], (0, 0, 0), "black", segs=20,
+          cap_start=False, cap_end=False)
+    Cy(bm, 0.225, 0.004, (0, -0.42, 0), "water", segs=20)
+    Cy(bm, 0.1, 0.26, (-0.05, -0.6, 0), "castiron", segs=14)                          # pump
+    Cy(bm, 0.07, 0.06, (-0.05, -0.34, 0), "castiron", segs=14)
+    R(bm, (-0.05, -0.36, 0.09), (-0.05, -0.3, 0.16), 0.006, "black", segs=6)             # float tether
+    Lump(bm, 0.03, (-0.05, -0.3, 0.17), "plastic_white", subdiv=1)
+    R(bm, (0.04, -0.4, 0), (0.12, -0.4, 0), 0.025, "plastic_white", segs=10)
+    R(bm, (0.12, -0.4, 0), (0.12, 0.5, 0), 0.025, "plastic_white", segs=10)               # discharge riser
+    Cy(bm, 0.04, 0.12, (0.12, 0.2, 0), "plastic_grey", segs=10)                          # check valve
+    R(bm, (-0.05, -0.31, 0), (-0.15, 0.05, 0), 0.006, "black", segs=6)                    # pump cord
+    for i in range(7):                                                                    # grate
+        z = -0.21 + i * 0.07
+        hw = math.sqrt(max(0.0, 0.25 ** 2 - z * z))
+        B(bm, (-hw, hw), (0.012, 0.022), (z - 0.006, z + 0.006), "castiron")
+
+
+META["sump"] = {"ports": {"discharge": [0.12, 0.5, 0.0], "power": [-0.15, 0.05, 0.0], "rim": [0.0, 0.02, 0.0]}}
 
 
 def p_water_heater(bm):
@@ -2138,7 +2155,7 @@ SHELL_OPTS = {"place_frame": True, "recenter": True, "bevel": 0}
 WALL_HUNG = ["hand_sink", "soap", "towel", "sign_wash", "pendant_table", "pendant_counter", "exit_sign", "fire_ext",
              "grade_card", "art_a", "art_b", "lav", "grab_42", "grab_36", "tp", "mirror", "changing", "restroom_sign",
              "exhaust_fan", "mop_rack", "chem_shelf", "panel", "first_aid", "corkboard", "dish_shelf", "fluorescent",
-             "coat_hooks", "elec_service", "cellar_light", "floor_sink"]
+             "coat_hooks", "elec_service", "cellar_light", "floor_sink", "sump"]
 SMALL = ["knock_box", "pitcher", "tamp_station", "tip_jar", "cup_tower", "airpot", "blender", "syrup_rack", "coffee_bag",
          "carafe", "sugar_caddy", "napkins", "stirrers", "cup_ceramic", "cup_paper", "glass_water", "plate", "croissant",
          "muffin", "laptop", "newspaper", "napkin", "debris_plaster", "tin_plate", "glass_shards", "leaves", "litter",
@@ -2294,7 +2311,7 @@ PARTS = [
     ("gate_valve", "Main water valve", "cellar", p_gate_valve),
     ("water_meter", "Water meter", "cellar", p_water_meter),
     ("rpz", "Backflow preventer", "cellar", p_rpz),
-    ("floor_drain", "Floor drain", "cellar", p_floor_drain),
+    ("sump", "Sump pit & pump", "cellar", p_sump),
     ("water_heater", "Water heater", "cellar", p_water_heater),
     ("boiler", "Steam boiler", "cellar", p_boiler),
     ("gas_meter", "Gas meter", "cellar", p_gas_meter),

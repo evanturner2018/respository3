@@ -1,0 +1,3049 @@
+{
+  "kit": "cafe",
+  "label": "Caf\u00e9 corner",
+  "units": "metres",
+  "grid": 0.5,
+  "pivot": "bottom-centre",
+  "front": "+Z (three.js) / -Y (Blender)",
+  "looks": [
+    {
+      "id": "lit",
+      "label": "Lit"
+    },
+    {
+      "id": "dark",
+      "label": "Power off",
+      "materials": {
+        "cafe_glow_*": {
+          "emissiveIntensity": 0
+        }
+      }
+    },
+    {
+      "id": "xray",
+      "label": "X-ray",
+      "materials": {
+        "cafe_hex": {
+          "opacity": 0.12
+        },
+        "cafe_boh_floor": {
+          "opacity": 0.12
+        },
+        "cafe_subfloor": {
+          "opacity": 0.12
+        },
+        "cafe_concrete": {
+          "opacity": 0.12
+        },
+        "cafe_rubble": {
+          "opacity": 0.12
+        },
+        "cafe_brick": {
+          "opacity": 0.12
+        },
+        "cafe_subway": {
+          "opacity": 0.12
+        },
+        "cafe_tin": {
+          "opacity": 0.12
+        },
+        "cafe_ceiling": {
+          "opacity": 0.12
+        },
+        "cafe_plaster": {
+          "opacity": 0.12
+        },
+        "cafe_plaster_white": {
+          "opacity": 0.12
+        },
+        "cafe_plaster_stained": {
+          "opacity": 0.12
+        },
+        "cafe_plaster_ruined": {
+          "opacity": 0.12
+        }
+      }
+    },
+    {
+      "id": "xray_dark",
+      "label": "X-ray, power off",
+      "materials": {
+        "cafe_hex": {
+          "opacity": 0.12
+        },
+        "cafe_boh_floor": {
+          "opacity": 0.12
+        },
+        "cafe_subfloor": {
+          "opacity": 0.12
+        },
+        "cafe_concrete": {
+          "opacity": 0.12
+        },
+        "cafe_rubble": {
+          "opacity": 0.12
+        },
+        "cafe_brick": {
+          "opacity": 0.12
+        },
+        "cafe_subway": {
+          "opacity": 0.12
+        },
+        "cafe_tin": {
+          "opacity": 0.12
+        },
+        "cafe_ceiling": {
+          "opacity": 0.12
+        },
+        "cafe_plaster": {
+          "opacity": 0.12
+        },
+        "cafe_plaster_white": {
+          "opacity": 0.12
+        },
+        "cafe_plaster_stained": {
+          "opacity": 0.12
+        },
+        "cafe_plaster_ruined": {
+          "opacity": 0.12
+        },
+        "cafe_glow_*": {
+          "emissiveIntensity": 0
+        }
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "cafe_corner_as_left",
+      "label": "Caf\u00e9 corner, as left",
+      "file": "scenes/cafe_corner_as_left.json",
+      "note": "The day the city emptied"
+    },
+    {
+      "id": "cafe_corner_damaged",
+      "label": "Caf\u00e9 corner, 10 years",
+      "file": "scenes/cafe_corner_damaged.json",
+      "note": "Looted, power off, glass broken"
+    },
+    {
+      "id": "cafe_corner_ruined",
+      "label": "Caf\u00e9 corner, 30 years",
+      "file": "scenes/cafe_corner_ruined.json",
+      "note": "Ceiling down, cellar flooded, trees"
+    }
+  ],
+  "place": {
+    "frame": "x east along the avenue from the side wall's inner face, y up from the road, z south: storefront glass at z = 0, rear wall at z = -21.34",
+    "floor": 0.165,
+    "ceiling": 4.125,
+    "cellar": -2.55
+  },
+  "parts": [
+    {
+      "id": "floor",
+      "label": "Floor & joists",
+      "category": "shell",
+      "file": "floor.gltf",
+      "thumb": "thumbs/floor.png",
+      "size": [
+        7.62,
+        0.304,
+        21.34
+      ],
+      "tris": 864,
+      "pivot_at": [
+        3.81,
+        -0.139,
+        -10.67
+      ]
+    },
+    {
+      "id": "walls",
+      "label": "Walls",
+      "category": "shell",
+      "file": "walls.gltf",
+      "thumb": "thumbs/walls.png",
+      "size": [
+        8.37,
+        4.42,
+        21.67
+      ],
+      "tris": 804,
+      "pivot_at": [
+        3.765,
+        0.0,
+        -10.835
+      ]
+    },
+    {
+      "id": "walls_damaged",
+      "label": "Walls, 10 yr",
+      "category": "shell",
+      "file": "walls_damaged.gltf",
+      "thumb": "thumbs/walls_damaged.png",
+      "size": [
+        8.37,
+        4.42,
+        21.67
+      ],
+      "tris": 804,
+      "pivot_at": [
+        3.765,
+        0.0,
+        -10.835
+      ]
+    },
+    {
+      "id": "walls_ruined",
+      "label": "Walls, 30 yr",
+      "category": "shell",
+      "file": "walls_ruined.gltf",
+      "thumb": "thumbs/walls_ruined.png",
+      "size": [
+        8.37,
+        4.42,
+        21.67
+      ],
+      "tris": 804,
+      "pivot_at": [
+        3.765,
+        0.0,
+        -10.835
+      ]
+    },
+    {
+      "id": "storefront",
+      "label": "Storefront",
+      "category": "shell",
+      "file": "storefront.gltf",
+      "thumb": "thumbs/storefront.png",
+      "size": [
+        8.531,
+        4.42,
+        1.96
+      ],
+      "tris": 972,
+      "pivot_at": [
+        3.7645,
+        0.0,
+        -0.62
+      ]
+    },
+    {
+      "id": "storefront_ruined",
+      "label": "Storefront, 30 yr",
+      "category": "shell",
+      "file": "storefront_ruined.gltf",
+      "thumb": "thumbs/storefront_ruined.png",
+      "size": [
+        8.531,
+        4.42,
+        1.96
+      ],
+      "tris": 756,
+      "pivot_at": [
+        3.7645,
+        0.0,
+        -0.62
+      ]
+    },
+    {
+      "id": "storefront_glass",
+      "label": "Storefront glass",
+      "category": "shell",
+      "file": "storefront_glass.gltf",
+      "thumb": "thumbs/storefront_glass.png",
+      "size": [
+        6.87,
+        2.79,
+        0.01
+      ],
+      "tris": 144,
+      "pivot_at": [
+        3.81,
+        0.66,
+        0.04
+      ]
+    },
+    {
+      "id": "storefront_glass_broken",
+      "label": "Storefront glass, broken",
+      "category": "shell",
+      "file": "storefront_glass_broken.gltf",
+      "thumb": "thumbs/storefront_glass_broken.png",
+      "size": [
+        6.87,
+        2.79,
+        0.01
+      ],
+      "tris": 160,
+      "pivot_at": [
+        3.81,
+        0.66,
+        0.04
+      ]
+    },
+    {
+      "id": "storefront_glass_gone",
+      "label": "Storefront glass, gone",
+      "category": "shell",
+      "file": "storefront_glass_gone.gltf",
+      "thumb": "thumbs/storefront_glass_gone.png",
+      "size": [
+        6.865,
+        2.79,
+        0.01
+      ],
+      "tris": 87,
+      "pivot_at": [
+        3.8125,
+        0.66,
+        0.04
+      ]
+    },
+    {
+      "id": "side_glass",
+      "label": "Side windows",
+      "category": "shell",
+      "file": "side_glass.gltf",
+      "thumb": "thumbs/side_glass.png",
+      "size": [
+        0.01,
+        2.225,
+        7.26
+      ],
+      "tris": 72,
+      "pivot_at": [
+        -0.16,
+        1.095,
+        -5.5
+      ]
+    },
+    {
+      "id": "side_glass_broken",
+      "label": "Side windows, broken",
+      "category": "shell",
+      "file": "side_glass_broken.gltf",
+      "thumb": "thumbs/side_glass_broken.png",
+      "size": [
+        0.01,
+        2.225,
+        7.362
+      ],
+      "tris": 54,
+      "pivot_at": [
+        -0.16,
+        1.095,
+        -5.4489
+      ]
+    },
+    {
+      "id": "side_glass_gone",
+      "label": "Side windows, gone",
+      "category": "shell",
+      "file": "side_glass_gone.gltf",
+      "thumb": "thumbs/side_glass_gone.png",
+      "size": [
+        0.0,
+        2.225,
+        7.085
+      ],
+      "tris": 22,
+      "pivot_at": [
+        -0.16,
+        1.095,
+        -5.3221
+      ]
+    },
+    {
+      "id": "partitions",
+      "label": "Toilets & BOH walls",
+      "category": "shell",
+      "file": "partitions.gltf",
+      "thumb": "thumbs/partitions.png",
+      "size": [
+        7.62,
+        3.96,
+        2.7
+      ],
+      "tris": 756,
+      "pivot_at": [
+        3.81,
+        0.165,
+        -14.01
+      ]
+    },
+    {
+      "id": "partitions_damaged",
+      "label": "Toilets & BOH walls, 10 yr",
+      "category": "shell",
+      "file": "partitions_damaged.gltf",
+      "thumb": "thumbs/partitions_damaged.png",
+      "size": [
+        7.62,
+        3.96,
+        2.7
+      ],
+      "tris": 756,
+      "pivot_at": [
+        3.81,
+        0.165,
+        -14.01
+      ]
+    },
+    {
+      "id": "partitions_ruined",
+      "label": "Toilets & BOH walls, 30 yr",
+      "category": "shell",
+      "file": "partitions_ruined.gltf",
+      "thumb": "thumbs/partitions_ruined.png",
+      "size": [
+        7.62,
+        3.96,
+        2.7
+      ],
+      "tris": 756,
+      "pivot_at": [
+        3.81,
+        0.165,
+        -14.01
+      ]
+    },
+    {
+      "id": "ceiling",
+      "label": "Tin ceiling",
+      "category": "shell",
+      "file": "ceiling.gltf",
+      "thumb": "thumbs/ceiling.png",
+      "size": [
+        7.62,
+        0.0,
+        21.34
+      ],
+      "tris": 8,
+      "pivot_at": [
+        3.81,
+        4.125,
+        -10.67
+      ]
+    },
+    {
+      "id": "ceiling_damaged",
+      "label": "Tin ceiling, 10 yr",
+      "category": "shell",
+      "file": "ceiling_damaged.gltf",
+      "thumb": "thumbs/ceiling_damaged.png",
+      "size": [
+        7.62,
+        0.231,
+        21.34
+      ],
+      "tris": 808,
+      "pivot_at": [
+        3.81,
+        3.8935,
+        -10.67
+      ]
+    },
+    {
+      "id": "ceiling_ruined",
+      "label": "Tin ceiling, 30 yr",
+      "category": "shell",
+      "file": "ceiling_ruined.gltf",
+      "thumb": "thumbs/ceiling_ruined.png",
+      "size": [
+        7.62,
+        0.527,
+        21.34
+      ],
+      "tris": 1694,
+      "pivot_at": [
+        3.81,
+        3.878,
+        -10.67
+      ]
+    },
+    {
+      "id": "cellar",
+      "label": "Cellar",
+      "category": "shell",
+      "file": "cellar.gltf",
+      "thumb": "thumbs/cellar.png",
+      "size": [
+        9.82,
+        2.765,
+        22.24
+      ],
+      "tris": 676,
+      "pivot_at": [
+        3.16,
+        -2.65,
+        -10.67
+      ]
+    },
+    {
+      "id": "cellar_stair",
+      "label": "Cellar stair",
+      "category": "shell",
+      "file": "cellar_stair.gltf",
+      "thumb": "thumbs/cellar_stair.png",
+      "size": [
+        0.944,
+        3.758,
+        3.318
+      ],
+      "tris": 1756,
+      "pivot_at": [
+        2.85,
+        -2.5007,
+        -19.6532
+      ]
+    },
+    {
+      "id": "cellar_water",
+      "label": "Cellar flood",
+      "category": "shell",
+      "file": "cellar_water.gltf",
+      "thumb": "thumbs/cellar_water.png",
+      "size": [
+        7.6,
+        0.02,
+        21.32
+      ],
+      "tris": 12,
+      "pivot_at": [
+        3.81,
+        -2.02,
+        -10.67
+      ]
+    },
+    {
+      "id": "door_front",
+      "label": "Front door",
+      "category": "doors",
+      "file": "door_front.gltf",
+      "thumb": "thumbs/door_front.png",
+      "size": [
+        0.89,
+        2.56,
+        0.13
+      ],
+      "tris": 864,
+      "pivot_at": [
+        4.95,
+        0.175,
+        0.04
+      ]
+    },
+    {
+      "id": "door_front_broken",
+      "label": "Front door, glass broken",
+      "category": "doors",
+      "file": "door_front_broken.gltf",
+      "thumb": "thumbs/door_front_broken.png",
+      "size": [
+        0.89,
+        2.56,
+        0.13
+      ],
+      "tris": 1296,
+      "pivot_at": [
+        4.95,
+        0.175,
+        0.04
+      ]
+    },
+    {
+      "id": "door_front_ruined",
+      "label": "Front door, hanging open",
+      "category": "doors",
+      "file": "door_front_ruined.gltf",
+      "thumb": "thumbs/door_front_ruined.png",
+      "size": [
+        0.43,
+        2.56,
+        0.825
+      ],
+      "tris": 756,
+      "pivot_at": [
+        4.7002,
+        0.175,
+        -0.3633
+      ]
+    },
+    {
+      "id": "door_a",
+      "label": "Toilet A door",
+      "category": "doors",
+      "file": "door_a.gltf",
+      "thumb": "thumbs/door_a.png",
+      "size": [
+        0.9,
+        2.12,
+        0.142
+      ],
+      "tris": 1296,
+      "pivot_at": [
+        4.605,
+        0.175,
+        -12.7413
+      ]
+    },
+    {
+      "id": "door_a_open",
+      "label": "Toilet A door, open",
+      "category": "doors",
+      "file": "door_a_open.gltf",
+      "thumb": "thumbs/door_a_open.png",
+      "size": [
+        0.278,
+        2.12,
+        0.897
+      ],
+      "tris": 1296,
+      "pivot_at": [
+        4.9698,
+        0.175,
+        -13.1848
+      ]
+    },
+    {
+      "id": "door_b",
+      "label": "Toilet B door",
+      "category": "doors",
+      "file": "door_b.gltf",
+      "thumb": "thumbs/door_b.png",
+      "size": [
+        0.9,
+        2.12,
+        0.142
+      ],
+      "tris": 1296,
+      "pivot_at": [
+        6.075,
+        0.175,
+        -12.7413
+      ]
+    },
+    {
+      "id": "door_b_open",
+      "label": "Toilet B door, open",
+      "category": "doors",
+      "file": "door_b_open.gltf",
+      "thumb": "thumbs/door_b_open.png",
+      "size": [
+        0.278,
+        2.12,
+        0.897
+      ],
+      "tris": 1296,
+      "pivot_at": [
+        5.7102,
+        0.175,
+        -13.1848
+      ]
+    },
+    {
+      "id": "door_staff",
+      "label": "Staff door",
+      "category": "doors",
+      "file": "door_staff.gltf",
+      "thumb": "thumbs/door_staff.png",
+      "size": [
+        0.9,
+        2.12,
+        0.142
+      ],
+      "tris": 3132,
+      "pivot_at": [
+        1.455,
+        0.175,
+        -12.7413
+      ]
+    },
+    {
+      "id": "door_staff_open",
+      "label": "Staff door, open",
+      "category": "doors",
+      "file": "door_staff_open.gltf",
+      "thumb": "thumbs/door_staff_open.png",
+      "size": [
+        0.211,
+        2.12,
+        0.9
+      ],
+      "tris": 1296,
+      "pivot_at": [
+        1.0471,
+        0.175,
+        -13.1883
+      ]
+    },
+    {
+      "id": "window_bar",
+      "label": "Window bar",
+      "category": "dining",
+      "file": "window_bar.gltf",
+      "thumb": "thumbs/window_bar.png",
+      "size": [
+        4.0,
+        1.07,
+        0.402
+      ],
+      "tris": 4476,
+      "surfaces": {
+        "top": [
+          -1.98,
+          1.98,
+          -0.1812,
+          0.1788,
+          1.07
+        ]
+      },
+      "ports": {
+        "power": [
+          -1.2,
+          0.99,
+          -0.2012
+        ]
+      }
+    },
+    {
+      "id": "stool",
+      "label": "Bar stool",
+      "category": "dining",
+      "file": "stool.gltf",
+      "thumb": "thumbs/stool.png",
+      "size": [
+        0.408,
+        0.762,
+        0.408
+      ],
+      "tris": 476
+    },
+    {
+      "id": "table_two",
+      "label": "Two-top table",
+      "category": "dining",
+      "file": "table_two.gltf",
+      "thumb": "thumbs/table_two.png",
+      "size": [
+        0.61,
+        0.75,
+        0.61
+      ],
+      "tris": 1616,
+      "surfaces": {
+        "top": [
+          -0.29,
+          0.29,
+          -0.29,
+          0.29,
+          0.75
+        ]
+      }
+    },
+    {
+      "id": "chair",
+      "label": "Bentwood chair",
+      "category": "dining",
+      "file": "chair.gltf",
+      "thumb": "thumbs/chair.png",
+      "size": [
+        0.428,
+        0.897,
+        0.477
+      ],
+      "tris": 980
+    },
+    {
+      "id": "chair_broken",
+      "label": "Bentwood chair, broken",
+      "category": "dining",
+      "file": "chair_broken.gltf",
+      "thumb": "thumbs/chair_broken.png",
+      "size": [
+        0.428,
+        0.557,
+        0.427
+      ],
+      "tris": 508
+    },
+    {
+      "id": "table_communal",
+      "label": "Communal table",
+      "category": "dining",
+      "file": "table_communal.gltf",
+      "thumb": "thumbs/table_communal.png",
+      "size": [
+        2.4,
+        0.75,
+        0.9
+      ],
+      "tris": 1080,
+      "surfaces": {
+        "top": [
+          -1.18,
+          1.18,
+          -0.43,
+          0.43,
+          0.75
+        ]
+      }
+    },
+    {
+      "id": "condiment_station",
+      "label": "Condiment station",
+      "category": "dining",
+      "file": "condiment_station.gltf",
+      "thumb": "thumbs/condiment_station.png",
+      "size": [
+        0.92,
+        1.12,
+        0.625
+      ],
+      "tris": 3024,
+      "surfaces": {
+        "top": [
+          -0.44,
+          0.44,
+          -0.1025,
+          0.2875,
+          0.93
+        ],
+        "riser": [
+          -0.43,
+          0.43,
+          -0.2925,
+          -0.1325,
+          1.12
+        ]
+      }
+    },
+    {
+      "id": "pendant_table",
+      "label": "Pendant (tables)",
+      "category": "dining",
+      "file": "pendant_table.gltf",
+      "thumb": "thumbs/pendant_table.png",
+      "size": [
+        0.36,
+        2.36,
+        0.36
+      ],
+      "tris": 370,
+      "mount": 1.6
+    },
+    {
+      "id": "pendant_counter",
+      "label": "Pendant (counter)",
+      "category": "dining",
+      "file": "pendant_counter.gltf",
+      "thumb": "thumbs/pendant_counter.png",
+      "size": [
+        0.36,
+        1.91,
+        0.36
+      ],
+      "tris": 370,
+      "mount": 2.05
+    },
+    {
+      "id": "exit_sign",
+      "label": "Exit sign",
+      "category": "dining",
+      "file": "exit_sign.gltf",
+      "thumb": "thumbs/exit_sign.png",
+      "size": [
+        0.34,
+        1.56,
+        0.075
+      ],
+      "tris": 128,
+      "mount": 2.4
+    },
+    {
+      "id": "fire_ext",
+      "label": "Fire extinguisher",
+      "category": "dining",
+      "file": "fire_ext.gltf",
+      "thumb": "thumbs/fire_ext.png",
+      "size": [
+        0.153,
+        0.51,
+        0.158
+      ],
+      "tris": 222,
+      "mount": 0.95
+    },
+    {
+      "id": "grade_card",
+      "label": "Inspection grade card",
+      "category": "dining",
+      "file": "grade_card.gltf",
+      "thumb": "thumbs/grade_card.png",
+      "size": [
+        0.22,
+        0.3,
+        0.005
+      ],
+      "tris": 348,
+      "mount": 1.35
+    },
+    {
+      "id": "art_a",
+      "label": "Framed print A",
+      "category": "dining",
+      "file": "art_a.gltf",
+      "thumb": "thumbs/art_a.png",
+      "size": [
+        0.6,
+        0.8,
+        0.036
+      ],
+      "tris": 72,
+      "mount": 1.2
+    },
+    {
+      "id": "art_b",
+      "label": "Framed print B",
+      "category": "dining",
+      "file": "art_b.gltf",
+      "thumb": "thumbs/art_b.png",
+      "size": [
+        0.6,
+        0.8,
+        0.036
+      ],
+      "tris": 72,
+      "mount": 1.2
+    },
+    {
+      "id": "plant_floor",
+      "label": "Fig tree in pot",
+      "category": "dining",
+      "file": "plant_floor.gltf",
+      "thumb": "thumbs/plant_floor.png",
+      "size": [
+        0.694,
+        1.412,
+        0.717
+      ],
+      "tris": 464
+    },
+    {
+      "id": "plant_dead",
+      "label": "Fig tree, dead",
+      "category": "dining",
+      "file": "plant_dead.gltf",
+      "thumb": "thumbs/plant_dead.png",
+      "size": [
+        0.817,
+        1.2,
+        0.808
+      ],
+      "tris": 376
+    },
+    {
+      "id": "herb_pot",
+      "label": "Herb pot",
+      "category": "dining",
+      "file": "herb_pot.gltf",
+      "thumb": "thumbs/herb_pot.png",
+      "size": [
+        0.15,
+        0.226,
+        0.146
+      ],
+      "tris": 280
+    },
+    {
+      "id": "radiator",
+      "label": "Steam radiator",
+      "category": "dining",
+      "file": "radiator.gltf",
+      "thumb": "thumbs/radiator.png",
+      "size": [
+        1.073,
+        0.64,
+        0.16
+      ],
+      "tris": 1148,
+      "ports": {
+        "steam": [
+          -0.5167,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "receptacle",
+      "label": "Receptacle",
+      "category": "dining",
+      "file": "receptacle.gltf",
+      "thumb": "thumbs/receptacle.png",
+      "size": [
+        0.07,
+        0.115,
+        0.011
+      ],
+      "tris": 36,
+      "ports": {
+        "power": [
+          0.0,
+          0.057,
+          -0.0055
+        ]
+      }
+    },
+    {
+      "id": "coat_hooks",
+      "label": "Coat hooks",
+      "category": "dining",
+      "file": "coat_hooks.gltf",
+      "thumb": "thumbs/coat_hooks.png",
+      "size": [
+        0.6,
+        0.09,
+        0.084
+      ],
+      "tris": 140,
+      "mount": 1.55
+    },
+    {
+      "id": "awning",
+      "label": "Awning",
+      "category": "dining",
+      "file": "awning.gltf",
+      "thumb": "thumbs/awning.png",
+      "size": [
+        6.9,
+        1.05,
+        1.53
+      ],
+      "tris": 432
+    },
+    {
+      "id": "awning_damaged",
+      "label": "Awning, torn",
+      "category": "dining",
+      "file": "awning_damaged.gltf",
+      "thumb": "thumbs/awning_damaged.png",
+      "size": [
+        6.9,
+        1.05,
+        1.53
+      ],
+      "tris": 336
+    },
+    {
+      "id": "awning_ruined",
+      "label": "Awning, frame only",
+      "category": "dining",
+      "file": "awning_ruined.gltf",
+      "thumb": "thumbs/awning_ruined.png",
+      "size": [
+        6.9,
+        1.05,
+        1.53
+      ],
+      "tris": 120
+    },
+    {
+      "id": "aframe",
+      "label": "A-frame board",
+      "category": "dining",
+      "file": "aframe.gltf",
+      "thumb": "thumbs/aframe.png",
+      "size": [
+        0.6,
+        0.945,
+        0.422
+      ],
+      "tris": 192
+    },
+    {
+      "id": "table_outdoor",
+      "label": "Sidewalk table",
+      "category": "dining",
+      "file": "table_outdoor.gltf",
+      "thumb": "thumbs/table_outdoor.png",
+      "size": [
+        0.6,
+        0.74,
+        0.6
+      ],
+      "tris": 152,
+      "surfaces": {
+        "top": [
+          -0.2,
+          0.2,
+          -0.2,
+          0.2,
+          0.74
+        ]
+      }
+    },
+    {
+      "id": "chair_outdoor",
+      "label": "Sidewalk chair",
+      "category": "dining",
+      "file": "chair_outdoor.gltf",
+      "thumb": "thumbs/chair_outdoor.png",
+      "size": [
+        0.404,
+        0.877,
+        0.461
+      ],
+      "tris": 160
+    },
+    {
+      "id": "fai_grille",
+      "label": "Fresh-air inlet grille",
+      "category": "dining",
+      "file": "fai_grille.gltf",
+      "thumb": "thumbs/fai_grille.png",
+      "size": [
+        0.167,
+        0.17,
+        0.028
+      ],
+      "tris": 128,
+      "ports": {
+        "pipe": [
+          0.0,
+          0.085,
+          -0.0132
+        ]
+      }
+    },
+    {
+      "id": "front_counter",
+      "label": "Front counter",
+      "category": "bar",
+      "file": "front_counter.gltf",
+      "thumb": "thumbs/front_counter.png",
+      "size": [
+        7.33,
+        0.97,
+        0.8
+      ],
+      "tris": 3348,
+      "surfaces": {
+        "top": [
+          -3.62,
+          3.64,
+          -0.375,
+          0.345,
+          0.97
+        ],
+        "top_back": [
+          -3.62,
+          3.64,
+          -0.375,
+          -0.115,
+          0.97
+        ],
+        "shelf": [
+          1.35,
+          3.61,
+          -0.365,
+          0.285,
+          0.23
+        ]
+      }
+    },
+    {
+      "id": "back_bar",
+      "label": "Back bar",
+      "category": "bar",
+      "file": "back_bar.gltf",
+      "thumb": "thumbs/back_bar.png",
+      "size": [
+        5.8,
+        1.01,
+        0.62
+      ],
+      "tris": 1360,
+      "surfaces": {
+        "top": [
+          -2.88,
+          2.88,
+          -0.28,
+          0.29,
+          0.91
+        ],
+        "shelf_a": [
+          0.14,
+          2.86,
+          -0.28,
+          0.28,
+          0.2
+        ],
+        "shelf_b": [
+          -2.86,
+          -1.29,
+          -0.28,
+          0.28,
+          0.2
+        ]
+      }
+    },
+    {
+      "id": "wall_shelf",
+      "label": "Wall shelf",
+      "category": "bar",
+      "file": "wall_shelf.gltf",
+      "thumb": "thumbs/wall_shelf.png",
+      "size": [
+        1.8,
+        0.235,
+        0.25
+      ],
+      "tris": 980,
+      "surfaces": {
+        "board": [
+          -0.88,
+          0.88,
+          -0.11,
+          0.115,
+          0.235
+        ]
+      }
+    },
+    {
+      "id": "menu_board",
+      "label": "Menu board",
+      "category": "bar",
+      "file": "menu_board.gltf",
+      "thumb": "thumbs/menu_board.png",
+      "size": [
+        2.0,
+        0.9,
+        0.029
+      ],
+      "tris": 1104
+    },
+    {
+      "id": "pastry_case",
+      "label": "Pastry case",
+      "category": "bar",
+      "file": "pastry_case.gltf",
+      "thumb": "thumbs/pastry_case.png",
+      "size": [
+        0.9,
+        0.56,
+        0.608
+      ],
+      "tris": 972,
+      "surfaces": {
+        "deck": [
+          -0.42,
+          0.42,
+          -0.2646,
+          0.1754,
+          0.09
+        ],
+        "shelf": [
+          -0.42,
+          0.42,
+          -0.2746,
+          0.0754,
+          0.265
+        ]
+      },
+      "ports": {
+        "power": [
+          0.38,
+          0.03,
+          -0.3046
+        ]
+      }
+    },
+    {
+      "id": "espresso_machine",
+      "label": "Espresso machine",
+      "category": "bar",
+      "file": "espresso_machine.gltf",
+      "thumb": "thumbs/espresso_machine.png",
+      "size": [
+        0.71,
+        0.506,
+        0.691
+      ],
+      "tris": 5180,
+      "surfaces": {
+        "warmer": [
+          -0.32,
+          0.32,
+          -0.3058,
+          0.0942,
+          0.475
+        ]
+      },
+      "ports": {
+        "water": [
+          0.1,
+          0.0,
+          -0.3258
+        ],
+        "drain": [
+          0.25,
+          0.0,
+          -0.3058
+        ],
+        "power": [
+          -0.25,
+          0.0,
+          -0.3258
+        ]
+      }
+    },
+    {
+      "id": "grinder",
+      "label": "Grinder",
+      "category": "bar",
+      "file": "grinder.gltf",
+      "thumb": "thumbs/grinder.png",
+      "size": [
+        0.22,
+        0.63,
+        0.34
+      ],
+      "tris": 1122,
+      "ports": {
+        "power": [
+          0.06,
+          0.0,
+          -0.17
+        ]
+      }
+    },
+    {
+      "id": "knock_box",
+      "label": "Knock box",
+      "category": "bar",
+      "file": "knock_box.gltf",
+      "thumb": "thumbs/knock_box.png",
+      "size": [
+        0.2,
+        0.155,
+        0.17
+      ],
+      "tris": 52
+    },
+    {
+      "id": "dipper_well",
+      "label": "Dipper well",
+      "category": "bar",
+      "file": "dipper_well.gltf",
+      "thumb": "thumbs/dipper_well.png",
+      "size": [
+        0.2,
+        0.266,
+        0.208
+      ],
+      "tris": 376,
+      "ports": {
+        "water": [
+          0.0,
+          0.0,
+          -0.0842
+        ],
+        "drain": [
+          0.0,
+          0.0,
+          0.0058
+        ]
+      }
+    },
+    {
+      "id": "pitcher",
+      "label": "Milk pitcher",
+      "category": "bar",
+      "file": "pitcher.gltf",
+      "thumb": "thumbs/pitcher.png",
+      "size": [
+        0.09,
+        0.12,
+        0.12
+      ],
+      "tris": 128
+    },
+    {
+      "id": "tamp_station",
+      "label": "Tamping mat",
+      "category": "bar",
+      "file": "tamp_station.gltf",
+      "thumb": "thumbs/tamp_station.png",
+      "size": [
+        0.2,
+        0.095,
+        0.24
+      ],
+      "tris": 180
+    },
+    {
+      "id": "ice_maker",
+      "label": "Ice maker",
+      "category": "bar",
+      "file": "ice_maker.gltf",
+      "thumb": "thumbs/ice_maker.png",
+      "size": [
+        0.38,
+        0.8,
+        0.645
+      ],
+      "tris": 1328,
+      "ports": {
+        "water": [
+          -0.12,
+          0.12,
+          -0.3225
+        ],
+        "drain": [
+          0.0,
+          0.1,
+          -0.3225
+        ],
+        "power": [
+          0.12,
+          0.2,
+          -0.3225
+        ]
+      }
+    },
+    {
+      "id": "pos",
+      "label": "Till",
+      "category": "bar",
+      "file": "pos.gltf",
+      "thumb": "thumbs/pos.png",
+      "size": [
+        0.42,
+        0.425,
+        0.4
+      ],
+      "tris": 872,
+      "ports": {
+        "power": [
+          0.15,
+          0.0,
+          -0.2
+        ]
+      }
+    },
+    {
+      "id": "tip_jar",
+      "label": "Tip jar",
+      "category": "bar",
+      "file": "tip_jar.gltf",
+      "thumb": "thumbs/tip_jar.png",
+      "size": [
+        0.12,
+        0.16,
+        0.117
+      ],
+      "tris": 416
+    },
+    {
+      "id": "cup_tower",
+      "label": "Cups & lids",
+      "category": "bar",
+      "file": "cup_tower.gltf",
+      "thumb": "thumbs/cup_tower.png",
+      "size": [
+        0.287,
+        0.22,
+        0.204
+      ],
+      "tris": 292
+    },
+    {
+      "id": "batch_brewer",
+      "label": "Batch brewer",
+      "category": "bar",
+      "file": "batch_brewer.gltf",
+      "thumb": "thumbs/batch_brewer.png",
+      "size": [
+        0.44,
+        0.84,
+        0.52
+      ],
+      "tris": 1012,
+      "ports": {
+        "water": [
+          -0.15,
+          0.0,
+          -0.24
+        ],
+        "power": [
+          0.15,
+          0.0,
+          -0.24
+        ]
+      }
+    },
+    {
+      "id": "airpot",
+      "label": "Airpot",
+      "category": "bar",
+      "file": "airpot.gltf",
+      "thumb": "thumbs/airpot.png",
+      "size": [
+        0.17,
+        0.42,
+        0.209
+      ],
+      "tris": 160
+    },
+    {
+      "id": "blender",
+      "label": "Blender",
+      "category": "bar",
+      "file": "blender.gltf",
+      "thumb": "thumbs/blender.png",
+      "size": [
+        0.2,
+        0.45,
+        0.22
+      ],
+      "tris": 36
+    },
+    {
+      "id": "syrup_rack",
+      "label": "Syrup rack",
+      "category": "bar",
+      "file": "syrup_rack.gltf",
+      "thumb": "thumbs/syrup_rack.png",
+      "size": [
+        0.5,
+        0.345,
+        0.144
+      ],
+      "tris": 688
+    },
+    {
+      "id": "coffee_bag",
+      "label": "Coffee bag",
+      "category": "bar",
+      "file": "coffee_bag.gltf",
+      "thumb": "thumbs/coffee_bag.png",
+      "size": [
+        0.122,
+        0.236,
+        0.072
+      ],
+      "tris": 36
+    },
+    {
+      "id": "milk_fridge",
+      "label": "Milk fridge",
+      "category": "bar",
+      "file": "milk_fridge.gltf",
+      "thumb": "thumbs/milk_fridge.png",
+      "size": [
+        1.2,
+        0.84,
+        0.72
+      ],
+      "tris": 1112,
+      "ports": {
+        "power": [
+          0.5,
+          0.2,
+          -0.36
+        ]
+      }
+    },
+    {
+      "id": "hand_sink",
+      "label": "Hand sink",
+      "category": "bar",
+      "file": "hand_sink.gltf",
+      "thumb": "thumbs/hand_sink.png",
+      "size": [
+        0.43,
+        0.625,
+        0.38
+      ],
+      "tris": 672,
+      "ports": {
+        "cold": [
+          0.08,
+          0.036,
+          -0.19
+        ],
+        "hot": [
+          -0.08,
+          0.036,
+          -0.19
+        ],
+        "drain": [
+          0.0,
+          0.136,
+          -0.19
+        ]
+      },
+      "mount": 0.464
+    },
+    {
+      "id": "pou_heater",
+      "label": "Point-of-use heater",
+      "category": "bar",
+      "file": "pou_heater.gltf",
+      "thumb": "thumbs/pou_heater.png",
+      "size": [
+        0.308,
+        0.528,
+        0.29
+      ],
+      "tris": 180,
+      "ports": {
+        "cold_in": [
+          -0.0761,
+          0.5,
+          -0.145
+        ],
+        "hot_out": [
+          0.0439,
+          0.52,
+          -0.145
+        ],
+        "power": [
+          0.1539,
+          0.28,
+          0.005
+        ]
+      }
+    },
+    {
+      "id": "soap",
+      "label": "Soap dispenser",
+      "category": "bar",
+      "file": "soap.gltf",
+      "thumb": "thumbs/soap.png",
+      "size": [
+        0.11,
+        0.2,
+        0.1
+      ],
+      "tris": 24,
+      "mount": 1.0
+    },
+    {
+      "id": "towel",
+      "label": "Towel dispenser",
+      "category": "bar",
+      "file": "towel.gltf",
+      "thumb": "thumbs/towel.png",
+      "size": [
+        0.3,
+        0.39,
+        0.22
+      ],
+      "tris": 24,
+      "mount": 1.04
+    },
+    {
+      "id": "sign_wash",
+      "label": "Hand-wash sign",
+      "category": "bar",
+      "file": "sign_wash.gltf",
+      "thumb": "thumbs/sign_wash.png",
+      "size": [
+        0.2,
+        0.15,
+        0.007
+      ],
+      "tris": 576,
+      "mount": 1.45
+    },
+    {
+      "id": "trash_slim",
+      "label": "Slim bin",
+      "category": "bar",
+      "file": "trash_slim.gltf",
+      "thumb": "thumbs/trash_slim.png",
+      "size": [
+        0.29,
+        0.77,
+        0.51
+      ],
+      "tris": 24
+    },
+    {
+      "id": "recycle_slim",
+      "label": "Slim recycling bin",
+      "category": "bar",
+      "file": "recycle_slim.gltf",
+      "thumb": "thumbs/recycle_slim.png",
+      "size": [
+        0.29,
+        0.77,
+        0.51
+      ],
+      "tris": 24
+    },
+    {
+      "id": "floor_sink",
+      "label": "Floor sink",
+      "category": "bar",
+      "file": "floor_sink.gltf",
+      "thumb": "thumbs/floor_sink.png",
+      "size": [
+        0.3,
+        0.307,
+        0.3
+      ],
+      "tris": 140,
+      "ports": {
+        "rim": [
+          0.0,
+          0.3,
+          0.05
+        ],
+        "drain": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "mount": -0.3
+    },
+    {
+      "id": "floor_mat",
+      "label": "Floor mat",
+      "category": "bar",
+      "file": "floor_mat.gltf",
+      "thumb": "thumbs/floor_mat.png",
+      "size": [
+        0.9,
+        0.016,
+        1.5
+      ],
+      "tris": 120
+    },
+    {
+      "id": "carafe",
+      "label": "Milk carafe",
+      "category": "bar",
+      "file": "carafe.gltf",
+      "thumb": "thumbs/carafe.png",
+      "size": [
+        0.12,
+        0.27,
+        0.133
+      ],
+      "tris": 152
+    },
+    {
+      "id": "sugar_caddy",
+      "label": "Sugar caddy",
+      "category": "bar",
+      "file": "sugar_caddy.gltf",
+      "thumb": "thumbs/sugar_caddy.png",
+      "size": [
+        0.16,
+        0.09,
+        0.1
+      ],
+      "tris": 60
+    },
+    {
+      "id": "napkins",
+      "label": "Napkin dispenser",
+      "category": "bar",
+      "file": "napkins.gltf",
+      "thumb": "thumbs/napkins.png",
+      "size": [
+        0.16,
+        0.18,
+        0.125
+      ],
+      "tris": 24
+    },
+    {
+      "id": "stirrers",
+      "label": "Stirrers",
+      "category": "bar",
+      "file": "stirrers.gltf",
+      "thumb": "thumbs/stirrers.png",
+      "size": [
+        0.07,
+        0.18,
+        0.07
+      ],
+      "tris": 130
+    },
+    {
+      "id": "receptacle_30a",
+      "label": "30 A receptacle",
+      "category": "bar",
+      "file": "receptacle_30a.gltf",
+      "thumb": "thumbs/receptacle_30a.png",
+      "size": [
+        0.12,
+        0.12,
+        0.058
+      ],
+      "tris": 64,
+      "ports": {
+        "power": [
+          0.0,
+          0.06,
+          -0.029
+        ]
+      }
+    },
+    {
+      "id": "wc",
+      "label": "Toilet",
+      "category": "restrooms",
+      "file": "wc.gltf",
+      "thumb": "thumbs/wc.png",
+      "size": [
+        0.425,
+        0.79,
+        0.668
+      ],
+      "tris": 590,
+      "ports": {
+        "water": [
+          -0.1525,
+          0.18,
+          -0.3337
+        ],
+        "drain": [
+          -0.0025,
+          0.0,
+          -0.0287
+        ]
+      }
+    },
+    {
+      "id": "lav",
+      "label": "Lavatory",
+      "category": "restrooms",
+      "file": "lav.gltf",
+      "thumb": "thumbs/lav.png",
+      "size": [
+        0.51,
+        0.464,
+        0.457
+      ],
+      "tris": 696,
+      "ports": {
+        "cold": [
+          0.08,
+          0.036,
+          -0.2014
+        ],
+        "hot": [
+          -0.08,
+          0.036,
+          -0.2014
+        ],
+        "drain": [
+          0.0,
+          0.126,
+          -0.2014
+        ]
+      },
+      "mount": 0.514
+    },
+    {
+      "id": "grab_42",
+      "label": "Grab bar 42 in",
+      "category": "restrooms",
+      "file": "grab_42.gltf",
+      "thumb": "thumbs/grab_42.png",
+      "size": [
+        1.044,
+        0.076,
+        0.064
+      ],
+      "tris": 236,
+      "mount": 0.822
+    },
+    {
+      "id": "grab_36",
+      "label": "Grab bar 36 in",
+      "category": "restrooms",
+      "file": "grab_36.gltf",
+      "thumb": "thumbs/grab_36.png",
+      "size": [
+        0.884,
+        0.076,
+        0.064
+      ],
+      "tris": 236,
+      "mount": 0.822
+    },
+    {
+      "id": "tp",
+      "label": "Toilet paper dispenser",
+      "category": "restrooms",
+      "file": "tp.gltf",
+      "thumb": "thumbs/tp.png",
+      "size": [
+        0.28,
+        0.165,
+        0.11
+      ],
+      "tris": 116,
+      "mount": 0.595
+    },
+    {
+      "id": "mirror",
+      "label": "Mirror",
+      "category": "restrooms",
+      "file": "mirror.gltf",
+      "thumb": "thumbs/mirror.png",
+      "size": [
+        0.6,
+        0.9,
+        0.016
+      ],
+      "tris": 24,
+      "mount": 1.0
+    },
+    {
+      "id": "trash_pedal",
+      "label": "Pedal bin",
+      "category": "restrooms",
+      "file": "trash_pedal.gltf",
+      "thumb": "thumbs/trash_pedal.png",
+      "size": [
+        0.28,
+        0.42,
+        0.328
+      ],
+      "tris": 116
+    },
+    {
+      "id": "changing",
+      "label": "Baby changing station",
+      "category": "restrooms",
+      "file": "changing.gltf",
+      "thumb": "thumbs/changing.png",
+      "size": [
+        0.9,
+        0.5,
+        0.109
+      ],
+      "tris": 144,
+      "mount": 0.85
+    },
+    {
+      "id": "restroom_sign",
+      "label": "Restroom sign",
+      "category": "restrooms",
+      "file": "restroom_sign.gltf",
+      "thumb": "thumbs/restroom_sign.png",
+      "size": [
+        0.15,
+        0.2,
+        0.02
+      ],
+      "tris": 180,
+      "mount": 1.42
+    },
+    {
+      "id": "exhaust_fan",
+      "label": "Exhaust fan",
+      "category": "restrooms",
+      "file": "exhaust_fan.gltf",
+      "thumb": "thumbs/exhaust_fan.png",
+      "size": [
+        0.3,
+        0.03,
+        0.3
+      ],
+      "tris": 84,
+      "mount": 3.93
+    },
+    {
+      "id": "sink_3comp",
+      "label": "Three-compartment sink",
+      "category": "kitchen",
+      "file": "sink_3comp.gltf",
+      "thumb": "thumbs/sink_3comp.png",
+      "size": [
+        2.29,
+        1.17,
+        0.66
+      ],
+      "tris": 1612,
+      "ports": {
+        "cold": [
+          0.15,
+          1.05,
+          -0.33
+        ],
+        "hot": [
+          -0.15,
+          1.05,
+          -0.33
+        ],
+        "drain": [
+          -0.95,
+          0.35,
+          0.0
+        ]
+      },
+      "surfaces": {
+        "board_l": [
+          -1.13,
+          -0.71,
+          -0.26,
+          0.26,
+          0.9
+        ],
+        "board_r": [
+          0.71,
+          1.13,
+          -0.26,
+          0.26,
+          0.9
+        ],
+        "bowl_1": [
+          -0.66,
+          -0.26,
+          -0.25,
+          0.25,
+          0.58
+        ],
+        "bowl_2": [
+          -0.2,
+          0.2,
+          -0.25,
+          0.25,
+          0.58
+        ],
+        "bowl_3": [
+          0.26,
+          0.66,
+          -0.25,
+          0.25,
+          0.58
+        ]
+      }
+    },
+    {
+      "id": "prep_sink",
+      "label": "Prep sink",
+      "category": "kitchen",
+      "file": "prep_sink.gltf",
+      "thumb": "thumbs/prep_sink.png",
+      "size": [
+        0.8,
+        1.17,
+        0.66
+      ],
+      "tris": 2572,
+      "ports": {
+        "cold": [
+          -0.08,
+          1.05,
+          -0.33
+        ],
+        "hot": [
+          -0.24,
+          1.05,
+          -0.33
+        ],
+        "drain": [
+          -0.16,
+          0.3,
+          -0.0
+        ]
+      },
+      "surfaces": {
+        "board": [
+          0.09,
+          0.38,
+          -0.26,
+          0.26,
+          0.9
+        ]
+      }
+    },
+    {
+      "id": "interceptor",
+      "label": "Grease interceptor",
+      "category": "kitchen",
+      "file": "interceptor.gltf",
+      "thumb": "thumbs/interceptor.png",
+      "size": [
+        0.644,
+        0.5,
+        0.38
+      ],
+      "tris": 1268,
+      "ports": {
+        "inlet": [
+          -0.2981,
+          0.3,
+          0.0
+        ],
+        "outlet": [
+          0.3219,
+          0.22,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "mop_sink",
+      "label": "Mop sink",
+      "category": "kitchen",
+      "file": "mop_sink.gltf",
+      "thumb": "thumbs/mop_sink.png",
+      "size": [
+        0.61,
+        1.23,
+        0.61
+      ],
+      "tris": 344,
+      "ports": {
+        "cold": [
+          0.1,
+          1.0,
+          -0.305
+        ],
+        "hot": [
+          -0.1,
+          1.0,
+          -0.305
+        ],
+        "drain": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "mop_bucket",
+      "label": "Mop bucket",
+      "category": "kitchen",
+      "file": "mop_bucket.gltf",
+      "thumb": "thumbs/mop_bucket.png",
+      "size": [
+        0.44,
+        1.332,
+        0.34
+      ],
+      "tris": 304
+    },
+    {
+      "id": "mop_rack",
+      "label": "Mop & broom rack",
+      "category": "kitchen",
+      "file": "mop_rack.gltf",
+      "thumb": "thumbs/mop_rack.png",
+      "size": [
+        0.77,
+        1.62,
+        0.15
+      ],
+      "tris": 212,
+      "mount": 0.0
+    },
+    {
+      "id": "wet_sign",
+      "label": "Wet floor sign",
+      "category": "kitchen",
+      "file": "wet_sign.gltf",
+      "thumb": "thumbs/wet_sign.png",
+      "size": [
+        0.3,
+        0.609,
+        0.322
+      ],
+      "tris": 60
+    },
+    {
+      "id": "chem_shelf",
+      "label": "Chemicals shelf",
+      "category": "kitchen",
+      "file": "chem_shelf.gltf",
+      "thumb": "thumbs/chem_shelf.png",
+      "size": [
+        0.6,
+        0.4,
+        0.22
+      ],
+      "tris": 320,
+      "mount": 0.4
+    },
+    {
+      "id": "wire_shelf",
+      "label": "Wire shelving",
+      "category": "kitchen",
+      "file": "wire_shelf.gltf",
+      "thumb": "thumbs/wire_shelf.png",
+      "size": [
+        1.226,
+        1.88,
+        0.466
+      ],
+      "tris": 912,
+      "surfaces": {
+        "l1": [
+          -0.58,
+          0.58,
+          -0.21,
+          0.21,
+          0.16
+        ],
+        "l2": [
+          -0.58,
+          0.58,
+          -0.21,
+          0.21,
+          0.63
+        ],
+        "l3": [
+          -0.58,
+          0.58,
+          -0.21,
+          0.21,
+          1.11
+        ],
+        "l4": [
+          -0.58,
+          0.58,
+          -0.21,
+          0.21,
+          1.59
+        ]
+      }
+    },
+    {
+      "id": "work_table",
+      "label": "Work table",
+      "category": "kitchen",
+      "file": "work_table.gltf",
+      "thumb": "thumbs/work_table.png",
+      "size": [
+        1.52,
+        1.01,
+        0.76
+      ],
+      "tris": 788,
+      "surfaces": {
+        "top": [
+          -0.74,
+          0.74,
+          -0.36,
+          0.37,
+          0.91
+        ],
+        "under": [
+          -0.7,
+          0.7,
+          -0.33,
+          0.33,
+          0.27
+        ]
+      }
+    },
+    {
+      "id": "oven",
+      "label": "Convection oven",
+      "category": "kitchen",
+      "file": "oven.gltf",
+      "thumb": "thumbs/oven.png",
+      "size": [
+        0.6,
+        0.58,
+        0.56
+      ],
+      "tris": 1552,
+      "ports": {
+        "power": [
+          0.22,
+          0.1,
+          -0.28
+        ]
+      }
+    },
+    {
+      "id": "reach_in",
+      "label": "Reach-in fridge",
+      "category": "kitchen",
+      "file": "reach_in.gltf",
+      "thumb": "thumbs/reach_in.png",
+      "size": [
+        0.7,
+        2.05,
+        0.85
+      ],
+      "tris": 896,
+      "ports": {
+        "power": [
+          0.25,
+          0.3,
+          -0.425
+        ]
+      }
+    },
+    {
+      "id": "panel",
+      "label": "Electrical panel",
+      "category": "kitchen",
+      "file": "panel.gltf",
+      "thumb": "thumbs/panel.png",
+      "size": [
+        0.5,
+        1.02,
+        0.12
+      ],
+      "tris": 3904,
+      "ports": {
+        "bus_top": [
+          0.0,
+          0.97,
+          -0.06
+        ],
+        "bus_bottom": [
+          0.0,
+          0.17,
+          -0.06
+        ]
+      },
+      "mount": 0.98
+    },
+    {
+      "id": "first_aid",
+      "label": "First aid kit",
+      "category": "kitchen",
+      "file": "first_aid.gltf",
+      "thumb": "thumbs/first_aid.png",
+      "size": [
+        0.3,
+        0.35,
+        0.103
+      ],
+      "tris": 36,
+      "mount": 1.3
+    },
+    {
+      "id": "corkboard",
+      "label": "Staff notice board",
+      "category": "kitchen",
+      "file": "corkboard.gltf",
+      "thumb": "thumbs/corkboard.png",
+      "size": [
+        0.9,
+        0.6,
+        0.025
+      ],
+      "tris": 1020,
+      "mount": 1.3
+    },
+    {
+      "id": "dish_shelf",
+      "label": "Drying shelf",
+      "category": "kitchen",
+      "file": "dish_shelf.gltf",
+      "thumb": "thumbs/dish_shelf.png",
+      "size": [
+        1.2,
+        0.222,
+        0.3
+      ],
+      "tris": 212,
+      "surfaces": {
+        "shelf": [
+          -0.58,
+          0.58,
+          -0.13,
+          0.13,
+          0.22
+        ]
+      },
+      "mount": 1.25
+    },
+    {
+      "id": "bus_tub",
+      "label": "Bus tub",
+      "category": "kitchen",
+      "file": "bus_tub.gltf",
+      "thumb": "thumbs/bus_tub.png",
+      "size": [
+        0.52,
+        0.18,
+        0.38
+      ],
+      "tris": 208
+    },
+    {
+      "id": "sheet_pans",
+      "label": "Sheet pans",
+      "category": "kitchen",
+      "file": "sheet_pans.gltf",
+      "thumb": "thumbs/sheet_pans.png",
+      "size": [
+        0.46,
+        0.103,
+        0.33
+      ],
+      "tris": 144
+    },
+    {
+      "id": "step_stool",
+      "label": "Step stool",
+      "category": "kitchen",
+      "file": "step_stool.gltf",
+      "thumb": "thumbs/step_stool.png",
+      "size": [
+        0.4,
+        0.48,
+        0.4
+      ],
+      "tris": 48
+    },
+    {
+      "id": "milk_crate",
+      "label": "Milk crate",
+      "category": "kitchen",
+      "file": "milk_crate.gltf",
+      "thumb": "thumbs/milk_crate.png",
+      "size": [
+        0.33,
+        0.28,
+        0.348
+      ],
+      "tris": 132
+    },
+    {
+      "id": "milk_crate_red",
+      "label": "Milk crate, red",
+      "category": "kitchen",
+      "file": "milk_crate_red.gltf",
+      "thumb": "thumbs/milk_crate_red.png",
+      "size": [
+        0.33,
+        0.28,
+        0.348
+      ],
+      "tris": 132
+    },
+    {
+      "id": "case_cups",
+      "label": "Case of cups",
+      "category": "kitchen",
+      "file": "case_cups.gltf",
+      "thumb": "thumbs/case_cups.png",
+      "size": [
+        0.502,
+        0.381,
+        0.361
+      ],
+      "tris": 1620
+    },
+    {
+      "id": "case_small",
+      "label": "Small case",
+      "category": "kitchen",
+      "file": "case_small.gltf",
+      "thumb": "thumbs/case_small.png",
+      "size": [
+        0.342,
+        0.241,
+        0.281
+      ],
+      "tris": 1512
+    },
+    {
+      "id": "case_coffee",
+      "label": "Case of coffee",
+      "category": "kitchen",
+      "file": "case_coffee.gltf",
+      "thumb": "thumbs/case_coffee.png",
+      "size": [
+        0.422,
+        0.301,
+        0.301
+      ],
+      "tris": 1296
+    },
+    {
+      "id": "paper_pack",
+      "label": "Toilet roll pack",
+      "category": "kitchen",
+      "file": "paper_pack.gltf",
+      "thumb": "thumbs/paper_pack.png",
+      "size": [
+        0.44,
+        0.22,
+        0.33
+      ],
+      "tris": 1056
+    },
+    {
+      "id": "fluorescent",
+      "label": "Fluorescent strip",
+      "category": "kitchen",
+      "file": "fluorescent.gltf",
+      "thumb": "thumbs/fluorescent.png",
+      "size": [
+        1.22,
+        0.078,
+        0.16
+      ],
+      "tris": 68,
+      "mount": 3.882
+    },
+    {
+      "id": "gate_valve",
+      "label": "Main water valve",
+      "category": "cellar",
+      "file": "gate_valve.gltf",
+      "thumb": "thumbs/gate_valve.png",
+      "size": [
+        0.16,
+        0.278,
+        0.114
+      ],
+      "tris": 372,
+      "ports": {
+        "axis": [
+          0.0,
+          0.06,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "water_meter",
+      "label": "Water meter",
+      "category": "cellar",
+      "file": "water_meter.gltf",
+      "thumb": "thumbs/water_meter.png",
+      "size": [
+        0.33,
+        0.2,
+        0.14
+      ],
+      "tris": 280,
+      "ports": {
+        "axis": [
+          0.0,
+          0.07,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "rpz",
+      "label": "Backflow preventer",
+      "category": "cellar",
+      "file": "rpz.gltf",
+      "thumb": "thumbs/rpz.png",
+      "size": [
+        0.72,
+        0.6,
+        0.19
+      ],
+      "tris": 294,
+      "ports": {
+        "axis": [
+          0.0,
+          0.45,
+          -0.025
+        ],
+        "relief": [
+          0.0,
+          -0.0,
+          -0.025
+        ]
+      }
+    },
+    {
+      "id": "sump",
+      "label": "Sump pit & pump",
+      "category": "cellar",
+      "file": "sump.gltf",
+      "thumb": "thumbs/sump.png",
+      "size": [
+        0.54,
+        1.1,
+        0.54
+      ],
+      "tris": 592,
+      "ports": {
+        "discharge": [
+          0.12,
+          1.1,
+          0.0
+        ],
+        "power": [
+          -0.15,
+          0.65,
+          0.0
+        ],
+        "rim": [
+          0.0,
+          0.62,
+          0.0
+        ]
+      },
+      "mount": -0.6
+    },
+    {
+      "id": "water_heater",
+      "label": "Water heater",
+      "category": "cellar",
+      "file": "water_heater.gltf",
+      "thumb": "thumbs/water_heater.png",
+      "size": [
+        0.672,
+        1.56,
+        0.63
+      ],
+      "tris": 622,
+      "ports": {
+        "cold_in": [
+          -0.156,
+          1.56,
+          -0.015
+        ],
+        "hot_out": [
+          0.084,
+          1.56,
+          -0.015
+        ],
+        "power": [
+          -0.036,
+          1.18,
+          0.285
+        ]
+      }
+    },
+    {
+      "id": "boiler",
+      "label": "Steam boiler",
+      "category": "cellar",
+      "file": "boiler.gltf",
+      "thumb": "thumbs/boiler.png",
+      "size": [
+        2.063,
+        2.06,
+        1.12
+      ],
+      "tris": 2360,
+      "ports": {
+        "steam": [
+          0.7172,
+          2.06,
+          -0.31
+        ],
+        "gas": [
+          1.0172,
+          0.45,
+          0.24
+        ]
+      }
+    },
+    {
+      "id": "gas_meter",
+      "label": "Gas meter",
+      "category": "cellar",
+      "file": "gas_meter.gltf",
+      "thumb": "thumbs/gas_meter.png",
+      "size": [
+        0.36,
+        0.44,
+        0.245
+      ],
+      "tris": 96,
+      "ports": {
+        "inlet": [
+          -0.1,
+          0.44,
+          -0.0025
+        ],
+        "outlet": [
+          0.1,
+          0.44,
+          -0.0025
+        ]
+      }
+    },
+    {
+      "id": "elec_service",
+      "label": "Electric meter & main",
+      "category": "cellar",
+      "file": "elec_service.gltf",
+      "thumb": "thumbs/elec_service.png",
+      "size": [
+        1.2,
+        1.2,
+        0.26
+      ],
+      "tris": 248,
+      "ports": {
+        "service": [
+          -0.3,
+          0.62,
+          -0.13
+        ],
+        "feeder": [
+          0.25,
+          1.2,
+          -0.03
+        ]
+      },
+      "mount": 1.0
+    },
+    {
+      "id": "cellar_light",
+      "label": "Cellar lamp",
+      "category": "cellar",
+      "file": "cellar_light.gltf",
+      "thumb": "thumbs/cellar_light.png",
+      "size": [
+        0.097,
+        0.45,
+        0.1
+      ],
+      "tris": 144,
+      "mount": 1.961
+    },
+    {
+      "id": "cellar_shelf",
+      "label": "Cellar shelving",
+      "category": "cellar",
+      "file": "cellar_shelf.gltf",
+      "thumb": "thumbs/cellar_shelf.png",
+      "size": [
+        1.8,
+        1.8,
+        0.6
+      ],
+      "tris": 864,
+      "surfaces": {
+        "l1": [
+          -0.86,
+          0.86,
+          -0.28,
+          0.28,
+          0.125
+        ],
+        "l2": [
+          -0.86,
+          0.86,
+          -0.28,
+          0.28,
+          0.625
+        ],
+        "l3": [
+          -0.86,
+          0.86,
+          -0.28,
+          0.28,
+          1.125
+        ],
+        "l4": [
+          -0.86,
+          0.86,
+          -0.28,
+          0.28,
+          1.625
+        ]
+      }
+    },
+    {
+      "id": "hand_truck",
+      "label": "Hand truck",
+      "category": "cellar",
+      "file": "hand_truck.gltf",
+      "thumb": "thumbs/hand_truck.png",
+      "size": [
+        0.528,
+        1.214,
+        0.44
+      ],
+      "tris": 200
+    },
+    {
+      "id": "cup_ceramic",
+      "label": "Cup & saucer",
+      "category": "left",
+      "file": "cup_ceramic.gltf",
+      "thumb": "thumbs/cup_ceramic.png",
+      "size": [
+        0.139,
+        0.08,
+        0.14
+      ],
+      "tris": 232
+    },
+    {
+      "id": "cup_paper",
+      "label": "Paper cup",
+      "category": "left",
+      "file": "cup_paper.gltf",
+      "thumb": "thumbs/cup_paper.png",
+      "size": [
+        0.09,
+        0.142,
+        0.092
+      ],
+      "tris": 132
+    },
+    {
+      "id": "glass_water",
+      "label": "Water glass",
+      "category": "left",
+      "file": "glass_water.gltf",
+      "thumb": "thumbs/glass_water.png",
+      "size": [
+        0.07,
+        0.11,
+        0.068
+      ],
+      "tris": 40
+    },
+    {
+      "id": "plate",
+      "label": "Plate",
+      "category": "left",
+      "file": "plate.gltf",
+      "thumb": "thumbs/plate.png",
+      "size": [
+        0.21,
+        0.022,
+        0.21
+      ],
+      "tris": 216
+    },
+    {
+      "id": "croissant",
+      "label": "Croissant",
+      "category": "left",
+      "file": "croissant.gltf",
+      "thumb": "thumbs/croissant.png",
+      "size": [
+        0.162,
+        0.056,
+        0.077
+      ],
+      "tris": 80
+    },
+    {
+      "id": "muffin",
+      "label": "Muffin",
+      "category": "left",
+      "file": "muffin.gltf",
+      "thumb": "thumbs/muffin.png",
+      "size": [
+        0.087,
+        0.074,
+        0.084
+      ],
+      "tris": 124
+    },
+    {
+      "id": "laptop",
+      "label": "Laptop",
+      "category": "left",
+      "file": "laptop.gltf",
+      "thumb": "thumbs/laptop.png",
+      "size": [
+        0.32,
+        0.217,
+        0.277
+      ],
+      "tris": 36
+    },
+    {
+      "id": "newspaper",
+      "label": "Newspaper",
+      "category": "left",
+      "file": "newspaper.gltf",
+      "thumb": "thumbs/newspaper.png",
+      "size": [
+        0.3,
+        0.013,
+        0.4
+      ],
+      "tris": 84
+    },
+    {
+      "id": "napkin",
+      "label": "Napkin",
+      "category": "left",
+      "file": "napkin.gltf",
+      "thumb": "thumbs/napkin.png",
+      "size": [
+        0.094,
+        0.036,
+        0.067
+      ],
+      "tris": 80
+    },
+    {
+      "id": "debris_plaster",
+      "label": "Fallen plaster",
+      "category": "decay",
+      "file": "debris_plaster.gltf",
+      "thumb": "thumbs/debris_plaster.png",
+      "size": [
+        0.7,
+        0.064,
+        0.621
+      ],
+      "tris": 372
+    },
+    {
+      "id": "tin_plate",
+      "label": "Fallen tin plate",
+      "category": "decay",
+      "file": "tin_plate.gltf",
+      "thumb": "thumbs/tin_plate.png",
+      "size": [
+        0.61,
+        0.096,
+        0.621
+      ],
+      "tris": 24
+    },
+    {
+      "id": "glass_shards",
+      "label": "Glass shards",
+      "category": "decay",
+      "file": "glass_shards.gltf",
+      "thumb": "thumbs/glass_shards.png",
+      "size": [
+        1.11,
+        0.007,
+        0.756
+      ],
+      "tris": 52
+    },
+    {
+      "id": "leaves",
+      "label": "Dead leaves",
+      "category": "decay",
+      "file": "leaves.gltf",
+      "thumb": "thumbs/leaves.png",
+      "size": [
+        1.017,
+        0.057,
+        0.688
+      ],
+      "tris": 840
+    },
+    {
+      "id": "litter",
+      "label": "Litter",
+      "category": "decay",
+      "file": "litter.gltf",
+      "thumb": "thumbs/litter.png",
+      "size": [
+        0.763,
+        0.067,
+        0.672
+      ],
+      "tris": 236
+    },
+    {
+      "id": "droppings",
+      "label": "Pigeon droppings",
+      "category": "decay",
+      "file": "droppings.gltf",
+      "thumb": "thumbs/droppings.png",
+      "size": [
+        0.604,
+        0.003,
+        0.315
+      ],
+      "tris": 600
+    },
+    {
+      "id": "nest",
+      "label": "Pigeon nest",
+      "category": "decay",
+      "file": "nest.gltf",
+      "thumb": "thumbs/nest.png",
+      "size": [
+        0.243,
+        0.074,
+        0.241
+      ],
+      "tris": 360
+    },
+    {
+      "id": "weeds",
+      "label": "Weeds",
+      "category": "decay",
+      "file": "weeds.gltf",
+      "thumb": "thumbs/weeds.png",
+      "size": [
+        0.245,
+        0.395,
+        0.286
+      ],
+      "tris": 448
+    },
+    {
+      "id": "fern",
+      "label": "Fern",
+      "category": "decay",
+      "file": "fern.gltf",
+      "thumb": "thumbs/fern.png",
+      "size": [
+        0.683,
+        0.307,
+        0.691
+      ],
+      "tris": 720
+    },
+    {
+      "id": "moss",
+      "label": "Moss",
+      "category": "decay",
+      "file": "moss.gltf",
+      "thumb": "thumbs/moss.png",
+      "size": [
+        0.659,
+        0.034,
+        0.769
+      ],
+      "tris": 240
+    },
+    {
+      "id": "sapling",
+      "label": "Tree-of-heaven sapling",
+      "category": "decay",
+      "file": "sapling.gltf",
+      "thumb": "thumbs/sapling.png",
+      "size": [
+        1.053,
+        1.32,
+        1.004
+      ],
+      "tris": 524
+    },
+    {
+      "id": "ailanthus",
+      "label": "Tree-of-heaven",
+      "category": "decay",
+      "file": "ailanthus.gltf",
+      "thumb": "thumbs/ailanthus.png",
+      "size": [
+        1.188,
+        3.284,
+        1.009
+      ],
+      "tris": 1388
+    }
+  ]
+}
