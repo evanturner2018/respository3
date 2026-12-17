@@ -6,8 +6,9 @@ Writes site/kit/terrain/: <tile>.gltf + .bin per tile, baked ground textures in 
 Each tile is ImmSim's own ground (DESIGN.md section 11): tools/data/terrain.json holds the ground intent in the
 generator's format and tools/generate_ground.py (a copy of the project's offline generator) turns it into the
 heightmap and masks Unreal reads: height, height above water, flow wetness, deposition and nearness to water.
-This script meshes the height and bakes M_Ground's layers (sediment, mud, soil, grass, rock, scree) into one
-texture per tile from those masks, so the phone shows what the ground material would do. The viewer has no
+This script meshes the height and bakes M_Ground's layers (sediment, mud, soil, grass, rock, scree, plus gravel
+and moss) into one texture per tile from those masks, so the phone shows what the ground material would do, and
+places rubble by the same masks: talus graded under faces, runout boulders, outcrops, cobbles and driftwood. The viewer has no
 physics and no landscape material: final looks are judged in Unreal.
 """
 import json
@@ -54,7 +55,7 @@ def layer_maps():
     grass = tx.lerp(grass, (0.34, 0.31, 0.16), ss(n(65, 1.8), 0.65, 0.85) * 0.6)   # dry straw patches
     L["grass"] = (grass, 0.85 + 0.1 * blades, blades * 0.5 + clump * 0.5)
     sl = n(66, 2.4)
-    L["mud"] = (tx.lerp((0.17, 0.13, 0.09), (0.08, 0.06, 0.045), sl) * (0.9 + 0.2 * grain[..., None]),
+    L["mud"] = (tx.lerp((0.27, 0.21, 0.15), (0.16, 0.12, 0.085), sl) * (0.9 + 0.2 * grain[..., None]),
                 0.35 + 0.3 * ss(sl, 0.3, 0.8), sl * 0.7 + grain * 0.3)
     ripple = n(67, 2.0, stretch=(1.0, 0.12))  # current-laid ripples
     L["sediment"] = (tx.lerp((0.36, 0.32, 0.24), (0.24, 0.21, 0.16), ripple) * (0.9 + 0.2 * grain[..., None]),
@@ -263,19 +264,42 @@ def bake(slug, t, W, F, maps, stones):
         wet = np.maximum(wet, 1 - tx.smooth_step(at(t["haw"]), 0.0, 0.8))
     color *= (1 - 0.35 * wet)[..., None]
     rough = rough * (1 - 0.45 * wet)
-    # contact shadow under each stone and log, so they sit in the ground instead of on it
+    # contact shading: a soft ring where each stone and log meets the ground, as strong as the stone stands
+    # above the ground there, so the buried part of an outcrop leaves no stain
     occ = np.ones((N, N), np.float32)
     ppm = N / size
     for st in stones:
-        cx, cy = (st["p"][0] + size / 2) * ppm, (1 - (st["p"][1] + size / 2) / size) * N
-        rr = st["foot"] * 1.25 * ppm
-        r0, r1 = int(max(cy - rr, 0)), int(min(cy + rr + 1, N))
-        c0, c1 = int(max(cx - rr, 0)), int(min(cx + rr + 1, N))
+        if st["kind"] == "stone":
+            (sx, sy, sz), r = st["squash"], st["r"]
+            reach = 1.6 * r * max(sx, sy)
+            lo, hi = np.array(st["p"][:2]) - reach, np.array(st["p"][:2]) + reach
+        else:
+            P, r = np.array(st["pts"])[:, :2], st["r"]
+            lo, hi = P.min(0) - 4 * r, P.max(0) + 4 * r
+        c0, c1 = int(max((lo[0] + size / 2) * ppm, 0)), int(min((hi[0] + size / 2) * ppm + 1, N))
+        r0, r1 = int(max((size / 2 - hi[1]) * ppm, 0)), int(min((size / 2 - lo[1]) * ppm + 1, N))
         if r1 <= r0 or c1 <= c0:
             continue
         yy, xx = np.mgrid[r0:r1, c0:c1]
-        d = np.hypot(yy - cy, xx - cx) / rr
-        occ[r0:r1, c0:c1] = np.minimum(occ[r0:r1, c0:c1], 0.6 + 0.4 * tx.smooth_step(d, 0.5, 1.0))
+        X, Y = (xx + 0.5) / ppm - size / 2, size / 2 - (yy + 0.5) / ppm     # texel centres, tile metres
+        if st["kind"] == "stone":
+            cs, sn = np.cos(st["yaw"]), np.sin(st["yaw"])
+            dx, dy = X - st["p"][0], Y - st["p"][1]
+            e = 1 - ((dx * cs + dy * sn) / (0.8 * r * sx)) ** 2 - ((dy * cs - dx * sn) / (0.8 * r * sy)) ** 2
+            top = st["p"][2] + 0.8 * r * sz * np.sqrt(np.clip(e, 0, 1))
+            stand = np.where(e > 0, np.clip(top - z[r0:r1, c0:c1], 0, None), 0)   # how far it stands up
+            if stand.max() < 0.005:
+                continue
+            ring = ndimage.gaussian_filter(stand, max(0.35 * r * ppm, 1.0)) / stand.max()
+            shade = 0.35 * min(1.0, stand.max() / (0.6 * r * sz)) * np.clip(2 * ring, 0, 1)
+        else:   # a log lies on the ground along its whole length
+            d = np.full(X.shape, np.inf)
+            for a, b in zip(P[:-1], P[1:]):
+                ab = b - a
+                tt = np.clip(((X - a[0]) * ab[0] + (Y - a[1]) * ab[1]) / (ab @ ab + 1e-9), 0, 1)
+                d = np.minimum(d, np.hypot(X - a[0] - tt * ab[0], Y - a[1] - tt * ab[1]))
+            shade = 0.3 * (1 - tx.smooth_step(d, 0.6 * r, 3 * r))
+        occ[r0:r1, c0:c1] = np.minimum(occ[r0:r1, c0:c1], 1 - shade)
     color *= occ[..., None]
     base = os.path.join(TEX, slug)
     return dict(base_tex=tx.save(base + "_basecolor.jpg", color, quality=85),
@@ -314,7 +338,20 @@ def scatter(t, W, F):
                         return False
         return True
 
+    ring = np.float32([[0, 0]] + [[f * np.cos(a), f * np.sin(a)] for f in (0.5, 0.85)
+                                  for a in np.linspace(0, 2 * np.pi, 8, endpoint=False)])
+
+    def under(px, py, r, sq, yaw):
+        """The ring's points under a stone, taken as its ellipsoid trimmed a fifth for the facets (x, y, ground z)."""
+        a, b = 0.8 * r * sq[0], 0.8 * r * sq[1]
+        cs, sn = np.cos(yaw), np.sin(yaw)
+        qx = px + ring[:, 0] * a * cs - ring[:, 1] * b * sn
+        qy = py + ring[:, 0] * a * sn + ring[:, 1] * b * cs
+        return ndimage.map_coordinates(h, [(qy - x0) / cell, (qx - x0) / cell], order=1, mode="nearest")
+
     def place(density, sizer, sink, mats, flat=(0.45, 0.8)):
+        """Stones rest mostly on the lowest ground under them, so the downhill side stays in contact. A stone
+        that would show less than an eighth of its height is left out, so nothing is placed only to be buried."""
         p = np.clip(density, 0, None) * cell * cell     # expected pieces per ground cell
         if p.sum() <= 0:
             return
@@ -326,14 +363,17 @@ def scatter(t, W, F):
             lim = size / 2 - 1.2 * r
             if abs(px) > lim or abs(py) > lim or not free(px, py, r):
                 continue
-            k = int(np.ceil(r / cell))
-            foot = h[max(i - k, 0):i + k + 1, max(j - k, 0):j + k + 1]
-            ground = 0.7 * foot.min() + 0.3 * h[i, j]       # the downhill side stays in contact
             sz = rng.uniform(*flat)
-            out.append(dict(kind="stone", p=(px, py, ground + r * sz * (1 - 2 * sink)), r=r,
-                            squash=(rng.uniform(0.8, 1.25), rng.uniform(0.8, 1.25), sz), yaw=rng.uniform(0, 2 * np.pi),
-                            mat=str(rng.choice(names, p=weights / weights.sum())), seed=int(rng.integers(1 << 30)),
-                            foot=r))
+            sq = (rng.uniform(0.8, 1.25), rng.uniform(0.8, 1.25), sz)
+            yaw = rng.uniform(0, 2 * np.pi)
+            m = str(rng.choice(names, p=weights / weights.sum()))
+            seed = int(rng.integers(1 << 30))
+            g = under(px, py, r, sq, yaw)
+            pz = 0.7 * g.min() + 0.3 * g[0] + r * sz * (1 - 2 * sink)
+            top = pz + 0.8 * r * sz * np.sqrt(np.clip(1 - (ring ** 2).sum(1), 0, 1))
+            if (top - g).max() < max(0.005, 0.25 * r * sz):
+                continue
+            out.append(dict(kind="stone", p=(px, py, pz), r=r, squash=sq, yaw=yaw, mat=m, seed=seed, foot=r))
             grid.setdefault((int(np.floor(px)), int(np.floor(py))), []).append((px, py, r))
 
     U = rng.uniform

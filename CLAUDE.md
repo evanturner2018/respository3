@@ -15,7 +15,8 @@ in mobile Safari and keep changes small and reliable. Prototype stage: prefer si
   wythes plus header (`h`) courses, no backing. Brick ids are `<bay>/c<course><s|b|h><slot>`.
   Terrain: tiles from ImmSim's own ground generator (`tools/generate_ground.py`, a copy of the game repo's; keep them in step)
   run on `tools/data/terrain.json` (the generator's intent format, centimetres). M_Ground's layers (sediment, mud, soil,
-  grass, rock, scree) are baked from its masks into one texture per tile (`terrain_<tile>`); rock faces get ledges in the
+  grass, rock, scree, plus gravel and moss) are baked from its masks into one texture per tile (`terrain_<tile>`); stones,
+  boulders, outcrops and driftwood are placed by the same masks, each sitting on the ground under it; rock faces get ledges in the
   mesh. The bands in `layers` approximate M_Ground's; final ground looks are judged in Unreal.
 - A kit.json may carry `looks`: style presets the viewer applies to the kit's shared materials
   (`{id, label, materials: {"<name or prefix*>": {roughness, metalness, emissiveIntensity, opacity, envMapIntensity}}}`).
