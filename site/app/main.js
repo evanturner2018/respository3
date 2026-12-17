@@ -12,7 +12,8 @@ import { initInspector } from "./ui/inspector.js";
 import { initToolbar } from "./ui/toolbar.js";
 
 const SCENE_KEY = "scene.v1";
-const DEFAULTS = { snap: 0.5, rotStep: 90, scaleStep: 0.1, tab: "move", gizmo: "off", panelsHidden: false, lighting: "day" };
+const DEFAULTS = { snap: 0.5, rotStep: 90, scaleStep: 0.1, tab: "move", gizmo: "off", panelsHidden: false, lighting: "day",
+  digSize: 2 };
 
 /** Saved settings, keeping only known keys whose type matches the default. */
 function loadSettings() {

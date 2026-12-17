@@ -384,7 +384,7 @@ def run(kit_id, label, materials, parts, extra=None, bevel=0.008, uv="smart", fm
         d = ob.dimensions
         entry = {"id": pid, "label": plabel, "category": cat, "file": file, "thumb": f"thumbs/{pid}.png",
                  "size": [round(d.x, 3), round(d.z, 3), round(d.y, 3)],  # three.js axes (Y up), metres
-                 "tris": tri_count(ob)}
+                 "tris": tri_count(ob), **opts.get("manifest", {})}   # e.g. the terrain's "volume"
         pa = list(ob["pivot_at"])
         if opts.get("place_frame"):  # authored in a place's frame (room shells, service runs): it sits at pivot_at
             entry["pivot_at"] = [round(v, 4) for v in pa]

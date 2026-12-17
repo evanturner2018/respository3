@@ -512,13 +512,73 @@ async def t_scenes(page):
     await page.mouse.click(375, 300)  # the scrim, beside the drawer
     await undo(page)
     await wait_for(page, f"{ED}.objects.length === 1 && {ED}.objects[0].userData.part === 'chair'")
+
+
+GROUND_AT = f"""((x, z) => {{ const o = {ED}.selected, from = o.position.clone().set(x, 200, z);
+  {ED}.ray.set(from, from.clone().set(0, -1, 0));
+  const hit = {ED}.ray.intersectObject(o, true).find((h) => h.object.name.startsWith('ground_'));
+  return hit ? hit.point : null; }})"""
+
+
+async def t_dig(page):
+    """Solid ground: a terrain tile goes solid from its volume file, taps in the Dig tab dig holes, and only the
+    changed 8 m chunks are saved: in the layout, through undo, a reload and Duplicate. Reset ground puts it back."""
+    await add(page, "crate")
+    assert not await page.is_visible("#digTab"), "only solid ground has a Dig tab"
+    await page.click("#menuBtn")
+    await page.click("#kitList li:nth-child(4) .kit")  # Terrain
+    await add(page, "cliff")
+    await wait_for(page, f"{ED}.isSolid({ED}.selected)")
+    names = set(await page.evaluate(f"""(() => {{ const s = new Set(); {ED}.selected.traverse(o => {{
+      for (const m of [o.material].flat()) if (m?.name) s.add(m.name); }}); return [...s]; }})()"""))
+    assert {"terrain_cliff", "terrain_topsoil", "terrain_limestone", "terrain_stone_grey"} <= names, names
+    assert "terrain_strata" not in names, "the solid replaces the glTF's ground"
+    await page.click("#menuBtn")
+    await page.click("#frameBtn")
+    await page.click('[data-tab="dig"]')
+    await page.click('.seg[data-setting="digSize"] button[data-val="4"]')
+    assert await page.text_content("#digInfo") == "Nothing dug yet"
+    pos = await page.evaluate(f"{ED}.selected.position.toArray()")
+    x, z = pos[0] - 6, pos[2] + 4          # low ground in front of the cliff, away from the subway
+    y0 = (await page.evaluate(f"{GROUND_AT}({x}, {z})"))["y"]
+    xy = await screen_of(page, f"{GROUND_AT}({x}, {z})")
+    await page.mouse.click(*xy)
+    await wait_for(page, f"!!{ED}.serialize().objects[1].v")
+    s = await state(page)
+    v1 = s[1]["v"]
+    assert 1 <= len(v1) <= 8 and all(k.startswith("x") for k in v1), list(v1)
+    assert s[1]["p"] == pos and await page.evaluate(f"{ED}.selected === {ED}.objects[1]"), "a dig tap neither moves nor selects"
+    y1 = (await page.evaluate(f"{GROUND_AT}({x}, {z})"))["y"]
+    assert 1.6 < y0 - y1 < 2.4, ("a 4 m hole is 2 m deep", y0, y1)
+    assert " of 48 chunks" in await page.text_content("#digInfo")
+    await page.evaluate(f"window.__v1 = JSON.stringify({ED}.serialize().objects[1].v)")
+    await page.mouse.click(*xy)            # tap again: the hole grows
+    await wait_for(page, f"JSON.stringify({ED}.serialize().objects[1].v) !== window.__v1")
+    await undo(page)
+    assert (await state(page))[1]["v"] == v1, "undo takes back one dig"
+    await page.reload()
+    await page.evaluate("window.kitbash.ready")
+    assert (await state(page))[1]["v"] == v1, "digs survive a reload"
+    await page.evaluate(f"{ED}.select({ED}.objects[1])")
+    assert abs((await page.evaluate(f"{GROUND_AT}({x}, {z})"))["y"] - y1) < 1e-3
+    await page.click('[data-tab="move"]')
+    await page.click('[data-act="duplicate"]')
+    await wait_for(page, f"{ED}.objects.length === 3 && {ED}.isSolid({ED}.objects[2])")
+    assert (await state(page))[2]["v"] == v1, "a duplicate keeps the digs"
+    await page.evaluate(f"{ED}.select({ED}.objects[1])")
+    await page.click('[data-tab="dig"]')
+    await page.click("#digResetBtn")
+    await wait_for(page, f"!{ED}.serialize().objects[1].v")
+    assert abs((await page.evaluate(f"{GROUND_AT}({x}, {z})"))["y"] - y0) < 1e-3, "Reset ground puts it back"
+    await page.evaluate(f"{ED}.select({ED}.objects[0])")
+    assert not await page.is_visible("#digTab") and await page.is_visible('[data-panel="move"]')
     assert not page.errors, page.errors
 
 
 SCENARIOS = {"editor": t_editor, "tabs": t_tabs, "center": t_center, "handles": t_handles,
              "crop": t_crop, "lock": t_lock, "panels": t_panels, "import": t_import, "memory": t_memory,
              "race": t_race, "looks": t_looks, "masonry": t_masonry,
-             "terrain": t_terrain, "scenes": t_scenes}
+             "terrain": t_terrain, "scenes": t_scenes, "dig": t_dig}
 
 
 async def main(names):

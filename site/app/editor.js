@@ -3,6 +3,8 @@ import * as THREE from "three";
 import { instantiate, findPart, looksInUse, applyLooks, prefetch } from "./kits.js";
 import { clipObject, planesFromArrays, boxPlanes } from "./crop.js";
 import { disposeOwnedGeometry } from "./dispose.js";
+import * as ground from "./ground.js";
+import { toast, fail } from "./feedback.js";
 
 const TAP_SLOP = 8; // px a finger may move and still count as a tap
 const round = (v, n = 4) => Math.round(v * 10 ** n) / 10 ** n;
@@ -24,6 +26,8 @@ export class Editor {
     this.selected = null;
     this.snap = 0.5;          // metres, 0 = off
     this.gizmoMode = "off";   // off | translate | rotate | scale
+    this.digMode = false;     // taps on selected solid ground dig instead of selecting (the Dig tab)
+    this.digRadius = 1;       // metres
     this.history = [];
     this.counter = 0;
     this.helper = new THREE.BoxHelper(undefined, 0xf28a2e);
@@ -65,8 +69,9 @@ export class Editor {
   // ---------------------------------------------------------------- adding / removing
   add(kitId, partId, placement) { return this.#run(() => this.#add(kitId, partId, placement)); }
 
-  async #add(kitId, partId, { position, quaternion, scale, crop, offset, locked, id, why } = {}, { select = true, commit = true } = {}) {
+  async #add(kitId, partId, { position, quaternion, scale, crop, offset, locked, id, why, v } = {}, { select = true, commit = true } = {}) {
     const model = await instantiate(kitId, partId);
+    const solid = await this.#makeSolid(model, kitId, partId, v, crop);
     if (crop?.length) clipObject(model, planesFromArrays(crop));
     if (offset) model.position.fromArray(offset);
     const obj = new THREE.Group();
@@ -74,7 +79,8 @@ export class Editor {
     obj.name = `${partId}_${++this.counter}`;
     obj.userData = { kit: kitId, part: partId, label: findPart(kitId, partId)?.label || partId,
       crop: crop?.length ? crop : undefined, offset: offset || undefined, locked: locked || undefined,
-      id: id || undefined, why: why || undefined }; // a generated scene's record id and the reason it's there
+      id: id || undefined, why: why || undefined, // a generated scene's record id and the reason it's there
+      v: solid ? undefined : v || undefined }; // digs kept as they came when the ground can't go solid here
     if (position) obj.position.fromArray(position);
     else obj.position.copy(this.#spawnPoint());
     if (quaternion) obj.quaternion.fromArray(quaternion);
@@ -86,6 +92,24 @@ export class Editor {
     if (commit) this.commit();
     return obj;
   }
+
+  #solidWarned = false;
+
+  /** Terrain parts with a volume become solid, diggable ground (ground.js). Resolves to whether it did. */
+  async #makeSolid(model, kitId, partId, v, crop) {
+    if (!ground.hasVolume(kitId, partId)) return false;
+    try {
+      return await ground.makeSolid(model, kitId, partId, v, crop?.length ? planesFromArrays(crop) : null);
+    } catch (e) {
+      if (!this.#solidWarned) toast(`The ground stays plain here, so it can't be dug: ${e.message || e}`, { error: true });
+      this.#solidWarned = true;
+      return false;
+    }
+  }
+
+  isSolid(obj) { return ground.isSolid(obj?.children[0]); }
+  digStats(obj) { return ground.digStats(obj?.children[0]); }
+  #digs(obj) { return ground.isSolid(obj.children[0]) ? ground.savedChunks(obj.children[0]) : obj.userData.v; }
 
   #spawnPoint() {
     const t = this.controls.target;
@@ -148,7 +172,7 @@ export class Editor {
         position: s.position.clone().add(new THREE.Vector3(shift, 0, 0)).toArray(),
         quaternion: s.quaternion.toArray(),
         scale: s.scale.toArray(),
-        crop: s.userData.crop, offset: s.userData.offset,
+        crop: s.userData.crop, offset: s.userData.offset, v: this.#digs(s),
       });
     });
   }
@@ -188,7 +212,7 @@ export class Editor {
   #syncGizmo() {
     const g = this.gizmo;
     if (!g) return;
-    if (this.selected && this.gizmoMode !== "off" && !this.crop?.active) {
+    if (this.selected && this.gizmoMode !== "off" && !this.crop?.active && !this.digMode) {
       g.setTranslationSnap(this.#isCropped(this.selected) ? null : this.snap || null);
       g.setMode(this.gizmoMode);
       g.setSpace(this.gizmoMode === "translate" ? "world" : "local");
@@ -266,6 +290,7 @@ export class Editor {
   async #rebuild(s, crop) {
     const model = s.children[0];
     const fresh = await instantiate(s.userData.kit, s.userData.part);
+    await this.#makeSolid(fresh, s.userData.kit, s.userData.part, this.#digs(s), crop);
     if (crop?.length) clipObject(fresh, planesFromArrays(crop));
     const box = new THREE.Box3().setFromObject(fresh); // fresh is unparented: this is model space
     if (box.isEmpty()) throw new Error("Nothing is left inside the crop box.");
@@ -309,6 +334,31 @@ export class Editor {
     obj.userData.locked = locked || undefined;
     if (locked && this.selected === obj) this.select(null);
     this.commit();
+  }
+
+  // ---------------------------------------------------------------- digging (solid ground)
+  /** Digs a hole where a tap lands on the selected part's solid ground. Returns false if it missed. */
+  #digAt(e) {
+    const s = this.selected, model = s?.children[0], target = ground.meshesOf(model);
+    if (!target) return false;
+    this.ray.setFromCamera(this.#ndc(e), this.camera);
+    const hit = this.ray.intersectObject(target, true)[0];
+    if (!hit) return false;
+    model.updateMatrixWorld(true);
+    const local = model.worldToLocal(hit.point.clone());
+    const scale = (Math.abs(s.scale.x) + Math.abs(s.scale.y) + Math.abs(s.scale.z)) / 3 || 1;
+    this.#run(async () => {
+      if (await ground.dig(model, local, this.digRadius / scale)) { this.#changed(); this.commit(); }
+    }).catch(fail);
+    return true;
+  }
+
+  /** Puts the selected ground back as built. */
+  resetDigs() {
+    return this.#run(async () => {
+      const s = this.selected;
+      if (s && await ground.resetDigs(s.children[0])) { this.#changed(); this.commit(); }
+    });
   }
 
   /** Back to the middle of the grid, standing on the ground. */
@@ -365,7 +415,7 @@ export class Editor {
     if (this.pointers.size > 1) { this.#endDrag(true); return; }
     if (onHandle || this.crop?.active) return;
     const s = this.selected;
-    if (s && this.#pick(e) === s) {
+    if (s && !(this.digMode && this.isSolid(s)) && this.#pick(e) === s) {
       const p = this.#planePoint(e, s.position.y);
       if (p) {
         this.drag = { id: e.pointerId, offset: s.position.clone().sub(p), start: s.position.clone() };
@@ -407,7 +457,9 @@ export class Editor {
     if (this.drag && e.pointerId === this.drag.id) { this.#endDrag(cancelled); return; }
     if (!start || start.onHandle || cancelled || this.pointers.size) return;
     const tap = Math.hypot(e.clientX - start.x, e.clientY - start.y) < TAP_SLOP && performance.now() - start.t < 600;
-    if (tap && e.target === this.canvas) this.select(this.#pick(e));
+    if (!tap || e.target !== this.canvas) return;
+    if (this.digMode && this.#digAt(e)) return;
+    this.select(this.#pick(e));
   }
 
   // ---------------------------------------------------------------- save / load / undo
@@ -427,6 +479,7 @@ export class Editor {
         ...(o.userData.locked ? { l: 1 } : {}),
         ...(o.userData.id ? { id: o.userData.id } : {}),
         ...(o.userData.why ? { why: o.userData.why } : {}),
+        ...(this.#digs(o) ? { v: this.#digs(o) } : {}),
       })),
     };
   }
@@ -444,7 +497,7 @@ export class Editor {
       try {
         const text = (v) => (typeof v === "string" ? v : undefined);
         await this.#add(o.kit, o.part, { position: o.p, quaternion: o.q, scale: o.s, crop: o.c, offset: o.o, locked: !!o.l,
-          id: text(o.id), why: text(o.why) },
+          id: text(o.id), why: text(o.why), v: o.v },
           { select: false, commit: false });
       } catch (e) { errors.push(e.message); }
     }
