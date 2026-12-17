@@ -146,6 +146,16 @@ def test_decay_states():
     assert place.hits == {"fridge_open": 1, "towels_gone": 1}
 
 
+def test_swap_keeps_the_builder_origin():
+    """A swapped part keeps its builder's origin where the old one had it: the open fridge's body stays where the
+    closed one stood, and its pivot moves 0.25 m forward with the door swung out in front."""
+    place = demo()
+    before = next(r for r in place.recs if r.id == "demo_room/fridge/00")
+    after = next(r for r in place.states_recs["damaged"] if r.id == "demo_room/fridge/00")
+    assert (after.part, after.kit) == ("fridge_open", "demo")
+    assert [round(v, 3) for v in after.p] == [round(v, 3) for v in (before.p[0], before.p[1], before.p[2] + 0.25)]
+
+
 def test_written_files_carry_the_trace():
     place = demo(write=True, keep=True)
     sd = os.path.join(place.root, "site", "kit", "demo", "scenes")

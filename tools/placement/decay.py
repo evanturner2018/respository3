@@ -11,7 +11,7 @@ layout). Each event in the data's "decay" belongs to a state and runs in order o
 """
 import math
 
-from .geom import qaxis, qmul, rng_for, yaw_q
+from .geom import qaxis, qmul, qrot, rng_for, yaw_q
 from .rows import place_row
 
 
@@ -62,9 +62,7 @@ def apply(place, recs, ev):
         elif "swap" in do:
             if r.part not in do["swap"]:
                 continue
-            r.part = do["swap"][r.part]
-            if getattr(r, "fixed", False):   # place-frame parts sit at their own pivot_at
-                r.p = list(place.meta(r.part)["pivot_at"])
+            swap(place, r, do["swap"][r.part])
         elif "fall" in do:
             fall(place, r, do["fall"], rng)
         elif "turn" in do:
@@ -74,6 +72,18 @@ def apply(place, recs, ev):
         r.events.append(ev["id"])
         hit += 1
     return hit
+
+
+def swap(place, r, part):
+    """Another version of the part in the same place: place-frame parts sit at their own pivot_at; the rest keep the
+    builder's origin (a tree's trunk, a pot, a hinge) where the old version had it, so versions stay registered."""
+    if getattr(r, "fixed", False):
+        r.p = list(place.meta(part)["pivot_at"])
+    else:
+        a = qrot(r.q, place.meta(r.part).get("origin", [0, 0, 0]))
+        b = qrot(r.q, place.meta(part).get("origin", [0, 0, 0]))
+        r.p = [r.p[0] + a[0] - b[0], r.p[1], r.p[2] + a[2] - b[2]]
+    r.part, r.kit = part, place.kit_of(part)
 
 
 def fall(place, r, f, rng):

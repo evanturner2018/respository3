@@ -2943,15 +2943,15 @@
   },
   {
    "id": "cafe_corner/plants/00",
-   "kit": "cafe",
-   "part": "plant_floor",
+   "kit": "nature",
+   "part": "fig",
    "row": "plants",
    "serves": "storefront",
    "why": "Plants in the display window right of the door, in the only daylight deep enough for them; they also mark the front end of the bar.",
    "p": [
-    6.75,
+    6.6722,
     0.165,
-    -0.75
+    -0.7309
    ],
    "q": [
     0.0,
@@ -2967,15 +2967,15 @@
   },
   {
    "id": "cafe_corner/plants/01",
-   "kit": "cafe",
-   "part": "plant_floor",
+   "kit": "nature",
+   "part": "fig",
    "row": "plants",
    "serves": "storefront",
    "why": "Plants in the display window right of the door, in the only daylight deep enough for them; they also mark the front end of the bar.",
    "p": [
-    6.75,
+    6.6722,
     0.165,
-    -2.3
+    -2.2809
    ],
    "q": [
     0.0,
@@ -6158,21 +6158,21 @@
   },
   {
    "id": "cafe_corner/trees/00",
-   "kit": "street",
-   "part": "street_tree",
+   "kit": "nature",
+   "part": "plane_15",
    "row": "trees",
    "serves": "cafe_corner/tree_pits/00",
    "why": "A young street tree in each pit.",
    "p": [
-    10.6737,
+    10.4411,
     0.14,
-    4.3628
+    4.4359
    ],
    "q": [
     0.0,
+    0.819152,
     0.0,
-    0.0,
-    1.0
+    0.573576
    ],
    "material": "plant",
    "tags": [
@@ -6181,15 +6181,15 @@
   },
   {
    "id": "cafe_corner/trees/01",
-   "kit": "street",
-   "part": "street_tree",
+   "kit": "nature",
+   "part": "plane_15",
    "row": "trees",
    "serves": "cafe_corner/tree_pits/01",
    "why": "A young street tree in each pit.",
    "p": [
-    18.3835,
+    18.5283,
     0.14,
-    4.3227
+    4.4247
    ],
    "q": [
     0.0,
@@ -6204,15 +6204,15 @@
   },
   {
    "id": "cafe_corner/trees/02",
-   "kit": "street",
-   "part": "street_tree",
+   "kit": "nature",
+   "part": "plane_15",
    "row": "trees",
    "serves": "cafe_corner/tree_pits/02",
    "why": "A young street tree in each pit.",
    "p": [
-    26.2466,
+    26.3919,
     0.14,
-    4.5818
+    4.4806
    ],
    "q": [
     0.0,
@@ -6227,15 +6227,15 @@
   },
   {
    "id": "cafe_corner/trees/03",
-   "kit": "street",
-   "part": "street_tree",
+   "kit": "nature",
+   "part": "plane_15",
    "row": "trees",
    "serves": "cafe_corner/tree_pits/03",
    "why": "A young street tree in each pit.",
    "p": [
-    34.4432,
+    34.3978,
     0.14,
-    4.799
+    4.6278
    ],
    "q": [
     0.0,
@@ -6250,15 +6250,15 @@
   },
   {
    "id": "cafe_corner/trees/04",
-   "kit": "street",
-   "part": "street_tree",
+   "kit": "nature",
+   "part": "plane_15",
    "row": "trees",
    "serves": "cafe_corner/tree_pits/04",
    "why": "A young street tree in each pit.",
    "p": [
-    42.7145,
+    42.5382,
     0.14,
-    4.6886
+    4.6726
    ],
    "q": [
     0.0,
@@ -9642,9 +9642,9 @@
      "id": "cafe_corner/two_tops/02/chairs_two01",
      "part": "chair_broken",
      "p": [
-      0.6506,
+      0.6493,
       0.3785,
-      -5.7521
+      -5.7257
      ],
      "q": [
       -0.693365,
@@ -9763,9 +9763,9 @@
      "id": "cafe_corner/table_communal/00/chairs_communal04",
      "part": "chair_broken",
      "p": [
-      2.0756,
+      2.102,
       0.3785,
-      -5.1886
+      -5.1873
      ],
      "q": [
       -0.01229,
@@ -9797,14 +9797,36 @@
     },
     {
      "id": "cafe_corner/plants/00",
-     "part": "plant_dead",
+     "part": "fig_dead",
+     "p": [
+      6.6531,
+      0.165,
+      -0.6953
+     ],
+     "q": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
      "events": [
       "plants_died"
      ]
     },
     {
      "id": "cafe_corner/plants/01",
-     "part": "plant_dead",
+     "part": "fig_dead",
+     "p": [
+      6.6531,
+      0.165,
+      -2.2453
+     ],
+     "q": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
      "events": [
       "plants_died"
      ]
@@ -10520,8 +10542,8 @@
     {
      "id": "cafe_corner/leaves_in/00",
      "new": true,
-     "part": "leaves",
-     "kit": "cafe",
+     "part": "litter",
+     "kit": "nature",
      "p": [
       0.5748,
       0.165,
@@ -10542,8 +10564,8 @@
     {
      "id": "cafe_corner/leaves_in/01",
      "new": true,
-     "part": "leaves",
-     "kit": "cafe",
+     "part": "litter",
+     "kit": "nature",
      "p": [
       2.1473,
       0.165,
@@ -10564,8 +10586,8 @@
     {
      "id": "cafe_corner/leaves_in/02",
      "new": true,
-     "part": "leaves",
-     "kit": "cafe",
+     "part": "litter",
+     "kit": "nature",
      "p": [
       5.7275,
       0.165,
@@ -10586,8 +10608,8 @@
     {
      "id": "cafe_corner/leaves_in/03",
      "new": true,
-     "part": "leaves",
-     "kit": "cafe",
+     "part": "litter",
+     "kit": "nature",
      "p": [
       2.1813,
       0.165,
@@ -10606,89 +10628,89 @@
      ]
     },
     {
-     "id": "cafe_corner/litter_in/00",
+     "id": "cafe_corner/rubbish_in/00",
      "new": true,
-     "part": "litter",
+     "part": "rubbish",
      "kit": "cafe",
      "p": [
-      1.8712,
+      2.9094,
       0.165,
-      -4.9147
+      -10.8925
      ],
      "q": [
       0.0,
-      0.58991,
+      0.419726,
       0.0,
-      0.807469
+      -0.907651
      ],
      "serves": "place",
-     "why": "Litter tracked and blown in.",
+     "why": "Rubbish tracked and blown in.",
      "events": [
       "mess_10"
      ]
     },
     {
-     "id": "cafe_corner/litter_in/01",
+     "id": "cafe_corner/rubbish_in/01",
      "new": true,
-     "part": "litter",
+     "part": "rubbish",
      "kit": "cafe",
      "p": [
-      2.0133,
+      2.8731,
       0.165,
-      -9.8461
+      -6.9167
      ],
      "q": [
       0.0,
-      0.415268,
+      0.030907,
       0.0,
-      -0.909699
+      -0.999522
      ],
      "serves": "place",
-     "why": "Litter tracked and blown in.",
+     "why": "Rubbish tracked and blown in.",
      "events": [
       "mess_10"
      ]
     },
     {
-     "id": "cafe_corner/litter_in/02",
+     "id": "cafe_corner/rubbish_in/02",
      "new": true,
-     "part": "litter",
+     "part": "rubbish",
      "kit": "cafe",
      "p": [
-      5.6403,
+      3.0359,
       0.165,
-      -10.7197
+      -10.32
      ],
      "q": [
       0.0,
-      0.871531,
+      0.927853,
       0.0,
-      0.490341
+      0.372947
      ],
      "serves": "place",
-     "why": "Litter tracked and blown in.",
+     "why": "Rubbish tracked and blown in.",
      "events": [
       "mess_10"
      ]
     },
     {
-     "id": "cafe_corner/litter_in/03",
+     "id": "cafe_corner/rubbish_in/03",
      "new": true,
-     "part": "litter",
+     "part": "rubbish",
      "kit": "cafe",
      "p": [
-      0.5684,
+      5.7386,
       0.165,
-      -11.4844
+      -3.6907
      ],
      "q": [
       0.0,
-      0.660123,
+      0.308777,
       0.0,
-      -0.751157
+      0.951135
      ],
      "serves": "place",
-     "why": "Litter tracked and blown in.",
+     "why": "Rubbish tracked and blown in.",
      "events": [
       "mess_10"
      ]
@@ -10828,8 +10850,8 @@
     {
      "id": "cafe_corner/leaves_gutter/00",
      "new": true,
-     "part": "leaves",
-     "kit": "cafe",
+     "part": "litter",
+     "kit": "nature",
      "p": [
       29.7985,
       0.0,
@@ -10850,8 +10872,8 @@
     {
      "id": "cafe_corner/leaves_gutter/01",
      "new": true,
-     "part": "leaves",
-     "kit": "cafe",
+     "part": "litter",
+     "kit": "nature",
      "p": [
       2.6479,
       0.0,
@@ -10872,8 +10894,8 @@
     {
      "id": "cafe_corner/leaves_gutter/02",
      "new": true,
-     "part": "leaves",
-     "kit": "cafe",
+     "part": "litter",
+     "kit": "nature",
      "p": [
       6.6324,
       0.0,
@@ -10894,8 +10916,8 @@
     {
      "id": "cafe_corner/leaves_gutter/03",
      "new": true,
-     "part": "leaves",
-     "kit": "cafe",
+     "part": "litter",
+     "kit": "nature",
      "p": [
       13.9556,
       0.0,
@@ -10916,8 +10938,8 @@
     {
      "id": "cafe_corner/leaves_gutter/04",
      "new": true,
-     "part": "leaves",
-     "kit": "cafe",
+     "part": "litter",
+     "kit": "nature",
      "p": [
       3.7042,
       0.0,
@@ -10938,8 +10960,8 @@
     {
      "id": "cafe_corner/leaves_gutter/05",
      "new": true,
-     "part": "leaves",
-     "kit": "cafe",
+     "part": "litter",
+     "kit": "nature",
      "p": [
       23.2881,
       0.0,
@@ -10958,89 +10980,89 @@
      ]
     },
     {
-     "id": "cafe_corner/litter_street/00",
+     "id": "cafe_corner/rubbish_street/00",
      "new": true,
-     "part": "litter",
+     "part": "rubbish",
      "kit": "cafe",
      "p": [
-      24.5035,
+      15.2832,
       0.15,
-      4.4385
+      1.1532
      ],
      "q": [
       0.0,
-      0.523891,
+      0.372235,
       0.0,
-      -0.851786
+      -0.928138
      ],
      "serves": "place",
-     "why": "Litter on the sidewalk.",
+     "why": "Rubbish on the sidewalk.",
      "events": [
       "mess_10"
      ]
     },
     {
-     "id": "cafe_corner/litter_street/01",
+     "id": "cafe_corner/rubbish_street/01",
      "new": true,
-     "part": "litter",
+     "part": "rubbish",
      "kit": "cafe",
      "p": [
-      16.2729,
+      3.6377,
       0.15,
-      3.6798
+      4.8669
      ],
      "q": [
       0.0,
-      0.649808,
+      0.560963,
       0.0,
-      0.760098
+      0.827841
      ],
      "serves": "place",
-     "why": "Litter on the sidewalk.",
+     "why": "Rubbish on the sidewalk.",
      "events": [
       "mess_10"
      ]
     },
     {
-     "id": "cafe_corner/litter_street/02",
+     "id": "cafe_corner/rubbish_street/02",
      "new": true,
-     "part": "litter",
+     "part": "rubbish",
      "kit": "cafe",
      "p": [
-      8.7386,
+      4.8409,
       0.15,
-      4.9338
+      2.7606
      ],
      "q": [
       0.0,
-      0.965702,
+      0.223711,
       0.0,
-      0.259651
+      -0.974655
      ],
      "serves": "place",
-     "why": "Litter on the sidewalk.",
+     "why": "Rubbish on the sidewalk.",
      "events": [
       "mess_10"
      ]
     },
     {
-     "id": "cafe_corner/litter_street/03",
+     "id": "cafe_corner/rubbish_street/03",
      "new": true,
-     "part": "litter",
+     "part": "rubbish",
      "kit": "cafe",
      "p": [
-      25.402,
+      9.5117,
       0.15,
-      1.4069
+      0.6173
      ],
      "q": [
       0.0,
-      0.686026,
+      0.999994,
       0.0,
-      0.727577
+      0.003433
      ],
      "serves": "place",
-     "why": "Litter on the sidewalk.",
+     "why": "Rubbish on the sidewalk.",
      "events": [
       "mess_10"
      ]
@@ -11049,11 +11071,11 @@
      "id": "cafe_corner/tree_pits/00/weeds_pits00",
      "new": true,
      "part": "weeds",
-     "kit": "cafe",
+     "kit": "nature",
      "p": [
-      11.4,
+      11.4181,
       0.14,
-      4.85
+      4.8239
      ],
      "q": [
       0.0,
@@ -11071,11 +11093,11 @@
      "id": "cafe_corner/tree_pits/00/weeds_pits01",
      "new": true,
      "part": "weeds",
-     "kit": "cafe",
+     "kit": "nature",
      "p": [
-      9.5,
+      9.4971,
       0.14,
-      4.35
+      4.3184
      ],
      "q": [
       0.0,
@@ -11093,11 +11115,11 @@
      "id": "cafe_corner/tree_pits/01/weeds_pits00",
      "new": true,
      "part": "weeds",
-     "kit": "cafe",
+     "kit": "nature",
      "p": [
-      19.4,
+      19.4181,
       0.14,
-      4.85
+      4.8239
      ],
      "q": [
       0.0,
@@ -11115,11 +11137,11 @@
      "id": "cafe_corner/tree_pits/01/weeds_pits01",
      "new": true,
      "part": "weeds",
-     "kit": "cafe",
+     "kit": "nature",
      "p": [
-      17.5,
+      17.4971,
       0.14,
-      4.35
+      4.3184
      ],
      "q": [
       0.0,
@@ -11137,11 +11159,11 @@
      "id": "cafe_corner/tree_pits/02/weeds_pits00",
      "new": true,
      "part": "weeds",
-     "kit": "cafe",
+     "kit": "nature",
      "p": [
-      27.4,
+      27.4181,
       0.14,
-      4.85
+      4.8239
      ],
      "q": [
       0.0,
@@ -11159,11 +11181,11 @@
      "id": "cafe_corner/tree_pits/02/weeds_pits01",
      "new": true,
      "part": "weeds",
-     "kit": "cafe",
+     "kit": "nature",
      "p": [
-      25.5,
+      25.4971,
       0.14,
-      4.35
+      4.3184
      ],
      "q": [
       0.0,
@@ -11181,11 +11203,11 @@
      "id": "cafe_corner/tree_pits/03/weeds_pits00",
      "new": true,
      "part": "weeds",
-     "kit": "cafe",
+     "kit": "nature",
      "p": [
-      35.4,
+      35.4181,
       0.14,
-      4.85
+      4.8239
      ],
      "q": [
       0.0,
@@ -11203,11 +11225,11 @@
      "id": "cafe_corner/tree_pits/03/weeds_pits01",
      "new": true,
      "part": "weeds",
-     "kit": "cafe",
+     "kit": "nature",
      "p": [
-      33.5,
+      33.4971,
       0.14,
-      4.35
+      4.3184
      ],
      "q": [
       0.0,
@@ -11225,11 +11247,11 @@
      "id": "cafe_corner/tree_pits/04/weeds_pits00",
      "new": true,
      "part": "weeds",
-     "kit": "cafe",
+     "kit": "nature",
      "p": [
-      43.4,
+      43.4181,
       0.14,
-      4.85
+      4.8239
      ],
      "q": [
       0.0,
@@ -11247,11 +11269,11 @@
      "id": "cafe_corner/tree_pits/04/weeds_pits01",
      "new": true,
      "part": "weeds",
-     "kit": "cafe",
+     "kit": "nature",
      "p": [
-      41.5,
+      41.4971,
       0.14,
-      4.35
+      4.3184
      ],
      "q": [
       0.0,
@@ -11553,6 +11575,17 @@
     {
      "id": "cafe_corner/two_tops/00/chairs_two00",
      "part": "chair_broken",
+     "p": [
+      0.6314,
+      0.165,
+      -1.5187
+     ],
+     "q": [
+      0.0,
+      0.99952,
+      0.0,
+      0.030972
+     ],
      "events": [
       "chairs_rotted"
      ]
@@ -11560,6 +11593,17 @@
     {
      "id": "cafe_corner/two_tops/00/chairs_two01",
      "part": "chair_broken",
+     "p": [
+      0.6019,
+      0.165,
+      -2.4562
+     ],
+     "q": [
+      0.0,
+      0.065052,
+      0.0,
+      0.997882
+     ],
      "events": [
       "chairs_rotted"
      ]
@@ -11585,9 +11629,9 @@
      "id": "cafe_corner/two_tops/02/chairs_two01",
      "part": "chair_broken",
      "p": [
-      0.6506,
+      0.6493,
       0.3785,
-      -5.7521
+      -5.7257
      ],
      "q": [
       -0.693365,
@@ -11604,9 +11648,9 @@
      "id": "cafe_corner/two_tops/03/chairs_two00",
      "part": "chair_broken",
      "p": [
-      0.5222,
+      0.513,
       0.379,
-      -6.8223
+      -6.8471
      ],
      "q": [
       -0.700907,
@@ -11623,9 +11667,9 @@
      "id": "cafe_corner/two_tops/03/chairs_two01",
      "part": "chair_broken",
      "p": [
-      0.5009,
+      0.5018,
       0.4035,
-      -7.52
+      -7.5223
      ],
      "q": [
       0.12612,
@@ -11642,9 +11686,9 @@
      "id": "cafe_corner/two_tops/04/chairs_two00",
      "part": "chair_broken",
      "p": [
-      0.6029,
+      0.614,
       0.379,
-      -8.4911
+      -8.4671
      ],
      "q": [
       0.183141,
@@ -11661,9 +11705,9 @@
      "id": "cafe_corner/two_tops/04/chairs_two01",
      "part": "chair_broken",
      "p": [
-      0.3519,
+      0.3541,
       0.4035,
-      -9.7866
+      -9.7857
      ],
      "q": [
       0.384158,
@@ -11680,9 +11724,9 @@
      "id": "cafe_corner/table_communal/00/chairs_communal00",
      "part": "chair_broken",
      "p": [
-      3.744,
+      3.7451,
       0.4035,
-      -5.2167
+      -5.2188
      ],
      "q": [
       0.162213,
@@ -11699,9 +11743,9 @@
      "id": "cafe_corner/table_communal/00/chairs_communal03",
      "part": "chair_broken",
      "p": [
-      3.7292,
+      3.7499,
       0.379,
-      -7.001
+      -6.9844
      ],
      "q": [
       -0.276985,
@@ -11718,9 +11762,9 @@
      "id": "cafe_corner/table_communal/00/chairs_communal04",
      "part": "chair_broken",
      "p": [
-      2.0756,
+      2.102,
       0.3785,
-      -5.1886
+      -5.1873
      ],
      "q": [
       -0.01229,
@@ -11736,6 +11780,17 @@
     {
      "id": "cafe_corner/table_communal/00/chairs_communal05",
      "part": "chair_broken",
+     "p": [
+      2.1351,
+      0.165,
+      -5.711
+     ],
+     "q": [
+      0.0,
+      0.689249,
+      0.0,
+      0.724525
+     ],
      "events": [
       "chairs_rotted"
      ]
@@ -11827,14 +11882,36 @@
     },
     {
      "id": "cafe_corner/plants/00",
-     "part": "plant_dead",
+     "part": "fig_dead",
+     "p": [
+      6.6531,
+      0.165,
+      -0.6953
+     ],
+     "q": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
      "events": [
       "plants_died"
      ]
     },
     {
      "id": "cafe_corner/plants/01",
-     "part": "plant_dead",
+     "part": "fig_dead",
+     "p": [
+      6.6531,
+      0.165,
+      -2.2453
+     ],
+     "q": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
      "events": [
       "plants_died"
      ]
@@ -11983,35 +12060,90 @@
     },
     {
      "id": "cafe_corner/trees/00",
-     "part": "street_tree_grown",
+     "part": "plane_45",
+     "p": [
+      10.5857,
+      0.14,
+      4.6595
+     ],
+     "q": [
+      0.0,
+      0.819152,
+      0.0,
+      0.573576
+     ],
      "events": [
       "trees_grew"
      ]
     },
     {
      "id": "cafe_corner/trees/01",
-     "part": "street_tree_grown",
+     "part": "plane_45",
+     "p": [
+      18.4953,
+      0.14,
+      4.689
+     ],
+     "q": [
+      0.0,
+      0.573576,
+      0.0,
+      0.819152
+     ],
      "events": [
       "trees_grew"
      ]
     },
     {
      "id": "cafe_corner/trees/02",
-     "part": "street_tree_grown",
+     "part": "plane_45",
+     "p": [
+      26.629,
+      0.14,
+      4.602
+     ],
+     "q": [
+      0.0,
+      0.939693,
+      0.0,
+      0.34202
+     ],
      "events": [
       "trees_grew"
      ]
     },
     {
      "id": "cafe_corner/trees/03",
-     "part": "street_tree_grown",
+     "part": "plane_45",
+     "p": [
+      34.5929,
+      0.14,
+      4.4466
+     ],
+     "q": [
+      0.0,
+      0.965926,
+      0.0,
+      -0.258819
+     ],
      "events": [
       "trees_grew"
      ]
     },
     {
      "id": "cafe_corner/trees/04",
-     "part": "street_tree_grown",
+     "part": "plane_45",
+     "p": [
+      42.4346,
+      0.14,
+      4.4273
+     ],
+     "q": [
+      0.0,
+      0.642788,
+      0.0,
+      -0.766044
+     ],
      "events": [
       "trees_grew"
      ]
@@ -12636,8 +12768,8 @@
     {
      "id": "cafe_corner/leaves_in/00",
      "new": true,
-     "part": "leaves",
-     "kit": "cafe",
+     "part": "litter",
+     "kit": "nature",
      "p": [
       0.5748,
       0.165,
@@ -12658,8 +12790,8 @@
     {
      "id": "cafe_corner/leaves_in/01",
      "new": true,
-     "part": "leaves",
-     "kit": "cafe",
+     "part": "litter",
+     "kit": "nature",
      "p": [
       2.1473,
       0.165,
@@ -12680,8 +12812,8 @@
     {
      "id": "cafe_corner/leaves_in/02",
      "new": true,
-     "part": "leaves",
-     "kit": "cafe",
+     "part": "litter",
+     "kit": "nature",
      "p": [
       5.7275,
       0.165,
@@ -12702,8 +12834,8 @@
     {
      "id": "cafe_corner/leaves_in/03",
      "new": true,
-     "part": "leaves",
-     "kit": "cafe",
+     "part": "litter",
+     "kit": "nature",
      "p": [
       2.1813,
       0.165,
@@ -12722,89 +12854,89 @@
      ]
     },
     {
-     "id": "cafe_corner/litter_in/00",
+     "id": "cafe_corner/rubbish_in/00",
      "new": true,
-     "part": "litter",
+     "part": "rubbish",
      "kit": "cafe",
      "p": [
-      1.8712,
+      2.9094,
       0.165,
-      -4.9147
+      -10.8925
      ],
      "q": [
       0.0,
-      0.58991,
+      0.419726,
       0.0,
-      0.807469
+      -0.907651
      ],
      "serves": "place",
-     "why": "Litter tracked and blown in.",
+     "why": "Rubbish tracked and blown in.",
      "events": [
       "mess_10"
      ]
     },
     {
-     "id": "cafe_corner/litter_in/01",
+     "id": "cafe_corner/rubbish_in/01",
      "new": true,
-     "part": "litter",
+     "part": "rubbish",
      "kit": "cafe",
      "p": [
-      2.0133,
+      2.8731,
       0.165,
-      -9.8461
+      -6.9167
      ],
      "q": [
       0.0,
-      0.415268,
+      0.030907,
       0.0,
-      -0.909699
+      -0.999522
      ],
      "serves": "place",
-     "why": "Litter tracked and blown in.",
+     "why": "Rubbish tracked and blown in.",
      "events": [
       "mess_10"
      ]
     },
     {
-     "id": "cafe_corner/litter_in/02",
+     "id": "cafe_corner/rubbish_in/02",
      "new": true,
-     "part": "litter",
+     "part": "rubbish",
      "kit": "cafe",
      "p": [
-      5.6403,
+      3.0359,
       0.165,
-      -10.7197
+      -10.32
      ],
      "q": [
       0.0,
-      0.871531,
+      0.927853,
       0.0,
-      0.490341
+      0.372947
      ],
      "serves": "place",
-     "why": "Litter tracked and blown in.",
+     "why": "Rubbish tracked and blown in.",
      "events": [
       "mess_10"
      ]
     },
     {
-     "id": "cafe_corner/litter_in/03",
+     "id": "cafe_corner/rubbish_in/03",
      "new": true,
-     "part": "litter",
+     "part": "rubbish",
      "kit": "cafe",
      "p": [
-      0.5684,
+      5.7386,
       0.165,
-      -11.4844
+      -3.6907
      ],
      "q": [
       0.0,
-      0.660123,
+      0.308777,
       0.0,
-      -0.751157
+      0.951135
      ],
      "serves": "place",
-     "why": "Litter tracked and blown in.",
+     "why": "Rubbish tracked and blown in.",
      "events": [
       "mess_10"
      ]
@@ -12944,8 +13076,8 @@
     {
      "id": "cafe_corner/leaves_gutter/00",
      "new": true,
-     "part": "leaves",
-     "kit": "cafe",
+     "part": "litter",
+     "kit": "nature",
      "p": [
       29.7985,
       0.0,
@@ -12966,8 +13098,8 @@
     {
      "id": "cafe_corner/leaves_gutter/01",
      "new": true,
-     "part": "leaves",
-     "kit": "cafe",
+     "part": "litter",
+     "kit": "nature",
      "p": [
       2.6479,
       0.0,
@@ -12988,8 +13120,8 @@
     {
      "id": "cafe_corner/leaves_gutter/02",
      "new": true,
-     "part": "leaves",
-     "kit": "cafe",
+     "part": "litter",
+     "kit": "nature",
      "p": [
       6.6324,
       0.0,
@@ -13010,8 +13142,8 @@
     {
      "id": "cafe_corner/leaves_gutter/03",
      "new": true,
-     "part": "leaves",
-     "kit": "cafe",
+     "part": "litter",
+     "kit": "nature",
      "p": [
       13.9556,
       0.0,
@@ -13032,8 +13164,8 @@
     {
      "id": "cafe_corner/leaves_gutter/04",
      "new": true,
-     "part": "leaves",
-     "kit": "cafe",
+     "part": "litter",
+     "kit": "nature",
      "p": [
       3.7042,
       0.0,
@@ -13054,8 +13186,8 @@
     {
      "id": "cafe_corner/leaves_gutter/05",
      "new": true,
-     "part": "leaves",
-     "kit": "cafe",
+     "part": "litter",
+     "kit": "nature",
      "p": [
       23.2881,
       0.0,
@@ -13074,89 +13206,89 @@
      ]
     },
     {
-     "id": "cafe_corner/litter_street/00",
+     "id": "cafe_corner/rubbish_street/00",
      "new": true,
-     "part": "litter",
+     "part": "rubbish",
      "kit": "cafe",
      "p": [
-      24.5035,
+      15.2832,
       0.15,
-      4.4385
+      1.1532
      ],
      "q": [
       0.0,
-      0.523891,
+      0.372235,
       0.0,
-      -0.851786
+      -0.928138
      ],
      "serves": "place",
-     "why": "Litter on the sidewalk.",
+     "why": "Rubbish on the sidewalk.",
      "events": [
       "mess_10"
      ]
     },
     {
-     "id": "cafe_corner/litter_street/01",
+     "id": "cafe_corner/rubbish_street/01",
      "new": true,
-     "part": "litter",
+     "part": "rubbish",
      "kit": "cafe",
      "p": [
-      16.2729,
+      3.6377,
       0.15,
-      3.6798
+      4.8669
      ],
      "q": [
       0.0,
-      0.649808,
+      0.560963,
       0.0,
-      0.760098
+      0.827841
      ],
      "serves": "place",
-     "why": "Litter on the sidewalk.",
+     "why": "Rubbish on the sidewalk.",
      "events": [
       "mess_10"
      ]
     },
     {
-     "id": "cafe_corner/litter_street/02",
+     "id": "cafe_corner/rubbish_street/02",
      "new": true,
-     "part": "litter",
+     "part": "rubbish",
      "kit": "cafe",
      "p": [
-      8.7386,
+      4.8409,
       0.15,
-      4.9338
+      2.7606
      ],
      "q": [
       0.0,
-      0.965702,
+      0.223711,
       0.0,
-      0.259651
+      -0.974655
      ],
      "serves": "place",
-     "why": "Litter on the sidewalk.",
+     "why": "Rubbish on the sidewalk.",
      "events": [
       "mess_10"
      ]
     },
     {
-     "id": "cafe_corner/litter_street/03",
+     "id": "cafe_corner/rubbish_street/03",
      "new": true,
-     "part": "litter",
+     "part": "rubbish",
      "kit": "cafe",
      "p": [
-      25.402,
+      9.5117,
       0.15,
-      1.4069
+      0.6173
      ],
      "q": [
       0.0,
-      0.686026,
+      0.999994,
       0.0,
-      0.727577
+      0.003433
      ],
      "serves": "place",
-     "why": "Litter on the sidewalk.",
+     "why": "Rubbish on the sidewalk.",
      "events": [
       "mess_10"
      ]
@@ -13165,11 +13297,11 @@
      "id": "cafe_corner/tree_pits/00/weeds_pits00",
      "new": true,
      "part": "weeds",
-     "kit": "cafe",
+     "kit": "nature",
      "p": [
-      11.4,
+      11.4181,
       0.14,
-      4.85
+      4.8239
      ],
      "q": [
       0.0,
@@ -13187,11 +13319,11 @@
      "id": "cafe_corner/tree_pits/00/weeds_pits01",
      "new": true,
      "part": "weeds",
-     "kit": "cafe",
+     "kit": "nature",
      "p": [
-      9.5,
+      9.4971,
       0.14,
-      4.35
+      4.3184
      ],
      "q": [
       0.0,
@@ -13209,11 +13341,11 @@
      "id": "cafe_corner/tree_pits/01/weeds_pits00",
      "new": true,
      "part": "weeds",
-     "kit": "cafe",
+     "kit": "nature",
      "p": [
-      19.4,
+      19.4181,
       0.14,
-      4.85
+      4.8239
      ],
      "q": [
       0.0,
@@ -13231,11 +13363,11 @@
      "id": "cafe_corner/tree_pits/01/weeds_pits01",
      "new": true,
      "part": "weeds",
-     "kit": "cafe",
+     "kit": "nature",
      "p": [
-      17.5,
+      17.4971,
       0.14,
-      4.35
+      4.3184
      ],
      "q": [
       0.0,
@@ -13253,11 +13385,11 @@
      "id": "cafe_corner/tree_pits/02/weeds_pits00",
      "new": true,
      "part": "weeds",
-     "kit": "cafe",
+     "kit": "nature",
      "p": [
-      27.4,
+      27.4181,
       0.14,
-      4.85
+      4.8239
      ],
      "q": [
       0.0,
@@ -13275,11 +13407,11 @@
      "id": "cafe_corner/tree_pits/02/weeds_pits01",
      "new": true,
      "part": "weeds",
-     "kit": "cafe",
+     "kit": "nature",
      "p": [
-      25.5,
+      25.4971,
       0.14,
-      4.35
+      4.3184
      ],
      "q": [
       0.0,
@@ -13297,11 +13429,11 @@
      "id": "cafe_corner/tree_pits/03/weeds_pits00",
      "new": true,
      "part": "weeds",
-     "kit": "cafe",
+     "kit": "nature",
      "p": [
-      35.4,
+      35.4181,
       0.14,
-      4.85
+      4.8239
      ],
      "q": [
       0.0,
@@ -13319,11 +13451,11 @@
      "id": "cafe_corner/tree_pits/03/weeds_pits01",
      "new": true,
      "part": "weeds",
-     "kit": "cafe",
+     "kit": "nature",
      "p": [
-      33.5,
+      33.4971,
       0.14,
-      4.35
+      4.3184
      ],
      "q": [
       0.0,
@@ -13341,11 +13473,11 @@
      "id": "cafe_corner/tree_pits/04/weeds_pits00",
      "new": true,
      "part": "weeds",
-     "kit": "cafe",
+     "kit": "nature",
      "p": [
-      43.4,
+      43.4181,
       0.14,
-      4.85
+      4.8239
      ],
      "q": [
       0.0,
@@ -13363,11 +13495,11 @@
      "id": "cafe_corner/tree_pits/04/weeds_pits01",
      "new": true,
      "part": "weeds",
-     "kit": "cafe",
+     "kit": "nature",
      "p": [
-      41.5,
+      41.4971,
       0.14,
-      4.35
+      4.3184
      ],
      "q": [
       0.0,
@@ -13693,7 +13825,7 @@
      "id": "cafe_corner/moss_front/00",
      "new": true,
      "part": "moss",
-     "kit": "cafe",
+     "kit": "nature",
      "p": [
       3.9219,
       0.165,
@@ -13715,7 +13847,7 @@
      "id": "cafe_corner/moss_front/01",
      "new": true,
      "part": "moss",
-     "kit": "cafe",
+     "kit": "nature",
      "p": [
       4.0991,
       0.165,
@@ -13737,7 +13869,7 @@
      "id": "cafe_corner/moss_front/02",
      "new": true,
      "part": "moss",
-     "kit": "cafe",
+     "kit": "nature",
      "p": [
       6.8134,
       0.165,
@@ -13759,7 +13891,7 @@
      "id": "cafe_corner/moss_front/03",
      "new": true,
      "part": "moss",
-     "kit": "cafe",
+     "kit": "nature",
      "p": [
       4.6395,
       0.165,
@@ -13781,7 +13913,7 @@
      "id": "cafe_corner/moss_front/04",
      "new": true,
      "part": "moss",
-     "kit": "cafe",
+     "kit": "nature",
      "p": [
       4.4037,
       0.165,
@@ -13803,9 +13935,9 @@
      "id": "cafe_corner/ferns/00",
      "new": true,
      "part": "fern",
-     "kit": "cafe",
+     "kit": "nature",
      "p": [
-      0.6063,
+      0.9922,
       0.165,
       -9.4844
      ],
@@ -13825,9 +13957,9 @@
      "id": "cafe_corner/ferns/01",
      "new": true,
      "part": "fern",
-     "kit": "cafe",
+     "kit": "nature",
      "p": [
-      0.463,
+      0.9421,
       0.165,
       -9.4013
      ],
@@ -13847,9 +13979,9 @@
      "id": "cafe_corner/ferns/02",
      "new": true,
      "part": "fern",
-     "kit": "cafe",
+     "kit": "nature",
      "p": [
-      0.5701,
+      0.9796,
       0.165,
       -2.4886
      ],
@@ -13869,7 +14001,7 @@
      "id": "cafe_corner/weeds_in/00",
      "new": true,
      "part": "weeds",
-     "kit": "cafe",
+     "kit": "nature",
      "p": [
       0.8123,
       0.165,
@@ -13891,7 +14023,7 @@
      "id": "cafe_corner/weeds_in/01",
      "new": true,
      "part": "weeds",
-     "kit": "cafe",
+     "kit": "nature",
      "p": [
       0.5882,
       0.165,
@@ -13913,7 +14045,7 @@
      "id": "cafe_corner/weeds_in/02",
      "new": true,
      "part": "weeds",
-     "kit": "cafe",
+     "kit": "nature",
      "p": [
       3.9601,
       0.165,
@@ -13935,7 +14067,7 @@
      "id": "cafe_corner/weeds_in/03",
      "new": true,
      "part": "weeds",
-     "kit": "cafe",
+     "kit": "nature",
      "p": [
       1.7327,
       0.165,
@@ -13957,7 +14089,7 @@
      "id": "cafe_corner/weeds_in/04",
      "new": true,
      "part": "weeds",
-     "kit": "cafe",
+     "kit": "nature",
      "p": [
       2.5338,
       0.165,
@@ -13979,7 +14111,7 @@
      "id": "cafe_corner/weeds_in/05",
      "new": true,
      "part": "weeds",
-     "kit": "cafe",
+     "kit": "nature",
      "p": [
       4.9301,
       0.165,
@@ -14000,21 +14132,21 @@
     {
      "id": "cafe_corner/saplings_in/00",
      "new": true,
-     "part": "sapling",
-     "kit": "cafe",
+     "part": "ailanthus_1",
+     "kit": "nature",
      "p": [
-      2.4814,
+      1.9496,
       0.165,
-      -2.4815
+      -2.7536
      ],
      "q": [
       0.0,
-      0.645094,
+      0.352413,
       0.0,
-      0.764104
+      -0.935845
      ],
      "serves": "place",
-     "why": "Saplings where the light reaches.",
+     "why": "Tree-of-heaven, the first tree into a ruin, up through the rotted floor where the light reaches.",
      "events": [
       "nature_30"
      ]
@@ -14022,43 +14154,43 @@
     {
      "id": "cafe_corner/saplings_in/01",
      "new": true,
-     "part": "sapling",
-     "kit": "cafe",
+     "part": "ailanthus_1",
+     "kit": "nature",
      "p": [
-      2.4998,
+      3.7702,
       0.165,
-      -1.4395
+      -3.0338
      ],
      "q": [
       0.0,
-      0.22368,
+      0.999549,
       0.0,
-      -0.974663
+      0.03002
      ],
      "serves": "place",
-     "why": "Saplings where the light reaches.",
+     "why": "Tree-of-heaven, the first tree into a ruin, up through the rotted floor where the light reaches.",
      "events": [
       "nature_30"
      ]
     },
     {
-     "id": "cafe_corner/ailanthus_in/00",
+     "id": "cafe_corner/saplings_in/02",
      "new": true,
-     "part": "ailanthus",
-     "kit": "cafe",
+     "part": "ailanthus_1",
+     "kit": "nature",
      "p": [
-      1.7,
+      2.4783,
       0.165,
-      -1.9
+      -2.0521
      ],
      "q": [
       0.0,
-      0.258819,
+      0.249849,
       0.0,
-      0.965926
+      0.968285
      ],
      "serves": "place",
-     "why": "A tree of heaven up through the rotted floor by the window, the first tree to colonise a ruin.",
+     "why": "Tree-of-heaven, the first tree into a ruin, up through the rotted floor where the light reaches.",
      "events": [
       "nature_30"
      ]
@@ -14066,12 +14198,12 @@
     {
      "id": "cafe_corner/ailanthus_walk/00",
      "new": true,
-     "part": "ailanthus",
-     "kit": "cafe",
+     "part": "ailanthus_6",
+     "kit": "nature",
      "p": [
-      7.4,
+      7.4418,
       0.15,
-      0.6
+      0.8643
      ],
      "q": [
       0.0,
@@ -14088,12 +14220,12 @@
     {
      "id": "cafe_corner/ailanthus_walk/01",
      "new": true,
-     "part": "ailanthus",
-     "kit": "cafe",
+     "part": "ailanthus_6",
+     "kit": "nature",
      "p": [
-      -0.8,
+      -1.0498,
       0.15,
-      -9.0
+      -9.0959
      ],
      "q": [
       0.0,
@@ -14110,12 +14242,12 @@
     {
      "id": "cafe_corner/tree_pits/00/saplings_pits00",
      "new": true,
-     "part": "sapling",
-     "kit": "cafe",
+     "part": "ailanthus_1",
+     "kit": "nature",
      "p": [
-      11.6,
+      11.4577,
       0.14,
-      4.75
+      4.9269
      ],
      "q": [
       0.0,
@@ -14132,12 +14264,12 @@
     {
      "id": "cafe_corner/tree_pits/02/saplings_pits00",
      "new": true,
-     "part": "sapling",
-     "kit": "cafe",
+     "part": "ailanthus_1",
+     "kit": "nature",
      "p": [
-      27.6,
+      27.4577,
       0.14,
-      4.75
+      4.9269
      ],
      "q": [
       0.0,
@@ -14154,12 +14286,12 @@
     {
      "id": "cafe_corner/tree_pits/03/saplings_pits00",
      "new": true,
-     "part": "sapling",
-     "kit": "cafe",
+     "part": "ailanthus_1",
+     "kit": "nature",
      "p": [
-      35.6,
+      35.4577,
       0.14,
-      4.75
+      4.9269
      ],
      "q": [
       0.0,
@@ -14176,12 +14308,12 @@
     {
      "id": "cafe_corner/tree_pits/04/saplings_pits00",
      "new": true,
-     "part": "sapling",
-     "kit": "cafe",
+     "part": "ailanthus_1",
+     "kit": "nature",
      "p": [
-      43.6,
+      43.4577,
       0.14,
-      4.75
+      4.9269
      ],
      "q": [
       0.0,
@@ -14330,8 +14462,8 @@
     {
      "id": "cafe_corner/leaves_30/00",
      "new": true,
-     "part": "leaves",
-     "kit": "cafe",
+     "part": "litter",
+     "kit": "nature",
      "p": [
       1.6143,
       0.165,
@@ -14352,8 +14484,8 @@
     {
      "id": "cafe_corner/leaves_30/01",
      "new": true,
-     "part": "leaves",
-     "kit": "cafe",
+     "part": "litter",
+     "kit": "nature",
      "p": [
       6.0841,
       0.165,
@@ -14374,8 +14506,8 @@
     {
      "id": "cafe_corner/leaves_30/02",
      "new": true,
-     "part": "leaves",
-     "kit": "cafe",
+     "part": "litter",
+     "kit": "nature",
      "p": [
       3.6728,
       0.165,
@@ -14396,8 +14528,8 @@
     {
      "id": "cafe_corner/leaves_30/03",
      "new": true,
-     "part": "leaves",
-     "kit": "cafe",
+     "part": "litter",
+     "kit": "nature",
      "p": [
       1.0938,
       0.165,
@@ -14418,8 +14550,8 @@
     {
      "id": "cafe_corner/leaves_30/04",
      "new": true,
-     "part": "leaves",
-     "kit": "cafe",
+     "part": "litter",
+     "kit": "nature",
      "p": [
       2.1229,
       0.165,
@@ -14440,8 +14572,8 @@
     {
      "id": "cafe_corner/leaves_30/05",
      "new": true,
-     "part": "leaves",
-     "kit": "cafe",
+     "part": "litter",
+     "kit": "nature",
      "p": [
       5.41,
       0.165,
@@ -14462,8 +14594,8 @@
     {
      "id": "cafe_corner/leaves_30/06",
      "new": true,
-     "part": "leaves",
-     "kit": "cafe",
+     "part": "litter",
+     "kit": "nature",
      "p": [
       3.4681,
       0.165,
@@ -14484,8 +14616,8 @@
     {
      "id": "cafe_corner/leaves_30/07",
      "new": true,
-     "part": "leaves",
-     "kit": "cafe",
+     "part": "litter",
+     "kit": "nature",
      "p": [
       4.48,
       0.165,
@@ -14504,20 +14636,20 @@
      ]
     },
     {
-     "id": "cafe_corner/litter_30/00",
+     "id": "cafe_corner/rubbish_30/00",
      "new": true,
-     "part": "litter",
+     "part": "rubbish",
      "kit": "cafe",
      "p": [
-      1.3722,
+      4.1207,
       0.165,
-      -9.4563
+      -8.2975
      ],
      "q": [
       0.0,
-      0.578113,
+      0.892947,
       0.0,
-      -0.815957
+      0.450162
      ],
      "serves": "place",
      "why": "Rubbish.",
@@ -14526,20 +14658,20 @@
      ]
     },
     {
-     "id": "cafe_corner/litter_30/01",
+     "id": "cafe_corner/rubbish_30/01",
      "new": true,
-     "part": "litter",
+     "part": "rubbish",
      "kit": "cafe",
      "p": [
-      6.9819,
+      0.5417,
       0.165,
-      -1.0784
+      -0.5033
      ],
      "q": [
       0.0,
-      0.529407,
+      0.838624,
       0.0,
-      0.848368
+      -0.544711
      ],
      "serves": "place",
      "why": "Rubbish.",
@@ -14548,20 +14680,20 @@
      ]
     },
     {
-     "id": "cafe_corner/litter_30/02",
+     "id": "cafe_corner/rubbish_30/02",
      "new": true,
-     "part": "litter",
+     "part": "rubbish",
      "kit": "cafe",
      "p": [
-      1.924,
+      2.848,
       0.165,
-      -10.2337
+      -5.3564
      ],
      "q": [
       0.0,
-      0.473609,
+      0.080943,
       0.0,
-      0.880735
+      -0.996719
      ],
      "serves": "place",
      "why": "Rubbish.",
