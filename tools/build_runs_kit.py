@@ -14,7 +14,6 @@ cleanouts.
 Looks: Plain (the materials as installed: copper, cast iron, black steel, EMT, PVC) and Traced (each service glows in
 its own colour: cold blue, hot red, drain brown, vent teal, gas yellow, steam magenta, power green).
 """
-import argparse
 import json
 import math
 import os
@@ -22,7 +21,7 @@ import sys
 
 sys.argv, _args = sys.argv[:1] + [a for a in sys.argv[1:] if a.startswith("--")], [a for a in sys.argv[1:] if not a.startswith("--")]
 
-from kitlib import Vector, cyl, lump, mat, rod, run  # noqa: E402  (kitlib imports bpy first)
+from kitlib import V, Vector, lump, mat, rod, run  # noqa: E402  (kitlib imports bpy first)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -49,11 +48,6 @@ def finish_of(run_):
 
 def mat_key(run_):
     return f"{run_['service']}_{finish_of(run_)}"
-
-
-def V(p):
-    """three.js (x, y up, z front) to Blender (x, -z, y)."""
-    return Vector((p[0], -p[2], p[1]))
 
 
 def seg_dir(a, b):

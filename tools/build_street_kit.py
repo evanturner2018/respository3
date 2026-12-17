@@ -20,7 +20,7 @@ import random
 import tempfile
 
 import textures as tx
-from kitlib import Matrix, Vector, box, cyl, lathe, loft, lump, mat, path_tube, ring, rod, run, rz
+from kitlib import B, Bc, Cx, Cy, Cz, Lathe, Lump, Matrix, R, Ring, Tube, V, Vector, box, cyl, flat, glyphs, mat, run, rz
 
 TEX = tempfile.mkdtemp(prefix="street_tex_")
 
@@ -46,11 +46,6 @@ SIDE_LANE = (-11.5, -7.3)                    # the side street's travel lane (x)
 
 
 # --------------------------------------------------------------------------- materials
-def flat(tex):
-    """Drops a texture set's normal map where the relief is too faint to see on a phone (saves kit size)."""
-    return {k: v for k, v in tex.items() if k != "normal_tex"}
-
-
 MATERIALS = {
     # tiling, at their real sizes (tile = metres per texture repeat)
     "sidewalk":       mat((1, 1, 1), rough=1.0, tile=1.524, **tx.make_flag(TEX, "sidewalk")),
@@ -119,83 +114,6 @@ LOOKS = [
 
 # --------------------------------------------------------------------------- helpers in three.js axes
 # (the café kit's helpers: x right, y up, z toward the viewer = the part's front; V() turns a point into Blender's)
-def V(p):
-    return Vector((p[0], -p[2], p[1]))
-
-
-def B(bm, xs, ys, zs, m, rot=None):
-    """Axis-aligned box spanning the given ranges (any order)."""
-    (x0, x1), (y0, y1), (z0, z1) = sorted(xs), sorted(ys), sorted(zs)
-    return box(bm, (x1 - x0, z1 - z0, y1 - y0), V(((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2)), m, rot)
-
-
-def Bc(bm, size, c, m, yaw=0.0, tilt=0.0, roll=0.0):
-    """Box of size (w, h, d) centred at c, turned yaw degrees about Y, then tilted about its own X, rolled about Z."""
-    rot = rz(yaw) @ Matrix.Rotation(math.radians(tilt), 3, "X") @ Matrix.Rotation(math.radians(roll), 3, "Y")
-    return box(bm, (size[0], size[2], size[1]), V(c), m, rot)
-
-
-def R(bm, a, b, r, m, segs=8):
-    return rod(bm, V(a), V(b), r, m, segs)
-
-
-def Cy(bm, r, h, base, m, segs=16, r2=None):
-    """Upright cylinder (or cone) standing on base."""
-    return cyl(bm, r, h, V((base[0], base[1] + h / 2, base[2])), m, segs=segs, r2=r2)
-
-
-def Cx(bm, r, length, c, m, segs=12):
-    return cyl(bm, r, length, V(c), m, axis="X", segs=segs)
-
-
-def Cz(bm, r, length, c, m, segs=12):
-    return cyl(bm, r, length, V(c), m, axis="Y", segs=segs)
-
-
-def Tube(bm, pts, r, m, segs=8):
-    path_tube(bm, [V(p) for p in pts], r, m, segs=segs)
-
-
-def Lathe(bm, profile, base, m, segs=20, cap_start=True, cap_end=True, squash=(1, 1)):
-    """Solid of revolution about the vertical through base: profile [(radius, height), ...] bottom to top."""
-    return lathe(bm, profile, V(base), m, segs=segs, cap_start=cap_start, cap_end=cap_end, squash=squash)
-
-
-def Ring(bm, radius, t, c, m, axis="y", segs=24):
-    ring(bm, radius, t, V(c), m, axis={"y": "Z", "z": "Y", "x": "X"}[axis], segs=segs, tube_segs=6)
-
-
-def Lump(bm, r, c, m, squash=(1, 1, 1), rough=0.18, seed=0, subdiv=2):
-    return lump(bm, r, V(c), m, squash=(squash[0], squash[2], squash[1]), rough=rough, seed=seed, subdiv=subdiv)
-
-
-def glyphs(bm, count, origin, cell, m, seed, depth=0.006, vertical=False, yaw=0.0):
-    """Made-up characters (no real text or brands): strokes on a 3 x 5 grid, facing +z (turned by yaw about Y
-    around origin). origin = (left x, bottom y, face z)."""
-    rng = random.Random(seed)
-    strokes = [((0, 4), (2, 4)), ((0, 2), (2, 2)), ((0, 0), (2, 0)), ((0, 0), (0, 4)), ((2, 0), (2, 4)),
-               ((1, 0), (1, 4)), ((0, 2), (0, 4)), ((2, 0), (2, 2)), ((0, 0), (0, 2)), ((2, 2), (2, 4)),
-               ((0, 4), (2, 2)), ((0, 0), (2, 2)), ((1, 2), (2, 4))]
-    t = cell * 0.35
-    Y = rz(yaw)
-    o = Vector(origin)
-    for g in range(count):
-        ox = (0 if vertical else g * cell * 3)
-        oy = -(g * cell * 5.5 if vertical else 0)
-        picks = rng.sample(strokes, rng.randint(3, 5))
-        if not any(a[0] == b[0] for a, b in picks):
-            picks.append(((1, 0), (1, 4)))
-        for (x0, y0), (x1, y1) in picks:
-            a = (ox + x0 * cell, oy + y0 * cell)
-            b = (ox + x1 * cell, oy + y1 * cell)
-            length = math.hypot(b[0] - a[0], b[1] - a[1])
-            ang = math.degrees(math.atan2(b[1] - a[1], b[0] - a[0]))
-            local = Vector(((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, 0))
-            off = Y @ V(local)
-            box(bm, (length + t, depth, t), V(o) + off, m,
-                rot=Y @ Matrix.Rotation(-math.radians(ang), 3, "Y"))
-
-
 def quad(bm, pts, m):
     """One face through points given in three.js axes (counter-clockwise seen from where it should face)."""
     from kitlib import _M
@@ -648,27 +566,9 @@ def blade(bm, c, yaw, seed):
     """A street-name blade: green, white made-up glyphs on both faces, centred at c, running along yaw's x."""
     Bc(bm, (1.2, 0.22, 0.02), c, "sign_green", yaw=yaw)
     for s, seed2 in ((1, seed), (-1, seed + 1)):
-        Yr = rz(yaw if s > 0 else yaw + 180)
-        start = Vector(V(c)) + Yr @ V((-0.48, -0.06, 0.012))
-        glyphs_at(bm, 7, start, 0.026, "sign_white", seed2, Yr)
-
-
-def glyphs_at(bm, count, origin_blender, cell, m, seed, Yr):
-    """glyphs() with a Blender-space origin and a turn (for faces that don't look along +z)."""
-    rng = random.Random(seed)
-    strokes = [((0, 4), (2, 4)), ((0, 2), (2, 2)), ((0, 0), (2, 0)), ((0, 0), (0, 4)), ((2, 0), (2, 4)),
-               ((1, 0), (1, 4)), ((0, 2), (0, 4)), ((2, 0), (2, 2)), ((0, 0), (0, 2)), ((2, 2), (2, 4)),
-               ((0, 4), (2, 2)), ((0, 0), (2, 2))]
-    t = cell * 0.4
-    for g in range(count):
-        picks = rng.sample(strokes, rng.randint(3, 4))
-        for (x0, y0), (x1, y1) in picks:
-            a = (g * cell * 3.2 + x0 * cell, y0 * cell)
-            b = (g * cell * 3.2 + x1 * cell, y1 * cell)
-            length = math.hypot(b[0] - a[0], b[1] - a[1])
-            ang = math.degrees(math.atan2(b[1] - a[1], b[0] - a[0]))
-            p = origin_blender + Yr @ V(((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, 0))
-            box(bm, (length + t, 0.004, t), p, m, rot=Yr @ Matrix.Rotation(-math.radians(ang), 3, "Y"))
+        turn = yaw if s > 0 else yaw + 180
+        start = Vector(V(c)) + rz(turn) @ V((-0.48, -0.06, 0.012))   # Blender axes; glyphs() takes three.js
+        glyphs(bm, 7, (start.x, start.z, -start.y), 0.026, "sign_white", seed2, depth=0.004, yaw=turn)
 
 
 def p_signal_pole(bm):
@@ -847,7 +747,6 @@ def p_cellar_doors_rust(bm):
 def p_cone(bm):
     h = 0.71
     B(bm, (-0.19, 0.19), (0, 0.03), (-0.19, 0.19), "black")
-    prof = [(0.14, 0.03), (0.035, h)]
 
     def r_at(y):
         return 0.14 + (0.035 - 0.14) * (y - 0.03) / (h - 0.03)
