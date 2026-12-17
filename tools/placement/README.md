@@ -111,3 +111,7 @@ Into `site/kit/<kit>/scenes/`: `<place>_<state>.json` (a kitbash-scene layout pe
 id), `<place>.records.json` (records with what they serve and why, the kept checks, per later state only the deltas,
 and `trace`: the graph as `next` steps, `outside` ends and port-to-port `links`), `<place>.runs.json` (the runs, for
 the runs kit).
+
+The records are also what the game reads: these layers lay out places, and Unreal's PCG only spawns their records
+(DESIGN.md §9, decided 2026-12-17). Treat the record format as the contract with the game: change it on purpose, in
+step with the game's side.
