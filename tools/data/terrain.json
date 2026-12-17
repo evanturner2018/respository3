@@ -1,0 +1,197 @@
+{
+ "about": "Terrain kit tiles: ground intent in the ImmSim generator's own format (tools/generate_ground.py, DESIGN.md section 11), centimetres, one site per tile. 'layers' are the M_Ground bands the kit bakes (metres, degrees); they approximate M_Ground's thresholds for review on the phone, and final looks are judged in Unreal.",
+ "tile": {
+  "size_m": 32,
+  "texture_px": 2048,
+  "base_depth_m": 1.0
+ },
+ "layers": {
+  "sediment_below_m": -0.15,
+  "mud_below_m": 0.35,
+  "damp_soil_below_m": 1.2,
+  "sparse_grass_below_m": 2.2,
+  "rock_from_deg": 45,
+  "rock_full_deg": 55,
+  "grass_max_deg": 38,
+  "scree_reach_m": 7,
+  "scree_max_deg": 42,
+  "blend_sharpness": 0.18
+ },
+ "ground_defaults": {
+  "cell": 25,
+  "vertices": 129,
+  "center": [
+   0,
+   0
+  ],
+  "warp": 300,
+  "warp_scale": 1600,
+  "rough_scale": 900,
+  "relief_noise": 40,
+  "near_water": 700,
+  "haw_range": 20,
+  "erosion": {
+   "steps": 60,
+   "sim_dx": 1,
+   "K": 0.0002,
+   "D": 0.004,
+   "dt": 200.0,
+   "carve": 1.2,
+   "talus": 36,
+   "broad": 400,
+   "max_cut": 0.5,
+   "cliff_talus": 70
+  }
+ },
+ "sites": [
+  {
+   "name": "Hillside",
+   "slug": "hillside",
+   "label": "Hillside with gullies",
+   "ground": {
+    "seed": 31,
+    "peaks": [
+     {
+      "at": [
+       400,
+       5200
+      ],
+      "height": 1300,
+      "radius": 5200,
+      "rugged": 120
+     }
+    ],
+    "ridges": [
+     {
+      "points": [
+       [
+        -2400,
+        2400
+       ],
+       [
+        0,
+        1200
+       ],
+       [
+        2400,
+        2000
+       ]
+      ],
+      "heights": [
+       250,
+       420,
+       300
+      ],
+      "width": 1100
+     }
+    ]
+   }
+  },
+  {
+   "name": "River bank",
+   "slug": "riverbank",
+   "label": "River bank, cut bank and bar",
+   "base": 250,
+   "ground": {
+    "seed": 32,
+    "rivers": [
+     {
+      "points": [
+       [
+        -2600,
+        -1150
+       ],
+       [
+        0,
+        -1350
+       ],
+       [
+        2600,
+        -1050
+       ]
+      ],
+      "width": 900,
+      "depth": 160,
+      "level": -60,
+      "amplitude": 450,
+      "wavelength": 3600,
+      "bank_slope": 0.35,
+      "width_var": 0.25,
+      "cut_bank": 4,
+      "point_bar": 0.3,
+      "rocky": 40,
+      "ragged": 90
+     }
+    ],
+    "ridges": [
+     {
+      "points": [
+       [
+        -2400,
+        1800
+       ],
+       [
+        2400,
+        1500
+       ]
+      ],
+      "heights": [
+       180,
+       260
+      ],
+      "width": 1400
+     }
+    ]
+   }
+  },
+  {
+   "name": "Cliff and scree",
+   "slug": "cliff",
+   "label": "Cliff with scree",
+   "ground": {
+    "seed": 33,
+    "cliffs": [
+     {
+      "points": [
+       [
+        -2400,
+        300
+       ],
+       [
+        -600,
+        600
+       ],
+       [
+        800,
+        200
+       ],
+       [
+        2400,
+        500
+       ]
+      ],
+      "height": 1100,
+      "face": 260,
+      "profile": [
+       0.75,
+       1,
+       0.9
+      ],
+      "side": "left"
+     }
+    ],
+    "peaks": [
+     {
+      "at": [
+       0,
+       3200
+      ],
+      "height": 250,
+      "radius": 2200,
+      "rugged": 80
+     }
+    ]
+   }
+  }
+ ]
+}

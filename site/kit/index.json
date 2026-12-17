@@ -17,6 +17,12 @@
       "label": "Masonry",
       "note": "Brick up \u00b7 every brick modelled",
       "manifest": "masonry/kit.json"
+    },
+    {
+      "id": "terrain",
+      "label": "Terrain",
+      "note": "Ground tiles \u00b7 from the ImmSim generator",
+      "manifest": "terrain/kit.json"
     }
   ]
 }
