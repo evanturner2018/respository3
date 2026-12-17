@@ -14,7 +14,7 @@ import random
 import tempfile
 
 import textures as tx
-from kitlib import Vector, box, cyl, lump, mat, path_tube, ring, rod, run, rx, ry, rz, sag_points
+from kitlib import Vector, box, cyl, glyphs, lump, mat, path_tube, ring, rod, run, rx, ry, rz, sag_points
 
 TEX = tempfile.mkdtemp(prefix="alley_tex_")
 MATERIALS = {
@@ -65,27 +65,6 @@ FRONT = -WALL_T / 2
 
 
 # --------------------------------------------------------------------------- shared bits
-def glyphs(bm, count, origin, cell, m, seed, vertical=False, depth=0.03):
-    """Made-up signage characters (no real text or brands): strokes on a 3 x 5 grid, like neon tubing."""
-    rng = random.Random(seed)
-    strokes = [((0, 4), (2, 4)), ((0, 2), (2, 2)), ((0, 0), (2, 0)), ((0, 0), (0, 4)), ((2, 0), (2, 4)),
-               ((1, 0), (1, 4)), ((0, 2), (0, 4)), ((2, 0), (2, 2)), ((0, 0), (0, 2)), ((2, 2), (2, 4)),
-               ((0, 4), (2, 2)), ((0, 0), (2, 2)), ((1, 2), (2, 4))]
-    t = cell * 0.35
-    for g in range(count):
-        ox = origin[0] + (0 if vertical else g * cell * 3)
-        oz = origin[2] - (g * cell * 5.5 if vertical else 0)
-        picks = rng.sample(strokes, rng.randint(3, 5))
-        if not any(a[0] == b[0] for a, b in picks):
-            picks.append(((1, 0), (1, 4)))
-        for (x0, z0), (x1, z1) in picks:
-            p0 = Vector((ox + x0 * cell, origin[1], oz + z0 * cell))
-            p1 = Vector((ox + x1 * cell, origin[1], oz + z1 * cell))
-            mid, d = (p0 + p1) / 2, p1 - p0
-            ang = math.degrees(math.atan2(d.z, d.x))
-            box(bm, (d.length + t, depth, t), mid, m, rot=ry(-ang))
-
-
 def wall_base(bm, width=2.0, height=3.0):
     box(bm, (width, WALL_T, height), (0, 0, height / 2), "concrete")
     box(bm, (width, WALL_T + 0.06, 0.15), (0, 0, 0.075), "ground")            # kerb
@@ -124,7 +103,7 @@ def p_wall_shutter(bm):
     box(bm, (0.3, 0.02, 0.1), (0, FRONT + 0.03, 0.2), "metal")               # handle plate
     box(bm, (1.6, 0.06, 0.05), (0, FRONT - 0.04, 2.55), "neon_cyan")         # strip light
     box(bm, (0.9, 0.04, 0.25), (0, FRONT - 0.04, 2.8), "dark")               # shop sign plate
-    glyphs(bm, 4, (-0.32, FRONT - 0.065, 2.86), 0.03, "neon_pink", seed=3)
+    glyphs(bm, 4, (-0.32, 2.86, -(FRONT - 0.065)), 0.03, "neon_pink", seed=3, depth=0.03)
     box(bm, (2.06, WALL_T + 0.06, 0.15), (0, 0, 0.075), "ground")
 
 
@@ -339,7 +318,7 @@ def p_neon_blade(bm):
     rod(bm, (-0.25, 0, 0.12), (0.25, 0, 0.12), 0.015, "neon_pink")
     rod(bm, (-0.25, 0, 1.88), (0.25, 0, 1.88), 0.015, "neon_pink")
     for side, color in ((-1, "neon_pink"), (1, "neon_cyan")):
-        glyphs(bm, 5, (-0.09, side * 0.075, 1.75), 0.06, color, seed=10 + side, vertical=True)
+        glyphs(bm, 5, (-0.09, 1.75, -side * 0.075), 0.06, color, seed=10 + side, depth=0.03, vertical=True)
     for z in (0.3, 1.7):                                                     # arms back to the wall
         rod(bm, (0.26, 0, z), (0.6, 0, z), 0.02, "metal")
 
@@ -348,7 +327,7 @@ def p_neon_sign(bm):
     box(bm, (1.6, 0.08, 0.5), (0, 0, 0.25), "dark")
     path_tube(bm, [(-0.76, -0.05, 0.03), (0.76, -0.05, 0.03), (0.76, -0.05, 0.47), (-0.76, -0.05, 0.47), (-0.76, -0.05, 0.03)],
               0.012, "neon_cyan", segs=8)
-    glyphs(bm, 6, (-0.62, -0.06, 0.12), 0.05, "neon_pink", seed=21)
+    glyphs(bm, 6, (-0.62, 0.12, 0.06), 0.05, "neon_pink", seed=21, depth=0.03)
     for x in (-0.6, 0.6):
         rod(bm, (x, 0.04, 0.45), (x, 0.04, 0.75), 0.012, "metal")
 
@@ -365,7 +344,7 @@ def p_neon_ring(bm):
     cyl(bm, 0.48, 0.04, (0, 0.03, 0.5), "dark", axis="Y", segs=40)
     ring(bm, 0.4, 0.02, (0, -0.02, 0.5), "neon_pink", axis="Y", segs=40)
     ring(bm, 0.28, 0.014, (0, -0.02, 0.5), "neon_cyan", axis="Y", segs=32)
-    glyphs(bm, 2, (-0.08, -0.03, 0.42), 0.04, "neon_amber", seed=33)
+    glyphs(bm, 2, (-0.08, 0.42, 0.03), 0.04, "neon_amber", seed=33, depth=0.03)
 
 
 def p_holo_ad(bm):
@@ -374,7 +353,7 @@ def p_holo_ad(bm):
     box(bm, (1.1, 0.01, 0.7), (0, 0.02, 0.5), "screen")
     path_tube(bm, [(-0.6, -0.02, 0.1), (0.6, -0.02, 0.1), (0.6, -0.02, 0.9), (-0.6, -0.02, 0.9), (-0.6, -0.02, 0.1)],
               0.012, "neon_cyan", segs=8)
-    glyphs(bm, 5, (-0.38, -0.03, 0.62), 0.045, "neon_pink", seed=44)
+    glyphs(bm, 5, (-0.38, 0.62, 0.03), 0.045, "neon_pink", seed=44, depth=0.03)
     for x in (-0.4, 0.4):
         box(bm, (0.05, 0.25, 0.05), (x, 0.12, 0.88), "metal")
         box(bm, (0.05, 0.25, 0.05), (x, 0.12, 0.12), "metal")
@@ -503,7 +482,7 @@ def p_food_stall(bm):
     box(bm, (2.0, 1.0, 0.04), (0, 0.05, 2.25), "paint_ochre", rot=rx(-10))   # canopy
     box(bm, (2.0, 0.02, 0.15), (0, -0.44, 2.13), "neon_pink")
     box(bm, (0.9, 0.04, 0.35), (0, 0.42, 1.9), "screen")                     # menu board
-    glyphs(bm, 5, (-0.32, 0.39, 1.97), 0.025, "neon_amber", seed=55)
+    glyphs(bm, 5, (-0.32, 1.97, -0.39), 0.025, "neon_amber", seed=55, depth=0.03)
     cyl(bm, 0.18, 0.3, (-0.45, 0.2, 1.15), "metal", segs=20)                 # steaming pot
     cyl(bm, 0.19, 0.03, (-0.45, 0.2, 1.31), "dark", segs=20)
     for x in (0.25, 0.55):
@@ -548,7 +527,7 @@ def p_kiosk(bm):
     box(bm, (0.6, 0.3, 1.8), (0, 0, 0.9), "metal")
     box(bm, (0.5, 0.02, 0.9), (0, -0.16, 1.2), "screen")
     box(bm, (0.52, 0.03, 0.92), (0, -0.165, 1.2), "glass")
-    glyphs(bm, 3, (-0.12, -0.185, 1.55), 0.025, "neon_cyan", seed=66)
+    glyphs(bm, 3, (-0.12, 1.55, 0.185), 0.025, "neon_cyan", seed=66, depth=0.03)
     box(bm, (0.62, 0.32, 0.04), (0, 0, 1.82), "neon_pink")
     box(bm, (0.7, 0.4, 0.06), (0, 0, 0.03), "ground")
     box(bm, (0.2, 0.08, 0.06), (0, -0.18, 0.6), "dark")

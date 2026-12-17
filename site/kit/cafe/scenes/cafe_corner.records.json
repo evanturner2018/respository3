@@ -172,9 +172,9 @@
    "serves": "building",
    "why": "The building's ground floor and cellar: 25 ft wide, 70 ft deep, tin ceiling at 13.5 ft. The toilet block and the back of house wall off the rear.",
    "p": [
-    3.765,
-    0.0,
-    -10.835
+    3.7,
+    0.165,
+    -10.75
    ],
    "q": [
     0,
@@ -191,7 +191,7 @@
    "serves": "building",
    "why": "The building's ground floor and cellar: 25 ft wide, 70 ft deep, tin ceiling at 13.5 ft. The toilet block and the back of house wall off the rear.",
    "p": [
-    3.7645,
+    3.7195,
     0.0,
     -0.62
    ],
@@ -230,7 +230,7 @@
    "why": "The building's ground floor and cellar: 25 ft wide, 70 ft deep, tin ceiling at 13.5 ft. The toilet block and the back of house wall off the rear.",
    "p": [
     -0.16,
-    1.095,
+    1.13,
     -5.5
    ],
    "q": [
@@ -314,6 +314,329 @@
     0,
     0,
     1
+   ]
+  },
+  {
+   "id": "cafe_corner/side_wall/00",
+   "kit": "masonry",
+   "part": "storey_1000",
+   "row": "side_wall",
+   "serves": "building",
+   "why": "The side-street wall: solid brick, its outer face on the building line, from the storefront pier to the back corner. Its three windows light the dining room's two-tops, with a radiator under each.",
+   "p": [
+    -0.21,
+    0.0,
+    -0.5
+   ],
+   "q": [
+    -0.0,
+    -0.707107,
+    -0.0,
+    0.707107
+   ]
+  },
+  {
+   "id": "cafe_corner/side_wall/01",
+   "kit": "masonry",
+   "part": "storey_window",
+   "row": "side_wall",
+   "serves": "building",
+   "why": "The side-street wall: solid brick, its outer face on the building line, from the storefront pier to the back corner. Its three windows light the dining room's two-tops, with a radiator under each.",
+   "p": [
+    -0.21,
+    0.0,
+    -2.5
+   ],
+   "q": [
+    -0.0,
+    -0.707107,
+    -0.0,
+    0.707107
+   ]
+  },
+  {
+   "id": "cafe_corner/side_wall/02",
+   "kit": "masonry",
+   "part": "storey_window",
+   "row": "side_wall",
+   "serves": "building",
+   "why": "The side-street wall: solid brick, its outer face on the building line, from the storefront pier to the back corner. Its three windows light the dining room's two-tops, with a radiator under each.",
+   "p": [
+    -0.21,
+    0.0,
+    -5.5
+   ],
+   "q": [
+    -0.0,
+    -0.707107,
+    -0.0,
+    0.707107
+   ]
+  },
+  {
+   "id": "cafe_corner/side_wall/03",
+   "kit": "masonry",
+   "part": "storey_window",
+   "row": "side_wall",
+   "serves": "building",
+   "why": "The side-street wall: solid brick, its outer face on the building line, from the storefront pier to the back corner. Its three windows light the dining room's two-tops, with a radiator under each.",
+   "p": [
+    -0.21,
+    0.0,
+    -8.5
+   ],
+   "q": [
+    -0.0,
+    -0.707107,
+    -0.0,
+    0.707107
+   ]
+  },
+  {
+   "id": "cafe_corner/side_wall/04",
+   "kit": "masonry",
+   "part": "storey_3500",
+   "row": "side_wall",
+   "serves": "building",
+   "why": "The side-street wall: solid brick, its outer face on the building line, from the storefront pier to the back corner. Its three windows light the dining room's two-tops, with a radiator under each.",
+   "p": [
+    -0.21,
+    0.0,
+    -11.75
+   ],
+   "q": [
+    -0.0,
+    -0.707107,
+    -0.0,
+    0.707107
+   ]
+  },
+  {
+   "id": "cafe_corner/side_wall/05",
+   "kit": "masonry",
+   "part": "storey_3500",
+   "row": "side_wall",
+   "serves": "building",
+   "why": "The side-street wall: solid brick, its outer face on the building line, from the storefront pier to the back corner. Its three windows light the dining room's two-tops, with a radiator under each.",
+   "p": [
+    -0.21,
+    0.0,
+    -15.25
+   ],
+   "q": [
+    -0.0,
+    -0.707107,
+    -0.0,
+    0.707107
+   ]
+  },
+  {
+   "id": "cafe_corner/side_wall/06",
+   "kit": "masonry",
+   "part": "storey_3500",
+   "row": "side_wall",
+   "serves": "building",
+   "why": "The side-street wall: solid brick, its outer face on the building line, from the storefront pier to the back corner. Its three windows light the dining room's two-tops, with a radiator under each.",
+   "p": [
+    -0.21,
+    0.0,
+    -18.75
+   ],
+   "q": [
+    -0.0,
+    -0.707107,
+    -0.0,
+    0.707107
+   ]
+  },
+  {
+   "id": "cafe_corner/side_wall/07",
+   "kit": "masonry",
+   "part": "storey_1250",
+   "row": "side_wall",
+   "serves": "building",
+   "why": "The side-street wall: solid brick, its outer face on the building line, from the storefront pier to the back corner. Its three windows light the dining room's two-tops, with a radiator under each.",
+   "p": [
+    -0.21,
+    0.0,
+    -21.125
+   ],
+   "q": [
+    -0.0,
+    -0.707107,
+    -0.0,
+    0.707107
+   ]
+  },
+  {
+   "id": "cafe_corner/party_wall/00",
+   "kit": "masonry",
+   "part": "storey_4000",
+   "row": "party_wall",
+   "serves": "building",
+   "why": "The wall shared with the building next door: no openings, its brick left bare in the dining room. It stops at the rear wall.",
+   "p": [
+    7.74,
+    0.0,
+    -2.0
+   ],
+   "q": [
+    -0.0,
+    -0.707107,
+    -0.0,
+    0.707107
+   ]
+  },
+  {
+   "id": "cafe_corner/party_wall/01",
+   "kit": "masonry",
+   "part": "storey_4000",
+   "row": "party_wall",
+   "serves": "building",
+   "why": "The wall shared with the building next door: no openings, its brick left bare in the dining room. It stops at the rear wall.",
+   "p": [
+    7.74,
+    0.0,
+    -6.0
+   ],
+   "q": [
+    -0.0,
+    -0.707107,
+    -0.0,
+    0.707107
+   ]
+  },
+  {
+   "id": "cafe_corner/party_wall/02",
+   "kit": "masonry",
+   "part": "storey_4000",
+   "row": "party_wall",
+   "serves": "building",
+   "why": "The wall shared with the building next door: no openings, its brick left bare in the dining room. It stops at the rear wall.",
+   "p": [
+    7.74,
+    0.0,
+    -10.0
+   ],
+   "q": [
+    -0.0,
+    -0.707107,
+    -0.0,
+    0.707107
+   ]
+  },
+  {
+   "id": "cafe_corner/party_wall/03",
+   "kit": "masonry",
+   "part": "storey_4000",
+   "row": "party_wall",
+   "serves": "building",
+   "why": "The wall shared with the building next door: no openings, its brick left bare in the dining room. It stops at the rear wall.",
+   "p": [
+    7.74,
+    0.0,
+    -14.0
+   ],
+   "q": [
+    -0.0,
+    -0.707107,
+    -0.0,
+    0.707107
+   ]
+  },
+  {
+   "id": "cafe_corner/party_wall/04",
+   "kit": "masonry",
+   "part": "storey_3500",
+   "row": "party_wall",
+   "serves": "building",
+   "why": "The wall shared with the building next door: no openings, its brick left bare in the dining room. It stops at the rear wall.",
+   "p": [
+    7.74,
+    0.0,
+    -17.75
+   ],
+   "q": [
+    -0.0,
+    -0.707107,
+    -0.0,
+    0.707107
+   ]
+  },
+  {
+   "id": "cafe_corner/party_wall/05",
+   "kit": "masonry",
+   "part": "storey_1000",
+   "row": "party_wall",
+   "serves": "building",
+   "why": "The wall shared with the building next door: no openings, its brick left bare in the dining room. It stops at the rear wall.",
+   "p": [
+    7.74,
+    0.0,
+    -20.0
+   ],
+   "q": [
+    -0.0,
+    -0.707107,
+    -0.0,
+    0.707107
+   ]
+  },
+  {
+   "id": "cafe_corner/party_wall/06",
+   "kit": "masonry",
+   "part": "storey_1000",
+   "row": "party_wall",
+   "serves": "building",
+   "why": "The wall shared with the building next door: no openings, its brick left bare in the dining room. It stops at the rear wall.",
+   "p": [
+    7.74,
+    0.0,
+    -21.0
+   ],
+   "q": [
+    -0.0,
+    -0.707107,
+    -0.0,
+    0.707107
+   ]
+  },
+  {
+   "id": "cafe_corner/rear_wall/00",
+   "kit": "masonry",
+   "part": "storey_4000",
+   "row": "rear_wall",
+   "serves": "building",
+   "why": "The back wall to the yard, between the side wall and the party wall's end; the kitchen's sinks are on its lining.",
+   "p": [
+    1.91,
+    0.0,
+    -21.62
+   ],
+   "q": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "cafe_corner/rear_wall/01",
+   "kit": "masonry",
+   "part": "storey_4000",
+   "row": "rear_wall",
+   "serves": "building",
+   "why": "The back wall to the yard, between the side wall and the party wall's end; the kitchen's sinks are on its lining.",
+   "p": [
+    5.91,
+    0.0,
+    -21.62
+   ],
+   "q": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
    ]
   },
   {
@@ -5949,16 +6272,35 @@
    ]
   },
   {
-   "id": "cafe_corner/facades/00",
+   "id": "cafe_corner/neighbour_a/00",
+   "kit": "masonry",
+   "part": "front_shop",
+   "row": "neighbour_a",
+   "serves": "street",
+   "why": "The next building's ground floor, its brick front on the building line from the caf\u00e9's party wall.",
+   "p": [
+    11.61,
+    0.0,
+    -0.02
+   ],
+   "q": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "id": "cafe_corner/neighbour_a/00/shopfront_a00",
    "kit": "street",
    "part": "facade_a",
-   "row": "facades",
-   "serves": "street",
-   "why": "The neighbour's ground floor.",
+   "row": "shopfront_a",
+   "serves": "cafe_corner/neighbour_a/00",
+   "why": "A shop shut behind its roll-down gate, under its sign band and cornice.",
    "p": [
-    11.75,
-    0,
-    0
+    11.61,
+    0.0,
+    -0.02
    ],
    "q": [
     0.0,
@@ -5968,16 +6310,35 @@
    ]
   },
   {
-   "id": "cafe_corner/facades_b/00",
+   "id": "cafe_corner/neighbour_b/00",
+   "kit": "masonry",
+   "part": "front_shop_door",
+   "row": "neighbour_b",
+   "serves": "street",
+   "why": "The next one: a shop and the door to the flats above it.",
+   "p": [
+    19.11,
+    0.0,
+    -0.02
+   ],
+   "q": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "id": "cafe_corner/neighbour_b/00/shopfront_b00",
    "kit": "street",
    "part": "facade_b",
-   "row": "facades_b",
-   "serves": "street",
-   "why": "The next one.",
+   "row": "shopfront_b",
+   "serves": "cafe_corner/neighbour_b/00",
+   "why": "Its gate, the flats' door up two steps, and the buzzer.",
    "p": [
-    19.35,
-    0,
-    0
+    19.11,
+    0.0,
+    -0.02
    ],
    "q": [
     0.0,
@@ -5987,16 +6348,35 @@
    ]
   },
   {
-   "id": "cafe_corner/facades_c/00",
+   "id": "cafe_corner/neighbour_c/00",
+   "kit": "masonry",
+   "part": "front_mixed",
+   "row": "neighbour_c",
+   "serves": "street",
+   "why": "And the next: a door, a display window and a narrow shop.",
+   "p": [
+    26.61,
+    0.0,
+    -0.02
+   ],
+   "q": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "id": "cafe_corner/neighbour_c/00/shopfront_c00",
    "kit": "street",
    "part": "facade_c",
-   "row": "facades_c",
-   "serves": "street",
-   "why": "And the next.",
+   "row": "shopfront_c",
+   "serves": "cafe_corner/neighbour_c/00",
+   "why": "Its door, window and gate.",
    "p": [
-    26.95,
-    0,
-    0
+    26.61,
+    0.0,
+    -0.02
    ],
    "q": [
     0.0,
@@ -6006,16 +6386,35 @@
    ]
   },
   {
-   "id": "cafe_corner/facade_side/00",
+   "id": "cafe_corner/neighbour_side/00",
+   "kit": "masonry",
+   "part": "front_house",
+   "row": "neighbour_side",
+   "serves": "street",
+   "why": "The building behind the caf\u00e9 on the side street, its brick front on the same building line as the caf\u00e9's side wall.",
+   "p": [
+    -0.21,
+    0.0,
+    -24.75
+   ],
+   "q": [
+    -0.0,
+    -0.707107,
+    -0.0,
+    0.707107
+   ]
+  },
+  {
+   "id": "cafe_corner/neighbour_side/00/front_side00",
    "kit": "street",
    "part": "facade_side",
-   "row": "facade_side",
-   "serves": "street",
-   "why": "The building behind the caf\u00e9 on the side street.",
+   "row": "front_side",
+   "serves": "cafe_corner/neighbour_side/00",
+   "why": "Its windows and the door to its stair.",
    "p": [
-    -0.23,
-    0,
-    -24.67
+    -0.21,
+    0.0,
+    -24.75
    ],
    "q": [
     0.0,
@@ -8996,8 +9395,8 @@
      "part": "side_glass_broken",
      "p": [
       -0.16,
-      1.095,
-      -5.4489
+      1.13,
+      -5.45
      ],
      "q": [
       0,
@@ -10910,8 +11309,8 @@
      "part": "side_glass_gone",
      "p": [
       -0.16,
-      1.095,
-      -5.3221
+      1.13,
+      -5.3138
      ],
      "q": [
       0,

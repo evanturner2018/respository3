@@ -77,7 +77,10 @@
   "spoil_pile": {"kit": "street", "material": "soil"}, "trench_ladder": {"kit": "street"},
   "pipe_stock": {"kit": "street", "material": "copper", "tags": ["scrap"]},
   "job_box": {"kit": "street", "mass_kg": 120}, "trash_pump": {"kit": "street", "tags": ["valuable"]},
-  "facade_a": {"kit": "street"}, "facade_b": {"kit": "street"}, "facade_c": {"kit": "street"}, "facade_side": {"kit": "street"}
+  "facade_a": {"kit": "street"}, "facade_b": {"kit": "street"}, "facade_c": {"kit": "street"}, "facade_side": {"kit": "street"},
+  "storey_1000": {"kit": "masonry"}, "storey_1250": {"kit": "masonry"}, "storey_3500": {"kit": "masonry"}, "storey_4000": {"kit": "masonry"},
+  "storey_window": {"kit": "masonry"}, "front_shop": {"kit": "masonry"}, "front_shop_door": {"kit": "masonry"}, "front_mixed": {"kit": "masonry"},
+  "front_house": {"kit": "masonry"}
  },
  "floors": [
   {"rect": [-15, 0.1, 50, 5.59], "y": 0.15},
@@ -88,6 +91,14 @@
   {"id": "building", "rows": [
    {"id": "shell", "fixed": ["floor", "walls", "storefront", "storefront_glass", "side_glass", "partitions", "ceiling", "cellar", "cellar_stair"],
     "serves": "building", "why": "The building's ground floor and cellar: 25 ft wide, 70 ft deep, tin ceiling at 13.5 ft. The toilet block and the back of house wall off the rear."},
+   {"id": "side_wall", "run": {"from": [-0.21, 0, 0], "to": [-0.21, 0, -21.75], "yaw": -90,
+    "parts": ["storey_1000", "storey_window", "storey_window", "storey_window", "storey_3500", "storey_3500", "storey_3500", "storey_1250"]},
+    "locked": true, "serves": "building", "why": "The side-street wall: solid brick, its outer face on the building line, from the storefront pier to the back corner. Its three windows light the dining room's two-tops, with a radiator under each."},
+   {"id": "party_wall", "run": {"from": [7.74, 0, 0], "to": [7.74, 0, -21.5], "yaw": -90,
+    "parts": ["storey_4000", "storey_4000", "storey_4000", "storey_4000", "storey_3500", "storey_1000", "storey_1000"]},
+    "locked": true, "serves": "building", "why": "The wall shared with the building next door: no openings, its brick left bare in the dining room. It stops at the rear wall."},
+   {"id": "rear_wall", "run": {"from": [-0.09, 0, -21.62], "to": [7.91, 0, -21.62], "yaw": 180, "parts": ["storey_4000", "storey_4000"]},
+    "locked": true, "serves": "building", "why": "The back wall to the yard, between the side wall and the party wall's end; the kitchen's sinks are on its lining."},
    {"id": "doors", "fixed": ["door_front", "door_a", "door_b", "door_staff"], "serves": "building",
     "why": "The only public way in and out, the two toilet doors and the staff door to the back of house."}
   ]},
@@ -356,10 +367,22 @@
     "why": "5 x 10 ft pits touching the curb at 26 ft centres, none in front of the café (its tables need the clear path), the first 40 ft from the intersection."},
    {"id": "trees", "part": "street_tree", "at": [[10.5, 0.14, 4.55, 0], [18.5, 0.14, 4.55, 70], [26.5, 0.14, 4.55, 140], [34.5, 0.14, 4.55, 210], [42.5, 0.14, 4.55, 280]], "serves": {"row": "tree_pits", "each": true},
     "why": "A young street tree in each pit."},
-   {"id": "facades", "part": "facade_a", "at": [[11.75, 0, 0, 0]], "serves": "street", "why": "The neighbour's ground floor."},
-   {"id": "facades_b", "part": "facade_b", "at": [[19.35, 0, 0, 0]], "serves": "street", "why": "The next one."},
-   {"id": "facades_c", "part": "facade_c", "at": [[26.95, 0, 0, 0]], "serves": "street", "why": "And the next."},
-   {"id": "facade_side", "part": "facade_side", "at": [[-0.23, 0, -24.67, -90]], "serves": "street", "why": "The building behind the café on the side street."}
+   {"id": "neighbour_a", "run": {"from": [7.86, 0, -0.02], "to": [15.36, 0, -0.02], "parts": ["front_shop"]}, "locked": true, "serves": "street",
+    "why": "The next building's ground floor, its brick front on the building line from the café's party wall."},
+   {"id": "shopfront_a", "part": "facade_a", "attach": {"to": "neighbour_a", "offsets": [[0, 0, 0, 0]]},
+    "why": "A shop shut behind its roll-down gate, under its sign band and cornice."},
+   {"id": "neighbour_b", "run": {"from": [15.36, 0, -0.02], "to": [22.86, 0, -0.02], "parts": ["front_shop_door"]}, "locked": true, "serves": "street",
+    "why": "The next one: a shop and the door to the flats above it."},
+   {"id": "shopfront_b", "part": "facade_b", "attach": {"to": "neighbour_b", "offsets": [[0, 0, 0, 0]]},
+    "why": "Its gate, the flats' door up two steps, and the buzzer."},
+   {"id": "neighbour_c", "run": {"from": [22.86, 0, -0.02], "to": [30.36, 0, -0.02], "parts": ["front_mixed"]}, "locked": true, "serves": "street",
+    "why": "And the next: a door, a display window and a narrow shop."},
+   {"id": "shopfront_c", "part": "facade_c", "attach": {"to": "neighbour_c", "offsets": [[0, 0, 0, 0]]},
+    "why": "Its door, window and gate."},
+   {"id": "neighbour_side", "run": {"from": [-0.21, 0, -21.75], "to": [-0.21, 0, -27.75], "yaw": -90, "parts": ["front_house"]}, "locked": true, "serves": "street",
+    "why": "The building behind the café on the side street, its brick front on the same building line as the café's side wall."},
+   {"id": "front_side", "part": "facade_side", "attach": {"to": "neighbour_side", "offsets": [[0, 0, 0, 0]]},
+    "why": "Its windows and the door to its stair."}
   ]},
   {"id": "work_zone", "rows": [
    {"id": "dig", "fixed": ["trench", "pump_hose"], "serves": "building",

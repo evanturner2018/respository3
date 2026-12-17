@@ -4,6 +4,7 @@ Row kinds (one key each; see README.md for every option):
   fixed    parts modelled in the place's own frame (room shells, ground), set at their pivot_at
   at       fixed spots [x, y, z, yaw, tilt]
   line     repeated along a line (stools, cones, tree pits)
+  run      different parts laid end to end along a line (a wall of masonry bays)
   attach   offsets from each record of an earlier row (chairs round a table, soap by a hand sink)
   on       packed on a named surface of each record of an earlier row (cups on a table, bottles on a shelf)
   scatter  loose on a floor area (debris, litter)
@@ -17,7 +18,7 @@ import math
 from .geom import add, qaxis, qmul, qrot, rng_for, yaw_q
 from .model import Rec
 
-KINDS = ("fixed", "at", "line", "on", "attach", "scatter")
+KINDS = ("fixed", "at", "line", "run", "on", "attach", "scatter")
 
 
 def place_layers(place):
@@ -141,6 +142,23 @@ def row_line(place, row, rng):
         new(place, row, part, install(place, row, part, [a[j] + (b[j] - a[j]) * t for j in range(3)], q), q, n=i)
 
 
+def row_run(place, row, rng):
+    """Parts laid end to end from `from` to `to`, each centred on its own width (its kit size x), all turned by `yaw`.
+    The widths must add up to the run's length: a wall of bays has no gaps and no overlaps."""
+    rn = row["run"]
+    a, b = rn["from"], rn["to"]
+    length = math.dist(a, b)
+    q = yaw_q(rn.get("yaw", 0))
+    done = 0.0
+    for i, part in enumerate(rn["parts"]):
+        w = place.size(place.kit_of(part), part)[0]
+        t = (done + w / 2) / length
+        new(place, row, part, [a[j] + (b[j] - a[j]) * t for j in range(3)], q, n=i)
+        done += w
+    if abs(done - length) > 0.002:
+        place.fail.append(f"run {row['id']}: its parts add up to {done:.3f} m, the run is {length:.3f} m")
+
+
 def row_attach(place, row, rng):
     """Offsets [x, y, z, yaw] in each parent's frame, y from the parent's floor (not its mount)."""
     at = row["attach"]
@@ -220,5 +238,5 @@ def row_scatter(place, row, rng):
         new(place, row, pick_part(row, rng), p, q, n=i)
 
 
-KIND_FN = {"fixed": row_fixed, "at": row_at, "line": row_line, "attach": row_attach, "on": row_on,
+KIND_FN = {"fixed": row_fixed, "at": row_at, "line": row_line, "run": row_run, "attach": row_attach, "on": row_on,
            "scatter": row_scatter}

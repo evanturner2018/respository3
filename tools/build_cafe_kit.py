@@ -12,7 +12,8 @@ makes the parts. Parts carry what the layout needs to know about them in kit.jso
   - surfaces [x0, x1, z0, z1, y]: tops and shelves that things stand on;
   - mount: the height above the floor a wall-hung part's pivot sits at once installed (sinks, signs, grab bars).
 Room shells (floor, walls, storefront, partitions, ceiling, cellar, doors) are modelled in the place's own frame and
-carry pivot_at, the spot they sit at. Frame: x east along the avenue from the side wall's inner face, y up from the
+carry pivot_at, the spot they sit at. The brick walls aren't in this kit: the place data lays them from the masonry
+kit's storey bays (rows side_wall, party_wall, rear_wall), and this kit lines them and fits their windows. Frame: x east along the avenue from the side wall's inner face, y up from the
 road, z south: the storefront glass is at z = 0 and the room runs to z = -21.34.
 
 Looks: Lit (as built), Power off (every lamp, sign and screen dark), and X-ray (the shell turns to glass, so the
@@ -23,16 +24,17 @@ import random
 import tempfile
 
 import textures as tx
-from kitlib import Matrix, Vector, box, cyl, lathe, loft, lump, mat, path_tube, ring, ring_pts, rod, run, rz
+from kitlib import B, Bc, Cx, Cy, Cz, Lathe, Lump, R, Ring, Tube, V, flat, glyphs, loft, mat, ring_pts, run
 
 TEX = tempfile.mkdtemp(prefix="cafe_tex_")
 
 # --------------------------------------------------------------------------- the plan (metres, three.js axes)
 W, D = 7.62, 21.34                  # inner faces: side wall x = 0, party wall x = W; storefront z = 0, rear z = -D
-FL, CEIL, TOP = 0.165, 4.125, 4.42   # café floor, tin ceiling, where the cutaway stops
+FL, CEIL = 0.165, 4.125              # café floor, tin ceiling
 CELLAR = -2.55                       # cellar floor
-SIDE_T = PARTY_T = REAR_T = 0.33     # 13 in brick walls
-WIN_Z, WIN_W, SILL, HEAD = (-2.5, -5.5, -8.5), 1.4, 1.015, 3.4   # side-street windows
+SIDE_T, PARTY_T = 0.33, 0.24        # the storefront spans from the side wall's outer face to the party wall's
+BRICK_IN, REAR_IN = -0.09, -21.5     # inner faces of the side wall's and the rear wall's brick (masonry storey bays)
+WIN_Z, WIN_W, SILL, HEAD = (-2.5, -5.5, -8.5), 1.5, 1.05, 3.375  # side windows: the storey window bay's opening
 DOOR_X = (4.5, 5.4)                  # front door opening
 FRONT_Z = (-12.68, -12.8)            # toilet block front wall and the back-of-house partition (faces)
 TA_X = (2.94, 3.06)                  # toilet A's west wall
@@ -46,11 +48,6 @@ COLUMN_Z = (-4.0, -8.5, -13.0, -17.0)
 CHUTE_Z = (-16.2, -17.4)             # sidewalk cellar doors on the side street, and the opening below them
 
 # --------------------------------------------------------------------------- materials
-def flat(tex):
-    """Drops a texture set's normal map where the relief is too faint to see on a phone (saves kit size)."""
-    return {k: v for k, v in tex.items() if k != "normal_tex"}
-
-
 def _plaster(name, paint, stain=0.0, mould=0.0, seed=101):
     return flat(tx.make_plaster(TEX, name, seed=seed, paint=paint, stain=stain, mould=mould))
 
@@ -64,7 +61,6 @@ MATERIALS = {
     "tin":          mat((1, 1, 1), metal=0.55, rough=1.0, tile=0.61, cull=True, **tx.make_tin_ceiling(TEX)),
     "ceiling":      mat((1, 1, 1), rough=1.0, tile=2.0, cull=True, **PLASTER_WHITE),   # same images, one-sided
     "subway":       mat((1, 1, 1), rough=1.0, tile=0.3048, **tx.make_subway(TEX)),
-    "brick":        mat((1, 1, 1), rough=1.0, tile=0.4064, **tx.make_brick_wall(TEX)),
     "plaster":      mat((1, 1, 1), rough=1.0, tile=2.0, **_plaster("plaster", (0.78, 0.72, 0.60))),
     "plaster_white": mat((1, 1, 1), rough=1.0, tile=2.0, **PLASTER_WHITE),
     "plaster_stained": mat((1, 1, 1), rough=1.0, tile=2.0, **_plaster("plaster_stained", (0.74, 0.70, 0.60), stain=0.7, mould=0.25, seed=105)),
@@ -131,7 +127,7 @@ MATERIALS = {
     "glow_screen":  mat((0.10, 0.20, 0.30), rough=0.2, emit=(0.30, 0.55, 0.85), strength=1.0),
 }
 
-SHELL = ["hex", "boh_floor", "subfloor", "concrete", "rubble", "brick", "subway", "tin", "ceiling", "plaster",
+SHELL = ["hex", "boh_floor", "subfloor", "concrete", "rubble", "subway", "tin", "ceiling", "plaster",
          "plaster_white", "plaster_stained", "plaster_ruined"]
 _dark = {"cafe_glow_*": {"emissiveIntensity": 0}}
 _xray = {f"cafe_{m}": {"opacity": 0.12} for m in SHELL}
@@ -146,56 +142,6 @@ LOOKS = [
 # --------------------------------------------------------------------------- helpers in three.js axes
 # Everything below is written in three.js axes (x right, y up, z toward the viewer = the part's front), so ports
 # and surfaces read the same as the layout data. V() turns a point into Blender's Z-up axes.
-def V(p):
-    return Vector((p[0], -p[2], p[1]))
-
-
-def B(bm, xs, ys, zs, m, rot=None):
-    """Axis-aligned box spanning the given ranges (any order)."""
-    (x0, x1), (y0, y1), (z0, z1) = sorted(xs), sorted(ys), sorted(zs)
-    return box(bm, (x1 - x0, z1 - z0, y1 - y0), V(((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2)), m, rot)
-
-
-def Bc(bm, size, c, m, yaw=0.0, tilt=0.0):
-    """Box of size (w, h, d) centred at c, turned yaw degrees about Y, then tilted about its own X."""
-    rot = rz(yaw) @ Matrix.Rotation(math.radians(tilt), 3, "X")
-    return box(bm, (size[0], size[2], size[1]), V(c), m, rot)
-
-
-def R(bm, a, b, r, m, segs=8):
-    return rod(bm, V(a), V(b), r, m, segs)
-
-
-def Cy(bm, r, h, base, m, segs=16, r2=None):
-    """Upright cylinder (or cone) standing on base."""
-    return cyl(bm, r, h, V((base[0], base[1] + h / 2, base[2])), m, segs=segs, r2=r2)
-
-
-def Cx(bm, r, length, c, m, segs=12):
-    return cyl(bm, r, length, V(c), m, axis="X", segs=segs)
-
-
-def Cz(bm, r, length, c, m, segs=12):
-    return cyl(bm, r, length, V(c), m, axis="Y", segs=segs)
-
-
-def Tube(bm, pts, r, m, segs=8):
-    path_tube(bm, [V(p) for p in pts], r, m, segs=segs)
-
-
-def Lathe(bm, profile, base, m, segs=20, cap_start=True, cap_end=True, squash=(1, 1)):
-    """Solid of revolution about the vertical through base: profile [(radius, height), ...] bottom to top."""
-    return lathe(bm, profile, V(base), m, segs=segs, cap_start=cap_start, cap_end=cap_end, squash=squash)
-
-
-def Ring(bm, radius, t, c, m, axis="y", segs=24):
-    ring(bm, radius, t, V(c), m, axis={"y": "Z", "z": "Y", "x": "X"}[axis], segs=segs, tube_segs=6)
-
-
-def Lump(bm, r, c, m, squash=(1, 1, 1), rough=0.18, seed=0, subdiv=2):
-    return lump(bm, r, V(c), m, squash=(squash[0], squash[2], squash[1]), rough=rough, seed=seed, subdiv=subdiv)
-
-
 def quad_down(bm, xs, zs, y, m):
     """A one-sided rectangle facing down (ceilings): seen from below, gone from above with a culled material."""
     from kitlib import _M
@@ -208,29 +154,6 @@ def quad_down(bm, xs, zs, y, m):
         f.normal_flip()
     f.material_index = _M[m]
     return f
-
-
-def glyphs(bm, count, origin, cell, m, seed, depth=0.006, vertical=False):
-    """Made-up characters (no real text or brands): strokes on a 3 x 5 grid, facing +z.
-    origin = (left x, bottom y, face z)."""
-    rng = random.Random(seed)
-    strokes = [((0, 4), (2, 4)), ((0, 2), (2, 2)), ((0, 0), (2, 0)), ((0, 0), (0, 4)), ((2, 0), (2, 4)),
-               ((1, 0), (1, 4)), ((0, 2), (0, 4)), ((2, 0), (2, 2)), ((0, 0), (0, 2)), ((2, 2), (2, 4)),
-               ((0, 4), (2, 2)), ((0, 0), (2, 2)), ((1, 2), (2, 4))]
-    t = cell * 0.35
-    for g in range(count):
-        ox = origin[0] + (0 if vertical else g * cell * 3)
-        oy = origin[1] - (g * cell * 5.5 if vertical else 0)
-        picks = rng.sample(strokes, rng.randint(3, 5))
-        if not any(a[0] == b[0] for a, b in picks):
-            picks.append(((1, 0), (1, 4)))
-        for (x0, y0), (x1, y1) in picks:
-            a = (ox + x0 * cell, oy + y0 * cell)
-            b = (ox + x1 * cell, oy + y1 * cell)
-            length = math.hypot(b[0] - a[0], b[1] - a[1])
-            ang = math.degrees(math.atan2(b[1] - a[1], b[0] - a[0]))
-            box(bm, (length + t, depth, t), V(((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, origin[2])), m,
-                rot=Matrix.Rotation(-math.radians(ang), 3, "Y"))
 
 
 def text_lines(bm, lines, x0, y_top, z, cell, m, seed, line_gap=1.8, word=4):
@@ -334,18 +257,17 @@ def p_floor(bm):
 
 
 def window_frame(bm, z):
-    """Double-hung sash window in the side wall: stone sill and lintel outside, painted frame, wood stool inside."""
+    """Double-hung sash window in the side wall's opening (the masonry bay brings the stone sill and lintel):
+    painted frame one brick in from the face, wood stool, casing and apron inside."""
     z0, z1 = z - WIN_W / 2, z + WIN_W / 2
     mid = (SILL + HEAD) / 2
-    B(bm, (-0.42, -0.14), (SILL - 0.08, SILL), (z0 - 0.06, z1 + 0.06), "concrete")
-    B(bm, (-0.37, -0.12), (HEAD, HEAD + 0.22), (z0 - 0.12, z1 + 0.12), "concrete")
     g = "paint_green"
-    B(bm, (-0.22, -0.1), (SILL, HEAD), (z0, z0 - 0.07), g)
-    B(bm, (-0.22, -0.1), (SILL, HEAD), (z1, z1 + 0.07), g)
+    B(bm, (-0.22, -0.1), (SILL, HEAD), (z0, z0 + 0.07), g)
+    B(bm, (-0.22, -0.1), (SILL, HEAD), (z1 - 0.07, z1), g)
     B(bm, (-0.22, -0.1), (HEAD - 0.08, HEAD), (z0, z1), g)
     B(bm, (-0.22, -0.1), (SILL, SILL + 0.08), (z0, z1), g)
     B(bm, (-0.2, -0.12), (mid - 0.035, mid + 0.035), (z0, z1), g)          # meeting rail
-    B(bm, (-0.02, 0.07), (SILL - 0.03, SILL + 0.012), (z0 - 0.06, z1 + 0.06), "wood")   # stool
+    B(bm, (-0.1, 0.07), (SILL - 0.03, SILL + 0.012), (z0 - 0.06, z1 + 0.06), "wood")    # stool
     for zz in (z0 - 0.09, z1):
         B(bm, (0.012, 0.03), (SILL - 0.15, HEAD + 0.09), (zz, zz + 0.09), "wood")      # casing
     B(bm, (0.012, 0.03), (HEAD, HEAD + 0.09), (z0 - 0.09, z1 + 0.09), "wood")
@@ -353,21 +275,19 @@ def window_frame(bm, z):
 
 
 def p_walls(bm, state="as_left"):
-    """Side, party and rear walls: brick through; plaster inside the dining room and back of house, the party wall's
-    brick left bare in the dining room, subway tile in toilet B, tile behind the back-of-house sinks."""
+    """What lines the brick (the masonry kit's storey bays, laid by the place data): furred-out plaster on the side
+    and rear walls with plastered window reveals, the party wall's brick left bare in the dining room, subway tile in
+    toilet B, tile behind the back-of-house sinks; and the side windows."""
     foh, boh = SKIN[state]
     holes = [(z - WIN_W / 2, z + WIN_W / 2, SILL, HEAD) for z in WIN_Z]
-    wall(bm, "z", 0, -D - REAR_T, -SIDE_T, 0, 0, TOP, "brick", holes)
-    wall(bm, "z", 0, -12.74, 0, 0.012, FL, CEIL, foh, holes)
-    wall(bm, "z", -12.74, -D, 0, 0.012, FL, CEIL, boh)
+    wall(bm, "z", 0, -12.74, BRICK_IN, 0.012, FL, CEIL, foh, holes)
+    wall(bm, "z", -12.74, REAR_IN, BRICK_IN, 0.012, FL, CEIL, boh)
     for z in WIN_Z:
         window_frame(bm, z)
-    wall(bm, "z", 0, -D - REAR_T, W, W + PARTY_T, 0, TOP, "brick")
     B(bm, (W - 0.01, W), (FL, TILE_TOP), (-12.8, -15.24), "subway")
     B(bm, (W - 0.006, W), (TILE_TOP, CEIL), (-12.8, -15.24), boh)
     B(bm, (W - 0.012, W), (FL, CEIL), (-15.36, -D), boh)
-    wall(bm, "x", -SIDE_T, W + PARTY_T, -D - REAR_T, -D, 0, TOP, "brick")
-    B(bm, (0, W), (FL, CEIL), (-D + 0.012, -D), boh)
+    B(bm, (0.012, W), (FL, CEIL), (-D + 0.012, REAR_IN), boh)
     B(bm, (STAIR_X[1], W), (FL, FL + 1.8), (-D + 0.02, -D), "subway")
     B(bm, (0, W), (3.55, CEIL), (0, -0.012), foh)                     # inside of the sign band
     for x0, x1 in ((0, 0.35), (W - 0.35, W)):                          # pier returns inside
@@ -392,9 +312,9 @@ def storefront_lites():
 def p_storefront(bm, state="as_left"):
     """Cast-iron piers, panelled bulkhead, mullions, prism-glass transom frame, sign band with made-up letters."""
     g = "paint_green" if state != "ruined" else "rust"
-    B(bm, (-SIDE_T, 0.35), (0, TOP), (0, 0.1), "paint_green")
-    B(bm, (7.27, W + PARTY_T), (0, TOP), (0, 0.1), "paint_green")
-    for x0, x1 in ((-SIDE_T - 0.03, 0.38), (7.24, W + PARTY_T + 0.03)):
+    B(bm, (-SIDE_T, 0.35), (0, 4.3), (0, 0.1), "paint_green")
+    B(bm, (7.27, W + PARTY_T), (0, 4.3), (0, 0.1), "paint_green")
+    for x0, x1 in ((-SIDE_T - 0.03, 0.38), (7.24, W + PARTY_T)):
         B(bm, (x0, x1), (0, 0.18), (-0.01, 0.13), "concrete")
         B(bm, (x0 + 0.02, x1 - 0.02), (3.3, 3.55), (-0.01, 0.13), "paint_green")      # pier capitals
     for x0, x1 in ((0.35, DOOR_X[0]), (DOOR_X[1], 7.27)):
@@ -423,7 +343,6 @@ def p_storefront(bm, state="as_left"):
     B(bm, (-SIDE_T - 0.08, W + PARTY_T + 0.08), (4.2, 4.3), (0.0, 0.36), g)
     for x in (0.0, 7.6):
         Bc(bm, (0.12, 0.3, 0.16), (x, 3.97, 0.24), g)                                     # cornice brackets
-    B(bm, (-SIDE_T, W + PARTY_T), (4.3, TOP), (-0.23, 0.1), "brick")
     rng = random.Random(9)
     for i in range(9):                                                                   # sign letters
         if state == "ruined" and rng.random() < 0.45:
@@ -599,14 +518,13 @@ def p_ceiling(bm, state="as_left"):
 
 
 def p_cellar(bm):
-    """Rubble-stone foundation walls, concrete slab, the steel girder on lally columns, the chimney thimble, and the
-    delivery vault under the side-street sidewalk with its steep steel stair."""
+    """Rubble-stone foundation walls up to the road, where the brick bays start, concrete slab, the steel girder on
+    lally columns, the chimney thimble, and the delivery vault under the side-street sidewalk with its steep stair."""
     T = 0.45
-    wall(bm, "z", 0.45, -D - T, -T, 0, CELLAR, JOIST_TOP, "rubble",
-         [(CHUTE_Z[0], CHUTE_Z[1], CELLAR, CELLAR + 2.1)])
-    wall(bm, "z", 0.45, -D - T, W, W + T, CELLAR, JOIST_TOP, "rubble")
-    wall(bm, "x", -T, W + T, 0, 0.45, CELLAR, JOIST_TOP, "rubble")
-    wall(bm, "x", -T, W + T, -D - T, -D, CELLAR, JOIST_TOP, "rubble")
+    wall(bm, "z", 0.45, -D - T, -T, 0, CELLAR, 0.0, "rubble", [(CHUTE_Z[0], CHUTE_Z[1], CELLAR, CELLAR + 2.1)])
+    wall(bm, "z", 0.45, -D - T, W, W + T, CELLAR, 0.0, "rubble")
+    wall(bm, "x", -T, W + T, 0, 0.45, CELLAR, 0.0, "rubble")
+    wall(bm, "x", -T, W + T, -D - T, -D, CELLAR, 0.0, "rubble")
     B(bm, (0, W), (CELLAR - 0.1, CELLAR), (0, -D), "concrete")
     gx = GIRDER_X
     B(bm, (gx - 0.065, gx + 0.065), (JOIST_BOT - 0.012, JOIST_BOT), (0, -D), "primer")
@@ -2358,6 +2276,10 @@ SCENES = [{"id": f"cafe_corner_{s}", "label": label, "file": f"scenes/cafe_corne
           for s, label, note in (("as_left", "Café corner, as left", "The day the city emptied"),
                                  ("damaged", "Café corner, 10 years", "Looted, power off, glass broken"),
                                  ("ruined", "Café corner, 30 years", "Ceiling down, cellar flooded, trees"))]
+# the layout as left again, for reviewing the services: shell and paving see-through, each run lit in its service's colour
+SCENES.insert(1, {"id": "cafe_corner_services", "label": "Café corner, services traced",
+                  "file": "scenes/cafe_corner_as_left.json", "note": "See-through walls; every pipe, drain and circuit in its colour",
+                  "looks": {"cafe": "xray", "street": "xray", "masonry": "xray", "cafe_runs": "traced"}})
 
 if __name__ == "__main__":
     run("cafe", "Café corner", MATERIALS, [(*p[:4], opts_for(p[0], p[2])) for p in PARTS], fmt="gltf", uv="cube",

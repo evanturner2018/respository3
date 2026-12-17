@@ -309,7 +309,7 @@
 		{
 			"bufferView":12,
 			"componentType":5126,
-			"count":1822,
+			"count":1804,
 			"max":[
 				0.10000002384185791,
 				2.0799999237060547,
@@ -325,13 +325,13 @@
 		{
 			"bufferView":13,
 			"componentType":5126,
-			"count":1822,
+			"count":1804,
 			"type":"VEC3"
 		},
 		{
 			"bufferView":14,
 			"componentType":5126,
-			"count":1822,
+			"count":1804,
 			"type":"VEC2"
 		},
 		{
@@ -450,50 +450,50 @@
 		},
 		{
 			"buffer":0,
-			"byteLength":21864,
+			"byteLength":21648,
 			"byteOffset":39824,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":21864,
-			"byteOffset":61688,
+			"byteLength":21648,
+			"byteOffset":61472,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":14576,
-			"byteOffset":83552,
+			"byteLength":14432,
+			"byteOffset":83120,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":11664,
-			"byteOffset":98128,
+			"byteOffset":97552,
 			"target":34963
 		},
 		{
 			"buffer":0,
 			"byteLength":1248,
-			"byteOffset":109792,
+			"byteOffset":109216,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":1248,
-			"byteOffset":111040,
+			"byteOffset":110464,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":832,
-			"byteOffset":112288,
+			"byteOffset":111712,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":648,
-			"byteOffset":113120,
+			"byteOffset":112544,
 			"target":34963
 		}
 	],
@@ -505,7 +505,7 @@
 	],
 	"buffers":[
 		{
-			"byteLength":113768,
+			"byteLength":113192,
 			"uri":"door_staff.bin"
 		}
 	]

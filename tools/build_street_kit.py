@@ -5,7 +5,8 @@ Writes site/kit/street/: <part>.gltf + .bin per part, the shared tiling textures
 
 The street corner in front of the café (tools/build_cafe_kit.py): sidewalks, the corner with its ramps, the avenue
 and the side street, a water-service dig in the avenue's parking lane, street furniture, a work zone and the
-neighbours' ground floors. Spec: project file clutter/Street kit spec.md.
+neighbours' shopfronts. Spec: project file clutter/Street kit spec.md. The neighbours' brick fronts are the masonry
+kit's front bays; the shopfront parts here fit and dress their openings, read from the same bays.
 
 Ground parts (sidewalks, corner, roads, trench, hose) are modelled in the café's frame and carry pivot_at, the
 spot they sit at. Frame: x east along the avenue (x = 0 is the café's side wall inner face, -0.33 its outer face),
@@ -15,12 +16,15 @@ westbound, the side street one-way southbound. Props have their pivot at the bot
 Looks: Lit (as built), Power off (every street light and signal dark), X-ray (paving, curb and soil at 0.12
 opacity, so the buried mains and services show), and X-ray with the power off.
 """
+import json
 import math
+import os
 import random
 import tempfile
 
+import masonry_layout as ml
 import textures as tx
-from kitlib import Matrix, Vector, box, cyl, lathe, loft, lump, mat, path_tube, ring, rod, run, rz
+from kitlib import B, Bc, Cx, Cy, Cz, Lathe, Lump, Matrix, R, Ring, Tube, V, Vector, box, cyl, flat, glyphs, mat, run, rz
 
 TEX = tempfile.mkdtemp(prefix="street_tex_")
 
@@ -46,11 +50,6 @@ SIDE_LANE = (-11.5, -7.3)                    # the side street's travel lane (x)
 
 
 # --------------------------------------------------------------------------- materials
-def flat(tex):
-    """Drops a texture set's normal map where the relief is too faint to see on a phone (saves kit size)."""
-    return {k: v for k, v in tex.items() if k != "normal_tex"}
-
-
 MATERIALS = {
     # tiling, at their real sizes (tile = metres per texture repeat)
     "sidewalk":       mat((1, 1, 1), rough=1.0, tile=1.524, **tx.make_flag(TEX, "sidewalk")),
@@ -61,8 +60,6 @@ MATERIALS = {
     "soil":           mat((1, 1, 1), rough=1.0, tile=1.5, **tx.make_soil(TEX, "soil")),
     "mud":            mat((1, 1, 1), rough=1.0, tile=1.5, **flat(tx.make_soil(TEX, "mud", seed=205, wet=1.0))),
     "domes":          mat((1, 1, 1), rough=1.0, tile=0.1, **tx.make_domes(TEX)),
-    "brick":          mat((1, 1, 1), rough=1.0, tile=0.4064, **tx.make_brick_wall(TEX, "brick", tint=(0.42, 0.22, 0.15))),
-    "brick_b":        mat((1, 1, 1), rough=1.0, tile=0.4064, **flat(tx.make_brick_wall(TEX, "brick_b", seed=93, tint=(0.52, 0.36, 0.24)))),
     "rust":           mat((1, 1, 1), metal=0.6, rough=1.0, tile=0.8, **tx.make_rust(TEX)),
     "diamond":        mat((1, 1, 1), metal=0.85, rough=1.0, tile=0.12, **tx.make_diamond_plate(TEX)),
     "steel":          mat((1, 1, 1), metal=0.85, rough=1.0, tile=0.8, **flat(tx.make_metal(TEX, "steel"))),
@@ -119,83 +116,6 @@ LOOKS = [
 
 # --------------------------------------------------------------------------- helpers in three.js axes
 # (the café kit's helpers: x right, y up, z toward the viewer = the part's front; V() turns a point into Blender's)
-def V(p):
-    return Vector((p[0], -p[2], p[1]))
-
-
-def B(bm, xs, ys, zs, m, rot=None):
-    """Axis-aligned box spanning the given ranges (any order)."""
-    (x0, x1), (y0, y1), (z0, z1) = sorted(xs), sorted(ys), sorted(zs)
-    return box(bm, (x1 - x0, z1 - z0, y1 - y0), V(((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2)), m, rot)
-
-
-def Bc(bm, size, c, m, yaw=0.0, tilt=0.0, roll=0.0):
-    """Box of size (w, h, d) centred at c, turned yaw degrees about Y, then tilted about its own X, rolled about Z."""
-    rot = rz(yaw) @ Matrix.Rotation(math.radians(tilt), 3, "X") @ Matrix.Rotation(math.radians(roll), 3, "Y")
-    return box(bm, (size[0], size[2], size[1]), V(c), m, rot)
-
-
-def R(bm, a, b, r, m, segs=8):
-    return rod(bm, V(a), V(b), r, m, segs)
-
-
-def Cy(bm, r, h, base, m, segs=16, r2=None):
-    """Upright cylinder (or cone) standing on base."""
-    return cyl(bm, r, h, V((base[0], base[1] + h / 2, base[2])), m, segs=segs, r2=r2)
-
-
-def Cx(bm, r, length, c, m, segs=12):
-    return cyl(bm, r, length, V(c), m, axis="X", segs=segs)
-
-
-def Cz(bm, r, length, c, m, segs=12):
-    return cyl(bm, r, length, V(c), m, axis="Y", segs=segs)
-
-
-def Tube(bm, pts, r, m, segs=8):
-    path_tube(bm, [V(p) for p in pts], r, m, segs=segs)
-
-
-def Lathe(bm, profile, base, m, segs=20, cap_start=True, cap_end=True, squash=(1, 1)):
-    """Solid of revolution about the vertical through base: profile [(radius, height), ...] bottom to top."""
-    return lathe(bm, profile, V(base), m, segs=segs, cap_start=cap_start, cap_end=cap_end, squash=squash)
-
-
-def Ring(bm, radius, t, c, m, axis="y", segs=24):
-    ring(bm, radius, t, V(c), m, axis={"y": "Z", "z": "Y", "x": "X"}[axis], segs=segs, tube_segs=6)
-
-
-def Lump(bm, r, c, m, squash=(1, 1, 1), rough=0.18, seed=0, subdiv=2):
-    return lump(bm, r, V(c), m, squash=(squash[0], squash[2], squash[1]), rough=rough, seed=seed, subdiv=subdiv)
-
-
-def glyphs(bm, count, origin, cell, m, seed, depth=0.006, vertical=False, yaw=0.0):
-    """Made-up characters (no real text or brands): strokes on a 3 x 5 grid, facing +z (turned by yaw about Y
-    around origin). origin = (left x, bottom y, face z)."""
-    rng = random.Random(seed)
-    strokes = [((0, 4), (2, 4)), ((0, 2), (2, 2)), ((0, 0), (2, 0)), ((0, 0), (0, 4)), ((2, 0), (2, 4)),
-               ((1, 0), (1, 4)), ((0, 2), (0, 4)), ((2, 0), (2, 2)), ((0, 0), (0, 2)), ((2, 2), (2, 4)),
-               ((0, 4), (2, 2)), ((0, 0), (2, 2)), ((1, 2), (2, 4))]
-    t = cell * 0.35
-    Y = rz(yaw)
-    o = Vector(origin)
-    for g in range(count):
-        ox = (0 if vertical else g * cell * 3)
-        oy = -(g * cell * 5.5 if vertical else 0)
-        picks = rng.sample(strokes, rng.randint(3, 5))
-        if not any(a[0] == b[0] for a, b in picks):
-            picks.append(((1, 0), (1, 4)))
-        for (x0, y0), (x1, y1) in picks:
-            a = (ox + x0 * cell, oy + y0 * cell)
-            b = (ox + x1 * cell, oy + y1 * cell)
-            length = math.hypot(b[0] - a[0], b[1] - a[1])
-            ang = math.degrees(math.atan2(b[1] - a[1], b[0] - a[0]))
-            local = Vector(((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, 0))
-            off = Y @ V(local)
-            box(bm, (length + t, depth, t), V(o) + off, m,
-                rot=Y @ Matrix.Rotation(-math.radians(ang), 3, "Y"))
-
-
 def quad(bm, pts, m):
     """One face through points given in three.js axes (counter-clockwise seen from where it should face)."""
     from kitlib import _M
@@ -648,27 +568,9 @@ def blade(bm, c, yaw, seed):
     """A street-name blade: green, white made-up glyphs on both faces, centred at c, running along yaw's x."""
     Bc(bm, (1.2, 0.22, 0.02), c, "sign_green", yaw=yaw)
     for s, seed2 in ((1, seed), (-1, seed + 1)):
-        Yr = rz(yaw if s > 0 else yaw + 180)
-        start = Vector(V(c)) + Yr @ V((-0.48, -0.06, 0.012))
-        glyphs_at(bm, 7, start, 0.026, "sign_white", seed2, Yr)
-
-
-def glyphs_at(bm, count, origin_blender, cell, m, seed, Yr):
-    """glyphs() with a Blender-space origin and a turn (for faces that don't look along +z)."""
-    rng = random.Random(seed)
-    strokes = [((0, 4), (2, 4)), ((0, 2), (2, 2)), ((0, 0), (2, 0)), ((0, 0), (0, 4)), ((2, 0), (2, 4)),
-               ((1, 0), (1, 4)), ((0, 2), (0, 4)), ((2, 0), (2, 2)), ((0, 0), (0, 2)), ((2, 2), (2, 4)),
-               ((0, 4), (2, 2)), ((0, 0), (2, 2))]
-    t = cell * 0.4
-    for g in range(count):
-        picks = rng.sample(strokes, rng.randint(3, 4))
-        for (x0, y0), (x1, y1) in picks:
-            a = (g * cell * 3.2 + x0 * cell, y0 * cell)
-            b = (g * cell * 3.2 + x1 * cell, y1 * cell)
-            length = math.hypot(b[0] - a[0], b[1] - a[1])
-            ang = math.degrees(math.atan2(b[1] - a[1], b[0] - a[0]))
-            p = origin_blender + Yr @ V(((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, 0))
-            box(bm, (length + t, 0.004, t), p, m, rot=Yr @ Matrix.Rotation(-math.radians(ang), 3, "Y"))
+        turn = yaw if s > 0 else yaw + 180
+        start = Vector(V(c)) + rz(turn) @ V((-0.48, -0.06, 0.012))   # Blender axes; glyphs() takes three.js
+        glyphs(bm, 7, (start.x, start.z, -start.y), 0.026, "sign_white", seed2, depth=0.004, yaw=turn)
 
 
 def p_signal_pole(bm):
@@ -847,7 +749,6 @@ def p_cellar_doors_rust(bm):
 def p_cone(bm):
     h = 0.71
     B(bm, (-0.19, 0.19), (0, 0.03), (-0.19, 0.19), "black")
-    prof = [(0.14, 0.03), (0.035, h)]
 
     def r_at(y):
         return 0.14 + (0.035 - 0.14) * (y - 0.03) / (h - 0.03)
@@ -967,74 +868,69 @@ def p_trash_pump(bm):
     Cy(bm, 0.05, 0.03, (-0.22, 0.2, 0.12), "black", segs=10)                 # recoil start
 
 
-# --------------------------------------------------------------------------- neighbours (front face at z = +0.1)
-FAC_H, FAC_BACK, FAC_FRONT = 4.42, -0.3, 0.1
+# --------------------------------------------------------------------------- neighbours' shopfronts
+# A neighbour's ground floor is a front bay of the masonry kit (tools/data/masonry.json), laid by the place data.
+# These parts fit and dress that bay, read from the same data: each opening by its use (a roll-down gate in a shop
+# opening, a door and its steps, glass and mullions in a window), then a sign band, cornice and granite base on the
+# face. Frame: the bay's (pivot at its x centre, y 0, wall centre z 0), so a shopfront placed on its bay fits it.
+MASONRY = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "masonry.json")))
+FRONTS = {b["id"]: b for b in MASONRY["bays"]}
+FACE = ml.wall_mm(MASONRY) / 2000       # the bay's brick face (its wall is centred on z = 0)
 
 
-def facade(bm, w, layout, seed, brick="brick"):
-    """A cheap ground floor: brick piers, openings (gate, door, window), sign band with glyphs, cornice, brick
-    to the cut. layout: list of (kind, x0, x1); kinds: gate, door, window."""
+def facade(bm, bay_id, seed):
     rng = random.Random(seed)
-    head = 3.05
+    bay = FRONTS[bay_id]
+    w = bay["width_mm"] / 1000
     sign = (3.15, 3.65)
-    # brick around the openings
-    holes = [(x0, x1, 0.0, head) for _, x0, x1 in layout]
-    xs = sorted({-w / 2, w / 2, *[h[0] for h in holes], *[h[1] for h in holes]})
-    for a, b in zip(xs, xs[1:]):
-        if not any(h[0] <= a and h[1] >= b for h in holes):
-            B(bm, (a, b), (0, sign[0]), (FAC_BACK, FAC_FRONT), brick)
-        else:
-            B(bm, (a, b), (head, sign[0]), (FAC_BACK, FAC_FRONT), brick)
-    B(bm, (-w / 2, w / 2), (sign[1] + 0.2, FAC_H), (FAC_BACK, FAC_FRONT), brick)
-    # sign band and cornice
-    B(bm, (-w / 2, w / 2), sign, (FAC_BACK, FAC_FRONT + 0.06), rng.choice(("green", "red", "black", "plastic_blue")))
-    n = int((w - 1.2) / (0.1 * 3.4))
-    glyphs(bm, min(n, 12), (-min(n, 12) * 0.15, sign[0] + 0.12, FAC_FRONT + 0.065), 0.05, "sign_white", seed,
-           depth=0.006)
-    B(bm, (-w / 2, w / 2), (sign[1], sign[1] + 0.2), (FAC_BACK, FAC_FRONT + 0.16), "steel")
-    B(bm, (-w / 2, w / 2), (sign[1] + 0.12, sign[1] + 0.2), (FAC_BACK, FAC_FRONT + 0.22), "steel")
-    B(bm, (-w / 2, w / 2), (0.0, 0.18), (FAC_BACK, FAC_FRONT + 0.03), "curb")              # granite base course
-    for kind, x0, x1 in layout:
-        if kind == "gate":                                                   # closed roll-down gate + its box
-            B(bm, (x0, x1), (0.0, head - 0.3), (FAC_FRONT - 0.05, FAC_FRONT - 0.03), "gate")
-            B(bm, (x0, x1), (head - 0.3, head), (FAC_FRONT - 0.18, FAC_FRONT), "steel")
+    B(bm, (-w / 2, w / 2), sign, (FACE, FACE + 0.06), rng.choice(("green", "red", "black", "plastic_blue")))
+    n = min(12, int((w - 1.2) / (0.1 * 3.4)))
+    glyphs(bm, n, (-n * 0.15, sign[0] + 0.12, FACE + 0.065), 0.05, "sign_white", seed, depth=0.006)
+    B(bm, (-w / 2, w / 2), (sign[1], sign[1] + 0.2), (FACE, FACE + 0.16), "steel")                # cornice
+    B(bm, (-w / 2, w / 2), (sign[1] + 0.12, sign[1] + 0.2), (FACE, FACE + 0.22), "steel")
+    B(bm, (-w / 2, w / 2), (0.0, 0.18), (FACE, FACE + 0.03), "curb")                              # granite base
+    for o in bay["openings"]:
+        x0, x1 = o["x_mm"] / 1000 - w / 2, (o["x_mm"] + o["w_mm"]) / 1000 - w / 2
+        y0, head = o["z_mm"] / 1000, (o["z_mm"] + o["h_mm"]) / 1000
+        if o["use"] == "shop":                                       # closed roll-down gate and its box
+            B(bm, (x0, x1), (0.0, 0.18), (-FACE + 0.02, FACE), "curb")                            # threshold
+            B(bm, (x0, x1), (0.18, head - 0.3), (FACE - 0.05, FACE - 0.03), "gate")
+            B(bm, (x0, x1), (head - 0.3, head), (FACE - 0.18, FACE), "steel")
             for xx in (x0, x1 - 0.06):
-                B(bm, (xx, xx + 0.06), (0.0, head - 0.3), (FAC_FRONT - 0.06, FAC_FRONT), "steel")
-            B(bm, (x0 + 0.05, x1 - 0.05), (0.0, 0.06), (FAC_FRONT - 0.06, FAC_FRONT - 0.02), "steel")  # bottom bar
-            Bc(bm, (0.08, 0.06, 0.04), ((x0 + x1) / 2, 0.15, FAC_FRONT - 0.01), "castiron")           # padlock
-        elif kind == "door":                                                 # residential door in a frame
-            B(bm, (x0, x1), (0.0, head), (FAC_BACK + 0.05, FAC_BACK + 0.1), "timber")
-            B(bm, (x0 + 0.05, x1 - 0.05), (0.05, 2.3), (FAC_BACK + 0.1, FAC_BACK + 0.15), "green")
-            B(bm, (x0 + 0.05, x1 - 0.05), (2.35, head - 0.05), (FAC_BACK + 0.1, FAC_BACK + 0.11), "glass")
-            B(bm, (x0 + 0.05, x1 - 0.05), (2.3, 2.35), (FAC_BACK + 0.1, FAC_BACK + 0.15), "timber")
-            Cz(bm, 0.02, 0.05, (x1 - 0.15, 1.05, FAC_BACK + 0.17), "galv", segs=8)
-            for i, y in enumerate((0.0, 0.17)):                              # two steps up from the walk
-                B(bm, (x0 - 0.05, x1 + 0.05), (y, y + 0.17), (FAC_BACK + 0.1, FAC_FRONT + 0.3 - i * 0.3), "curb")
-            for xx in (x1 - 0.12,):                                          # buzzer panel
-                B(bm, (xx - 0.05 + 0.2, xx + 0.05 + 0.2), (1.2, 1.45), (FAC_FRONT, FAC_FRONT + 0.01), "galv")
-        elif kind == "window":
-            B(bm, (x0, x1), (0.8, head), (FAC_BACK + 0.1, FAC_BACK + 0.12), "glass")
-            B(bm, (x0, x1), (0.0, 0.8), (FAC_BACK + 0.1, FAC_BACK + 0.2), brick)
-            B(bm, (x0, x1), (0.8, 0.85), (FAC_BACK + 0.1, FAC_FRONT + 0.03), "curb")
+                B(bm, (xx, xx + 0.06), (0.18, head - 0.3), (FACE - 0.06, FACE), "steel")
+            B(bm, (x0 + 0.05, x1 - 0.05), (0.18, 0.24), (FACE - 0.06, FACE - 0.02), "steel")     # bottom bar
+            Bc(bm, (0.08, 0.06, 0.04), ((x0 + x1) / 2, 0.33, FACE - 0.01), "castiron")            # padlock
+        elif o["use"] == "door":                                     # residential door in a frame, two steps up
+            B(bm, (x0, x1), (y0, head), (-FACE + 0.05, -FACE + 0.1), "timber")
+            B(bm, (x0 + 0.05, x1 - 0.05), (0.39, 2.3), (-FACE + 0.1, -FACE + 0.15), "green")
+            B(bm, (x0 + 0.05, x1 - 0.05), (2.35, head - 0.05), (-FACE + 0.1, -FACE + 0.11), "glass")
+            B(bm, (x0 + 0.05, x1 - 0.05), (2.3, 2.35), (-FACE + 0.1, -FACE + 0.15), "timber")
+            Cz(bm, 0.02, 0.05, (x1 - 0.15, 1.25, -FACE + 0.17), "galv", segs=8)
+            for i, y in enumerate((0.0, 0.17)):
+                B(bm, (x0, x1), (y, y + 0.17), (-FACE + 0.1, FACE + 0.3 - i * 0.3), "curb")
+            B(bm, (x1 + 0.08, x1 + 0.18), (1.2, 1.45), (FACE, FACE + 0.01), "galv")              # buzzer panel
+        elif o["use"] == "window":                                   # plate glass in a steel frame
+            B(bm, (x0, x1), (y0, head), (-FACE + 0.1, -FACE + 0.12), "glass")
+            for yy in (y0, 2.4, head - 0.05):
+                B(bm, (x0, x1), (yy, yy + 0.05), (-FACE + 0.1, -FACE + 0.16), "steel")
             for xx in (x0, (x0 + x1) / 2 - 0.03, x1 - 0.06):
-                B(bm, (xx, xx + 0.06), (0.85, head), (FAC_BACK + 0.1, FAC_BACK + 0.16), "steel")
-            B(bm, (x0, x1), (2.4, 2.46), (FAC_BACK + 0.1, FAC_BACK + 0.16), "steel")
+                B(bm, (xx, xx + 0.06), (y0, head), (-FACE + 0.1, -FACE + 0.16), "steel")
 
 
 def p_facade_a(bm):
-    facade(bm, 7.6, [("gate", -3.2, 3.2)], 101)
+    facade(bm, "front_shop", 101)
 
 
 def p_facade_b(bm):
-    facade(bm, 7.6, [("gate", -3.3, 1.7), ("door", 2.3, 3.3)], 103, brick="brick_b")
+    facade(bm, "front_shop_door", 103)
 
 
 def p_facade_c(bm):
-    facade(bm, 7.6, [("door", -3.3, -2.3), ("window", -1.8, 0.6), ("gate", 1.0, 3.3)], 107)
+    facade(bm, "front_mixed", 107)
 
 
 def p_facade_side(bm):
-    facade(bm, 6.0, [("window", -2.5, -0.3), ("door", 0.3, 1.3), ("window", 1.8, 2.6)], 109, brick="brick_b")
+    facade(bm, "front_house", 109)
 
 
 # =========================================================================== parts
@@ -1082,15 +978,14 @@ PARTS = [
     ("pipe_stock", "Pipe stock", "work", p_pipe_stock, {}),
     ("job_box", "Job box", "work", p_job_box, {}),
     ("trash_pump", "Trash pump", "work", p_trash_pump, {}),
-    ("facade_a", "Neighbour A", "neighbours", p_facade_a, {}),
-    ("facade_b", "Neighbour B", "neighbours", p_facade_b, {}),
-    ("facade_c", "Neighbour C", "neighbours", p_facade_c, {}),
-    ("facade_side", "Neighbour, side street", "neighbours", p_facade_side, {}),
+    ("facade_a", "Shopfront for a shop front bay", "neighbours", p_facade_a, {}),
+    ("facade_b", "Shopfront for a shop and door bay", "neighbours", p_facade_b, {}),
+    ("facade_c", "Shopfront for a door, window and shop bay", "neighbours", p_facade_c, {}),
+    ("facade_side", "Front for a house front bay", "neighbours", p_facade_side, {}),
 ]
 
 # Flush parts (catch basin, covers, cellar doors) are modelled with their top at y = 0, and that is their pivot,
-# so they place at the surface they sit in. Facades keep their own frame: pivot at x centre, y 0, z 0, with the
-# front face at z = +0.1, so placing one at z = 0 puts its front on the building line.
+# so they place at the surface they sit in. Shopfronts keep their masonry bay's frame, so they sit on their bay.
 FLUSH = {"catch_basin", "manhole_cover", "valve_box", "cellar_doors", "cellar_doors_rust"}
 FACADES = {"facade_a", "facade_b", "facade_c", "facade_side"}
 BOXY = {"muni_meter", "job_box",
@@ -1117,6 +1012,6 @@ if __name__ == "__main__":
                "notes": {"flush": "catch_basin, manhole_cover, valve_box and cellar_doors have their pivot at their "
                                   "top surface: place them at the surface they sit in (y 0 in the gutter, 0.15 in "
                                   "the walk)",
-                         "facades": "pivot at x centre, y 0, z 0 with the front face at z +0.1 and the back at -0.3: "
-                                    "place at z 0, yaw 0 on the avenue; the base runs from the road level y 0 "
-                                    "behind the sidewalk"}})
+                         "facades": "shopfronts for the masonry kit's front bays (facade_a on front_shop, facade_b "
+                                    "on front_shop_door, facade_c on front_mixed, facade_side on front_house): "
+                                    "pivot at the bay's, so place one where its bay is, turned the same"}})

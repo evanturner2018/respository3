@@ -298,15 +298,15 @@
 		{
 			"bufferView":12,
 			"componentType":5126,
-			"count":1338,
+			"count":1325,
 			"max":[
 				0.18540002405643463,
 				0.8034000396728516,
 				0.3125
 			],
 			"min":[
-				0.11860000342130661,
-				0.7685999870300293,
+				0.11859998852014542,
+				0.7685999274253845,
 				0.30650001764297485
 			],
 			"type":"VEC3"
@@ -314,13 +314,13 @@
 		{
 			"bufferView":13,
 			"componentType":5126,
-			"count":1338,
+			"count":1325,
 			"type":"VEC3"
 		},
 		{
 			"bufferView":14,
 			"componentType":5126,
-			"count":1338,
+			"count":1325,
 			"type":"VEC2"
 		},
 		{
@@ -332,15 +332,15 @@
 		{
 			"bufferView":16,
 			"componentType":5126,
-			"count":1237,
+			"count":1248,
 			"max":[
 				-0.25459998846054077,
-				0.8034000396728516,
+				0.8033999800682068,
 				0.3125
 			],
 			"min":[
 				-0.3214000165462494,
-				0.7685999870300293,
+				0.7685999274253845,
 				0.30650001764297485
 			],
 			"type":"VEC3"
@@ -348,13 +348,13 @@
 		{
 			"bufferView":17,
 			"componentType":5126,
-			"count":1237,
+			"count":1248,
 			"type":"VEC3"
 		},
 		{
 			"bufferView":18,
 			"componentType":5126,
-			"count":1237,
+			"count":1248,
 			"type":"VEC2"
 		},
 		{
@@ -439,50 +439,50 @@
 		},
 		{
 			"buffer":0,
-			"byteLength":16056,
+			"byteLength":15900,
 			"byteOffset":27064,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":16056,
-			"byteOffset":43120,
+			"byteLength":15900,
+			"byteOffset":42964,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":10704,
-			"byteOffset":59176,
+			"byteLength":10600,
+			"byteOffset":58864,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":7128,
-			"byteOffset":69880,
+			"byteOffset":69464,
 			"target":34963
 		},
 		{
 			"buffer":0,
-			"byteLength":14844,
-			"byteOffset":77008,
+			"byteLength":14976,
+			"byteOffset":76592,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":14844,
-			"byteOffset":91852,
+			"byteLength":14976,
+			"byteOffset":91568,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":9896,
-			"byteOffset":106696,
+			"byteLength":9984,
+			"byteOffset":106544,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":6480,
-			"byteOffset":116592,
+			"byteOffset":116528,
 			"target":34963
 		}
 	],
@@ -494,7 +494,7 @@
 	],
 	"buffers":[
 		{
-			"byteLength":123072,
+			"byteLength":123008,
 			"uri":"condiment_station.bin"
 		}
 	]

@@ -74,6 +74,7 @@ async function init() {
     app.frame();
   }
   editor.commit(); // base state for undo
+  await app.library.openLinked().catch(fail);
 }
 
 // handles for tests and debugging in the browser console

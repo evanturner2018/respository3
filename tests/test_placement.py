@@ -123,6 +123,21 @@ def test_rows_are_seeded_independently():
     assert a == {r.id: (r.p, r.q) for r in demo().recs}   # same data, same place
 
 
+def test_run_lays_parts_end_to_end():
+    def run(to):
+        def edit(d):
+            d["layers"][0]["rows"].append({"id": "towel_run", "run": {"from": [0.5, 0, -1.0], "to": to, "yaw": 90,
+                                           "parts": ["towels", "towels", "towels"]}, "serves": "staff", "why": "a test"})
+        return edit
+    place = demo(run([0.5, 0, -1.9]))
+    recs = place.by_row["towel_run"]
+    assert [r.id for r in recs] == ["demo_room/towel_run/00", "demo_room/towel_run/01", "demo_room/towel_run/02"]
+    assert [[round(v, 3) for v in r.p] for r in recs] == [[0.5, 0, -1.15], [0.5, 0, -1.45], [0.5, 0, -1.75]]
+    assert not [f for f in place.fail if "towel_run" in f], place.fail
+    short = demo(run([0.5, 0, -2.0]))
+    assert "run towel_run: its parts add up to 0.900 m, the run is 1.000 m" in short.fail, short.fail
+
+
 def test_decay_states():
     place = demo()
     dmg = {r.id: r for r in place.states_recs["damaged"]}

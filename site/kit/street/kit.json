@@ -92,7 +92,7 @@
   },
   "notes": {
     "flush": "catch_basin, manhole_cover, valve_box and cellar_doors have their pivot at their top surface: place them at the surface they sit in (y 0 in the gutter, 0.15 in the walk)",
-    "facades": "pivot at x centre, y 0, z 0 with the front face at z +0.1 and the back at -0.3: place at z 0, yaw 0 on the avenue; the base runs from the road level y 0 behind the sidewalk"
+    "facades": "shopfronts for the masonry kit's front bays (facade_a on front_shop, facade_b on front_shop_door, facade_c on front_mixed, facade_side on front_house): pivot at the bay's, so place one where its bay is, turned the same"
   },
   "parts": [
     {
@@ -425,7 +425,7 @@
         6.72,
         7.202
       ],
-      "tris": 1962,
+      "tris": 2166,
       "origin": [
         -0.395,
         -0.0,
@@ -738,55 +738,55 @@
     },
     {
       "id": "facade_a",
-      "label": "Neighbour A",
+      "label": "Shopfront for a shop front bay",
       "category": "neighbours",
       "file": "facade_a.gltf",
       "thumb": "thumbs/facade_a.png",
       "size": [
-        7.6,
-        4.42,
-        0.62
+        7.5,
+        3.85,
+        0.44
       ],
-      "tris": 780
+      "tris": 744
     },
     {
       "id": "facade_b",
-      "label": "Neighbour B",
+      "label": "Shopfront for a shop and door bay",
       "category": "neighbours",
       "file": "facade_b.gltf",
       "thumb": "thumbs/facade_b.png",
       "size": [
-        7.6,
-        4.42,
-        0.7
+        7.5,
+        3.85,
+        0.52
       ],
-      "tris": 904
+      "tris": 844
     },
     {
       "id": "facade_c",
-      "label": "Neighbour C",
+      "label": "Shopfront for a door, window and shop bay",
       "category": "neighbours",
       "file": "facade_c.gltf",
       "thumb": "thumbs/facade_c.png",
       "size": [
-        7.6,
-        4.42,
-        0.7
+        7.5,
+        3.85,
+        0.52
       ],
-      "tris": 1036
+      "tris": 952
     },
     {
       "id": "facade_side",
-      "label": "Neighbour, side street",
+      "label": "Front for a house front bay",
       "category": "neighbours",
       "file": "facade_side.gltf",
       "thumb": "thumbs/facade_side.png",
       "size": [
         6.0,
-        4.42,
-        0.7
+        3.85,
+        0.49
       ],
-      "tris": 1024
+      "tris": 928
     }
   ]
 }

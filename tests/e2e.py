@@ -443,7 +443,8 @@ async def t_memory(page):
 
 
 async def t_masonry(page):
-    """The brick-up kit: every part loads, bays are 4 x 3 m, and the layout check passed when it was built."""
+    """The brick-up kit: every part loads, a wall bay is 4 x 3 m and a storey bay 4 x 4.5 m, and the layout check
+    passed for every bay when it was built."""
     kit = __import__("json").loads((SITE / "kit" / "masonry" / "kit.json").read_text())
     assert all(len(c["check"]) == 6 for c in kit["composites"].values()), "layout check facts"
     await page.click("#menuBtn")
@@ -454,6 +455,9 @@ async def t_masonry(page):
     await page.evaluate(f"{ED}.select({ED}.objects.find(o => o.userData.part === 'bay_plain'))")
     b = await world_bounds(page)
     assert close([b["max"][0] - b["min"][0], b["max"][1] - b["min"][1]], [4, 3]), b
+    await page.evaluate(f"{ED}.select({ED}.objects.find(o => o.userData.part === 'storey_4000'))")
+    b = await world_bounds(page)
+    assert close([b["max"][0] - b["min"][0], b["max"][1] - b["min"][1]], [4, 4.5]), b
     assert not page.errors, page.errors
 
 
@@ -476,32 +480,33 @@ async def t_terrain(page):
     assert not page.errors, page.errors
 
 
+MAT = f"""(name => {{ let v = null; {ED}.root.traverse(o => {{ for (const m of [o.material].flat())
+  if (m?.name === name) v = [m.color.getHexString(), m.emissiveIntensity, +m.opacity.toFixed(2)]; }}); return v; }})"""
+
+
 async def t_scenes(page):
-    """A kit's ready-made scenes: one tap loads a generated place with its record ids and reasons, the services
-    kit opens in its first look (no glow), and Undo brings back the scene that was there."""
+    """Example scenes: every kit's ready-made scenes sit at the top of the drawer whichever kit is selected. One tap
+    loads a generated place with its record ids and reasons, the services kit opens in its first look (no glow), and
+    Undo brings back the scene that was there. A listed view can set looks (services traced), and a link with
+    ?scene=<id> opens one straight away."""
     import json
+    kits = json.loads((SITE / "kit" / "index.json").read_text())["kits"]
+    listed = [s for k in kits for s in json.loads((SITE / "kit" / k["manifest"]).read_text()).get("scenes", [])]
     kit = json.loads((SITE / "kit" / "cafe" / "kit.json").read_text())
     scene = json.loads((SITE / "kit" / "cafe" / kit["scenes"][0]["file"]).read_text())
-    await page.click("#menuBtn")
-    await page.click("#kitList .kit:has(.name:text-is('Café corner'))")
-    await add(page, "chair")  # a scene of the user's own, to come back to
+    n = len(scene["objects"])
+    await add(page, "crate")  # a scene of the user's own, from the first kit (not the café), to come back to
     await page.click("#menuBtn")
     assert await page.evaluate("[...document.querySelectorAll('#sceneList .scene span')].map(b => b.textContent)") == \
-        [s["label"] for s in kit["scenes"]]
+        [s["label"] for s in listed]
     await page.click("#sceneList .scene:nth-child(1)")
-    await wait_for(page, f"{ED}.objects.length === {len(scene['objects'])}", 180000)
+    await wait_for(page, f"{ED}.objects.length === {n}", 180000)
     keep = lambda o: (o["kit"], o["part"], o.get("id"), o.get("why"), bool(o.get("l")))
     assert [keep(o) for o in await state(page)] == [keep(o) for o in scene["objects"]]
     glow = await page.evaluate(f"""(() => {{ let g = -1; {ED}.root.traverse(o => {{ for (const m of [o.material].flat())
       if (m?.name?.startsWith('cafe_runs_')) g = Math.max(g, m.emissiveIntensity); }}); return g; }})()""")
     assert glow == 0, f"services kit should open in its Plain look, emissiveIntensity {glow}"
-    traced = f"""(() => {{ let c = null; {ED}.root.traverse(o => {{ for (const m of [o.material].flat())
-      if (m?.name === 'cafe_runs_cold_copper') c = [m.color.getHexString(), m.emissiveIntensity]; }}); return c; }})()"""
-    plain = await page.evaluate(traced)
-    await page.evaluate(f"(async () => {{ const d = {ED}.serialize(); d.looks = {{cafe_runs: 'traced'}}; await {ED}.load(d); }})()")
-    assert await page.evaluate(traced) == ["141414", 1], "the Traced look recolours the pipe dark under its glow"
-    await page.evaluate(f"(async () => {{ const d = {ED}.serialize(); delete d.looks.cafe_runs; await {ED}.load(d); }})()")
-    assert await page.evaluate(traced) == plain, "back to Plain restores the built colour"
+    assert (await page.evaluate(f"{MAT}('masonry_mortar')"))[2] == 1, "the brick walls open solid"
     i = next(i for i, o in enumerate(scene["objects"]) if o.get("why") and not o.get("l"))
     await page.evaluate(f"{ED}.select({ED}.objects[{i}])")
     assert await page.is_visible("#selWhy")
@@ -511,7 +516,29 @@ async def t_scenes(page):
         scene["objects"][i]["id"]
     await page.mouse.click(375, 300)  # the scrim, beside the drawer
     await undo(page)
-    await wait_for(page, f"{ED}.objects.length === 1 && {ED}.objects[0].userData.part === 'chair'")
+    await wait_for(page, f"{ED}.objects.length === 1 && {ED}.objects[0].userData.part === 'crate'")
+
+    # the services view: the same layout, its shell and paving see-through and every run lit in its service's colour
+    view = next(s for s in listed if s.get("looks"))
+    await page.click("#menuBtn")
+    await page.click(f'#sceneList .scene[data-scene="{view["id"]}"]')
+    await wait_for(page, f"{ED}.objects.length === {n}", 180000)
+    assert (await page.evaluate(f"{ED}.serialize().looks")) == view["looks"]
+    assert (await page.evaluate(f"{MAT}('cafe_runs_cold_copper')"))[:2] == ["141414", 1], "runs traced"
+    assert (await page.evaluate(f"{MAT}('masonry_mortar')"))[2] == 0.06, "brick see-through"
+    assert (await page.evaluate(f"{MAT}('cafe_rubble')"))[2] == 0.12, "shell see-through"
+    await undo(page)
+    await wait_for(page, f"{ED}.objects.length === 1")
+    assert await page.evaluate(f"{ED}.serialize().looks") is None, "Undo puts the looks back too"
+
+    # a link straight to an example: it opens over the restored scene, and the address drops it
+    await page.wait_for_timeout(600)  # let the autosave land
+    await page.goto(page.url.split("?")[0] + f"?scene={view['id']}")
+    await page.evaluate("window.kitbash.ready")
+    assert await page.evaluate(f"{ED}.objects.length") == n
+    assert await page.evaluate("location.search") == ""
+    await undo(page)
+    await wait_for(page, f"{ED}.objects.length === 1 && {ED}.objects[0].userData.part === 'crate'")
 
 
 GROUND_AT = f"""((x, z) => {{ const o = {ED}.selected, from = o.position.clone().set(x, 200, z);

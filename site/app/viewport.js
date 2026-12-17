@@ -85,9 +85,10 @@ export function createViewport(canvas) {
       renderer.setAnimationLoop(() => { beforeRender?.(); renderer.render(scene, camera); });
     },
 
-    /** Points the camera at `target` (an object) from the current viewing direction, so it fills the view. */
+    /** Points the camera at `target` (an object, or a list of them) from the current viewing direction, so it fills the view. */
     frame(controls, target, minRadius = 1) {
-      const box = new THREE.Box3().setFromObject(target);
+      const box = new THREE.Box3();
+      for (const o of [target].flat()) box.expandByObject(o);
       if (box.isEmpty()) box.set(new THREE.Vector3(-1, 0, -1), new THREE.Vector3(1, 1.5, 1));
       const center = box.getCenter(new THREE.Vector3());
       const radius = Math.max(box.getSize(new THREE.Vector3()).length() / 2, minRadius);

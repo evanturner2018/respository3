@@ -12,9 +12,13 @@ in mobile Safari and keep changes small and reliable. Prototype stage: prefer si
   Alley: tiling procedural grime textures (concrete, ground, worn paint, rust, metal) + neon/glass/wet materials.
   Masonry: composite parts (ImmSim's recipe + deltas model): `tools/data/masonry.json` holds the brick, material numbers and
   bays; `tools/masonry_layout.py` lays bricks out in integer mm and checks the bay tiles exactly. Solid common bond: front (`s`) and back (`b`)
-  wythes plus header (`h`) courses, no backing. Brick ids are `<bay>/c<course><s|b|h><slot>`.
+  wythes plus header (`h`) courses, no backing. Brick ids are `<bay>/c<course><s|b|h><slot>`. Storey bays (4.5 m, 60
+  courses) tile end to end into walls; front bays carry openings whose `use` (shop, door, window) says what fills them.
+  Kits build on the base kits instead of modelling their own brick: a place lays walls from bays (a `run` row), and a
+  kit's parts dress them (the street kit's shopfronts read their bay's openings from masonry.json).
   Street: ground parts (sidewalks, corner, roads, trench, hose) in the café's frame (`place_frame`, see build_cafe_kit.py);
   real-size tiling textures (`tile=`: sidewalk flag 1.524 m, asphalt 3 m); `street_glow_*` go dark with Power off.
+  Its facades are shopfronts for the masonry front bays, in the bay's frame (pivot at the bay's), placed on their bay.
   Terrain: tiles from ImmSim's own ground generator (`tools/generate_ground.py`, a copy of the game repo's; keep them in step)
   run on `tools/data/terrain.json` (the generator's intent format, centimetres). M_Ground's layers (sediment, mud, soil,
   grass, rock, scree, plus gravel and moss) are baked from its masks into one texture per tile (`terrain_<tile>`); stones,
@@ -31,14 +35,18 @@ in mobile Safari and keep changes small and reliable. Prototype stage: prefer si
   every service to where it enters or leaves, runs the checks (clearances, code distances, no pipe through another) and
   writes the scenes and records to `site/kit/cafe/scenes/`. `tools/build_runs_kit.py cafe_corner` then builds one part
   per run (`cafe_runs`, place frame); rerun the layout after it so run records pick up their pivots. Edit the data,
-  never the scene files.
+  never the scene files. Its brick walls and the neighbours' fronts are masonry bays laid by the data; the café kit
+  only lines them (plaster, tile) and fits their windows.
 - A kit.json may carry `looks`: style presets the viewer applies to the kit's shared materials
   (`{id, label, materials: {"<name or prefix*>": {roughness, metalness, emissiveIntensity, opacity, envMapIntensity,
   color: "#rrggbb"}}}`). The first look is the default, applied on load (usually the kit as built, `materials: {}`).
   Keep emission modest (about 1-2.5): the viewer has no bloom, so strong values clip to white. Glow colours should be
   saturated in linear terms: the filmic tone mapping washes pale ones out to white.
-- A kit.json may list `scenes` (`[{id, label, note, file}]`, files relative to the kit): ready-made layouts shown under
-  Scenes in the sidebar while that kit is selected. Loading one replaces the scene as one undo step.
+- A kit.json may list `scenes` (`[{id, label, note, file, looks?}]`, files relative to the kit): ready-made layouts.
+  Every kit's scenes are listed under Example scenes at the top of the drawer, whichever kit is selected; `looks`
+  (`{kitId: lookId}`) overrides the file's, so one layout can be listed again as another view (the café's services
+  traced). Opening one selects its kit, frames that kit's parts and replaces the scene as one undo step.
+  `?scene=<id>` in the viewer's address opens one straight away (send these links for reviews).
 - Every kit lives in `site/kit/<kit>/` with a `kit.json` manifest (`size` is [x, y, z] in three.js axes, metres).
   To add a kit, also list it in `site/kit/index.json`. It then shows up in the sidebar.
 - Scene layout format (`kitbash-scene` v1): `{objects: [{kit, part, p: [x,y,z], q: [x,y,z,w], s}]}`, metres, Y-up.
