@@ -28,14 +28,19 @@ _TILE = {}  # slot index -> metres per texture repeat (materials made with tile=
 
 # --------------------------------------------------------------------------- materials
 def mat(color, metal=0.0, rough=0.5, emit=None, strength=0.0, alpha=1.0, base_tex=None, rough_tex=None, normal_tex=None,
-        cull=False, tile=None):
+        cull=False, tile=None, vcol=False):
     """A material spec. Textures are image paths (tiling, mapped by the part's UVs).
     cull=True makes it one-sided (backface culling, glTF doubleSided false): a ceiling built from down-facing faces
     then hides itself from above, so a cutaway room shows its inside.
     tile: metres per texture repeat for uv="cube" parts (a 1 in hex mosaic and a 2 m plaster texture on one part
-    each get their real size); without it the part's cube size is used."""
+    each get their real size); without it the part's cube size is used.
+    vcol=True multiplies the base colour by the mesh's colour attribute VCOL (glTF COLOR_0), so one material can
+    carry per-vertex tints (a leaf in the sun or deep in the crown). Every mesh using it must have that attribute."""
     return dict(color=color, metal=metal, rough=rough, emit=emit, strength=strength, alpha=alpha,
-                base_tex=base_tex, rough_tex=rough_tex, normal_tex=normal_tex, cull=cull, tile=tile)
+                base_tex=base_tex, rough_tex=rough_tex, normal_tex=normal_tex, cull=cull, tile=tile, vcol=vcol)
+
+
+VCOL = "Col"  # the colour attribute vcol materials read
 
 
 def flat(tex):
@@ -81,6 +86,19 @@ def make_materials(prefix, specs):
             nm = nt.nodes.new("ShaderNodeNormalMap")
             nt.links.new(t.outputs[0], nm.inputs["Color"])
             nt.links.new(nm.outputs[0], b.inputs["Normal"])
+        if s.get("vcol"):  # base colour (or texture) x the colour attribute: the glTF exporter writes it as COLOR_0
+            mix = nt.nodes.new("ShaderNodeMix")
+            mix.data_type, mix.blend_type = "RGBA", "MULTIPLY"
+            mix.inputs[0].default_value = 1.0
+            src = b.inputs["Base Color"].links[0].from_socket if b.inputs["Base Color"].is_linked else None
+            if src is not None:
+                nt.links.new(src, mix.inputs[6])
+            else:
+                mix.inputs[6].default_value = (*s["color"], 1)
+            ca = nt.nodes.new("ShaderNodeVertexColor")
+            ca.layer_name = VCOL
+            nt.links.new(ca.outputs["Color"], mix.inputs[7])
+            nt.links.new(mix.outputs[2], b.inputs["Base Color"])
         out[key] = m
     return out
 

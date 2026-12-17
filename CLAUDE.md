@@ -30,6 +30,17 @@ in mobile Safari and keep changes small and reliable. Prototype stage: prefer si
   in kit.json `solid.materials`), x fastest, then y, then z (three.js axes, metres, origin `[-16, 0, -16]`).
   The block's sides and top are air and its bottom layer solid. A site's `records` (the cliff's subway `tube`) are
   cut in after the beds. kitlib's per-part `manifest` option puts `volume` in the part's kit.json entry.
+  Nature: composite plants (recipe + deltas, like masonry). `tools/data/nature.json` holds leaf templates, species (growth
+  rules, `stages` by `until` age, height, spread and trunk width by age, with sources), states (dead tree, dried-out pot
+  plant) and parts (species, age, seed, rule deltas, `why`, and `replaces` or `fits` for the part it stands in for or
+  sits on). `tools/nature_layout.py` (numpy, no Blender) grows each part and checks it: branches in a crown envelope,
+  pipe-model radii fitted to the trunk width, ivy by space colonization over a masonry bay's face; run it alone to see
+  the checks. `tools/build_nature_kit.py` meshes the layout. Child ids are `<part>/b<path>s<segment>` (bark),
+  `<part>/l<path>-<k>` (leaf), `<part>/f<path>-<k>` (fruit); kit.json `composites` holds each part's counts, mass and
+  checks. Nature materials use kitlib's `vcol=True` (base colour times the COLOR_0 attribute, which holds how open each
+  spot is to the sky, standing in for shadows), so every mesh made with them must carry that attribute. Ivy parts are
+  built in their masonry bay's frame (not recentred). The build writes `scenes/gallery.json`; change `gallery()`,
+  never the file.
   Café (`cafe`, `cafe_runs`): a generated place. `tools/place.py tools/data/cafe_corner.json` places every object
   from rows that say what it serves and why, routes each fixture's own supply, drain and circuit off shared mains, traces
   every service to where it enters or leaves, runs the checks (clearances, code distances, no pipe through another) and

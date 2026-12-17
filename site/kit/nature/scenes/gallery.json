@@ -1,0 +1,384 @@
+{
+ "format": "kitbash-scene",
+ "version": 1,
+ "objects": [
+  {
+   "kit": "nature",
+   "part": "moss",
+   "p": [
+    -2.542,
+    0.0,
+    0.0
+   ],
+   "q": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "s": 1,
+   "id": "gallery/moss",
+   "why": "Moss cushions where water lies, some with spore capsules."
+  },
+  {
+   "kit": "nature",
+   "part": "litter",
+   "p": [
+    -1.196,
+    0.0,
+    0.0
+   ],
+   "q": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "s": 1,
+   "id": "gallery/litter",
+   "why": "Fallen leaves of the trees above, dried and drifted."
+  },
+  {
+   "kit": "nature",
+   "part": "fig",
+   "p": [
+    0.174,
+    0.0,
+    0.0
+   ],
+   "q": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "s": 1,
+   "id": "gallery/fig",
+   "why": "The caf\u00e9's fig by the window, for the light."
+  },
+  {
+   "kit": "nature",
+   "part": "fig_dead",
+   "p": [
+    1.881,
+    0.0,
+    0.0
+   ],
+   "q": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "s": 1,
+   "id": "gallery/fig_dead",
+   "why": "The same fig after the caf\u00e9 closed: leaves dropped round the pot."
+  },
+  {
+   "kit": "nature",
+   "part": "fern",
+   "p": [
+    -2.364,
+    0.0,
+    -2.947
+   ],
+   "q": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "s": 1,
+   "id": "gallery/fern",
+   "why": "A fern in damp shade, its fronds in a shuttlecock."
+  },
+  {
+   "kit": "nature",
+   "part": "weeds",
+   "p": [
+    -0.852,
+    0.0,
+    -2.947
+   ],
+   "q": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "s": 1,
+   "id": "gallery/weeds",
+   "why": "Dandelion, plantain and crabgrass along a crack in the paving."
+  },
+  {
+   "kit": "nature",
+   "part": "grass",
+   "p": [
+    0.446,
+    0.0,
+    -2.947
+   ],
+   "q": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "s": 1,
+   "id": "gallery/grass",
+   "why": "A clump of orchardgrass with its seed heads."
+  },
+  {
+   "kit": "nature",
+   "part": "cattail",
+   "p": [
+    2.192,
+    0.0,
+    -2.947
+   ],
+   "q": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "s": 1,
+   "id": "gallery/cattail",
+   "why": "Cattail shoots and flower spikes at the water's edge."
+  },
+  {
+   "kit": "nature",
+   "part": "ailanthus_1",
+   "p": [
+    -7.901,
+    0.0,
+    -8.381
+   ],
+   "q": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "s": 1,
+   "id": "gallery/ailanthus_1",
+   "why": "A first-year tree-of-heaven: one stem and its big compound leaves, up through a crack."
+  },
+  {
+   "kit": "nature",
+   "part": "sumac",
+   "p": [
+    -4.41,
+    0.0,
+    -8.381
+   ],
+   "q": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "s": 1,
+   "id": "gallery/sumac",
+   "why": "A sumac thicket's stems, compound leaves at the tips and red fruit cones."
+  },
+  {
+   "kit": "nature",
+   "part": "ailanthus_6",
+   "p": [
+    -0.042,
+    0.0,
+    -8.381
+   ],
+   "q": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "s": 1,
+   "id": "gallery/ailanthus_6",
+   "why": "Six years on: a few stout branches with the leaves bunched at their tips."
+  },
+  {
+   "kit": "nature",
+   "part": "plane_15",
+   "p": [
+    5.62,
+    0.0,
+    -8.381
+   ],
+   "q": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "s": 1,
+   "id": "gallery/plane_15",
+   "why": "A street tree 15 years after planting, its crown raised 2.5 m to clear the sidewalk."
+  },
+  {
+   "kit": "masonry",
+   "part": "bay_plain",
+   "p": [
+    -7.949,
+    0.0,
+    -14.212
+   ],
+   "q": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "s": 1,
+   "id": "gallery/bay_plain",
+   "why": "The brick bay the ivy climbs (masonry kit)."
+  },
+  {
+   "kit": "nature",
+   "part": "ivy_bay",
+   "p": [
+    -7.949,
+    0.0,
+    -14.212
+   ],
+   "q": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "s": 1,
+   "id": "gallery/ivy_bay",
+   "why": "Boston ivy up a 4 x 3 m brick bay; place it on masonry/bay_plain at the same position and turn."
+  },
+  {
+   "kit": "masonry",
+   "part": "bay_window",
+   "p": [
+    -3.949,
+    0.0,
+    -14.212
+   ],
+   "q": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "s": 1,
+   "id": "gallery/bay_window",
+   "why": "The brick bay the ivy climbs (masonry kit)."
+  },
+  {
+   "kit": "nature",
+   "part": "ivy_bay_window",
+   "p": [
+    -3.949,
+    0.0,
+    -14.212
+   ],
+   "q": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "s": 1,
+   "id": "gallery/ivy_bay_window",
+   "why": "Boston ivy round a window bay, clear of the opening; place it on masonry/bay_window at the same position and turn."
+  },
+  {
+   "kit": "nature",
+   "part": "log",
+   "p": [
+    4.0,
+    0.0,
+    -14.212
+   ],
+   "q": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "s": 1,
+   "id": "gallery/log",
+   "why": "The silver maple's trunk where it fell, its limbs broken to stubs."
+  },
+  {
+   "kit": "nature",
+   "part": "plane_45_dead",
+   "p": [
+    -5.501,
+    0.0,
+    -23.121
+   ],
+   "q": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "s": 1,
+   "id": "gallery/plane_45_dead",
+   "why": "The same tree standing dead: twigs gone, top snapped, bark flaked off."
+  },
+  {
+   "kit": "nature",
+   "part": "ailanthus_25",
+   "p": [
+    6.648,
+    0.0,
+    -23.121
+   ],
+   "q": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "s": 1,
+   "id": "gallery/ailanthus_25",
+   "why": "A grown tree-of-heaven over a vacant lot, with its seed clusters."
+  },
+  {
+   "kit": "nature",
+   "part": "plane_45",
+   "p": [
+    -7.617,
+    0.0,
+    -38.115
+   ],
+   "q": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "s": 1,
+   "id": "gallery/plane_45",
+   "why": "The street tree 30 years on, never pruned again."
+  },
+  {
+   "kit": "nature",
+   "part": "silver_maple_40",
+   "p": [
+    8.16,
+    0.0,
+    -38.115
+   ],
+   "q": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "s": 1,
+   "id": "gallery/silver_maple_40",
+   "why": "A river-bank silver maple: a short trunk dividing into big ascending limbs."
+  }
+ ]
+}
