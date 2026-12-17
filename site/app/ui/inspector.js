@@ -81,6 +81,7 @@ export function initInspector(app) {
     if (el && actions[el.dataset.act]) Promise.resolve(actions[el.dataset.act](el.dataset)).catch(fail);
   });
   $("doneBtn").onclick = () => editor.select(null);
+  $("selWhy").onclick = () => $("selWhy").classList.toggle("open"); // long reasons are clipped until tapped
   $("lockBtn").onclick = () => {
     const o = editor.selected;
     if (!o) return;
@@ -106,6 +107,9 @@ export function initInspector(app) {
     $("selName").textContent = obj.userData.label;
     $("selInfo").textContent = `${cm(p.x)}, ${cm(p.y)}, ${cm(p.z)} cm · turn ${deg(euler.y)}° tilt ${deg(euler.x)}°/${deg(euler.z)}°`;
     $("lockBtn").textContent = obj.userData.locked ? "🔓 Unlock" : "🔒 Lock";
+    $("selWhy").hidden = !obj.userData.why;
+    $("selWhy").textContent = obj.userData.why || "";
+    $("selWhy").classList.remove("open");
     for (const a of AXES) $("scale" + a.toUpperCase()).textContent = fmt(obj.scale[a]);
   }
 

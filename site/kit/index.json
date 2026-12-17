@@ -39,7 +39,7 @@
     {
       "id": "cafe_runs",
       "label": "Caf\u00e9 services",
-      "note": "Every pipe, drain and circuit \u00b7 Traced look",
+      "note": "Every pipe, drain and circuit \u00b7 Plain and Traced looks",
       "manifest": "cafe_runs/kit.json"
     }
   ]

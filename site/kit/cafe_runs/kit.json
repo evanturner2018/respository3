@@ -20,8 +20,11 @@
       "label": "Traced",
       "materials": {
         "cafe_runs_*": {
-          "emissiveIntensity": 1.6,
-          "metalness": 0.2
+          "color": "#141414",
+          "emissiveIntensity": 1,
+          "metalness": 0,
+          "roughness": 1,
+          "envMapIntensity": 0
         }
       }
     }

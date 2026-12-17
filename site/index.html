@@ -37,6 +37,11 @@
     <div class="seg looks" id="lookSeg" role="group" aria-label="Look"></div>
     <p class="hint small">Restyles every part of this kit at once. Exports use the look you pick.</p>
   </div>
+  <div id="sceneBox" hidden>
+    <h2>Scenes</h2>
+    <div class="stack" id="sceneList"></div>
+    <p class="hint small">Replaces your scene with one built from this kit. Undo brings yours back.</p>
+  </div>
   <label class="btn import-btn">Import models…
     <input id="importInput" type="file" multiple hidden>
   </label>
@@ -65,6 +70,7 @@
     <div class="insp-head"><strong id="selName"></strong><span id="selInfo"></span>
       <button id="lockBtn" class="btn">🔒 Lock</button>
       <button id="doneBtn" class="btn">Done</button></div>
+    <p id="selWhy" hidden></p>
     <div class="tabs" role="tablist">
       <button role="tab" data-tab="move">Move</button>
       <button role="tab" data-tab="rotate">Rotate</button>

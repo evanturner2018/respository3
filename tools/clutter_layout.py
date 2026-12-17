@@ -619,6 +619,8 @@ class Place:
                 continue
             o = {"kit": r.kit, "part": r.part, "p": r4(r.p), "q": [round(v, 6) for v in r.q],
                  "s": r.s if not isinstance(r.s, list) else r4(r.s), "id": r.id}
+            if r.why:
+                o["why"] = r.why
             if r.locked:
                 o["l"] = 1
             out["objects"].append(o)

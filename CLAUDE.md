@@ -19,9 +19,18 @@ in mobile Safari and keep changes small and reliable. Prototype stage: prefer si
   run on `tools/data/terrain.json` (the generator's intent format, centimetres). M_Ground's layers (sediment, mud, soil,
   grass, rock, scree) are baked from its masks into one texture per tile (`terrain_<tile>`); rock faces get ledges in the
   mesh. The bands in `layers` approximate M_Ground's; final ground looks are judged in Unreal.
+  Café (`cafe`, `cafe_runs`): a generated place. `tools/clutter_layout.py tools/data/cafe_corner.json` places every object
+  from rows that say what it serves and why, routes each fixture's own supply, drain and circuit off shared mains, runs
+  the checks (clearances, code distances, no pipe through another) and writes the scenes and records to
+  `site/kit/cafe/scenes/`. `tools/build_runs_kit.py cafe_corner` then builds one part per run (`cafe_runs`, place
+  frame); rerun the layout after it so run records pick up their pivots. Edit the data, never the scene files.
 - A kit.json may carry `looks`: style presets the viewer applies to the kit's shared materials
-  (`{id, label, materials: {"<name or prefix*>": {roughness, metalness, emissiveIntensity, opacity, envMapIntensity}}}`).
-  The first look is the kit as built. Keep emission modest (about 1-2.5): the viewer has no bloom, so strong values clip to white.
+  (`{id, label, materials: {"<name or prefix*>": {roughness, metalness, emissiveIntensity, opacity, envMapIntensity,
+  color: "#rrggbb"}}}`). The first look is the default, applied on load (usually the kit as built, `materials: {}`).
+  Keep emission modest (about 1-2.5): the viewer has no bloom, so strong values clip to white. Glow colours should be
+  saturated in linear terms: the filmic tone mapping washes pale ones out to white.
+- A kit.json may list `scenes` (`[{id, label, note, file}]`, files relative to the kit): ready-made layouts shown under
+  Scenes in the sidebar while that kit is selected. Loading one replaces the scene as one undo step.
 - Every kit lives in `site/kit/<kit>/` with a `kit.json` manifest (`size` is [x, y, z] in three.js axes, metres).
   To add a kit, also list it in `site/kit/index.json`. It then shows up in the sidebar.
 - Scene layout format (`kitbash-scene` v1): `{objects: [{kit, part, p: [x,y,z], q: [x,y,z,w], s}]}`, metres, Y-up.
@@ -29,6 +38,8 @@ in mobile Safari and keep changes small and reliable. Prototype stage: prefer si
   Cropped parts also carry `c` (clip planes `[nx, ny, nz, constant]` in the part model's own space, inside = positive)
   and `o` (model offset that puts the pivot at the cropped piece's bottom centre). `crop.js` re-cuts them on load.
   Locked parts carry `l: 1` (not pickable in the viewport; still exported). A layout may carry `looks: {kitId: lookId}`.
+  Generated parts may carry `id` (their record id, shown in the objects list) and `why` (the reason they're there, shown
+  under the selected part's name); both round-trip. Duplicates drop them.
   The editor autosaves it in localStorage. Exported `.glb` scenes carry it in the root node's extras as `kitbashScene`,
   so a returned export can be rebuilt or edited exactly.
 
@@ -43,7 +54,7 @@ in mobile Safari and keep changes small and reliable. Prototype stage: prefer si
     `importer.js` picked files (Fab .zip, .glb/.gltf/.fbx/.obj) to normalised parts (metres, bottom-centre pivot,
     PBR, textures capped at 2048 px, LOD0 only). Imported kits never leave the device; their ids start `local_`.
   - `crop.js` geometry clipping + the crop box tool; `exporter.js` scene .glb + share sheet.
-  - `ui/` DOM only: `library.js` (kits, tray, import), `sidebar.js` (drawer, objects list), `inspector.js`
+  - `ui/` DOM only: `library.js` (kits, looks, scenes, tray, import), `sidebar.js` (drawer, objects list), `inspector.js`
     (selection tabs; buttons are data-driven via `data-act`), `toolbar.js` (top bar, export sheet).
   Pointer handler order matters: TransformControls (touch handles) and CropTool, then the Editor, then OrbitControls.
   Create them in that order (see main.js).

@@ -12,7 +12,7 @@ Indirect wastes simply end over their receptor (the air gap). Mains can carry "m
 cleanouts.
 
 Looks: Plain (the materials as installed: copper, cast iron, black steel, EMT, PVC) and Traced (each service glows in
-its own colour: cold blue, hot red, drain brown, vent teal, gas yellow, steam orange, power green).
+its own colour: cold blue, hot red, drain brown, vent teal, gas yellow, steam magenta, power green).
 """
 import argparse
 import json
@@ -34,8 +34,9 @@ FINISH = {
     "emt": dict(color=(0.62, 0.63, 0.65), metal=0.9, rough=0.35),
     "pvc": dict(color=(0.9, 0.9, 0.88), metal=0.0, rough=0.5),
 }
-GLOW = {"cold": (0.15, 0.45, 1.0), "hot": (1.0, 0.18, 0.12), "drain": (0.62, 0.38, 0.12), "vent": (0.15, 0.8, 0.75),
-        "gas": (1.0, 0.82, 0.08), "steam": (1.0, 0.5, 0.15), "power": (0.25, 0.9, 0.3)}
+# linear and fully saturated: the viewer's filmic tone mapping washes paler glows out to white
+GLOW = {"cold": (0.0, 0.08, 1.0), "hot": (1.0, 0.01, 0.0), "drain": (0.3, 0.09, 0.01), "vent": (0.0, 0.5, 0.4),
+        "gas": (1.0, 0.55, 0.0), "steam": (0.7, 0.0, 0.55), "power": (0.02, 0.7, 0.03)}
 SERVICE_LABEL = {"cold": "Cold", "hot": "Hot", "drain": "Drain", "vent": "Vent", "gas": "Gas", "steam": "Steam",
                  "power": "Power"}
 
@@ -173,7 +174,9 @@ def main():
     materials["fitting"] = mat((0.35, 0.36, 0.37), metal=0.6, rough=0.5)
 
     looks = [{"id": "plain", "label": "Plain", "materials": {f"{kit_id}_*": {"emissiveIntensity": 0}}},
-             {"id": "traced", "label": "Traced", "materials": {f"{kit_id}_*": {"emissiveIntensity": 1.6, "metalness": 0.2}}}]
+             {"id": "traced", "label": "Traced",  # a dark matte pipe under the glow, so each one shows its service's colour
+              "materials": {f"{kit_id}_*": {"color": "#141414", "emissiveIntensity": 1, "metalness": 0, "roughness": 1,
+                                             "envMapIntensity": 0}}}]
     opts = {"place_frame": True, "recenter": True, "bevel": 0}
     parts = [(r_["part"], label_of(r_), r_["service"], builder(r_), dict(opts)) for r_ in runs]
     run(kit_id, f"{data['place']['id'].replace('_', ' ').capitalize()}: services", materials, parts, uv="cube",

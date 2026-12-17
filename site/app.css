@@ -51,6 +51,7 @@ button { cursor: pointer; }
 .obj { flex: 1; min-width: 0; display: flex; justify-content: space-between; gap: 6px; align-items: baseline;
   text-align: left; padding: 7px 9px; border-radius: 8px; border: 1px solid var(--line); background: var(--raised); }
 .obj .n { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.obj .oid { display: block; color: var(--muted); font-size: 11px; overflow: hidden; text-overflow: ellipsis; }
 .obj small { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .obj.tiny small { color: #ffcf6b; }
 .obj[aria-current="true"] { border-color: var(--accent); }
@@ -69,6 +70,11 @@ button { cursor: pointer; }
 .insp-head span { flex: 1; color: var(--muted); font-size: 11.5px; font-variant-numeric: tabular-nums;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .insp-head .btn { min-height: 30px; padding: 4px 10px; }
+#selWhy { margin: 0 0 6px; color: var(--muted); font-size: 12px; line-height: 1.35;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+#selWhy.open { -webkit-line-clamp: unset; }
+.scene { display: block; }
+.scene small { display: block; color: var(--muted); }
 /* tabs */
 .tabs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 2px; padding: 2px; margin-bottom: 6px;
   background: #13161b; border-radius: 9px; }
