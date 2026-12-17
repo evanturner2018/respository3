@@ -30,8 +30,13 @@ MM = 0.001
 BL, BD, BH = SPEC["brick"]["size_mm"]
 BEV = SPEC["brick"]["bevel_mm"] * MM
 REC = SPEC["mortar"]["recess_mm"] * MM
-FRONT = -BD * MM                     # brick faces at y = -0.115, outer wythe back at 0
-BACK = SPEC["backing_mm"] * MM       # inner wythe from 0 to +0.115: the wall is 230 mm and centred on y = 0
+T_MM = ml.wall_mm(SPEC)               # solid wall, two wythes and the collar joint (240 mm), centred on y = 0
+FRONT = -T_MM / 2 * MM                # the front face (-Y); the back face is at -FRONT
+
+
+def Y(mm):
+    """Depth in the wall, in mm from the front face, to Blender y."""
+    return FRONT + mm * MM
 
 TEX = tempfile.mkdtemp(prefix="masonry_tex_")
 # sRGB tints of four firings; one shared roughness and normal map (pores and sand)
@@ -42,7 +47,6 @@ MATERIALS = {
     "brick_c": mat((1, 1, 1), rough=1.0, **_BRICKS[2]),
     "brick_d": mat((1, 1, 1), rough=1.0, **_BRICKS[3]),
     "mortar":  mat((1, 1, 1), rough=1.0, **tx.make_mortar(TEX)),
-    "backing": mat((1, 1, 1), rough=1.0, **tx.make_brick(TEX, "common", [(0.30, 0.17, 0.12)], seed=61)[0]),
     "stone":   mat((1, 1, 1), rough=1.0, **tx.make_concrete(TEX, "stone", tint=(0.66, 0.63, 0.56), seed=71)),
 }
 LOOKS = [
@@ -169,32 +173,32 @@ def laid(p, W):
     seed and doesn't turn: both halves move together and still meet."""
     L = SPEC["bond"]["laying"]
     edge = p["x0"] == 0 or p["x1"] == W
-    rng = random.Random(zlib.crc32((f"edge/c{p['course']}" if edge else p["id"]).encode()))
+    rng = random.Random(zlib.crc32((f"edge/c{p['course']}/{p['wythe']}" if edge else p["id"]).encode()))
     dx = 0 if edge else rng.uniform(-1, 1) * L["offset_mm"]
     dz = rng.uniform(-1, 1) * L["offset_mm"]
     dy = rng.uniform(-1, 1) * L["proud_mm"]
     tilt = 0 if edge else rng.uniform(-1, 1) * L["tilt_deg"]
     turn = 0 if edge else rng.uniform(-1, 1) * L["turn_deg"]
-    c = Vector((((p["x0"] + p["x1"]) / 2 - W / 2) * MM, FRONT / 2, (p["z0"] + p["z1"]) / 2 * MM))
+    c = Vector((((p["x0"] + p["x1"]) / 2 - W / 2) * MM, Y((p["y0"] + p["y1"]) / 2), (p["z0"] + p["z1"]) / 2 * MM))
     R = (Matrix.Rotation(math.radians(turn), 4, "Z") @ Matrix.Rotation(math.radians(tilt), 4, "Y"))
     return Matrix.Translation(c + Vector((dx * MM, dy * MM, dz * MM))) @ R @ Matrix.Translation(-c)
 
 
 def brick_at(bm, p, W, M=None):
-    lo = ((p["x0"] - W / 2) * MM, FRONT, p["z0"] * MM)
-    hi = ((p["x1"] - W / 2) * MM, 0.0, p["z1"] * MM)
+    lo = ((p["x0"] - W / 2) * MM, Y(p["y0"]), p["z0"] * MM)
+    hi = ((p["x1"] - W / 2) * MM, Y(p["y1"]), p["z1"] * MM)
     bevelled(bm, lo, hi, brick_mat(p["id"]), BEV, M=(M or Matrix.Identity(4)) @ laid(p, W))
 
 
 def stone_at(bm, p, W, M=None):
-    lo = ((p["x0"] - W / 2) * MM, FRONT - p["proud"] * MM, p["z0"] * MM)
-    hi = ((p["x1"] - W / 2) * MM, 0.0, p["z1"] * MM)
+    lo = ((p["x0"] - W / 2) * MM, Y(0) - p["proud"] * MM, p["z0"] * MM)
+    hi = ((p["x1"] - W / 2) * MM, Y(T_MM), p["z1"] * MM)
     bevelled(bm, lo, hi, "stone", BEV, M=M)
 
 
 def _turn(center, deg, out):
-    """Loose brick: pushed `out` metres out of the face and turned about its own vertical axis."""
-    return (Matrix.Translation(center + Vector((0, -out, 0))) @ Matrix.Rotation(math.radians(deg), 4, "Z")
+    """Loose brick: pushed `out` metres along y (out of its face) and turned about its own vertical axis."""
+    return (Matrix.Translation(center + Vector((0, out, 0))) @ Matrix.Rotation(math.radians(deg), 4, "Z")
             @ Matrix.Translation(-center))
 
 
@@ -218,7 +222,8 @@ def bay_builder(bay, state=None):
             if p["id"] in loose:
                 out, deg = loose[p["id"]]
                 cx, cz = ((p["x0"] + p["x1"]) / 2 - W / 2) * MM, (p["z0"] + p["z1"]) / 2 * MM
-                M = _turn(Vector((cx, FRONT / 2, cz)), deg, out * MM)
+                side = 1 if p["wythe"] == "back" else -1   # a back-face brick works loose out of the back
+                M = _turn(Vector((cx, Y((p["y0"] + p["y1"]) / 2), cz)), deg, side * out * MM)
             brick_at(bm, p, W, M)
         for s in lay["stones"]:
             if s["id"] in kept:
@@ -233,14 +238,14 @@ def bay_builder(bay, state=None):
                 if m["band"] == "head":
                     mortar_at(bm, m, m["x0"], m["x1"], m["z0"], m["z1"], W)
                 else:
-                    strips.setdefault((m["z0"], m["z1"]), []).append((m["x0"], m["x1"]))
+                    strips.setdefault((m["z0"], m["z1"], m["y0"], m["y1"], m["wythe"]), []).append((m["x0"], m["x1"]))
             elif f[0] == "chipped":  # still on the wall, but only where a standing brick backs it
                 if m["band"] == "head" or "ground" in m["touches"]:
                     sup = [(-10 ** 9, 10 ** 9)]
                 else:
                     sup = [(solid[i]["x0"], solid[i]["x1"]) for i in m["touches"] if i in kept and i in solid]
                 crumble(bm, m, sup, W)
-        for (z0, z1), xs in strips.items():
+        for (z0, z1, y0, y1, wy), xs in strips.items():
             xs.sort()
             run = [list(xs[0])]
             for a, b in xs[1:]:
@@ -249,30 +254,8 @@ def bay_builder(bay, state=None):
                 else:
                     run.append([a, b])
             for a, b in run:
-                flat_box(bm, ((a - W / 2) * MM, FRONT + REC, z0 * MM), ((b - W / 2) * MM, 0.0, z1 * MM), "mortar",
-                         faces="front top bottom left right")
-        # inner wythe (backing), in column runs so a ruined top steps down with the bricks
-        opening = [v for v in lay["voids"] if v["kind"] == "opening"]
-        cols = len(top)
-        j = 0
-        while j < cols:
-            # backing stops a course below the face bricks so the broken top reads as brick
-            t = max(0, top[j] - (0 if top[j] == lay["courses"] else 1))
-            k = j
-            while k + 1 < cols and max(0, top[k + 1] - (0 if top[k + 1] == lay["courses"] else 1)) == t:
-                k += 1
-            x0, x1 = j * off, (k + 1) * off
-            # an opening only cuts the columns it covers: split the run at the opening's edges
-            xs = sorted({x0, x1, *[v[e] for v in opening for e in ("x0", "x1") if x0 < v[e] < x1]})
-            for a, b in zip(xs, xs[1:]):
-                inside = [v for v in opening if v["x0"] <= a and v["x1"] >= b]
-                zz = [(0, t * ml.module(SPEC)[1])]
-                for v in inside:
-                    zz = ml._minus(zz, [(v["z0"], v["z1"])])
-                for z0, z1 in zz:
-                    if z1 > z0:
-                        flat_box(bm, ((a - W / 2) * MM, 0.0, z0 * MM), ((b - W / 2) * MM, BACK, z1 * MM), "backing")
-            j = k + 1
+                flat_box(bm, ((a - W / 2) * MM, Y(y0), z0 * MM), ((b - W / 2) * MM, Y(y1), z1 * MM), "mortar",
+                         faces=WALL_FACES[wy])
         # fallen bricks and stones, with mortar stuck to them, and loose crumbs: a rubble mound at the wall's foot
         if fallen:
             byid = {m["id"]: m for m in lay["mortar"]}
@@ -297,7 +280,8 @@ def chip(m, keep, from_left):
     return (x0, x0 + cut, z0, z1) if from_left else (x1 - cut, x1, z0, z1)
 
 
-CELL = (0.028, 0.042)  # mortar breaks on a jittered grid of cells about this size (m), along the joint and through it
+CELL = (0.034, 0.05)   # mortar breaks on a jittered grid of cells about this size (m), along the joint and through it
+DEEP = (0.08, 0.12)    # cell depth deep inside a thick joint
 BORDER = 0.04          # how far in from an exposed edge the mortar crumbles; deeper than that it stays solid
 
 
@@ -308,10 +292,11 @@ def crumble(bm, m, supports, W, M=None, tag=""):
     each cell is kept or lost by a seeded roll that grows likelier toward the edge; kept cells shrink a little.
     The rest is one solid box. Seeded by the piece's id, so it breaks the same way every time."""
     rng = random.Random(zlib.crc32((m["id"] + tag).encode()))
-    FACES = "all" if M is not None else "front left right top bottom"  # on the wall the back is hidden
+    FACES = "all" if M is not None else WALL_FACES[m["wythe"]]
+    out_front, out_back = m["wythe"] in ("front", "header"), m["wythe"] in ("back", "header")  # exposed faces
     ax = 2 if m["band"] == "head" else 0          # along the joint: z for head joints, x for beds
     k = 0 if ax == 2 else 2                        # across the joint (its thickness)
-    lo0, hi0 = mortar_box(m["x0"], m["x1"], m["z0"], m["z1"], W)
+    lo0, hi0 = mortar_box(m["x0"], m["x1"], m["z0"], m["z1"], m["y0"], m["y1"], W)
     y_front, y_back = lo0[1], hi0[1]
     lo_l, hi_l = (m["z0"], m["z1"]) if ax == 2 else (m["x0"], m["x1"])
     for s0, s1 in sorted(supports):
@@ -323,25 +308,27 @@ def crumble(bm, m, supports, W, M=None, tag=""):
         open_a, open_b = a_mm > lo_l or tag != "", b_mm < hi_l or tag != ""   # edges where the backing ends
         # solid core: in from the open ends and back from the face
         ca, cb = a + (BORDER if open_a else 0), b - (BORDER if open_b else 0)
-        cy = y_front + BORDER * 0.5
-        if cb - ca > 0.004:
+        cy0 = y_front + (BORDER * 0.5 if out_front else 0)
+        cy1 = y_back - (BORDER * 0.5 if out_back else 0)
+        if cb - ca > 0.004 and cy1 - cy0 > 0.004:
             lo, hi = list(lo0), list(hi0)
-            lo[ax], hi[ax], lo[1] = ca, cb, cy
+            lo[ax], hi[ax], lo[1], hi[1] = ca, cb, cy0, cy1
             flat_box(bm, lo, hi, "mortar", faces=FACES, M=M)
         # grid cells over the border band: along the joint at the open ends, and the front strip
         xs = [a]
         while xs[-1] < b - 0.003:
             xs.append(min(b, xs[-1] + rng.uniform(*CELL)))
-        ys = [y_front]
+        ys = [y_front]   # fine cells near an exposed face, coarser ones deep in the joint (a solid wall is 240 mm)
         while ys[-1] < y_back - 0.003:
-            ys.append(min(y_back, ys[-1] + rng.uniform(*CELL)))
+            near = (out_front and ys[-1] - y_front < BORDER) or (out_back and y_back - ys[-1] < BORDER + CELL[1])
+            ys.append(min(y_back, ys[-1] + rng.uniform(*(CELL if near else DEEP))))
         for x0, x1 in zip(xs, xs[1:]):
             for y0, y1 in zip(ys, ys[1:]):
-                in_core = x0 >= ca - 1e-6 and x1 <= cb + 1e-6 and y0 >= cy - 1e-6
-                if in_core and cb - ca > 0.004:
+                in_core = x0 >= ca - 1e-6 and x1 <= cb + 1e-6 and y0 >= cy0 - 1e-6 and y1 <= cy1 + 1e-6
+                if in_core and cb - ca > 0.004 and cy1 - cy0 > 0.004:
                     continue
                 d_end = min(x0 - a if open_a else 1, b - x1 if open_b else 1)
-                d = min(d_end, (y0 - y_front) * 2)          # distance to the nearest exposed edge
+                d = min(d_end, (y0 - y_front) * 2 if out_front else 1, (y_back - y1) * 2 if out_back else 1)
                 t = max(0.0, 1 - d / BORDER)                 # 1 at the edge, 0 deep inside
                 if rng.random() < 0.15 + 0.6 * t:
                     continue
@@ -386,52 +373,64 @@ def chunk(bm, dims, m, M, rng):
     tmp.free()
 
 
-def mortar_box(x0, x1, z0, z1, W):
-    return ((x0 - W / 2) * MM, FRONT + REC, z0 * MM), ((x1 - W / 2) * MM, 0.0, z1 * MM)
+# mortar faces that show on the wall: a wythe's joints face out of their own side (the inner side, at the
+# collar joint, is hidden); header courses' joints run through the wall and show on both faces
+WALL_FACES = {"front": "front left right top bottom", "back": "back left right top bottom", "header": "all"}
+
+
+def mortar_box(x0, x1, z0, z1, y0, y1, W):
+    return ((x0 - W / 2) * MM, Y(y0), z0 * MM), ((x1 - W / 2) * MM, Y(y1), z1 * MM)
 
 
 def mortar_at(bm, m, x0, x1, z0, z1, W, M=None):
-    lo, hi = mortar_box(x0, x1, z0, z1, W)
-    flat_box(bm, lo, hi, "mortar", faces="all" if M else ("front left right top bottom"), M=M)
+    lo, hi = mortar_box(x0, x1, z0, z1, m["y0"], m["y1"], W)
+    flat_box(bm, lo, hi, "mortar", faces="all" if M else WALL_FACES[m["wythe"]], M=M)
 
 
 def rubble(bm, pieces, stuck, crumbs, W, seed):
-    """Drops pieces onto a heightfield in front of the wall. A brick keeps the mortar stuck to it, in place
-    on its faces; crumbs are small bits of mortar on their own."""
+    """Drops pieces onto a heightfield on each side of the wall: front-wythe bricks and stones fall in front,
+    back-wythe bricks behind, headers either way. A brick keeps the mortar stuck to it, in place on its faces;
+    crumbs are small bits of mortar on their own."""
     rng = random.Random(seed + 2)
     cell = 0.025
     nx, ny = int(W * MM / cell), int(1.4 / cell)
-    hf = [[0.0] * ny for _ in range(nx)]
+    hf = {s: [[0.0] * ny for _ in range(nx)] for s in (-1, 1)}
     items = []
     for p in pieces:
         L = (p["x1"] - p["x0"]) * MM
-        D = (BD + p.get("proud", 0)) * MM if p.get("kind") != "brick" else BD * MM
-        y0 = FRONT - p.get("proud", 0) * MM
-        centre = Vector((((p["x0"] + p["x1"]) / 2 - W / 2) * MM, (y0 + 0) / 2, (p["z0"] + p["z1"]) / 2 * MM))
-        items.append(dict(p=p, dims=(L, D, (p["z1"] - p["z0"]) * MM), centre=centre, z=p["z0"],
+        y0 = Y(p["y0"]) - p.get("proud", 0) * MM
+        y1 = Y(p["y1"])
+        wy = p.get("wythe", "front")
+        side = 1 if wy == "back" else -1 if wy != "header" else rng.choice((-1, 1))
+        centre = Vector((((p["x0"] + p["x1"]) / 2 - W / 2) * MM, (y0 + y1) / 2, (p["z0"] + p["z1"]) / 2 * MM))
+        items.append(dict(p=p, dims=(L, y1 - y0, (p["z1"] - p["z0"]) * MM), centre=centre, z=p["z0"], side=side,
                           mat=brick_mat(p["id"]) if p.get("kind") == "brick" else "stone",
                           edge_ok=p.get("kind") == "brick", stuck=stuck.get(p["id"], [])))
     for m, frac in crumbs:
         size = max(0.015, frac * max(m["x1"] - m["x0"], m["z1"] - m["z0"]) * MM)
         items.append(dict(p=m, dims=(size, rng.uniform(0.02, 0.05), rng.uniform(0.008, 0.016)), centre=None,
-                          z=m["z0"], mat="mortar", edge_ok=False, stuck=[]))
+                          z=m["z0"], side=1 if m.get("wythe") == "back" else -1, mat="mortar", edge_ok=False,
+                          stuck=[]))
     for it in sorted(items, key=lambda it: -it["z"]):  # the highest came down first and lies lowest... roughly
-        p, (L, D, H) = it["p"], it["dims"]
+        p, (L, D, H), side = it["p"], it["dims"], it["side"]
+        face = FRONT if side < 0 else -FRONT
         edge = it["edge_ok"] and rng.random() < 0.25
         E = Matrix.Rotation(math.radians(90), 3, "X") if edge else Matrix.Identity(3)
         fx, fy, hz = (L, H, D / 2) if edge else (L, D, H / 2)
         cx = ((p["x0"] + p["x1"]) / 2 - W / 2) * MM + rng.gauss(0, 0.35)
         cx = max(-W * MM / 2 + L / 2 + 0.05, min(W * MM / 2 - L / 2 - 0.05, cx))
-        cy = FRONT - 0.06 - abs(rng.gauss(0, 0.32 + p["z0"] * MM * 0.12))
-        cy = max(FRONT - 1.3, cy)
         yaw = rng.uniform(0, 180)
         r = math.radians(yaw)
         ex = abs(fx / 2 * math.cos(r)) + abs(fy / 2 * math.sin(r))
         ey = abs(fx / 2 * math.sin(r)) + abs(fy / 2 * math.cos(r))
+        dist = 0.04 + ey + abs(rng.gauss(0, 0.32 + p["z0"] * MM * 0.12))   # clear of the face
+        dist = min(1.3 - ey, dist)
+        cy = face + side * dist
         i0, i1 = int((cx - ex + W * MM / 2) / cell), int((cx + ex + W * MM / 2) / cell)
-        k0, k1 = int((FRONT - (cy + ey)) / cell), int((FRONT - (cy - ey)) / cell)
+        k0, k1 = int((dist - ey) / cell), int((dist + ey) / cell)
+        hfs = hf[side]
         cells = [(i, k) for i in range(max(0, i0), min(nx, i1 + 1)) for k in range(max(0, k0), min(ny, k1 + 1))]
-        base = max((hf[i][k] for i, k in cells), default=0.0)
+        base = max((hfs[i][k] for i, k in cells), default=0.0)
         tx, ty = (rng.uniform(-8, 8), rng.uniform(-8, 8)) if base > 0.04 else (0, 0)
         R = Matrix.Rotation(math.radians(yaw), 3, "Z") @ Matrix.Rotation(math.radians(tx), 3, "X") @ \
             Matrix.Rotation(math.radians(ty), 3, "Y") @ E
@@ -444,7 +443,7 @@ def rubble(bm, pieces, stuck, crumbs, W, seed):
             sup = [(-10 ** 9, 10 ** 9)] if m["band"] == "head" else [(p["x0"], p["x1"])]
             crumble(bm, m, sup, W, M=M @ Matrix.Translation(-it["centre"]), tag="/stuck")
         for i, k in cells:
-            hf[i][k] = max(hf[i][k], base + hz * 1.8)
+            hfs[i][k] = max(hfs[i][k], base + hz * 1.8)
 
 
 def p_brick(bm):
@@ -452,7 +451,8 @@ def p_brick(bm):
 
 
 def composite_entry(bay, lay, state, facts):
-    e = {"child": "brick", "child_id": f"{bay['id']}/c<course>s<slot>", "bond": SPEC["bond"]["kind"],
+    e = {"child": "brick", "child_id": f"{bay['id']}/c<course><s|b|h><slot>", "bond": SPEC["bond"]["kind"],
+         "header_every": SPEC["bond"]["header_every"], "wall_mm": T_MM,
          "size_mm": [bay["width_mm"], bay["height_mm"]], "openings": bay["openings"],
          "bricks": len(lay["bricks"]), "check": facts}
     if state:
