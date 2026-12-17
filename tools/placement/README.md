@@ -1,0 +1,117 @@
+# Functional placement
+
+Lays out a place (a room, a shop, a street corner) from one data file, so that every object sits where its function
+puts it and says what it serves and why, and every service a fixture needs runs through its own branch and shared
+mains to where the service enters or leaves the place. The café corner (`tools/data/cafe_corner.json`) is the first
+place built this way; `tests/placement/demo_place.json` is the smallest complete one, and the template to copy.
+
+```
+python3 tools/place.py tools/data/<place>.json                      lay out, check, write scenes/records/runs
+python3 tools/place.py tools/data/<place>.json --trace <row|id>     what feeds it, step by step, to the outside
+python3 tools/place.py tools/data/<place>.json --plan plan.png [--trace <row>]   top view, runs coloured by service
+python3 tests/test_placement.py                                     the layers' tests
+```
+
+`--dry` writes nothing into `site/`. The build exits 1 on any FAIL line.
+
+## Layers
+
+Each layer reads only what the layers before it made.
+
+| Layer | File | Does |
+|---|---|---|
+| 1 rules | `rows.py` | places rows of parts: fixed, at, line, attach, on, scatter |
+| 2 routing | `services.py` | mains, and one branch per fixture port |
+| 3 needs graph | `graph.py` | what feeds what, back to the outside; audits ports and chains |
+| 4 checks | `checks.py` | code rules (clear, apart, within, run_length), clashes, tees |
+| 5 decay | `decay.py` | later states as seeded events |
+| 6 output | `output.py` | layouts for the viewer, world records, runs for the runs kit |
+
+`model.py` holds the place and its records, `geom.py` the maths, `plan.py` the top-view drawing.
+
+## The data file
+
+Metres, three.js axes (Y up, the place's own frame). Keys run top to bottom in this order.
+
+**place**: `id`, `kit` (the kit most parts come from), `runs_kit` (the kit `tools/build_runs_kit.py <place>` builds
+from the runs; leave it out to lay out and trace before any pipe is modelled), `states` (`{id: label}`, first is as
+built), `strict` (audit findings fail the build; set it on every new place).
+
+**context**, **materials**: free notes copied into the records (materials: density, what breaks or burns).
+
+**parts**: per part, what the kit can't know: `kit` (if not the place's), `material`, `tags`, `mass_kg`,
+`place_by: "origin"`, `structure` (clear zones ignore it). The kit's `kit.json` gives each part `size` and, written by
+`tools/kitlib.py`, its function data: `ports` (`{name: [x, y, z]}`, where a service connects), `surfaces`
+(`{name: [x0, x1, z0, z1, y]}`, where things stand), `mount` (height above the floor), `pivot_at`, `origin`.
+
+**layers**: `[{id, rows: [...]}]`. A row places one kind of thing for one function. Every row has `id`, `why`, and
+`serves`: a need (`"customers"`), a record of another row (`{"row": id, "n": 0}`, or `{"row": id, "each": true}` for
+one each), or for attach and on rows the record it's attached to. `part` is a name or `[[name, weight], ...]`. Options:
+`count` (n or `[lo, hi]`), `chance`, `chance_parent`, `scale`, `locked`, `wall` (comes forward by half its depth),
+`open` (ports left unconnected on purpose). One kind key each:
+
+| Kind | Value |
+|---|---|
+| `fixed` | `[part, ...]` modelled in the place's frame, set at their `pivot_at` |
+| `at` | `[[x, y, z, yaw, tilt], ...]` spots (y is the floor; mount is added) |
+| `line` | `{from, to, pitch or count, skip, yaw, jitter}` |
+| `attach` | `{to: row, offsets: [[x, y, z, yaw]], jitter, slide}` in each parent's frame |
+| `on` | `{of: row, surface, yaw, turn, prefer: back/front/left/right, depth, margin, min}` packed on a surface |
+| `scatter` | `{region: [x0, z0, x1, z1], y, tilt: [...]}` |
+
+Ids are positional (`<place>/<row>/<nn>`, or `<parent id>/<row><nn>` under a parent) and each row draws from its own
+seeded stream, so editing one row never moves or renames another.
+
+**mains**: listed upstream first. `id`, `service`, `size_in`, `material`, `axis` (`x`, `z`, or `y` for risers and
+stacks), `path`, `why`, and how it connects:
+
+| Key | Means |
+|---|---|
+| `from` | tees off an earlier main (square route from the tee to the path's first point) |
+| `to` | ends on an earlier main (`straight`, or square with `first`): a kitchen drain into the building drain |
+| `start`, `end` | begins or ends at a record's port, `{row, n, port}`: a heater's outlet, a meter's inlet |
+| `at` | a receptor: a fixture's own inlet that other runs end over (a floor sink's rim) |
+| `joins` | runs into another main without a tee (a stack into the building drain's head); topology only |
+| `outside` | where the service enters or leaves the place, in words; every chain must end at one |
+| `draw: false` | traced but not modelled (a panel's bus) |
+
+**branches**: one run per fixture port, never shared. `id`, `main`, `to` (row or rows: one branch per record), `port`,
+`service`, `size_in`, `material`, `level` (the height it runs at), `first` (`x` or `z`), `drain: true` (runs from the
+fixture down to its main), `end` (the fitting: stop, valve, trap, airgap, box), `why`.
+
+**checks**: `clear` (`{id, rect: [x0, z0, x1, z1], y, allow, why}`: nothing in the zone), `apart` (`{a, b, min}`),
+`within` (`{a, b, max}`, from `port_a` to `port_b` if given), `run_length` (`{branch, max, from_source}`). Always run:
+no pipe through another, every branch on its own main, and the needs audit.
+
+**decay**: events, in order, each in one state: `select` (`rows`, `parts`, `tags`, `id_prefix`, and for runs
+`services`, `materials`), `chance`, `do` (`"gone"`, `{"swap": {part: part}}`, `{"fall": {...}}`, `{"turn": {...}}`),
+`add` (rows placed new), `sets` (state the game reads), `looks` (kit looks from this state on).
+
+## The needs graph
+
+Every placed thing gets a chain of steps toward the outside (`graph.py`):
+
+- a branch leads to its main;
+- a supply main (cold, hot, gas, steam, power) leads back through `from`, or `start` to the record it starts at, which
+  leads on through that record's own inputs: a hot main leads to the heater, the heater to its cold branch and circuit;
+- a drain or vent main (`graph.OUT`) leads on through `to`, the same-service mains that tee off it, and the record
+  a receptor (`at`) or an `end` sits at, which leads on through its own outlets;
+- a `within` check between two ports connects them: an appliance's cord (`port_a` on the appliance, `port_b` on its
+  outlet), a relief over a drain. `port_b` is the end toward the outside;
+- a port with nothing else on it that sits on a run's path (within 2 cm) is on that run: valves, meters, backflow
+  preventers.
+
+The audit then asks for every port of every placed part to be connected (or listed in its row's `open`), none fed by
+two runs, and every main's chain to end at an `outside`. It reports where chains end rather than every main that leads
+there. In a strict place these are FAILs, otherwise notes.
+
+## Outputs
+
+Into `site/kit/<kit>/scenes/`: `<place>_<state>.json` (a kitbash-scene layout per state, each object with its record
+id), `<place>.records.json` (records with what they serve and why, the kept checks, per later state only the deltas,
+and `trace`: the graph as `next` steps, `outside` ends and port-to-port `links`), `<place>.runs.json` (the runs, for
+the runs kit).
+
+The records are also what the game reads: these layers lay out places, and Unreal's PCG only spawns their records
+(DESIGN.md §9, decided 2026-12-17). Treat the record format as the contract with the game: change it on purpose, in
+step with the game's side.

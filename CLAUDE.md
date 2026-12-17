@@ -26,11 +26,12 @@ in mobile Safari and keep changes small and reliable. Prototype stage: prefer si
   in kit.json `solid.materials`), x fastest, then y, then z (three.js axes, metres, origin `[-16, 0, -16]`).
   The block's sides and top are air and its bottom layer solid. A site's `records` (the cliff's subway `tube`) are
   cut in after the beds. kitlib's per-part `manifest` option puts `volume` in the part's kit.json entry.
-  Café (`cafe`, `cafe_runs`): a generated place. `tools/clutter_layout.py tools/data/cafe_corner.json` places every object
-  from rows that say what it serves and why, routes each fixture's own supply, drain and circuit off shared mains, runs
-  the checks (clearances, code distances, no pipe through another) and writes the scenes and records to
-  `site/kit/cafe/scenes/`. `tools/build_runs_kit.py cafe_corner` then builds one part per run (`cafe_runs`, place
-  frame); rerun the layout after it so run records pick up their pivots. Edit the data, never the scene files.
+  Café (`cafe`, `cafe_runs`): a generated place. `tools/place.py tools/data/cafe_corner.json` places every object
+  from rows that say what it serves and why, routes each fixture's own supply, drain and circuit off shared mains, traces
+  every service to where it enters or leaves, runs the checks (clearances, code distances, no pipe through another) and
+  writes the scenes and records to `site/kit/cafe/scenes/`. `tools/build_runs_kit.py cafe_corner` then builds one part
+  per run (`cafe_runs`, place frame); rerun the layout after it so run records pick up their pivots. Edit the data,
+  never the scene files.
 - A kit.json may carry `looks`: style presets the viewer applies to the kit's shared materials
   (`{id, label, materials: {"<name or prefix*>": {roughness, metalness, emissiveIntensity, opacity, envMapIntensity,
   color: "#rrggbb"}}}`). The first look is the default, applied on load (usually the kit as built, `materials: {}`).
@@ -83,3 +84,8 @@ in mobile Safari and keep changes small and reliable. Prototype stage: prefer si
 - Lighting (Day/Night in the sidebar) is a viewing aid only and isn't exported.
 - Before pushing viewer changes run `python3 tests/e2e.py` (phone-size browser tests; `tests/make_fixtures.py` once
   for the import fixtures). Add a scenario when you add a feature.
+- Places (a room, a shop, a street corner) are laid out from `tools/data/<place>.json` by `tools/place.py`, through the
+  functional placement layers in `tools/placement/` (data format and rules in its README.md): every row says what it
+  serves and why, every fixture port gets its own branch to a main, and every service chain ends at an `outside`.
+  `--trace <row>` prints what feeds a part; `--plan plan.png` draws the runs from above. After changing the layers run
+  `python3 tests/test_placement.py`.

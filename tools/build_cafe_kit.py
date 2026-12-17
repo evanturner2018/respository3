@@ -5,7 +5,7 @@ Writes site/kit/cafe/: <part>.gltf + .bin per part, the shared tiling textures i
 
 A pre-war corner café in an abandoned downtown: the ground floor of a five-storey brick building (25 x 70 ft),
 cut away like a dollhouse, with the cellar below. Everything in it is there for a job (DESIGN.md §9, "Functional
-placement"): tools/data/cafe_corner.json places it and tools/clutter_layout.py lays it out, so this script only
+placement"): tools/data/cafe_corner.json places it and tools/place.py lays it out, so this script only
 makes the parts. Parts carry what the layout needs to know about them in kit.json:
   - ports [x, y, z]: where a service connects (a sink's cold, hot and drain; an espresso machine's water, drain
     and power), in the part's own frame (metres, Y up, front +Z);

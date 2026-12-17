@@ -3,6 +3,7 @@
   "id": "cafe_corner",
   "kit": "cafe",
   "runs_kit": "cafe_runs",
+  "strict": true,
   "states": {
    "as_left": "As left: the afternoon the city emptied",
    "damaged": "10 years on",
@@ -140,7 +141,8 @@
   "run cafe_corner/lav_a/00/temp_lav_a (within 20 ft of pipe from its heater): 0.48 m of pipe, limit 6.1 m",
   "run cafe_corner/lav_b/00/temp_lav_b (within 20 ft of pipe from its heater): 0.53 m of pipe, limit 6.1 m",
   "no pipe passes through another (80 runs)",
-  "every one of 59 branches tees off its own main and ends at its fixture's port"
+  "every one of 59 branches tees off its own main and ends at its fixture's port",
+  "services: all 92 ports of the placed parts are connected and all 25 mains reach the outside (5 ways in or out)"
  ],
  "records": [
   {
@@ -14375,5 +14377,499 @@
    "source": "",
    "hit": null
   }
- ]
+ ],
+ "trace": {
+  "outside": {
+   "cafe_corner/water_service": "the city water main under the avenue",
+   "cafe_corner/house_sewer": "the combined sewer under the avenue",
+   "cafe_corner/fai": "fresh air at the sidewalk grille",
+   "cafe_corner/gas_service": "the gas main under the avenue",
+   "cafe_corner/elec_utility": "the utility's street network under the sidewalk"
+  },
+  "next": {
+   "cafe_corner/cold_main": [
+    "cafe_corner/water_service"
+   ],
+   "cafe_corner/cold_riser": [
+    "cafe_corner/cold_main"
+   ],
+   "cafe_corner/cafe_cold": [
+    "cafe_corner/cold_main"
+   ],
+   "cafe_corner/cafe_cold_west": [
+    "cafe_corner/cafe_cold"
+   ],
+   "cafe_corner/hot_kitchen": [
+    "cafe_corner/water_heater/00"
+   ],
+   "cafe_corner/hot_east": [
+    "cafe_corner/hot_kitchen"
+   ],
+   "cafe_corner/bar_tempered": [
+    "cafe_corner/pou_bar/00"
+   ],
+   "cafe_corner/lav_a_tempered": [
+    "cafe_corner/pou_lav_a/00"
+   ],
+   "cafe_corner/lav_b_tempered": [
+    "cafe_corner/pou_lav_b/00"
+   ],
+   "cafe_corner/stack": [
+    "cafe_corner/building_drain"
+   ],
+   "cafe_corner/building_drain": [
+    "cafe_corner/house_sewer"
+   ],
+   "cafe_corner/fai": [
+    "cafe_corner/fai_grille/00"
+   ],
+   "cafe_corner/kitchen_drain": [
+    "cafe_corner/building_drain"
+   ],
+   "cafe_corner/interceptor/00": [
+    "cafe_corner/kitchen_drain"
+   ],
+   "cafe_corner/fs_bar": [
+    "cafe_corner/floor_sink_bar/00"
+   ],
+   "cafe_corner/fs_kitchen": [
+    "cafe_corner/floor_sink_kitchen/00"
+   ],
+   "cafe_corner/interceptor_in": [
+    "cafe_corner/interceptor/00"
+   ],
+   "cafe_corner/gas_meter/00": [
+    "cafe_corner/gas_service"
+   ],
+   "cafe_corner/gas_house": [
+    "cafe_corner/gas_meter/00"
+   ],
+   "cafe_corner/boiler/00": [
+    "cafe_corner/gas_house"
+   ],
+   "cafe_corner/steam_main": [
+    "cafe_corner/boiler/00"
+   ],
+   "cafe_corner/steam_riser": [
+    "cafe_corner/steam_main"
+   ],
+   "cafe_corner/elec_service/00": [
+    "cafe_corner/elec_utility"
+   ],
+   "cafe_corner/feeder": [
+    "cafe_corner/elec_service/00"
+   ],
+   "cafe_corner/panel/00": [
+    "cafe_corner/feeder"
+   ],
+   "cafe_corner/panel_bus": [
+    "cafe_corner/panel/00"
+   ],
+   "cafe_corner/espresso_machine/00/cold_espresso": [
+    "cafe_corner/cafe_cold"
+   ],
+   "cafe_corner/espresso_machine/00": [
+    "cafe_corner/espresso_machine/00/cold_espresso",
+    "cafe_corner/espresso_machine/00/indirect_espresso",
+    "cafe_corner/rc_espresso/00"
+   ],
+   "cafe_corner/dipper_well/00/cold_dipper": [
+    "cafe_corner/cafe_cold"
+   ],
+   "cafe_corner/dipper_well/00": [
+    "cafe_corner/dipper_well/00/cold_dipper",
+    "cafe_corner/dipper_well/00/indirect_dipper"
+   ],
+   "cafe_corner/ice_maker/00/cold_ice": [
+    "cafe_corner/cafe_cold"
+   ],
+   "cafe_corner/ice_maker/00": [
+    "cafe_corner/ice_maker/00/cold_ice",
+    "cafe_corner/ice_maker/00/indirect_ice",
+    "cafe_corner/rc_ice/00"
+   ],
+   "cafe_corner/batch_brewer/00/cold_brewer": [
+    "cafe_corner/cafe_cold"
+   ],
+   "cafe_corner/batch_brewer/00": [
+    "cafe_corner/batch_brewer/00/cold_brewer",
+    "cafe_corner/rc_brewer/00"
+   ],
+   "cafe_corner/hand_sink_bar/00/cold_bar_sink": [
+    "cafe_corner/cafe_cold"
+   ],
+   "cafe_corner/hand_sink_bar/00": [
+    "cafe_corner/hand_sink_bar/00/cold_bar_sink",
+    "cafe_corner/hand_sink_bar/00/temp_bar_sink",
+    "cafe_corner/hand_sink_bar/00/waste_bar_sink"
+   ],
+   "cafe_corner/pou_bar/00/cold_pou_bar": [
+    "cafe_corner/cafe_cold"
+   ],
+   "cafe_corner/pou_bar/00": [
+    "cafe_corner/pou_bar/00/cold_pou_bar",
+    "cafe_corner/pou_bar/00/power_hardwired"
+   ],
+   "cafe_corner/lav_a/00/cold_lav": [
+    "cafe_corner/cafe_cold"
+   ],
+   "cafe_corner/lav_a/00": [
+    "cafe_corner/lav_a/00/cold_lav",
+    "cafe_corner/lav_a/00/temp_lav_a",
+    "cafe_corner/lav_a/00/waste_lav_a"
+   ],
+   "cafe_corner/lav_b/00/cold_lav": [
+    "cafe_corner/cafe_cold"
+   ],
+   "cafe_corner/lav_b/00": [
+    "cafe_corner/lav_b/00/cold_lav",
+    "cafe_corner/lav_b/00/temp_lav_b",
+    "cafe_corner/lav_b/00/waste_lav_b"
+   ],
+   "cafe_corner/pou_lav_a/00/cold_pou_lav": [
+    "cafe_corner/cafe_cold"
+   ],
+   "cafe_corner/pou_lav_a/00": [
+    "cafe_corner/pou_lav_a/00/cold_pou_lav",
+    "cafe_corner/pou_lav_a/00/power_hardwired"
+   ],
+   "cafe_corner/pou_lav_b/00/cold_pou_lav": [
+    "cafe_corner/cafe_cold"
+   ],
+   "cafe_corner/pou_lav_b/00": [
+    "cafe_corner/pou_lav_b/00/cold_pou_lav",
+    "cafe_corner/pou_lav_b/00/power_hardwired"
+   ],
+   "cafe_corner/wcs/00/cold_wc": [
+    "cafe_corner/cafe_cold"
+   ],
+   "cafe_corner/wcs/00": [
+    "cafe_corner/wcs/00/cold_wc",
+    "cafe_corner/wcs/00/waste_wc"
+   ],
+   "cafe_corner/wcs/01/cold_wc": [
+    "cafe_corner/cafe_cold"
+   ],
+   "cafe_corner/wcs/01": [
+    "cafe_corner/wcs/01/cold_wc",
+    "cafe_corner/wcs/01/waste_wc"
+   ],
+   "cafe_corner/hand_sink_boh/00/cold_boh_sink": [
+    "cafe_corner/cafe_cold"
+   ],
+   "cafe_corner/hand_sink_boh/00": [
+    "cafe_corner/hand_sink_boh/00/cold_boh_sink",
+    "cafe_corner/hand_sink_boh/00/hot_boh_sink",
+    "cafe_corner/hand_sink_boh/00/waste_boh_sink"
+   ],
+   "cafe_corner/sink_3comp/00/cold_3comp": [
+    "cafe_corner/cafe_cold"
+   ],
+   "cafe_corner/sink_3comp/00": [
+    "cafe_corner/sink_3comp/00/cold_3comp",
+    "cafe_corner/sink_3comp/00/hot_3comp",
+    "cafe_corner/sink_3comp/00/waste_3comp"
+   ],
+   "cafe_corner/prep_sink/00/cold_prep": [
+    "cafe_corner/cafe_cold_west"
+   ],
+   "cafe_corner/prep_sink/00": [
+    "cafe_corner/prep_sink/00/cold_prep",
+    "cafe_corner/prep_sink/00/hot_prep",
+    "cafe_corner/prep_sink/00/indirect_prep"
+   ],
+   "cafe_corner/mop_sink/00/cold_mop": [
+    "cafe_corner/cafe_cold"
+   ],
+   "cafe_corner/mop_sink/00": [
+    "cafe_corner/mop_sink/00/cold_mop",
+    "cafe_corner/mop_sink/00/hot_mop",
+    "cafe_corner/mop_sink/00/waste_mop"
+   ],
+   "cafe_corner/water_heater/00/cold_heater": [
+    "cafe_corner/cafe_cold"
+   ],
+   "cafe_corner/water_heater/00": [
+    "cafe_corner/water_heater/00/cold_heater",
+    "cafe_corner/water_heater/00/power_hardwired"
+   ],
+   "cafe_corner/sink_3comp/00/hot_3comp": [
+    "cafe_corner/hot_kitchen"
+   ],
+   "cafe_corner/prep_sink/00/hot_prep": [
+    "cafe_corner/hot_kitchen"
+   ],
+   "cafe_corner/mop_sink/00/hot_mop": [
+    "cafe_corner/hot_east"
+   ],
+   "cafe_corner/hand_sink_boh/00/hot_boh_sink": [
+    "cafe_corner/hot_east"
+   ],
+   "cafe_corner/hand_sink_bar/00/temp_bar_sink": [
+    "cafe_corner/bar_tempered"
+   ],
+   "cafe_corner/lav_a/00/temp_lav_a": [
+    "cafe_corner/lav_a_tempered"
+   ],
+   "cafe_corner/lav_b/00/temp_lav_b": [
+    "cafe_corner/lav_b_tempered"
+   ],
+   "cafe_corner/wcs/00/waste_wc": [
+    "cafe_corner/stack"
+   ],
+   "cafe_corner/wcs/01/waste_wc": [
+    "cafe_corner/stack"
+   ],
+   "cafe_corner/lav_a/00/waste_lav_a": [
+    "cafe_corner/stack"
+   ],
+   "cafe_corner/lav_b/00/waste_lav_b": [
+    "cafe_corner/stack"
+   ],
+   "cafe_corner/hand_sink_bar/00/waste_bar_sink": [
+    "cafe_corner/building_drain"
+   ],
+   "cafe_corner/floor_sink_bar/00/waste_fs_bar": [
+    "cafe_corner/building_drain"
+   ],
+   "cafe_corner/floor_sink_bar/00": [
+    "cafe_corner/floor_sink_bar/00/waste_fs_bar"
+   ],
+   "cafe_corner/espresso_machine/00/indirect_espresso": [
+    "cafe_corner/fs_bar"
+   ],
+   "cafe_corner/dipper_well/00/indirect_dipper": [
+    "cafe_corner/fs_bar"
+   ],
+   "cafe_corner/ice_maker/00/indirect_ice": [
+    "cafe_corner/fs_bar"
+   ],
+   "cafe_corner/sink_3comp/00/waste_3comp": [
+    "cafe_corner/interceptor_in"
+   ],
+   "cafe_corner/prep_sink/00/indirect_prep": [
+    "cafe_corner/fs_kitchen"
+   ],
+   "cafe_corner/floor_sink_kitchen/00/waste_fs_kitchen": [
+    "cafe_corner/kitchen_drain"
+   ],
+   "cafe_corner/floor_sink_kitchen/00": [
+    "cafe_corner/floor_sink_kitchen/00/waste_fs_kitchen"
+   ],
+   "cafe_corner/mop_sink/00/waste_mop": [
+    "cafe_corner/kitchen_drain"
+   ],
+   "cafe_corner/hand_sink_boh/00/waste_boh_sink": [
+    "cafe_corner/kitchen_drain"
+   ],
+   "cafe_corner/sump/00/pumped_sump": [
+    "cafe_corner/building_drain"
+   ],
+   "cafe_corner/sump/00": [
+    "cafe_corner/sump/00/pumped_sump",
+    "cafe_corner/rc_sump/00"
+   ],
+   "cafe_corner/radiators/00/steam_rad": [
+    "cafe_corner/steam_main"
+   ],
+   "cafe_corner/radiators/00": [
+    "cafe_corner/radiators/00/steam_rad"
+   ],
+   "cafe_corner/radiators/01/steam_rad": [
+    "cafe_corner/steam_main"
+   ],
+   "cafe_corner/radiators/01": [
+    "cafe_corner/radiators/01/steam_rad"
+   ],
+   "cafe_corner/radiators/02/steam_rad": [
+    "cafe_corner/steam_main"
+   ],
+   "cafe_corner/radiators/02": [
+    "cafe_corner/radiators/02/steam_rad"
+   ],
+   "cafe_corner/rc_pos/00/circuit": [
+    "cafe_corner/panel_bus"
+   ],
+   "cafe_corner/rc_pos/00": [
+    "cafe_corner/rc_pos/00/circuit"
+   ],
+   "cafe_corner/rc_pastry/00/circuit": [
+    "cafe_corner/panel_bus"
+   ],
+   "cafe_corner/rc_pastry/00": [
+    "cafe_corner/rc_pastry/00/circuit"
+   ],
+   "cafe_corner/rc_grind/00/circuit": [
+    "cafe_corner/panel_bus"
+   ],
+   "cafe_corner/rc_grind/00": [
+    "cafe_corner/rc_grind/00/circuit"
+   ],
+   "cafe_corner/rc_espresso/00/circuit": [
+    "cafe_corner/panel_bus"
+   ],
+   "cafe_corner/rc_espresso/00": [
+    "cafe_corner/rc_espresso/00/circuit"
+   ],
+   "cafe_corner/rc_ice/00/circuit": [
+    "cafe_corner/panel_bus"
+   ],
+   "cafe_corner/rc_ice/00": [
+    "cafe_corner/rc_ice/00/circuit"
+   ],
+   "cafe_corner/rc_fridge/00/circuit": [
+    "cafe_corner/panel_bus"
+   ],
+   "cafe_corner/rc_fridge/00": [
+    "cafe_corner/rc_fridge/00/circuit"
+   ],
+   "cafe_corner/rc_brewer/00/circuit": [
+    "cafe_corner/panel_bus"
+   ],
+   "cafe_corner/rc_brewer/00": [
+    "cafe_corner/rc_brewer/00/circuit"
+   ],
+   "cafe_corner/rc_reach/00/circuit": [
+    "cafe_corner/panel_bus"
+   ],
+   "cafe_corner/rc_reach/00": [
+    "cafe_corner/rc_reach/00/circuit"
+   ],
+   "cafe_corner/rc_oven/00/circuit": [
+    "cafe_corner/panel_bus"
+   ],
+   "cafe_corner/rc_oven/00": [
+    "cafe_corner/rc_oven/00/circuit"
+   ],
+   "cafe_corner/rc_dining/00/circuit": [
+    "cafe_corner/panel_bus"
+   ],
+   "cafe_corner/rc_dining/00": [
+    "cafe_corner/rc_dining/00/circuit"
+   ],
+   "cafe_corner/rc_dining/01/circuit": [
+    "cafe_corner/panel_bus"
+   ],
+   "cafe_corner/rc_dining/01": [
+    "cafe_corner/rc_dining/01/circuit"
+   ],
+   "cafe_corner/rc_sump/00/circuit": [
+    "cafe_corner/panel_bus"
+   ],
+   "cafe_corner/rc_sump/00": [
+    "cafe_corner/rc_sump/00/circuit"
+   ],
+   "cafe_corner/water_heater/00/power_hardwired": [
+    "cafe_corner/panel_bus"
+   ],
+   "cafe_corner/pou_bar/00/power_hardwired": [
+    "cafe_corner/panel_bus"
+   ],
+   "cafe_corner/pou_lav_a/00/power_hardwired": [
+    "cafe_corner/panel_bus"
+   ],
+   "cafe_corner/pou_lav_b/00/power_hardwired": [
+    "cafe_corner/panel_bus"
+   ],
+   "cafe_corner/window_bar/00/power_hardwired": [
+    "cafe_corner/panel_bus"
+   ],
+   "cafe_corner/window_bar/00": [
+    "cafe_corner/window_bar/00/power_hardwired"
+   ],
+   "cafe_corner/rpz/00": [
+    "cafe_corner/sump/00",
+    "cafe_corner/water_service"
+   ],
+   "cafe_corner/pos/00": [
+    "cafe_corner/rc_pos/00"
+   ],
+   "cafe_corner/pastry_case/00": [
+    "cafe_corner/rc_pastry/00"
+   ],
+   "cafe_corner/grinders/00": [
+    "cafe_corner/rc_grind/00"
+   ],
+   "cafe_corner/grinders/01": [
+    "cafe_corner/rc_grind/00"
+   ],
+   "cafe_corner/milk_fridge/00": [
+    "cafe_corner/rc_fridge/00"
+   ],
+   "cafe_corner/reach_in/00": [
+    "cafe_corner/rc_reach/00"
+   ],
+   "cafe_corner/work_table/00/oven00": [
+    "cafe_corner/rc_oven/00"
+   ],
+   "cafe_corner/gate_valve/00": [
+    "cafe_corner/water_service"
+   ],
+   "cafe_corner/water_meter/00": [
+    "cafe_corner/water_service"
+   ]
+  },
+  "links": [
+   [
+    "cafe_corner/rpz/00",
+    "cafe_corner/sump/00",
+    "the backflow preventer's relief discharges over the sump"
+   ],
+   [
+    "cafe_corner/pos/00",
+    "cafe_corner/rc_pos/00",
+    "a 6 ft cord reaches its outlet"
+   ],
+   [
+    "cafe_corner/pastry_case/00",
+    "cafe_corner/rc_pastry/00",
+    "a 6 ft cord reaches its outlet"
+   ],
+   [
+    "cafe_corner/grinders/00",
+    "cafe_corner/rc_grind/00",
+    "a 6 ft cord reaches its outlet"
+   ],
+   [
+    "cafe_corner/grinders/01",
+    "cafe_corner/rc_grind/00",
+    "a 6 ft cord reaches its outlet"
+   ],
+   [
+    "cafe_corner/espresso_machine/00",
+    "cafe_corner/rc_espresso/00",
+    "a 6 ft cord reaches its outlet"
+   ],
+   [
+    "cafe_corner/ice_maker/00",
+    "cafe_corner/rc_ice/00",
+    "a 6 ft cord reaches its outlet"
+   ],
+   [
+    "cafe_corner/milk_fridge/00",
+    "cafe_corner/rc_fridge/00",
+    "a 6 ft cord reaches its outlet"
+   ],
+   [
+    "cafe_corner/batch_brewer/00",
+    "cafe_corner/rc_brewer/00",
+    "a 6 ft cord reaches its outlet"
+   ],
+   [
+    "cafe_corner/reach_in/00",
+    "cafe_corner/rc_reach/00",
+    "a 6 ft cord reaches its outlet"
+   ],
+   [
+    "cafe_corner/work_table/00/oven00",
+    "cafe_corner/rc_oven/00",
+    "a 6 ft cord reaches its outlet"
+   ],
+   [
+    "cafe_corner/sump/00",
+    "cafe_corner/rc_sump/00",
+    "a 6 ft cord reaches its outlet"
+   ]
+  ]
+ }
 }

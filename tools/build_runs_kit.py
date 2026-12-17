@@ -1,10 +1,10 @@
 """Build a place's service runs as a kit: one part per pipe, drain, duct or circuit.
 
-Run:  python3 tools/clutter_layout.py tools/data/cafe_corner.json     (writes the runs)
+Run:  python3 tools/place.py tools/data/cafe_corner.json              (writes the runs)
       python3 tools/build_runs_kit.py cafe_corner [--no-thumbs]       (builds them)
-      python3 tools/clutter_layout.py tools/data/cafe_corner.json     (again, now the run parts exist)
+      python3 tools/place.py tools/data/cafe_corner.json              (again, now the run parts exist)
 
-Reads site/kit/<place kit>/scenes/<place>.runs.json (written by tools/clutter_layout.py) and writes the kit named by
+Reads site/kit/<place kit>/scenes/<place>.runs.json (written by tools/place.py) and writes the kit named by
 the place's "runs_kit" (site/kit/<runs_kit>/). Every run is modelled in the place's frame (place_frame), so its record
 sits at its pivot_at. Pipes are drawn at their real outside diameter, with elbows at corners, hubs on cast iron, and a
 fitting where a branch ends: a stop valve on a fixture supply, a gate valve on equipment, a check valve on a pump.
