@@ -6,8 +6,9 @@ Writes site/kit/terrain/: <tile>.gltf + .bin per tile, baked ground textures in 
 Each tile is ImmSim's own ground (DESIGN.md section 11): tools/data/terrain.json holds the ground intent in the
 generator's format and tools/generate_ground.py (a copy of the project's offline generator) turns it into the
 heightmap and masks Unreal reads: height, height above water, flow wetness, deposition and nearness to water.
-This script meshes the height and bakes M_Ground's layers (sediment, mud, soil, grass, rock, scree) into one
-texture per tile from those masks, so the phone shows what the ground material would do. The viewer has no
+This script meshes the height and bakes M_Ground's layers (sediment, mud, soil, grass, rock, scree, plus gravel
+and moss) into one texture per tile from those masks, so the phone shows what the ground material would do, and
+places rubble by the same masks: talus graded under faces, runout boulders, outcrops, cobbles and driftwood. The viewer has no
 physics and no landscape material: final looks are judged in Unreal.
 """
 import json
@@ -22,7 +23,8 @@ from scipy import ndimage
 
 import generate_ground as gen
 import textures as tx
-from kitlib import Vector, lump, mat, run, _M
+from kitlib import Matrix, Vector, mat, path_tube, run, _M
+import bmesh  # after kitlib, which imports bpy first
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = json.load(open(os.path.join(HERE, "data", "terrain.json")))
@@ -53,7 +55,7 @@ def layer_maps():
     grass = tx.lerp(grass, (0.34, 0.31, 0.16), ss(n(65, 1.8), 0.65, 0.85) * 0.6)   # dry straw patches
     L["grass"] = (grass, 0.85 + 0.1 * blades, blades * 0.5 + clump * 0.5)
     sl = n(66, 2.4)
-    L["mud"] = (tx.lerp((0.17, 0.13, 0.09), (0.08, 0.06, 0.045), sl) * (0.9 + 0.2 * grain[..., None]),
+    L["mud"] = (tx.lerp((0.27, 0.21, 0.15), (0.16, 0.12, 0.085), sl) * (0.9 + 0.2 * grain[..., None]),
                 0.35 + 0.3 * ss(sl, 0.3, 0.8), sl * 0.7 + grain * 0.3)
     ripple = n(67, 2.0, stretch=(1.0, 0.12))  # current-laid ripples
     L["sediment"] = (tx.lerp((0.36, 0.32, 0.24), (0.24, 0.21, 0.16), ripple) * (0.9 + 0.2 * grain[..., None]),
@@ -69,10 +71,29 @@ def layer_maps():
     pebble = ss(stones, 0.45, 0.6) * (1 - ss(stones, 0.72, 0.8) * 0.5)
     scree = tx.lerp((0.20, 0.18, 0.15), (0.45, 0.42, 0.37), pebble) * (0.85 + 0.3 * n(72, 1.6)[..., None])
     L["scree"] = (scree, 0.8 + 0.1 * pebble, pebble * 0.8 + grain * 0.2)
-    return {k: tuple(_small(a, int(LAYER_PX * REPEAT.get(k, REPEAT_M) / REPEAT_M)) for a in v) for k, v in L.items()}
+    # gravel: rounded, water-worn pebbles in mixed colours, in stream lines and on river bars
+    cob = n(74, 0.7)
+    peb = ss(cob, 0.42, 0.5) * (1 - ss(cob, 0.75, 0.82) * 0.6)
+    hue = n(75, 1.2)
+    gravel = tx.lerp(tx.lerp((0.40, 0.36, 0.30), (0.30, 0.31, 0.32), ss(hue, 0.3, 0.7)), (0.48, 0.38, 0.28),
+                     ss(n(76, 1.0), 0.7, 0.85) * 0.7)
+    gravel = tx.lerp((0.12, 0.10, 0.08), gravel, 0.35 + 0.65 * peb) * (0.9 + 0.2 * grain[..., None])
+    L["gravel"] = (gravel, 0.7 + 0.15 * (1 - peb), peb * 0.9 + grain * 0.1)
+    # moss: soft cushions on damp rock and at the foot of faces
+    cush = n(77, 1.0)
+    moss = tx.lerp((0.16, 0.22, 0.06), (0.30, 0.34, 0.10), ss(n(78, 1.6), 0.4, 0.8)) * (0.75 + 0.5 * cush[..., None])
+    L["moss"] = (moss, 0.92 + 0.05 * cush, cush * 0.7 + grain * 0.3)
+    out = {k: tuple(_small(a, int(LAYER_PX * REPEAT.get(k, REPEAT_M) / REPEAT_M)) for a in v) for k, v in L.items()}
+    # weeds in flower, one bake pixel (1.6 cm) each: dandelion yellow, clover white, a little vetch purple
+    g = out["grass"][0].copy()
+    for seed, col, frac in ((79, (0.85, 0.72, 0.12), 0.002), (80, (0.85, 0.84, 0.78), 0.0025), (83, (0.42, 0.22, 0.45), 0.001)):
+        speck = n(seed, 0.3, size=LAYER_PX)
+        g[speck >= np.quantile(speck, 1 - frac)] = col
+    out["grass"] = (g, *out["grass"][1:])
+    return out
 
 
-ORDER = ["sediment", "mud", "soil", "grass", "rock", "scree"]
+ORDER = ["sediment", "mud", "gravel", "soil", "grass", "moss", "rock", "scree"]
 TINT = {"grass": 0.18, "soil": 0.1}   # how much the macro variation shifts each layer
 
 
@@ -115,10 +136,19 @@ def layer_weights(t):
         W["sediment"], W["mud"] = sed, mud
         W["soil"] = soil + sparse * (0.55 + 0.45 * wobble)  # sparse grass: soil showing through in patches
         W["grass"] = grass + sparse * (0.45 - 0.45 * wobble)
+        # gentle banks at the waterline are gravel bars (inside bends); steep ones stay bare soil (cut banks)
+        bar = (1 - ss(slope, 12, 22)) * (1 - ss(a, 0.6, 1.0)) * ss(a, -0.6, -0.2) * ss(wobble, -0.8, -0.2)
+        W["gravel"] = bar
+        for k in ("sediment", "mud", "soil", "grass"):
+            W[k] *= 1 - bar
     else:
-        boggy = ss(t["wet"] + 0.15 * wobble, 0.82, 0.95)          # wettest hollows go to mud
-        bare = ss(t["dep"] + 0.2 * wobble, 0.45, 0.75) * (1 - boggy)  # gully floors where water gathers
-        W["mud"], W["soil"], W["grass"] = boggy, bare, 1 - boggy - bare
+        fine = nz.fbm(X / 1.2 + 4, Y / 1.2 + 9, 3)
+        boggy = ss(t["wet"] + 0.15 * wobble, 0.82, 0.95)                 # wettest hollows go to mud
+        stream = ss(t["dep"] * t["wet"] + 0.15 * fine, 0.3, 0.5)        # gully floors: gravel where water runs
+        bare = ss(t["dep"] + 0.25 * fine, 0.55, 0.8) * (1 - stream)     # soil showing at the gully's edges
+        W["mud"] = boggy * (1 - stream)
+        W["gravel"], W["soil"] = stream, bare * (1 - boggy)
+        W["grass"] = np.clip(1 - W["mud"] - W["gravel"] - W["soil"], 0, 1)
     # grass can't hold steep ground: it gives way to soil
     steep = ss(slope, LAYERS["grass_max_deg"] - 8, LAYERS["grass_max_deg"])
     W["soil"] += W["grass"] * steep
@@ -128,7 +158,7 @@ def layer_weights(t):
     lift = 1 - ss(t["haw"], LAYERS["sediment_below_m"], LAYERS["mud_below_m"]) if t["water"] else 0 * h
     rock *= 1 - lift
     hard = rock > 0.5
-    scree = 0 * h
+    scree, dist, below, reach = 0 * h, np.full(h.shape, 1e9), np.zeros(h.shape, bool), LAYERS["scree_reach_m"]
     if hard.any():
         dist, (ri, rj) = ndimage.distance_transform_edt(~hard, return_indices=True)
         below = h < h[ri, rj] - 0.2
@@ -136,15 +166,29 @@ def layer_weights(t):
         scree = (1 - ss(dist * cell, 0.3 * reach, reach)) * below * (1 - ss(slope, LAYERS["scree_max_deg"] - 6,
                                                                               LAYERS["scree_max_deg"]))
         scree *= 1 - (lift if t["water"] else 0)
-    for k in ("sediment", "mud", "soil", "grass"):
+    for k in ("sediment", "mud", "gravel", "soil", "grass"):
         W[k] *= (1 - rock) * (1 - scree)
-    W["rock"], W["scree"] = rock * (1 - scree), scree
+    # moss: on the less steep, ledgy parts of rock faces and in the damp at their foot, in patches
+    damp = np.clip(t["wet"] + (t["near"] if t["water"] else 0), 0, 1)
+    foot = (1 - ss(dist * cell, 0.0, 1.5)) * (dist < 1e8) * below     # the damp strip just below a face
+    moss = (rock * (1 - ss(slope, 58, 68)) + 0.8 * foot) * ss(wobble + 0.6 * damp, 0.0, 0.4) * (1 - scree * 0.7)
+    W["moss"] = moss
+    moss = np.clip(moss, 0, 1)
+    for k in ("sediment", "mud", "gravel", "soil", "grass"):
+        W[k] *= 1 - moss
+    W["moss"] = moss
+    W["rock"], W["scree"] = rock * (1 - scree) * (1 - moss), scree * (1 - moss)
     tot = sum(np.clip(W[k], 0, None) for k in ORDER) + 1e-6
-    return {k: np.clip(W[k], 0, None) / tot for k in ORDER}, slope
+    fields = dict(slope=slope, rock_dist_m=dist * cell, below_rock=below, reach_m=reach,
+                  convex=-ndimage.laplace(ndimage.gaussian_filter(h, 3.0)) / cell ** 2)
+    return {k: np.clip(W[k], 0, None) / tot for k in ORDER}, fields
 
 
 # --------------------------------------------------------------------------- bake
-def bake(slug, t, W, maps):
+ROCK_BEDS = np.float32([[1.0, 1.0, 1.0], [1.1, 1.0, 0.86], [0.84, 0.83, 0.82], [1.06, 0.9, 0.78], [0.95, 0.97, 1.0]])
+
+
+def bake(slug, t, W, F, maps, stones):
     """Bakes the layers into base colour, roughness and normal maps over the tile's top-down UVs."""
     N, size = TILE["texture_px"], TILE["size_m"]
     n, cell = t["h"].shape[0], t["meta"]["cell"] / 100
@@ -177,6 +221,12 @@ def bake(slug, t, W, maps):
         return out
 
     macro = 0.6 * nz.fbm(x / 9, y / 9, 3) + 0.4 * nz.fbm(x / 2.5 + 7, y / 2.5 + 3, 3)  # two large scales
+    macro2 = nz.fbm(x / 6 + 31, y / 6 + 17, 3)
+    convex = at(F["convex"])
+    wet_f = at(t["wet"])
+    bed_id = np.floor((z + 0.5 * nz.fbm(x / 5 + 3, y / 5 + 8, 2)) / 0.8).astype(np.int64) * 7 % len(ROCK_BEDS)
+    lichen_a = tx.smooth_step(nz.fbm(x * 4 + 1, z * 4 + y * 4, 3), 0.5, 0.6)
+    lichen_b = tx.smooth_step(nz.fbm(x * 5 + 9, z * 5 - y * 5, 3), 0.58, 0.66)
     color = np.zeros((N, N, 3), np.float32)
     rough = np.zeros((N, N), np.float32)
     height = np.zeros((N, N), np.float32)
@@ -188,8 +238,19 @@ def bake(slug, t, W, maps):
     for key, (c, r, hgt) in samples.items():
         w = np.clip(score[key] + 0.5 * hgt * (score[key] > 0.01) - best + LAYERS["blend_sharpness"], 0, None)
         c = c * (1 + TINT.get(key, 0.06) * macro[..., None])
-        if key == "grass":   # the second grass variant, mixed by the large-scale noise
+        if key == "grass":
+            # lush where water gathers, straw on dry convex ground, the second variant by large-scale noise
+            dry = tx.smooth_step(np.clip(convex, -0.4, 0.4) * 5 - wet_f * 0.8 + 0.5 * macro2, 0.0, 0.6)
             c = tx.lerp(c, c * np.float32([1.15, 1.0, 0.7]), tx.smooth_step(macro, 0.0, 0.5))
+            c = tx.lerp(c, c * np.float32([0.8, 1.05, 0.85]), tx.smooth_step(wet_f, 0.55, 0.85))
+            c = tx.lerp(c, np.float32([0.33, 0.30, 0.17]) * (0.7 + 0.6 * hgt[..., None]), dry * 0.5)
+        elif key == "soil":   # dark humus, tan clay and a reddish iron-stained soil in large patches
+            c = tx.lerp(c, c * np.float32([1.35, 1.25, 1.1]), tx.smooth_step(macro2, 0.05, 0.45))
+            c = tx.lerp(c, c * np.float32([1.12, 0.95, 0.85]), tx.smooth_step(-macro2, 0.25, 0.55))
+        elif key == "rock":
+            c = c * ROCK_BEDS[bed_id]   # bedding: each bed of rock has its own tint, so faces read as strata
+            c = tx.lerp(c, np.float32([0.52, 0.54, 0.44]), lichen_a * 0.35)   # lichen: pale grey-green crusts
+            c = tx.lerp(c, np.float32([0.55, 0.36, 0.16]), lichen_b * 0.3)    # and rusty orange spots
         color += c * w[..., None]
         rough += r * w
         height += hgt * w
@@ -203,6 +264,43 @@ def bake(slug, t, W, maps):
         wet = np.maximum(wet, 1 - tx.smooth_step(at(t["haw"]), 0.0, 0.8))
     color *= (1 - 0.35 * wet)[..., None]
     rough = rough * (1 - 0.45 * wet)
+    # contact shading: a soft ring where each stone and log meets the ground, as strong as the stone stands
+    # above the ground there, so the buried part of an outcrop leaves no stain
+    occ = np.ones((N, N), np.float32)
+    ppm = N / size
+    for st in stones:
+        if st["kind"] == "stone":
+            (sx, sy, sz), r = st["squash"], st["r"]
+            reach = 1.6 * r * max(sx, sy)
+            lo, hi = np.array(st["p"][:2]) - reach, np.array(st["p"][:2]) + reach
+        else:
+            P, r = np.array(st["pts"])[:, :2], st["r"]
+            lo, hi = P.min(0) - 4 * r, P.max(0) + 4 * r
+        c0, c1 = int(max((lo[0] + size / 2) * ppm, 0)), int(min((hi[0] + size / 2) * ppm + 1, N))
+        r0, r1 = int(max((size / 2 - hi[1]) * ppm, 0)), int(min((size / 2 - lo[1]) * ppm + 1, N))
+        if r1 <= r0 or c1 <= c0:
+            continue
+        yy, xx = np.mgrid[r0:r1, c0:c1]
+        X, Y = (xx + 0.5) / ppm - size / 2, size / 2 - (yy + 0.5) / ppm     # texel centres, tile metres
+        if st["kind"] == "stone":
+            cs, sn = np.cos(st["yaw"]), np.sin(st["yaw"])
+            dx, dy = X - st["p"][0], Y - st["p"][1]
+            e = 1 - ((dx * cs + dy * sn) / (0.8 * r * sx)) ** 2 - ((dy * cs - dx * sn) / (0.8 * r * sy)) ** 2
+            top = st["p"][2] + 0.8 * r * sz * np.sqrt(np.clip(e, 0, 1))
+            stand = np.where(e > 0, np.clip(top - z[r0:r1, c0:c1], 0, None), 0)   # how far it stands up
+            if stand.max() < 0.005:
+                continue
+            ring = ndimage.gaussian_filter(stand, max(0.35 * r * ppm, 1.0)) / stand.max()
+            shade = 0.35 * min(1.0, stand.max() / (0.6 * r * sz)) * np.clip(2 * ring, 0, 1)
+        else:   # a log lies on the ground along its whole length
+            d = np.full(X.shape, np.inf)
+            for a, b in zip(P[:-1], P[1:]):
+                ab = b - a
+                tt = np.clip(((X - a[0]) * ab[0] + (Y - a[1]) * ab[1]) / (ab @ ab + 1e-9), 0, 1)
+                d = np.minimum(d, np.hypot(X - a[0] - tt * ab[0], Y - a[1] - tt * ab[1]))
+            shade = 0.3 * (1 - tx.smooth_step(d, 0.6 * r, 3 * r))
+        occ[r0:r1, c0:c1] = np.minimum(occ[r0:r1, c0:c1], 1 - shade)
+    color *= occ[..., None]
     base = os.path.join(TEX, slug)
     return dict(base_tex=tx.save(base + "_basecolor.jpg", color, quality=85),
                 rough_tex=tx.save(base + "_roughness.jpg",
@@ -211,8 +309,142 @@ def bake(slug, t, W, maps):
                 normal_tex=tx.save(base + "_normal.jpg", tx.normal_from_height(height * (1 - 0.6 * wet), 2.5), quality=88))
 
 
+# --------------------------------------------------------------------------- stones, boulders and driftwood
+STONES = {"stone_grey": 0.5, "stone_buff": 0.3, "stone_dark": 0.2}
+STONES_WATER = {"stone_grey": 0.35, "stone_buff": 0.45, "stone_dark": 0.2}   # water-worn cobbles run browner
+
+
+def scatter(t, W, F):
+    """Places rubble by the same masks as the layers: a talus apron graded from fine stones under the face to
+    boulders at its toe (big blocks roll furthest), rockfall runout beyond it, stones on ledges, cobbles in
+    stream gravel and along the waterline, boulders at the foot of cut banks, outcrops on steep convex
+    ground, field stones in grass and driftwood at the high-water line. Returns one dict per piece."""
+    h, cell = t["h"], t["meta"]["cell"] / 100
+    n = h.shape[0]
+    size = cell * (n - 1)
+    x0 = -size / 2
+    rng = np.random.default_rng(t["site"]["ground"]["seed"] + 400)
+    ss = tx.smooth_step
+    slope, dist, below, reach = F["slope"], F["rock_dist_m"], F["below_rock"], F["reach_m"]
+    talus_t = np.clip(dist / reach, 0, 1)
+    out, grid = [], {}
+
+    def free(px, py, r):
+        gi, gj = int(np.floor(px)), int(np.floor(py))
+        for a in range(gi - 3, gi + 4):
+            for b in range(gj - 3, gj + 4):
+                for qx, qy, qr in grid.get((a, b), ()):
+                    if (px - qx) ** 2 + (py - qy) ** 2 < ((r + qr) * 0.85) ** 2:
+                        return False
+        return True
+
+    ring = np.float32([[0, 0]] + [[f * np.cos(a), f * np.sin(a)] for f in (0.5, 0.85)
+                                  for a in np.linspace(0, 2 * np.pi, 8, endpoint=False)])
+
+    def under(px, py, r, sq, yaw):
+        """The ring's points under a stone, taken as its ellipsoid trimmed a fifth for the facets (x, y, ground z)."""
+        a, b = 0.8 * r * sq[0], 0.8 * r * sq[1]
+        cs, sn = np.cos(yaw), np.sin(yaw)
+        qx = px + ring[:, 0] * a * cs - ring[:, 1] * b * sn
+        qy = py + ring[:, 0] * a * sn + ring[:, 1] * b * cs
+        return ndimage.map_coordinates(h, [(qy - x0) / cell, (qx - x0) / cell], order=1, mode="nearest")
+
+    def place(density, sizer, sink, mats, flat=(0.45, 0.8)):
+        """Stones rest mostly on the lowest ground under them, so the downhill side stays in contact. A stone
+        that would show less than an eighth of its height is left out, so nothing is placed only to be buried."""
+        p = np.clip(density, 0, None) * cell * cell     # expected pieces per ground cell
+        if p.sum() <= 0:
+            return
+        names, weights = list(mats), np.array(list(mats.values()))
+        for c in rng.choice(p.size, size=rng.poisson(p.sum()), p=(p / p.sum()).ravel()):
+            i, j = divmod(int(c), n)
+            r = float(sizer(i, j))
+            px, py = x0 + (j + rng.uniform(-0.5, 0.5)) * cell, x0 + (i + rng.uniform(-0.5, 0.5)) * cell
+            lim = size / 2 - 1.2 * r
+            if abs(px) > lim or abs(py) > lim or not free(px, py, r):
+                continue
+            sz = rng.uniform(*flat)
+            sq = (rng.uniform(0.8, 1.25), rng.uniform(0.8, 1.25), sz)
+            yaw = rng.uniform(0, 2 * np.pi)
+            m = str(rng.choice(names, p=weights / weights.sum()))
+            seed = int(rng.integers(1 << 30))
+            g = under(px, py, r, sq, yaw)
+            pz = 0.7 * g.min() + 0.3 * g[0] + r * sz * (1 - 2 * sink)
+            top = pz + 0.8 * r * sz * np.sqrt(np.clip(1 - (ring ** 2).sum(1), 0, 1))
+            if (top - g).max() < max(0.005, 0.25 * r * sz):
+                continue
+            out.append(dict(kind="stone", p=(px, py, pz), r=r, squash=sq, yaw=yaw, mat=m, seed=seed, foot=r))
+            grid.setdefault((int(np.floor(px)), int(np.floor(py))), []).append((px, py, r))
+
+    U = rng.uniform
+    # big pieces first, so the small ones fill in around them
+    place(0.05 * below * ((dist > reach) & (dist < 1.8 * reach)), lambda i, j: U(0.4, 1.1), 0.35, STONES)   # runout
+    place(0.25 * W["scree"] * talus_t ** 2, lambda i, j: U(0.35, 0.85), 0.3, STONES)                         # toe
+    if t["water"]:
+        haw = t["haw"]
+        place(0.25 * ss(slope, 18, 28) * (np.abs(haw + 0.2) < 0.7), lambda i, j: U(0.3, 0.7), 0.4, STONES_WATER)
+        place(2.0 * (np.abs(haw) < 0.35), lambda i, j: U(0.05, 0.2), 0.4, STONES_WATER, flat=(0.4, 0.6))
+    # outcrops: bedrock breaking through steep ground in clusters (a ridged-noise mask), mostly buried
+    nzo = gen.Noise(t["site"]["ground"]["seed"] + 500)
+    Yg, Xg = np.mgrid[0:n, 0:n] * cell
+    cluster = ss(nzo.ridged(Xg / 6, Yg / 6, 3), 0.55, 0.75)
+    place(0.12 * ss(slope, 14, 28) * cluster * (W["rock"] < 0.3) * (W["sediment"] + W["mud"] < 0.3),
+          lambda i, j: U(0.4, 1.3), 0.6, STONES)
+    place(6.0 * W["scree"], lambda i, j: (0.05 + 0.2 * talus_t[i, j] ** 1.5) * U(0.6, 1.4), 0.25, STONES)   # talus
+    place(0.25 * (W["rock"] + W["moss"] > 0.5) * (slope < 62), lambda i, j: U(0.06, 0.2), 0.2, STONES)       # ledges
+    place(1.5 * ss(W["gravel"], 0.3, 0.7), lambda i, j: U(0.04, 0.14), 0.35, STONES_WATER, flat=(0.4, 0.6))
+    place(0.04 * ss(W["grass"], 0.5, 0.9) * (0.3 + cluster), lambda i, j: U(0.08, 0.3), 0.5, STONES)       # field stones
+
+    if t["water"]:   # driftwood: a few logs and branches stranded along the high-water line
+        cand = np.argwhere((t["haw"] > 0.5) & (t["haw"] < 1.3) & (slope < 25))
+        gy, gx = np.gradient(h, cell)
+        for _ in range(6 if len(cand) else 0):
+            i, j = cand[rng.integers(len(cand))]
+            along = np.arctan2(gx[i, j], -gy[i, j]) + U(-0.5, 0.5)     # roughly along the contour
+            L, r = U(1.2, 3.6), U(0.05, 0.14)
+            px, py = x0 + j * cell, x0 + i * cell
+            ends = [(px + np.cos(along) * L / 2 * s_, py + np.sin(along) * L / 2 * s_) for s_ in (-1, 1)]
+            if any(abs(e) > size / 2 - 0.3 for e in np.ravel(ends)) or not free(px, py, L / 2):
+                continue
+            hz = lambda q: float(ndimage.map_coordinates(h, [[(q[1] - x0) / cell], [(q[0] - x0) / cell]], order=1)[0])
+            pts = [(q[0], q[1], hz(q) + r * 0.5) for q in [ends[0], ((ends[0][0] + ends[1][0]) / 2, (ends[0][1] + ends[1][1]) / 2), ends[1]]]
+            mid = pts[1]
+            pts[1] = (mid[0], mid[1], max(mid[2], (pts[0][2] + pts[2][2]) / 2))
+            stub = (along + U(0.6, 1.1) * rng.choice([-1, 1]), U(0.3, 0.8))
+            out.append(dict(kind="log", pts=pts, r=r, stub=stub, p=(px, py), foot=L / 2 * 0.5))
+            grid.setdefault((int(np.floor(px)), int(np.floor(py))), []).append((px, py, L / 2))
+    return out
+
+
+def stone(bm, st):
+    """A faceted stone: a jittered sphere sliced by a few random planes, so it breaks into flat faces and edges."""
+    rng = random.Random(st["seed"])
+    vs = bmesh.ops.create_icosphere(bm, subdivisions=1 if st["r"] < 0.3 else 2, radius=1.0)["verts"]
+    cuts = [Vector((rng.gauss(0, 1), rng.gauss(0, 1), rng.gauss(0, 1))).normalized() for _ in range(rng.randint(3, 6))]
+    offs = [rng.uniform(0.55, 0.85) for _ in cuts]
+    rot = Matrix.Rotation(st["yaw"], 3, "Z")
+    sx, sy, sz = st["squash"]
+    r = st["r"]
+    for v in vs:
+        co = v.co * (1 + rng.uniform(-0.1, 0.1))
+        for nrm, d in zip(cuts, offs):
+            k = co.dot(nrm) - d
+            if k > 0:
+                co = co - nrm * k
+        v.co = rot @ Vector((co.x * sx * r, co.y * sy * r, co.z * sz * r)) + Vector(st["p"])
+    for f in {f for v in vs for f in v.link_faces}:
+        f.material_index = _M[st["mat"]]
+
+
+def driftwood(bm, st):
+    path_tube(bm, st["pts"], st["r"], "wood", segs=8)
+    a, L = st["stub"]
+    p = Vector(st["pts"][1])
+    path_tube(bm, [p, p + Vector((np.cos(a) * L, np.sin(a) * L, st["r"] * 0.3))], st["r"] * 0.45, "wood", segs=6)
+
+
 # --------------------------------------------------------------------------- mesh
-def tile_builder(slug, t, W):
+def tile_builder(slug, t, W, pieces):
     h, cell = t["h"], t["meta"]["cell"] / 100
     n = h.shape[0]
     size = cell * (n - 1)
@@ -265,25 +497,13 @@ def tile_builder(slug, t, W):
             f.material_index = _M["water"]
             for lp in f.loops:
                 lp[uv].uv = (lp.vert.co.x / size + 0.5, lp.vert.co.y / size + 0.5)
-        # boulders and scree stones on the talus, each sunk a third into the ground
-        rng = random.Random(seed)
-        scree, rock = W["scree"], W["rock"]
-        cand = np.argwhere((scree > 0.5) | (rock > 0.6))
-        count = int(min(len(cand), (scree > 0.5).sum() * 0.02 + (rock > 0.6).sum() * 0.004))
-        for _ in range(count):
-            i, j = cand[rng.randrange(len(cand))]
-            on_face = rock[i, j] > 0.6
-            r = rng.uniform(0.12, 0.35) if on_face else rng.choice([rng.uniform(0.08, 0.2)] * 3 + [rng.uniform(0.3, 0.9)])
-            lim = size / 2 - 1.3 * r
-            px = min(max(x0 + (j + rng.uniform(-0.5, 0.5)) * cell, -lim), lim)
-            py = min(max(x0 + (i + rng.uniform(-0.5, 0.5)) * cell, -lim), lim)
-            zz = h[max(i - 1, 0):i + 2, max(j - 1, 0):j + 2].min()
-            vs = lump(bm, r, (px, py, zz + r * 0.35), "boulder",
-                      squash=(rng.uniform(0.8, 1.3), rng.uniform(0.8, 1.3), rng.uniform(0.45, 0.75)),
-                      rough=0.22, seed=rng.randrange(10 ** 6), subdiv=1 if r < 0.25 else 2)
-            for f in {f for v in vs for f in v.link_faces}:
-                nrm = f.normal
-                ax = max(range(3), key=lambda a: abs(nrm[a]))
+        # rubble and driftwood, textured by a box projection one tile a metre
+        for st in pieces:
+            (stone if st["kind"] == "stone" else driftwood)(bm, st)
+        boxed = {_M[k] for k in (*STONES, "wood")}
+        for f in bm.faces:
+            if f.material_index in boxed:
+                ax = max(range(3), key=lambda a: abs(f.normal[a]))
                 for lp in f.loops:
                     c = lp.vert.co
                     lp[uv].uv = [(c.y, c.z), (c.x, c.z), (c.x, c.y)][ax]
@@ -297,7 +517,8 @@ LOOKS = [
         "terrain_hillside": {"roughness": 0.45, "envMapIntensity": 1.5},
         "terrain_riverbank": {"roughness": 0.45, "envMapIntensity": 1.5},
         "terrain_cliff": {"roughness": 0.45, "envMapIntensity": 1.5},
-        "terrain_boulder": {"roughness": 0.35, "envMapIntensity": 1.6},
+        "terrain_stone_*": {"roughness": 0.35, "envMapIntensity": 1.6},
+        "terrain_wood": {"roughness": 0.5},
         "terrain_water": {"opacity": 0.8, "envMapIntensity": 2}}},
 ]
 
@@ -307,22 +528,30 @@ def main():
     maps = layer_maps()
     materials, parts, about = {}, [], {}
     for slug, t in tiles.items():
-        W, slope = layer_weights(t)
-        materials[slug] = mat((1, 1, 1), rough=1.0, **bake(slug, t, W, maps))
-        parts.append((slug, t["site"]["label"], "ground", tile_builder(slug, t, W), {"bevel": 0, "uv": "own"}))
+        W, F = layer_weights(t)
+        pieces = scatter(t, W, F)
+        materials[slug] = mat((1, 1, 1), rough=1.0, **bake(slug, t, W, F, maps, pieces))
+        parts.append((slug, t["site"]["label"], "ground", tile_builder(slug, t, W, pieces), {"bevel": 0, "uv": "own"}))
+        slope = F["slope"]
         about[slug] = {"layers_pct": {k: round(float(W[k].mean()) * 100, 1) for k in ORDER},
                        "relief_m": round(float(t["h"].max() - t["h"].min()), 2),
                        "max_slope_deg": round(float(slope.max()), 1),
-                       "water_level_m": t["water"][0] if t["water"] else None}
+                       "water_level_m": t["water"][0] if t["water"] else None,
+                       "stones": sum(p["kind"] == "stone" for p in pieces), "logs": sum(p["kind"] == "log" for p in pieces)}
     beds, grain = tx.noise(81, 2.0, stretch=(1.0, 0.05)), tx.noise(82, 0.5)   # subsoil in level beds
     strata = tx._write(TEX, "strata", tx.lerp((0.33, 0.25, 0.17), (0.16, 0.12, 0.09), beds) * (0.85 + 0.3 * grain[..., None]),
                        0.92 + 0.0 * grain, beds * 0.5 + grain * 0.5, 2.0)
     materials["strata"] = mat((1, 1, 1), rough=1.0, **strata)
     c, r, hgt = maps["rock"]
-    rock_tex = dict(base_tex=tx.save(os.path.join(TEX, "boulder_basecolor.jpg"), np.asarray(c)),
-                    rough_tex=tx.save(os.path.join(TEX, "boulder_roughness.jpg"), np.stack([r] * 3, -1)),
-                    normal_tex=tx.save(os.path.join(TEX, "boulder_normal.jpg"), tx.normal_from_height(hgt, 2.0)))
-    materials["boulder"] = mat((1, 1, 1), rough=1.0, **rock_tex)
+    shared = dict(rough_tex=tx.save(os.path.join(TEX, "stone_roughness.jpg"), np.stack([r] * 3, -1)),
+                  normal_tex=tx.save(os.path.join(TEX, "stone_normal.jpg"), tx.normal_from_height(hgt, 2.0)))
+    for name, tint in (("stone_grey", (1.0, 1.0, 1.0)), ("stone_buff", (1.2, 1.05, 0.82)), ("stone_dark", (0.78, 0.76, 0.74))):
+        materials[name] = mat((1, 1, 1), rough=1.0, base_tex=tx.save(os.path.join(TEX, f"{name}_basecolor.jpg"),
+                                                                     np.asarray(c) * np.float32(tint)), **shared)
+    fib, knot = tx.noise(91, 1.2, stretch=(1.0, 0.04)), tx.noise(92, 2.4)   # weathered, silvered driftwood
+    wood = tx._write(TEX, "wood", tx.lerp((0.46, 0.43, 0.38), (0.22, 0.19, 0.16), fib * 0.7 + knot * 0.3),
+                     0.85 + 0.1 * fib, fib, 2.5)
+    materials["wood"] = mat((1, 1, 1), rough=1.0, **wood)
     materials["water"] = mat((0.02, 0.045, 0.04), rough=0.04, alpha=0.7)
     extra = {"looks": LOOKS, "source": "tools/data/terrain.json through tools/generate_ground.py (DESIGN.md section 11)",
              "tile_m": TILE["size_m"], "tiles": about}

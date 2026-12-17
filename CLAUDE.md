@@ -17,7 +17,8 @@ in mobile Safari and keep changes small and reliable. Prototype stage: prefer si
   real-size tiling textures (`tile=`: sidewalk flag 1.524 m, asphalt 3 m); `street_glow_*` go dark with Power off.
   Terrain: tiles from ImmSim's own ground generator (`tools/generate_ground.py`, a copy of the game repo's; keep them in step)
   run on `tools/data/terrain.json` (the generator's intent format, centimetres). M_Ground's layers (sediment, mud, soil,
-  grass, rock, scree) are baked from its masks into one texture per tile (`terrain_<tile>`); rock faces get ledges in the
+  grass, rock, scree, plus gravel and moss) are baked from its masks into one texture per tile (`terrain_<tile>`); stones,
+  boulders, outcrops and driftwood are placed by the same masks, each sitting on the ground under it; rock faces get ledges in the
   mesh. The bands in `layers` approximate M_Ground's; final ground looks are judged in Unreal.
   Café (`cafe`, `cafe_runs`): a generated place. `tools/clutter_layout.py tools/data/cafe_corner.json` places every object
   from rows that say what it serves and why, routes each fixture's own supply, drain and circuit off shared mains, runs

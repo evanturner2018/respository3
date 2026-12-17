@@ -472,7 +472,7 @@ async def t_terrain(page):
         assert close([b["max"][0] - b["min"][0], b["max"][2] - b["min"][2]], [32, 32], 0.01), (part, b)
     names = await page.evaluate(f"""(() => {{ const s = new Set(); {ED}.root.traverse(o => {{
       for (const m of [o.material].flat()) if (m?.name) s.add(m.name); }}); return [...s].sort(); }})()""")
-    assert {"terrain_hillside", "terrain_riverbank", "terrain_cliff", "terrain_water", "terrain_boulder"} <= set(names), names
+    assert {"terrain_hillside", "terrain_riverbank", "terrain_cliff", "terrain_water", "terrain_stone_grey", "terrain_wood"} <= set(names), names
     assert not page.errors, page.errors
 
 
