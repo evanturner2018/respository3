@@ -27,9 +27,12 @@
           "roughness": 0.45,
           "envMapIntensity": 1.5
         },
-        "terrain_boulder": {
+        "terrain_stone_*": {
           "roughness": 0.35,
           "envMapIntensity": 1.6
+        },
+        "terrain_wood": {
+          "roughness": 0.5
         },
         "terrain_water": {
           "opacity": 0.8,
@@ -44,41 +47,53 @@
     "hillside": {
       "layers_pct": {
         "sediment": 0.0,
-        "mud": 7.2,
-        "soil": 17.2,
-        "grass": 75.6,
+        "mud": 6.5,
+        "gravel": 3.8,
+        "soil": 13.4,
+        "grass": 76.2,
+        "moss": 0.0,
         "rock": 0.0,
         "scree": 0.0
       },
       "relief_m": 7.97,
       "max_slope_deg": 45.7,
-      "water_level_m": null
+      "water_level_m": null,
+      "stones": 98,
+      "logs": 0
     },
     "riverbank": {
       "layers_pct": {
-        "sediment": 29.1,
-        "mud": 3.0,
-        "soil": 8.7,
+        "sediment": 28.2,
+        "mud": 2.3,
+        "gravel": 1.1,
+        "soil": 8.5,
         "grass": 58.8,
-        "rock": 0.3,
+        "moss": 0.8,
+        "rock": 0.1,
         "scree": 0.1
       },
       "relief_m": 7.23,
       "max_slope_deg": 54.8,
-      "water_level_m": -0.6
+      "water_level_m": -0.6,
+      "stones": 135,
+      "logs": 3
     },
     "cliff": {
       "layers_pct": {
         "sediment": 0.0,
         "mud": 4.9,
-        "soil": 1.5,
-        "grass": 73.1,
-        "rock": 9.3,
-        "scree": 11.2
+        "gravel": 0.7,
+        "soil": 0.6,
+        "grass": 73.2,
+        "moss": 0.7,
+        "rock": 8.9,
+        "scree": 11.1
       },
       "relief_m": 11.59,
       "max_slope_deg": 78.2,
-      "water_level_m": null
+      "water_level_m": null,
+      "stones": 541,
+      "logs": 0
     }
   },
   "parts": [
@@ -93,7 +108,7 @@
         8.968,
         32.0
       ],
-      "tris": 34302
+      "tris": 36862
     },
     {
       "id": "riverbank",
@@ -106,7 +121,7 @@
         8.226,
         32.0
       ],
-      "tris": 34304
+      "tris": 38036
     },
     {
       "id": "cliff",
@@ -119,7 +134,7 @@
         12.592,
         32.0
       ],
-      "tris": 36002
+      "tris": 45902
     }
   ]
 }
