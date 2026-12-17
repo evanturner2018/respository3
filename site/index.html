@@ -30,17 +30,17 @@
 
 <div id="scrim" hidden></div>
 <aside id="sidebar" aria-label="Kits and scene">
+  <div id="sceneBox" hidden>
+    <h2>Example scenes</h2>
+    <div class="stack" id="sceneList"></div>
+    <p class="hint small">Replaces your scene; Undo brings yours back. Tap a part to see why it's there.</p>
+  </div>
   <h2>Kits</h2>
   <ul id="kitList"></ul>
   <div id="lookBox" hidden>
     <h2>Look</h2>
     <div class="seg looks" id="lookSeg" role="group" aria-label="Look"></div>
     <p class="hint small">Restyles every part of this kit at once. Exports use the look you pick.</p>
-  </div>
-  <div id="sceneBox" hidden>
-    <h2>Scenes</h2>
-    <div class="stack" id="sceneList"></div>
-    <p class="hint small">Replaces your scene with one built from this kit. Undo brings yours back.</p>
   </div>
   <label class="btn import-btn">Import models…
     <input id="importInput" type="file" multiple hidden>

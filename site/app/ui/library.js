@@ -12,6 +12,7 @@ export function initLibrary(app) {
   const { editor, viewport } = app;
   let index = [];   // kit entries: built-in, then device-only
   let current = null;
+  let examples = []; // every built-in kit's ready-made scenes, shown whichever kit is selected
 
   function renderKits() {
     const list = $("kitList");
@@ -59,33 +60,39 @@ export function initLibrary(app) {
     }
   }
 
-  /** Ready-made scenes the current kit lists in kit.json "scenes" (e.g. a generated place in each of its states). */
-  function renderScenes() {
-    const scenes = current?.scenes || [];
-    $("sceneBox").hidden = !scenes.length;
+  /** Ready-made scenes every built-in kit lists in kit.json "scenes" (e.g. a generated place in each of its states). */
+  async function loadExamples() {
+    const kits = await Promise.all(index.filter((e) => !e.local).map((e) => loadKit(e).catch(() => null)));
+    examples = kits.flatMap((kit) => (kit?.scenes || []).map((s) => ({ ...s, kit: kit.id, base: kit.base })));
+    renderKits(); // every manifest is in now, so each kit shows its thumbnail
     const list = $("sceneList");
     list.replaceChildren();
-    for (const s of scenes) {
+    for (const s of examples) {
       const b = document.createElement("button");
       b.className = "btn scene";
+      b.dataset.scene = s.id;
       b.innerHTML = `<span></span><small></small>`;
       b.querySelector("span").textContent = s.label;
       b.querySelector("small").textContent = s.note || "";
       b.onclick = () => openScene(s).catch(fail);
       list.appendChild(b);
     }
+    $("sceneBox").hidden = !examples.length;
   }
 
   async function openScene(s) {
     app.sidebar.close();
+    await select(s.kit); // the tray, title and looks follow the place
     toast(`Loading ${s.label}…`, { ms: 60000 });
-    const res = await fetch(current.base + s.file);
+    const res = await fetch(s.base + s.file);
     if (!res.ok) throw new Error(`Couldn't load scene "${s.label}" (${res.status})`);
     const layout = await res.json();
+    if (s.looks) layout.looks = { ...layout.looks, ...s.looks }; // another view of the same layout
     await loadKitsFor(layout);
     const errors = await editor.load(layout);
     editor.commit(); // an undo step: Undo brings back the scene that was there
-    app.frame();
+    const place = editor.objects.filter((o) => o.userData.kit === s.kit); // the place itself, not the streets around it
+    app.frame(place.length ? place : undefined);
     if (errors.length) toast(`${errors.length} part(s) couldn't load: ${errors[0]}`, { error: true });
     else toast(`Loaded ${s.label}: ${plural(editor.objects.length, "part")}. Undo brings your scene back.`);
   }
@@ -122,7 +129,6 @@ export function initLibrary(app) {
     $("kitTitle").textContent = entry.label + (entry.local ? " · On this device" : entry.note ? ` · ${entry.note}` : "");
     renderKits();
     renderLooks();
-    renderScenes();
     renderTray();
   }
 
@@ -174,7 +180,17 @@ export function initLibrary(app) {
         fail(e);
         await select(index[0].id);
       }
+      await loadExamples();
     },
     loadKitsFor,
+    /** Opens the example scene a link names (?scene=<id>), over the restored scene so Undo brings that back. */
+    async openLinked() {
+      const id = new URLSearchParams(location.search).get("scene");
+      if (!id) return;
+      history.replaceState(null, "", location.pathname); // so a reload keeps later edits instead of reopening it
+      const s = examples.find((e) => e.id === id);
+      if (s) await openScene(s);
+      else toast(`There's no example scene "${id}".`, { error: true });
+    },
   };
 }

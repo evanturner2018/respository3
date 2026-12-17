@@ -37,8 +37,11 @@ in mobile Safari and keep changes small and reliable. Prototype stage: prefer si
   color: "#rrggbb"}}}`). The first look is the default, applied on load (usually the kit as built, `materials: {}`).
   Keep emission modest (about 1-2.5): the viewer has no bloom, so strong values clip to white. Glow colours should be
   saturated in linear terms: the filmic tone mapping washes pale ones out to white.
-- A kit.json may list `scenes` (`[{id, label, note, file}]`, files relative to the kit): ready-made layouts shown under
-  Scenes in the sidebar while that kit is selected. Loading one replaces the scene as one undo step.
+- A kit.json may list `scenes` (`[{id, label, note, file, looks?}]`, files relative to the kit): ready-made layouts.
+  Every kit's scenes are listed under Example scenes at the top of the drawer, whichever kit is selected; `looks`
+  (`{kitId: lookId}`) overrides the file's, so one layout can be listed again as another view (the café's services
+  traced). Opening one selects its kit, frames that kit's parts and replaces the scene as one undo step.
+  `?scene=<id>` in the viewer's address opens one straight away (send these links for reviews).
 - Every kit lives in `site/kit/<kit>/` with a `kit.json` manifest (`size` is [x, y, z] in three.js axes, metres).
   To add a kit, also list it in `site/kit/index.json`. It then shows up in the sidebar.
 - Scene layout format (`kitbash-scene` v1): `{objects: [{kit, part, p: [x,y,z], q: [x,y,z,w], s}]}`, metres, Y-up.

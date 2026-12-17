@@ -121,6 +121,17 @@
       "note": "The day the city emptied"
     },
     {
+      "id": "cafe_corner_services",
+      "label": "Caf\u00e9 corner, services traced",
+      "file": "scenes/cafe_corner_as_left.json",
+      "note": "See-through walls; every pipe, drain and circuit in its colour",
+      "looks": {
+        "cafe": "xray",
+        "street": "xray",
+        "cafe_runs": "traced"
+      }
+    },
+    {
       "id": "cafe_corner_damaged",
       "label": "Caf\u00e9 corner, 10 years",
       "file": "scenes/cafe_corner_damaged.json",

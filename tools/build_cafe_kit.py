@@ -2358,6 +2358,10 @@ SCENES = [{"id": f"cafe_corner_{s}", "label": label, "file": f"scenes/cafe_corne
           for s, label, note in (("as_left", "Café corner, as left", "The day the city emptied"),
                                  ("damaged", "Café corner, 10 years", "Looted, power off, glass broken"),
                                  ("ruined", "Café corner, 30 years", "Ceiling down, cellar flooded, trees"))]
+# the layout as left again, for reviewing the services: shell and paving see-through, each run lit in its service's colour
+SCENES.insert(1, {"id": "cafe_corner_services", "label": "Café corner, services traced",
+                  "file": "scenes/cafe_corner_as_left.json", "note": "See-through walls; every pipe, drain and circuit in its colour",
+                  "looks": {"cafe": "xray", "street": "xray", "cafe_runs": "traced"}})
 
 if __name__ == "__main__":
     run("cafe", "Café corner", MATERIALS, [(*p[:4], opts_for(p[0], p[2])) for p in PARTS], fmt="gltf", uv="cube",
