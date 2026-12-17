@@ -476,6 +476,44 @@ async def t_terrain(page):
     assert not page.errors, page.errors
 
 
+async def t_scenes(page):
+    """A kit's ready-made scenes: one tap loads a generated place with its record ids and reasons, the services
+    kit opens in its first look (no glow), and Undo brings back the scene that was there."""
+    import json
+    kit = json.loads((SITE / "kit" / "cafe" / "kit.json").read_text())
+    scene = json.loads((SITE / "kit" / "cafe" / kit["scenes"][0]["file"]).read_text())
+    await page.click("#menuBtn")
+    await page.click("#kitList .kit:has(.name:text-is('Café corner'))")
+    await add(page, "chair")  # a scene of the user's own, to come back to
+    await page.click("#menuBtn")
+    assert await page.evaluate("[...document.querySelectorAll('#sceneList .scene span')].map(b => b.textContent)") == \
+        [s["label"] for s in kit["scenes"]]
+    await page.click("#sceneList .scene:nth-child(1)")
+    await wait_for(page, f"{ED}.objects.length === {len(scene['objects'])}", 180000)
+    keep = lambda o: (o["kit"], o["part"], o.get("id"), o.get("why"), bool(o.get("l")))
+    assert [keep(o) for o in await state(page)] == [keep(o) for o in scene["objects"]]
+    glow = await page.evaluate(f"""(() => {{ let g = -1; {ED}.root.traverse(o => {{ for (const m of [o.material].flat())
+      if (m?.name?.startsWith('cafe_runs_')) g = Math.max(g, m.emissiveIntensity); }}); return g; }})()""")
+    assert glow == 0, f"services kit should open in its Plain look, emissiveIntensity {glow}"
+    traced = f"""(() => {{ let c = null; {ED}.root.traverse(o => {{ for (const m of [o.material].flat())
+      if (m?.name === 'cafe_runs_cold_copper') c = [m.color.getHexString(), m.emissiveIntensity]; }}); return c; }})()"""
+    plain = await page.evaluate(traced)
+    await page.evaluate(f"(async () => {{ const d = {ED}.serialize(); d.looks = {{cafe_runs: 'traced'}}; await {ED}.load(d); }})()")
+    assert await page.evaluate(traced) == ["141414", 1], "the Traced look recolours the pipe dark under its glow"
+    await page.evaluate(f"(async () => {{ const d = {ED}.serialize(); delete d.looks.cafe_runs; await {ED}.load(d); }})()")
+    assert await page.evaluate(traced) == plain, "back to Plain restores the built colour"
+    i = next(i for i, o in enumerate(scene["objects"]) if o.get("why") and not o.get("l"))
+    await page.evaluate(f"{ED}.select({ED}.objects[{i}])")
+    assert await page.is_visible("#selWhy")
+    assert await page.evaluate("document.getElementById('selWhy').textContent") == scene["objects"][i]["why"]
+    await page.click("#menuBtn")
+    assert await page.evaluate(f"document.querySelector('#objList li:nth-child({i + 1}) .oid').textContent") == \
+        scene["objects"][i]["id"]
+    await page.mouse.click(375, 300)  # the scrim, beside the drawer
+    await undo(page)
+    await wait_for(page, f"{ED}.objects.length === 1 && {ED}.objects[0].userData.part === 'chair'")
+
+
 GROUND_AT = f"""((x, z) => {{ const o = {ED}.selected, from = o.position.clone().set(x, 200, z);
   {ED}.ray.set(from, from.clone().set(0, -1, 0));
   const hit = {ED}.ray.intersectObject(o, true).find((h) => h.object.name.startsWith('ground_'));
@@ -540,7 +578,7 @@ async def t_dig(page):
 SCENARIOS = {"editor": t_editor, "tabs": t_tabs, "center": t_center, "handles": t_handles,
              "crop": t_crop, "lock": t_lock, "panels": t_panels, "import": t_import, "memory": t_memory,
              "race": t_race, "looks": t_looks, "masonry": t_masonry,
-             "terrain": t_terrain, "dig": t_dig}
+             "terrain": t_terrain, "scenes": t_scenes, "dig": t_dig}
 
 
 async def main(names):

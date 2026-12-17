@@ -23,18 +23,26 @@ from mathutils import Matrix, Vector
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 _M = {}  # material key -> slot index, for the kit being built
+_TILE = {}  # slot index -> metres per texture repeat (materials made with tile=...)
 
 
 # --------------------------------------------------------------------------- materials
-def mat(color, metal=0.0, rough=0.5, emit=None, strength=0.0, alpha=1.0, base_tex=None, rough_tex=None, normal_tex=None):
-    """A material spec. Textures are image paths (tiling, mapped by the part's UVs)."""
+def mat(color, metal=0.0, rough=0.5, emit=None, strength=0.0, alpha=1.0, base_tex=None, rough_tex=None, normal_tex=None,
+        cull=False, tile=None):
+    """A material spec. Textures are image paths (tiling, mapped by the part's UVs).
+    cull=True makes it one-sided (backface culling, glTF doubleSided false): a ceiling built from down-facing faces
+    then hides itself from above, so a cutaway room shows its inside.
+    tile: metres per texture repeat for uv="cube" parts (a 1 in hex mosaic and a 2 m plaster texture on one part
+    each get their real size); without it the part's cube size is used."""
     return dict(color=color, metal=metal, rough=rough, emit=emit, strength=strength, alpha=alpha,
-                base_tex=base_tex, rough_tex=rough_tex, normal_tex=normal_tex)
+                base_tex=base_tex, rough_tex=rough_tex, normal_tex=normal_tex, cull=cull, tile=tile)
 
 
 def make_materials(prefix, specs):
     _M.clear()
     _M.update({k: i for i, k in enumerate(specs)})
+    _TILE.clear()
+    _TILE.update({i: s["tile"] for i, s in enumerate(specs.values()) if s.get("tile")})
     out = {}
     for key, s in specs.items():
         m = bpy.data.materials.new(f"{prefix}_{key}")
@@ -44,6 +52,7 @@ def make_materials(prefix, specs):
         b.inputs["Base Color"].default_value = (*s["color"], 1)
         b.inputs["Metallic"].default_value = s["metal"]
         b.inputs["Roughness"].default_value = s["rough"]
+        m.use_backface_culling = bool(s.get("cull"))
         if s["emit"]:
             b.inputs["Emission Color"].default_value = (*s["emit"], 1)
             b.inputs["Emission Strength"].default_value = s["strength"]
@@ -175,20 +184,67 @@ def ring(bm, radius, thickness, center, m, axis="Y", segs=32, tube_segs=8):
     sweep_tube(bm, pts, tans, thickness, m, segs=tube_segs, caps=False)
 
 
+def ring_pts(rx_, ry_, z, n=24, p=2.0, cx=0.0, cy=0.0):
+    """Points of a superellipse ring in the XY plane at height z (p=2 ellipse, larger p squarer corners)."""
+    out = []
+    for i in range(n):
+        a = 2 * math.pi * i / n
+        c, s_ = math.cos(a), math.sin(a)
+        out.append(Vector((cx + rx_ * math.copysign(abs(c) ** (2 / p), c), cy + ry_ * math.copysign(abs(s_) ** (2 / p), s_), z)))
+    return out
+
+
+def loft(bm, rings, m, cap_start=True, cap_end=True):
+    """Skin consecutive closed rings (lists of points, same count, same winding) into a surface.
+    Rings go upward with counter-clockwise winding (seen from above) for outward normals."""
+    vr = [[bm.verts.new(p) for p in r] for r in rings]
+    n = len(rings[0])
+    faces = []
+    for a, b in zip(vr, vr[1:]):
+        for i in range(n):
+            faces.append(bm.faces.new((a[i], a[(i + 1) % n], b[(i + 1) % n], b[i])))
+    if cap_start:
+        faces.append(bm.faces.new(list(reversed(vr[0]))))
+    if cap_end:
+        faces.append(bm.faces.new(vr[-1]))
+    for f in faces:
+        f.material_index = _M[m]
+    return [v for r in vr for v in r]
+
+
+def lathe(bm, profile, center, m, segs=24, cap_start=True, cap_end=True, squash=(1, 1)):
+    """Solid of revolution about Z: profile is [(radius, z), ...] from bottom to top."""
+    cx, cy, cz = center
+    rings = [ring_pts(r * squash[0], r * squash[1], cz + z, segs, 2.0, cx, cy) for r, z in profile]
+    return loft(bm, rings, m, cap_start, cap_end)
+
+
+def drop_faces(bm, direction, min_dot=0.5, verts=None):
+    """Deletes faces facing `direction` (e.g. (0, 0, 1) = up): cutaway sections show their inside."""
+    d = Vector(direction).normalized()
+    pool = {f for v in verts for f in v.link_faces} if verts is not None else set(bm.faces)
+    bm.normal_update()
+    dead = [f for f in pool if f.normal.dot(d) > min_dot]
+    bmesh.ops.delete(bm, geom=dead, context="FACES")
+
+
 # --------------------------------------------------------------------------- build / export
-def build_part(pid, builder, mats, bevel=0.008, uv="smart", recenter=False):
+def build_part(pid, builder, mats, bevel=0.008, uv="smart", recenter=False, cube=2.0):
     bm = bmesh.new()
     builder(bm)
+    shift = Vector()
     if recenter:  # pivot = bottom centre of whatever the builder made
         lo = Vector((min(v.co[i] for v in bm.verts) for i in range(3)))
         hi = Vector((max(v.co[i] for v in bm.verts) for i in range(3)))
-        bmesh.ops.translate(bm, vec=Vector((-(lo.x + hi.x) / 2, -(lo.y + hi.y) / 2, -lo.z)), verts=bm.verts)
+        shift = Vector((-(lo.x + hi.x) / 2, -(lo.y + hi.y) / 2, -lo.z))
+        bmesh.ops.translate(bm, vec=shift, verts=bm.verts)
     me = bpy.data.meshes.new(pid)
     bm.to_mesh(me)
     bm.free()
     for m in mats.values():
         me.materials.append(m)
     ob = bpy.data.objects.new(pid, me)
+    ob["pivot_at"] = (-shift.x, -shift.z, shift.y)  # where the pivot sat in the builder's frame, three.js axes
     bpy.context.scene.collection.objects.link(ob)
     for p in me.polygons:
         p.use_smooth = True
@@ -220,10 +276,16 @@ def build_part(pid, builder, mats, bevel=0.008, uv="smart", recenter=False):
     bpy.ops.object.mode_set(mode="EDIT")
     bpy.ops.mesh.select_all(action="SELECT")
     if uv == "cube":
-        bpy.ops.uv.cube_project(cube_size=2.0, correct_aspect=False, scale_to_bounds=False)
+        bpy.ops.uv.cube_project(cube_size=1.0 if _TILE else cube, correct_aspect=False, scale_to_bounds=False)
     else:
         bpy.ops.uv.smart_project(angle_limit=math.radians(66), island_margin=0.02)
     bpy.ops.object.mode_set(mode="OBJECT")
+    if uv == "cube" and _TILE:  # projected at 1 repeat per metre: scale each face to its material's tile size
+        data = ob.data.uv_layers.active.data
+        for poly in ob.data.polygons:
+            k = 1.0 / _TILE.get(poly.material_index, cube)
+            for li in poly.loop_indices:
+                data[li].uv = data[li].uv * k
     return ob
 
 
@@ -232,7 +294,7 @@ def tri_count(ob):
     return len(ob.data.loop_triangles)
 
 
-def export_part(ob, out, pid, fmt="glb"):
+def export_part(ob, out, pid, fmt="glb", image_format="AUTO"):
     """Writes one part. "glb" is a single self-contained file. "gltf" writes <pid>.gltf + <pid>.bin and puts
     images in a shared textures/ folder, so a textured kit stores each texture once instead of once per part.
     Returns the file name."""
@@ -241,7 +303,7 @@ def export_part(ob, out, pid, fmt="glb"):
     name = f"{pid}.{fmt}"
     kw = dict(export_format="GLB") if fmt == "glb" else dict(export_format="GLTF_SEPARATE", export_texture_dir="textures")
     bpy.ops.export_scene.gltf(filepath=os.path.join(out, name), use_selection=True, export_yup=True,
-                              export_apply=True, export_materials="EXPORT", export_image_format="AUTO", **kw)
+                              export_apply=True, export_materials="EXPORT", export_image_format=image_format, **kw)
     return name
 
 
@@ -285,10 +347,19 @@ def render_thumb(ob, cam, path):
     cam.rotation_euler = (-direction).to_track_quat("-Z", "Y").to_euler()
     bpy.context.scene.render.filepath = path
     bpy.ops.render.render(write_still=True)
+    shrink_png(path)
 
 
-def run(kit_id, label, materials, parts, extra=None, bevel=0.008, uv="smart", fmt="glb", recenter=False):
-    """Builds every part to site/kit/<kit_id>/ (one file each, see export_part; thumbnails; kit.json)."""
+def shrink_png(path):
+    """Rewrites a thumbnail as a 256-colour PNG with its alpha: about an eighth of the size, no visible change."""
+    from PIL import Image
+    Image.open(path).quantize(colors=256, method=Image.Quantize.FASTOCTREE).save(path)
+
+
+def run(kit_id, label, materials, parts, extra=None, bevel=0.008, uv="smart", fmt="glb", recenter=False,
+        image_format="AUTO"):
+    """Builds every part to site/kit/<kit_id>/ (one file each, see export_part; thumbnails; kit.json).
+    image_format "JPEG" keeps the exporter's packed metallic-roughness maps small (AUTO writes them as PNG)."""
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=os.path.join(ROOT, "site", "kit", kit_id))
     ap.add_argument("--no-thumbs", action="store_true")
@@ -307,12 +378,29 @@ def run(kit_id, label, materials, parts, extra=None, bevel=0.008, uv="smart", fm
         opts = spec[4] if len(spec) > 4 else {}
         if args.only and pid not in args.only:
             continue
-        ob = build_part(pid, fn, mats, bevel=opts.get("bevel", bevel), uv=opts.get("uv", uv), recenter=recenter)
-        file = export_part(ob, args.out, pid, fmt)
+        ob = build_part(pid, fn, mats, bevel=opts.get("bevel", bevel), uv=opts.get("uv", uv),
+                        recenter=opts.get("recenter", recenter), cube=opts.get("cube", 2.0))
+        file = export_part(ob, args.out, pid, fmt, image_format)
         d = ob.dimensions
         entry = {"id": pid, "label": plabel, "category": cat, "file": file, "thumb": f"thumbs/{pid}.png",
                  "size": [round(d.x, 3), round(d.z, 3), round(d.y, 3)],  # three.js axes (Y up), metres
                  "tris": tri_count(ob), **opts.get("manifest", {})}   # e.g. the terrain's "volume"
+        pa = list(ob["pivot_at"])
+        if opts.get("place_frame"):  # authored in a place's frame (room shells, service runs): it sits at pivot_at
+            entry["pivot_at"] = [round(v, 4) for v in pa]
+        elif abs(pa[0]) > 0.02 or abs(pa[2]) > 0.02:  # the builder's origin (a pole's foot), from the pivot
+            entry["origin"] = [round(-v, 4) for v in pa]
+        meta = json.loads(json.dumps(opts.get("meta", {})))
+        # ports [x, y, z] and surfaces [x0, x1, z0, z1, y] are written in the builder's frame (three.js axes):
+        # move them to the part's pivot
+        for name, v in meta.get("ports", {}).items():
+            meta["ports"][name] = [round(v[0] - pa[0], 4), round(v[1] - pa[1], 4), round(v[2] - pa[2], 4)]
+        for name, v in meta.get("surfaces", {}).items():
+            meta["surfaces"][name] = [round(v[0] - pa[0], 4), round(v[1] - pa[0], 4), round(v[2] - pa[2], 4),
+                                      round(v[3] - pa[2], 4), round(v[4] - pa[1], 4)]
+        if opts.get("mount_auto"):  # wall-hung parts are modelled at their installed height: that's the mount
+            meta["mount"] = round(pa[1], 4)
+        entry.update(meta)
         if cam:
             render_thumb(ob, cam, os.path.join(args.out, "thumbs", pid + ".png"))
         manifest["parts"].append(entry)

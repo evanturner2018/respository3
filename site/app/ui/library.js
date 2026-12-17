@@ -59,6 +59,46 @@ export function initLibrary(app) {
     }
   }
 
+  /** Ready-made scenes the current kit lists in kit.json "scenes" (e.g. a generated place in each of its states). */
+  function renderScenes() {
+    const scenes = current?.scenes || [];
+    $("sceneBox").hidden = !scenes.length;
+    const list = $("sceneList");
+    list.replaceChildren();
+    for (const s of scenes) {
+      const b = document.createElement("button");
+      b.className = "btn scene";
+      b.innerHTML = `<span></span><small></small>`;
+      b.querySelector("span").textContent = s.label;
+      b.querySelector("small").textContent = s.note || "";
+      b.onclick = () => openScene(s).catch(fail);
+      list.appendChild(b);
+    }
+  }
+
+  async function openScene(s) {
+    app.sidebar.close();
+    toast(`Loading ${s.label}…`, { ms: 60000 });
+    const res = await fetch(current.base + s.file);
+    if (!res.ok) throw new Error(`Couldn't load scene "${s.label}" (${res.status})`);
+    const layout = await res.json();
+    await loadKitsFor(layout);
+    const errors = await editor.load(layout);
+    editor.commit(); // an undo step: Undo brings back the scene that was there
+    app.frame();
+    if (errors.length) toast(`${errors.length} part(s) couldn't load: ${errors[0]}`, { error: true });
+    else toast(`Loaded ${s.label}: ${plural(editor.objects.length, "part")}. Undo brings your scene back.`);
+  }
+
+  /** Loads every kit a saved layout uses, so its parts can be placed. Missing kits are skipped. */
+  async function loadKitsFor(layout) {
+    for (const id of new Set((layout?.objects || []).map((o) => o.kit))) {
+      const entry = index.find((k) => k.id === id);
+      if (entry) await loadKit(entry).catch(() => {});
+    }
+    renderKits();
+  }
+
   function renderTray() {
     const tray = $("tray");
     tray.replaceChildren();
@@ -82,6 +122,7 @@ export function initLibrary(app) {
     $("kitTitle").textContent = entry.label + (entry.local ? " · On this device" : entry.note ? ` · ${entry.note}` : "");
     renderKits();
     renderLooks();
+    renderScenes();
     renderTray();
   }
 
@@ -134,13 +175,6 @@ export function initLibrary(app) {
         await select(index[0].id);
       }
     },
-    /** Loads every kit a saved layout uses, so its parts can be placed. Missing kits are skipped. */
-    async loadKitsFor(layout) {
-      for (const id of new Set((layout?.objects || []).map((o) => o.kit))) {
-        const entry = index.find((k) => k.id === id);
-        if (entry) await loadKit(entry).catch(() => {});
-      }
-      renderKits();
-    },
+    loadKitsFor,
   };
 }

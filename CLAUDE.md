@@ -13,6 +13,8 @@ in mobile Safari and keep changes small and reliable. Prototype stage: prefer si
   Masonry: composite parts (ImmSim's recipe + deltas model): `tools/data/masonry.json` holds the brick, material numbers and
   bays; `tools/masonry_layout.py` lays bricks out in integer mm and checks the bay tiles exactly. Solid common bond: front (`s`) and back (`b`)
   wythes plus header (`h`) courses, no backing. Brick ids are `<bay>/c<course><s|b|h><slot>`.
+  Street: ground parts (sidewalks, corner, roads, trench, hose) in the café's frame (`place_frame`, see build_cafe_kit.py);
+  real-size tiling textures (`tile=`: sidewalk flag 1.524 m, asphalt 3 m); `street_glow_*` go dark with Power off.
   Terrain: tiles from ImmSim's own ground generator (`tools/generate_ground.py`, a copy of the game repo's; keep them in step)
   run on `tools/data/terrain.json` (the generator's intent format, centimetres). M_Ground's layers (sediment, mud, soil,
   grass, rock, scree, plus gravel and moss) are baked from its masks into one texture per tile (`terrain_<tile>`); stones,
@@ -24,9 +26,18 @@ in mobile Safari and keep changes small and reliable. Prototype stage: prefer si
   in kit.json `solid.materials`), x fastest, then y, then z (three.js axes, metres, origin `[-16, 0, -16]`).
   The block's sides and top are air and its bottom layer solid. A site's `records` (the cliff's subway `tube`) are
   cut in after the beds. kitlib's per-part `manifest` option puts `volume` in the part's kit.json entry.
+  Café (`cafe`, `cafe_runs`): a generated place. `tools/clutter_layout.py tools/data/cafe_corner.json` places every object
+  from rows that say what it serves and why, routes each fixture's own supply, drain and circuit off shared mains, runs
+  the checks (clearances, code distances, no pipe through another) and writes the scenes and records to
+  `site/kit/cafe/scenes/`. `tools/build_runs_kit.py cafe_corner` then builds one part per run (`cafe_runs`, place
+  frame); rerun the layout after it so run records pick up their pivots. Edit the data, never the scene files.
 - A kit.json may carry `looks`: style presets the viewer applies to the kit's shared materials
-  (`{id, label, materials: {"<name or prefix*>": {roughness, metalness, emissiveIntensity, opacity, envMapIntensity}}}`).
-  The first look is the kit as built. Keep emission modest (about 1-2.5): the viewer has no bloom, so strong values clip to white.
+  (`{id, label, materials: {"<name or prefix*>": {roughness, metalness, emissiveIntensity, opacity, envMapIntensity,
+  color: "#rrggbb"}}}`). The first look is the default, applied on load (usually the kit as built, `materials: {}`).
+  Keep emission modest (about 1-2.5): the viewer has no bloom, so strong values clip to white. Glow colours should be
+  saturated in linear terms: the filmic tone mapping washes pale ones out to white.
+- A kit.json may list `scenes` (`[{id, label, note, file}]`, files relative to the kit): ready-made layouts shown under
+  Scenes in the sidebar while that kit is selected. Loading one replaces the scene as one undo step.
 - Every kit lives in `site/kit/<kit>/` with a `kit.json` manifest (`size` is [x, y, z] in three.js axes, metres).
   To add a kit, also list it in `site/kit/index.json`. It then shows up in the sidebar.
 - Scene layout format (`kitbash-scene` v1): `{objects: [{kit, part, p: [x,y,z], q: [x,y,z,w], s}]}`, metres, Y-up.
@@ -34,6 +45,8 @@ in mobile Safari and keep changes small and reliable. Prototype stage: prefer si
   Cropped parts also carry `c` (clip planes `[nx, ny, nz, constant]` in the part model's own space, inside = positive)
   and `o` (model offset that puts the pivot at the cropped piece's bottom centre). `crop.js` re-cuts them on load.
   Locked parts carry `l: 1` (not pickable in the viewport; still exported). A layout may carry `looks: {kitId: lookId}`.
+  Generated parts may carry `id` (their record id, shown in the objects list) and `why` (the reason they're there, shown
+  under the selected part's name); both round-trip. Duplicates drop them.
   Dug solid ground carries `v`: `{"x<cx>y<cy>z<cz>": base64(deflate(the chunk's distances, then its materials))}`,
   only chunks that differ from the tile as built. A chunk owns its 32 samples per axis; the last one also the block's last.
   The editor autosaves it in localStorage. Exported `.glb` scenes carry it in the root node's extras as `kitbashScene`,
@@ -52,7 +65,7 @@ in mobile Safari and keep changes small and reliable. Prototype stage: prefer si
   - `crop.js` geometry clipping + the crop box tool; `exporter.js` scene .glb + share sheet.
   - `ground.js` solid ground: meshes a part's volume per chunk (surface nets), digs, saves changed chunks as `v`,
     drops loose rubble into holes, and shades how open each spot is to the sky in vertex colours (no shadows here).
-  - `ui/` DOM only: `library.js` (kits, tray, import), `sidebar.js` (drawer, objects list), `inspector.js`
+  - `ui/` DOM only: `library.js` (kits, looks, scenes, tray, import), `sidebar.js` (drawer, objects list), `inspector.js`
     (selection tabs; buttons are data-driven via `data-act`), `toolbar.js` (top bar, export sheet).
   Pointer handler order matters: TransformControls (touch handles) and CropTool, then the Editor, then OrbitControls.
   Create them in that order (see main.js).

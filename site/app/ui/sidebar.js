@@ -32,7 +32,13 @@ export function initSidebar(app) {
       b.setAttribute("aria-current", String(o === editor.selected));
       b.innerHTML = `<span class="n"></span><small></small>`;
       b.querySelector(".n").textContent = `${i + 1}. ${o.userData.label}`;
-      b.querySelector("small").textContent = big < 1 ? `${Math.round(big * 100) || "<1"} cm` : `${big.toFixed(1)} m`;
+      if (o.userData.id) { // a generated scene's record id, so a part can be found from its record and back
+        const id = document.createElement("small");
+        id.className = "oid";
+        id.textContent = o.userData.id;
+        b.querySelector(".n").appendChild(id);
+      }
+      b.querySelector(":scope > small").textContent = big < 1 ? `${Math.round(big * 100) || "<1"} cm` : `${big.toFixed(1)} m`;
       b.onclick = () => { editor.select(o); app.frame(o, TINY); setOpen(false); };
       const lock = document.createElement("button");
       lock.className = "btn obj-lock";

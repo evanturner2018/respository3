@@ -93,20 +93,24 @@ export function sharedMaterial(kitId, name, make) {
 }
 
 // ---------------------------------------------------------------- looks (style presets from kit.json "looks")
-// A look overrides a few PBR values on the kit's shared materials, matched by name ("prefix_*" matches any
-// ending). The first look is the kit as built. Exports carry whichever look is active.
+// A look overrides a few PBR values (and optionally the base colour, as "#rrggbb") on the kit's shared materials,
+// matched by name ("prefix_*" matches any ending). The first look is the default, applied on load.
+// Exports carry whichever look is active.
 const LOOK_PROPS = ["roughness", "metalness", "emissiveIntensity", "opacity", "envMapIntensity"];
-const activeLooks = new Map(); // kitId -> look id (only when not the first/default look)
+const activeLooks = new Map(); // kitId -> look id (only when not the first look, which is the default)
 
 function styleMaterial(kit, m) {
-  m.userData.base ??= Object.fromEntries(LOOK_PROPS.map((k) => [k, m[k]]).concat([["transparent", m.transparent]]));
+  m.userData.base ??= Object.fromEntries(LOOK_PROPS.map((k) => [k, m[k]])
+    .concat([["transparent", m.transparent], ["color", m.color?.getHex()]]));
   const base = m.userData.base;
   for (const k of LOOK_PROPS) m[k] = base[k];
-  const look = kit.looks?.find((l) => l.id === activeLooks.get(kit.id));
+  if (m.color) m.color.setHex(base.color);
+  const look = kit.looks?.find((l) => l.id === (activeLooks.get(kit.id) ?? kit.looks[0].id));
   for (const [pattern, values] of Object.entries(look?.materials || {})) {
     const hit = pattern.endsWith("*") ? m.name.startsWith(pattern.slice(0, -1)) : m.name === pattern;
     if (!hit) continue;
     for (const k of LOOK_PROPS) if (typeof values[k] === "number") m[k] = values[k];
+    if (m.color && typeof values.color === "string" && /^#[0-9a-f]{6}$/i.test(values.color)) m.color.set(values.color);
   }
   const transparent = base.transparent || m.opacity < 1;
   if (transparent !== m.transparent) { m.transparent = transparent; m.needsUpdate = true; }

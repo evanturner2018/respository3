@@ -69,7 +69,7 @@ export class Editor {
   // ---------------------------------------------------------------- adding / removing
   add(kitId, partId, placement) { return this.#run(() => this.#add(kitId, partId, placement)); }
 
-  async #add(kitId, partId, { position, quaternion, scale, crop, offset, locked, v } = {}, { select = true, commit = true } = {}) {
+  async #add(kitId, partId, { position, quaternion, scale, crop, offset, locked, id, why, v } = {}, { select = true, commit = true } = {}) {
     const model = await instantiate(kitId, partId);
     const solid = await this.#makeSolid(model, kitId, partId, v, crop);
     if (crop?.length) clipObject(model, planesFromArrays(crop));
@@ -79,6 +79,7 @@ export class Editor {
     obj.name = `${partId}_${++this.counter}`;
     obj.userData = { kit: kitId, part: partId, label: findPart(kitId, partId)?.label || partId,
       crop: crop?.length ? crop : undefined, offset: offset || undefined, locked: locked || undefined,
+      id: id || undefined, why: why || undefined, // a generated scene's record id and the reason it's there
       v: solid ? undefined : v || undefined }; // digs kept as they came when the ground can't go solid here
     if (position) obj.position.fromArray(position);
     else obj.position.copy(this.#spawnPoint());
@@ -476,6 +477,8 @@ export class Editor {
           ? round(o.scale.x, 4) : o.scale.toArray().map((v) => round(v, 4)),
         ...(o.userData.crop ? { c: o.userData.crop, o: o.userData.offset } : {}),
         ...(o.userData.locked ? { l: 1 } : {}),
+        ...(o.userData.id ? { id: o.userData.id } : {}),
+        ...(o.userData.why ? { why: o.userData.why } : {}),
         ...(this.#digs(o) ? { v: this.#digs(o) } : {}),
       })),
     };
@@ -492,7 +495,9 @@ export class Editor {
     const errors = [];
     for (const o of list) {
       try {
-        await this.#add(o.kit, o.part, { position: o.p, quaternion: o.q, scale: o.s, crop: o.c, offset: o.o, locked: !!o.l, v: o.v },
+        const text = (v) => (typeof v === "string" ? v : undefined);
+        await this.#add(o.kit, o.part, { position: o.p, quaternion: o.q, scale: o.s, crop: o.c, offset: o.o, locked: !!o.l,
+          id: text(o.id), why: text(o.why), v: o.v },
           { select: false, commit: false });
       } catch (e) { errors.push(e.message); }
     }

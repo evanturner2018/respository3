@@ -1,0 +1,1479 @@
+{
+  "kit": "cafe_runs",
+  "label": "Cafe corner: services",
+  "units": "metres",
+  "grid": 0.5,
+  "pivot": "bottom-centre",
+  "front": "+Z (three.js) / -Y (Blender)",
+  "looks": [
+    {
+      "id": "plain",
+      "label": "Plain",
+      "materials": {
+        "cafe_runs_*": {
+          "emissiveIntensity": 0
+        }
+      }
+    },
+    {
+      "id": "traced",
+      "label": "Traced",
+      "materials": {
+        "cafe_runs_*": {
+          "color": "#141414",
+          "emissiveIntensity": 1,
+          "metalness": 0,
+          "roughness": 1,
+          "envMapIntensity": 0
+        }
+      }
+    }
+  ],
+  "place": {
+    "id": "cafe_corner",
+    "frame": "the place's frame (see its kit)"
+  },
+  "notes": "Generated from the place's runs by tools/build_runs_kit.py; one part per run, each sits at its pivot_at.",
+  "parts": [
+    {
+      "id": "run_water_service",
+      "label": "Cold: water service",
+      "category": "cold",
+      "file": "run_water_service.glb",
+      "thumb": "thumbs/run_water_service.png",
+      "size": [
+        0.041,
+        0.041,
+        9.75
+      ],
+      "tris": 28,
+      "pivot_at": [
+        6.6,
+        -1.7707,
+        3.125
+      ]
+    },
+    {
+      "id": "run_cold_main",
+      "label": "Cold: cold main",
+      "category": "cold",
+      "file": "run_cold_main.glb",
+      "thumb": "thumbs/run_cold_main.png",
+      "size": [
+        1.291,
+        1.546,
+        11.291
+      ],
+      "tris": 144,
+      "pivot_at": [
+        5.9753,
+        -1.7731,
+        -7.375
+      ]
+    },
+    {
+      "id": "run_cold_riser",
+      "label": "Cold: cold riser",
+      "category": "cold",
+      "file": "run_cold_riser.glb",
+      "thumb": "thumbs/run_cold_riser.png",
+      "size": [
+        0.1,
+        4.69,
+        0.106
+      ],
+      "tris": 148,
+      "pivot_at": [
+        5.3483,
+        -0.2695,
+        -13.0
+      ]
+    },
+    {
+      "id": "run_cafe_cold",
+      "label": "Cold: cafe cold",
+      "category": "cold",
+      "file": "run_cafe_cold.glb",
+      "thumb": "thumbs/run_cafe_cold.png",
+      "size": [
+        1.443,
+        0.193,
+        18.479
+      ],
+      "tris": 272,
+      "pivot_at": [
+        6.6783,
+        -0.4272,
+        -11.625
+      ]
+    },
+    {
+      "id": "run_cafe_cold_west",
+      "label": "Cold: cafe cold west",
+      "category": "cold",
+      "file": "run_cafe_cold_west.glb",
+      "thumb": "thumbs/run_cafe_cold_west.png",
+      "size": [
+        2.411,
+        0.062,
+        0.022
+      ],
+      "tris": 76,
+      "pivot_at": [
+        4.8056,
+        -0.4624,
+        -20.85
+      ]
+    },
+    {
+      "id": "run_hot_kitchen",
+      "label": "Hot: hot kitchen",
+      "category": "hot",
+      "file": "run_hot_kitchen.glb",
+      "thumb": "thumbs/run_hot_kitchen.png",
+      "size": [
+        2.295,
+        0.452,
+        0.207
+      ],
+      "tris": 124,
+      "pivot_at": [
+        4.5476,
+        -0.99,
+        -20.4075
+      ]
+    },
+    {
+      "id": "run_hot_east",
+      "label": "Hot: hot east",
+      "category": "hot",
+      "file": "run_hot_east.glb",
+      "thumb": "thumbs/run_hot_east.png",
+      "size": [
+        1.727,
+        0.025,
+        0.022
+      ],
+      "tris": 48,
+      "pivot_at": [
+        6.5364,
+        -0.5624,
+        -20.5
+      ]
+    },
+    {
+      "id": "run_bar_tempered",
+      "label": "Hot: bar tempered",
+      "category": "hot",
+      "file": "run_bar_tempered.glb",
+      "thumb": "thumbs/run_bar_tempered.png",
+      "size": [
+        0.016,
+        0.05,
+        0.016
+      ],
+      "tris": 28,
+      "pivot_at": [
+        7.62,
+        0.685,
+        -9.6561
+      ]
+    },
+    {
+      "id": "run_lav_a_tempered",
+      "label": "Hot: lav a tempered",
+      "category": "hot",
+      "file": "run_lav_a_tempered.glb",
+      "thumb": "thumbs/run_lav_a_tempered.png",
+      "size": [
+        0.016,
+        0.05,
+        0.016
+      ],
+      "tris": 28,
+      "pivot_at": [
+        3.06,
+        0.685,
+        -13.0939
+      ]
+    },
+    {
+      "id": "run_lav_b_tempered",
+      "label": "Hot: lav b tempered",
+      "category": "hot",
+      "file": "run_lav_b_tempered.glb",
+      "thumb": "thumbs/run_lav_b_tempered.png",
+      "size": [
+        0.016,
+        0.05,
+        0.016
+      ],
+      "tris": 28,
+      "pivot_at": [
+        7.62,
+        0.685,
+        -14.1561
+      ]
+    },
+    {
+      "id": "run_stack",
+      "label": "Drain: stack",
+      "category": "drain",
+      "file": "run_stack.glb",
+      "thumb": "thumbs/run_stack.png",
+      "size": [
+        0.143,
+        7.07,
+        0.143
+      ],
+      "tris": 88,
+      "pivot_at": [
+        5.33,
+        -2.65,
+        -15.1
+      ]
+    },
+    {
+      "id": "run_building_drain",
+      "label": "Drain: building drain",
+      "category": "drain",
+      "file": "run_building_drain.glb",
+      "thumb": "thumbs/run_building_drain.png",
+      "size": [
+        1.377,
+        0.198,
+        15.1
+      ],
+      "tris": 456,
+      "pivot_at": [
+        4.713,
+        -2.7255,
+        -7.55
+      ]
+    },
+    {
+      "id": "run_house_sewer",
+      "label": "Drain: house sewer",
+      "category": "drain",
+      "file": "run_house_sewer.glb",
+      "thumb": "thumbs/run_house_sewer.png",
+      "size": [
+        0.208,
+        0.735,
+        11.404
+      ],
+      "tris": 260,
+      "pivot_at": [
+        4.1,
+        -3.2812,
+        5.7019
+      ]
+    },
+    {
+      "id": "run_fai",
+      "label": "Vent: fai",
+      "category": "vent",
+      "file": "run_fai.glb",
+      "thumb": "thumbs/run_fai.png",
+      "size": [
+        0.143,
+        3.048,
+        1.193
+      ],
+      "tris": 368,
+      "pivot_at": [
+        4.1,
+        -2.65,
+        -0.475
+      ]
+    },
+    {
+      "id": "run_kitchen_drain",
+      "label": "Drain: kitchen drain",
+      "category": "drain",
+      "file": "run_kitchen_drain.glb",
+      "thumb": "thumbs/run_kitchen_drain.png",
+      "size": [
+        0.467,
+        3.089,
+        5.612
+      ],
+      "tris": 412,
+      "pivot_at": [
+        5.15,
+        -2.7036,
+        -17.9059
+      ]
+    },
+    {
+      "id": "run_gas_service",
+      "label": "Gas: gas service",
+      "category": "gas",
+      "file": "run_gas_service.glb",
+      "thumb": "thumbs/run_gas_service.png",
+      "size": [
+        0.039,
+        0.044,
+        8.403
+      ],
+      "tris": 76,
+      "pivot_at": [
+        0.7,
+        -1.3221,
+        3.7987
+      ]
+    },
+    {
+      "id": "run_gas_house",
+      "label": "Gas: gas house",
+      "category": "gas",
+      "file": "run_gas_house.glb",
+      "thumb": "thumbs/run_gas_house.png",
+      "size": [
+        1.65,
+        1.818,
+        8.724
+      ],
+      "tris": 272,
+      "pivot_at": [
+        1.7084,
+        -2.1,
+        -4.7481
+      ]
+    },
+    {
+      "id": "run_steam_main",
+      "label": "Steam: steam main",
+      "category": "steam",
+      "file": "run_steam_main.glb",
+      "thumb": "thumbs/run_steam_main.png",
+      "size": [
+        1.888,
+        0.13,
+        8.446
+      ],
+      "tris": 172,
+      "pivot_at": [
+        1.2586,
+        -0.4901,
+        -5.4228
+      ]
+    },
+    {
+      "id": "run_steam_riser",
+      "label": "Steam: steam riser",
+      "category": "steam",
+      "file": "run_steam_riser.glb",
+      "thumb": "thumbs/run_steam_riser.png",
+      "size": [
+        0.279,
+        4.853,
+        0.848
+      ],
+      "tris": 124,
+      "pivot_at": [
+        0.2104,
+        -0.4327,
+        -10.005
+      ]
+    },
+    {
+      "id": "run_elec_utility",
+      "label": "Power: elec utility",
+      "category": "power",
+      "file": "run_elec_utility.glb",
+      "thumb": "thumbs/run_elec_utility.png",
+      "size": [
+        0.081,
+        0.361,
+        6.0
+      ],
+      "tris": 172,
+      "pivot_at": [
+        1.9,
+        -1.2455,
+        3.0
+      ]
+    },
+    {
+      "id": "run_feeder",
+      "label": "Power: feeder",
+      "category": "power",
+      "file": "run_feeder.glb",
+      "thumb": "thumbs/run_feeder.png",
+      "size": [
+        4.043,
+        1.839,
+        15.543
+      ],
+      "tris": 316,
+      "pivot_at": [
+        2.6,
+        -0.5242,
+        -7.85
+      ]
+    },
+    {
+      "id": "run_espresso_machine_00_cold_espresso",
+      "label": "Cold: espresso machine",
+      "category": "cold",
+      "file": "run_espresso_machine_00_cold_espresso.glb",
+      "thumb": "thumbs/run_espresso_machine_00_cold_espresso.png",
+      "size": [
+        0.62,
+        1.544,
+        0.033
+      ],
+      "tris": 160,
+      "pivot_at": [
+        5.6899,
+        -0.4089,
+        -6.4
+      ]
+    },
+    {
+      "id": "run_dipper_well_00_cold_dipper",
+      "label": "Cold: dipper well",
+      "category": "cold",
+      "file": "run_dipper_well_00_cold_dipper.glb",
+      "thumb": "thumbs/run_dipper_well_00_cold_dipper.png",
+      "size": [
+        0.148,
+        1.542,
+        0.031
+      ],
+      "tris": 160,
+      "pivot_at": [
+        5.9262,
+        -0.4071,
+        -7.05
+      ]
+    },
+    {
+      "id": "run_ice_maker_00_cold_ice",
+      "label": "Cold: ice maker",
+      "category": "cold",
+      "file": "run_ice_maker_00_cold_ice.glb",
+      "thumb": "thumbs/run_ice_maker_00_cold_ice.png",
+      "size": [
+        0.586,
+        0.692,
+        0.031
+      ],
+      "tris": 160,
+      "pivot_at": [
+        5.7071,
+        -0.4071,
+        -7.38
+      ]
+    },
+    {
+      "id": "run_batch_brewer_00_cold_brewer",
+      "label": "Cold: batch brewer",
+      "category": "cold",
+      "file": "run_batch_brewer_00_cold_brewer.glb",
+      "thumb": "thumbs/run_batch_brewer_00_cold_brewer.png",
+      "size": [
+        1.59,
+        1.482,
+        0.031
+      ],
+      "tris": 160,
+      "pivot_at": [
+        6.795,
+        -0.4071,
+        -3.8
+      ]
+    },
+    {
+      "id": "run_hand_sink_bar_00_cold_bar_sink",
+      "label": "Cold: hand sink bar",
+      "category": "cold",
+      "file": "run_hand_sink_bar_00_cold_bar_sink.glb",
+      "thumb": "thumbs/run_hand_sink_bar_00_cold_bar_sink.png",
+      "size": [
+        1.671,
+        1.074,
+        0.033
+      ],
+      "tris": 160,
+      "pivot_at": [
+        6.8356,
+        -0.4089,
+        -9.17
+      ]
+    },
+    {
+      "id": "run_pou_bar_00_cold_pou_bar",
+      "label": "Cold: pou bar",
+      "category": "cold",
+      "file": "run_pou_bar_00_cold_pou_bar.glb",
+      "thumb": "thumbs/run_pou_bar_00_cold_pou_bar.png",
+      "size": [
+        1.671,
+        1.074,
+        0.033
+      ],
+      "tris": 160,
+      "pivot_at": [
+        6.8356,
+        -0.4089,
+        -9.7761
+      ]
+    },
+    {
+      "id": "run_lav_a_00_cold_lav",
+      "label": "Cold: lav a",
+      "category": "cold",
+      "file": "run_lav_a_00_cold_lav.glb",
+      "thumb": "thumbs/run_lav_a_00_cold_lav.png",
+      "size": [
+        2.935,
+        1.224,
+        0.033
+      ],
+      "tris": 208,
+      "pivot_at": [
+        4.5403,
+        -0.5089,
+        -13.68
+      ]
+    },
+    {
+      "id": "run_lav_b_00_cold_lav",
+      "label": "Cold: lav b",
+      "category": "cold",
+      "file": "run_lav_b_00_cold_lav.glb",
+      "thumb": "thumbs/run_lav_b_00_cold_lav.png",
+      "size": [
+        1.652,
+        1.224,
+        0.033
+      ],
+      "tris": 208,
+      "pivot_at": [
+        6.818,
+        -0.5089,
+        -13.52
+      ]
+    },
+    {
+      "id": "run_pou_lav_a_00_cold_pou_lav",
+      "label": "Cold: pou lav a",
+      "category": "cold",
+      "file": "run_pou_lav_a_00_cold_pou_lav.glb",
+      "thumb": "thumbs/run_pou_lav_a_00_cold_pou_lav.png",
+      "size": [
+        2.962,
+        1.124,
+        0.033
+      ],
+      "tris": 208,
+      "pivot_at": [
+        4.5268,
+        -0.4589,
+        -12.9739
+      ]
+    },
+    {
+      "id": "run_pou_lav_b_00_cold_pou_lav",
+      "label": "Cold: pou lav b",
+      "category": "cold",
+      "file": "run_pou_lav_b_00_cold_pou_lav.glb",
+      "thumb": "thumbs/run_pou_lav_b_00_cold_pou_lav.png",
+      "size": [
+        1.679,
+        1.124,
+        0.033
+      ],
+      "tris": 208,
+      "pivot_at": [
+        6.8316,
+        -0.4589,
+        -14.2761
+      ]
+    },
+    {
+      "id": "run_wcs_00_cold_wc",
+      "label": "Cold: wcs",
+      "category": "cold",
+      "file": "run_wcs_00_cold_wc.glb",
+      "thumb": "thumbs/run_wcs_00_cold_wc.png",
+      "size": [
+        0.835,
+        0.754,
+        0.033
+      ],
+      "tris": 160,
+      "pivot_at": [
+        5.5827,
+        -0.4089,
+        -14.9325
+      ]
+    },
+    {
+      "id": "run_wcs_01_cold_wc",
+      "label": "Cold: wcs",
+      "category": "cold",
+      "file": "run_wcs_01_cold_wc.glb",
+      "thumb": "thumbs/run_wcs_01_cold_wc.png",
+      "size": [
+        0.534,
+        0.754,
+        0.033
+      ],
+      "tris": 160,
+      "pivot_at": [
+        5.733,
+        -0.4089,
+        -14.6275
+      ]
+    },
+    {
+      "id": "run_hand_sink_boh_00_cold_boh_sink",
+      "label": "Cold: hand sink boh",
+      "category": "cold",
+      "file": "run_hand_sink_boh_00_cold_boh_sink.glb",
+      "thumb": "thumbs/run_hand_sink_boh_00_cold_boh_sink.png",
+      "size": [
+        1.671,
+        1.074,
+        0.033
+      ],
+      "tris": 160,
+      "pivot_at": [
+        6.8356,
+        -0.4089,
+        -19.12
+      ]
+    },
+    {
+      "id": "run_sink_3comp_00_cold_3comp",
+      "label": "Cold: sink 3comp",
+      "category": "cold",
+      "file": "run_sink_3comp_00_cold_3comp.glb",
+      "thumb": "thumbs/run_sink_3comp_00_cold_3comp.png",
+      "size": [
+        0.12,
+        1.627,
+        0.524
+      ],
+      "tris": 208,
+      "pivot_at": [
+        5.94,
+        -0.4124,
+        -21.101
+      ]
+    },
+    {
+      "id": "run_prep_sink_00_cold_prep",
+      "label": "Cold: prep sink",
+      "category": "cold",
+      "file": "run_prep_sink_00_cold_prep.glb",
+      "thumb": "thumbs/run_prep_sink_00_cold_prep.png",
+      "size": [
+        0.065,
+        1.674,
+        0.507
+      ],
+      "tris": 160,
+      "pivot_at": [
+        3.7884,
+        -0.4589,
+        -21.1033
+      ]
+    },
+    {
+      "id": "run_mop_sink_00_cold_mop",
+      "label": "Cold: mop sink",
+      "category": "cold",
+      "file": "run_mop_sink_00_cold_mop.glb",
+      "thumb": "thumbs/run_mop_sink_00_cold_mop.png",
+      "size": [
+        0.065,
+        1.574,
+        0.507
+      ],
+      "tris": 160,
+      "pivot_at": [
+        7.3584,
+        -0.4089,
+        -21.1033
+      ]
+    },
+    {
+      "id": "run_water_heater_00_cold_heater",
+      "label": "Cold: water heater",
+      "category": "cold",
+      "file": "run_water_heater_00_cold_heater.glb",
+      "thumb": "thumbs/run_water_heater_00_cold_heater.png",
+      "size": [
+        0.577,
+        0.602,
+        0.067
+      ],
+      "tris": 176,
+      "pivot_at": [
+        5.7115,
+        -0.99,
+        -20.315
+      ]
+    },
+    {
+      "id": "run_sink_3comp_00_hot_3comp",
+      "label": "Hot: sink 3comp",
+      "category": "hot",
+      "file": "run_sink_3comp_00_hot_3comp.glb",
+      "thumb": "thumbs/run_sink_3comp_00_hot_3comp.png",
+      "size": [
+        0.077,
+        1.777,
+        0.863
+      ],
+      "tris": 160,
+      "pivot_at": [
+        5.6185,
+        -0.5624,
+        -20.9316
+      ]
+    },
+    {
+      "id": "run_prep_sink_00_hot_prep",
+      "label": "Hot: prep sink",
+      "category": "hot",
+      "file": "run_prep_sink_00_hot_prep.glb",
+      "thumb": "thumbs/run_prep_sink_00_hot_prep.png",
+      "size": [
+        0.065,
+        1.774,
+        0.857
+      ],
+      "tris": 160,
+      "pivot_at": [
+        3.6284,
+        -0.5589,
+        -20.9283
+      ]
+    },
+    {
+      "id": "run_mop_sink_00_hot_mop",
+      "label": "Hot: mop sink",
+      "category": "hot",
+      "file": "run_mop_sink_00_hot_mop.glb",
+      "thumb": "thumbs/run_mop_sink_00_hot_mop.png",
+      "size": [
+        0.065,
+        1.724,
+        0.857
+      ],
+      "tris": 160,
+      "pivot_at": [
+        7.1584,
+        -0.5589,
+        -20.9283
+      ]
+    },
+    {
+      "id": "run_hand_sink_boh_00_hot_boh_sink",
+      "label": "Hot: hand sink boh",
+      "category": "hot",
+      "file": "run_hand_sink_boh_00_hot_boh_sink.glb",
+      "thumb": "thumbs/run_hand_sink_boh_00_hot_boh_sink.png",
+      "size": [
+        0.279,
+        1.224,
+        1.237
+      ],
+      "tris": 208,
+      "pivot_at": [
+        7.5316,
+        -0.5589,
+        -19.8817
+      ]
+    },
+    {
+      "id": "run_hand_sink_bar_00_temp_bar_sink",
+      "label": "Hot: hand sink bar",
+      "category": "hot",
+      "file": "run_hand_sink_bar_00_temp_bar_sink.glb",
+      "thumb": "thumbs/run_hand_sink_bar_00_temp_bar_sink.png",
+      "size": [
+        0.066,
+        0.05,
+        0.343
+      ],
+      "tris": 160,
+      "pivot_at": [
+        7.638,
+        0.652,
+        -9.4847
+      ]
+    },
+    {
+      "id": "run_lav_a_00_temp_lav_a",
+      "label": "Hot: lav a",
+      "category": "hot",
+      "file": "run_lav_a_00_temp_lav_a.glb",
+      "thumb": "thumbs/run_lav_a_00_temp_lav_a.png",
+      "size": [
+        0.044,
+        0.066,
+        0.434
+      ],
+      "tris": 160,
+      "pivot_at": [
+        3.0819,
+        0.6999,
+        -13.303
+      ]
+    },
+    {
+      "id": "run_lav_b_00_temp_lav_b",
+      "label": "Hot: lav b",
+      "category": "hot",
+      "file": "run_lav_b_00_temp_lav_b.glb",
+      "thumb": "thumbs/run_lav_b_00_temp_lav_b.png",
+      "size": [
+        0.044,
+        0.066,
+        0.484
+      ],
+      "tris": 160,
+      "pivot_at": [
+        7.5981,
+        0.6999,
+        -13.922
+      ]
+    },
+    {
+      "id": "run_wcs_00_waste_wc",
+      "label": "Drain: wcs",
+      "category": "drain",
+      "file": "run_wcs_00_waste_wc.glb",
+      "thumb": "thumbs/run_wcs_00_waste_wc.png",
+      "size": [
+        0.509,
+        0.249,
+        0.413
+      ],
+      "tris": 260,
+      "pivot_at": [
+        5.0755,
+        -0.0836,
+        -14.9471
+      ]
+    },
+    {
+      "id": "run_wcs_01_waste_wc",
+      "label": "Drain: wcs",
+      "category": "drain",
+      "file": "run_wcs_01_waste_wc.glb",
+      "thumb": "thumbs/run_wcs_01_waste_wc.png",
+      "size": [
+        0.509,
+        0.249,
+        0.418
+      ],
+      "tris": 260,
+      "pivot_at": [
+        5.5845,
+        -0.0836,
+        -14.9446
+      ]
+    },
+    {
+      "id": "run_lav_a_00_waste_lav_a",
+      "label": "Drain: lav a",
+      "category": "drain",
+      "file": "run_lav_a_00_waste_lav_a.glb",
+      "thumb": "thumbs/run_lav_a_00_waste_lav_a.png",
+      "size": [
+        2.301,
+        1.394,
+        1.529
+      ],
+      "tris": 208,
+      "pivot_at": [
+        4.2085,
+        -0.5892,
+        -14.3354
+      ]
+    },
+    {
+      "id": "run_lav_b_00_waste_lav_b",
+      "label": "Drain: lav b",
+      "category": "drain",
+      "file": "run_lav_b_00_waste_lav_b.glb",
+      "thumb": "thumbs/run_lav_b_00_waste_lav_b.png",
+      "size": [
+        2.321,
+        0.884,
+        1.529
+      ],
+      "tris": 208,
+      "pivot_at": [
+        6.4614,
+        -0.0792,
+        -14.3354
+      ]
+    },
+    {
+      "id": "run_hand_sink_bar_00_waste_bar_sink",
+      "label": "Drain: hand sink bar",
+      "category": "drain",
+      "file": "run_hand_sink_bar_00_waste_bar_sink.glb",
+      "thumb": "thumbs/run_hand_sink_bar_00_waste_bar_sink.png",
+      "size": [
+        2.348,
+        3.415,
+        0.058
+      ],
+      "tris": 208,
+      "pivot_at": [
+        6.475,
+        -2.65,
+        -9.25
+      ]
+    },
+    {
+      "id": "run_floor_sink_bar_00_waste_fs_bar",
+      "label": "Drain: floor sink bar",
+      "category": "drain",
+      "file": "run_floor_sink_bar_00_waste_fs_bar.glb",
+      "thumb": "thumbs/run_floor_sink_bar_00_waste_fs_bar.png",
+      "size": [
+        0.474,
+        2.569,
+        0.107
+      ],
+      "tris": 196,
+      "pivot_at": [
+        5.5668,
+        -2.7036,
+        -6.95
+      ]
+    },
+    {
+      "id": "run_espresso_machine_00_indirect_espresso",
+      "label": "Drain: espresso machine",
+      "category": "drain",
+      "file": "run_espresso_machine_00_indirect_espresso.glb",
+      "thumb": "thumbs/run_espresso_machine_00_indirect_espresso.png",
+      "size": [
+        0.358,
+        0.932,
+        0.361
+      ],
+      "tris": 124,
+      "pivot_at": [
+        5.5821,
+        0.2026,
+        -6.7195
+      ]
+    },
+    {
+      "id": "run_dipper_well_00_indirect_dipper",
+      "label": "Drain: dipper well",
+      "category": "drain",
+      "file": "run_dipper_well_00_indirect_dipper.glb",
+      "thumb": "thumbs/run_dipper_well_00_indirect_dipper.png",
+      "size": [
+        0.217,
+        0.932,
+        0.172
+      ],
+      "tris": 124,
+      "pivot_at": [
+        5.8585,
+        0.2026,
+        -6.975
+      ]
+    },
+    {
+      "id": "run_ice_maker_00_indirect_ice",
+      "label": "Drain: ice maker",
+      "category": "drain",
+      "file": "run_ice_maker_00_indirect_ice.glb",
+      "thumb": "thumbs/run_ice_maker_00_indirect_ice.png",
+      "size": [
+        0.345,
+        0.062,
+        0.611
+      ],
+      "tris": 124,
+      "pivot_at": [
+        5.5887,
+        0.2026,
+        -7.2055
+      ]
+    },
+    {
+      "id": "run_sink_3comp_00_waste_3comp",
+      "label": "Drain: sink 3comp",
+      "category": "drain",
+      "file": "run_sink_3comp_00_waste_3comp.glb",
+      "thumb": "thumbs/run_sink_3comp_00_waste_3comp.png",
+      "size": [
+        0.199,
+        0.065,
+        0.297
+      ],
+      "tris": 76,
+      "pivot_at": [
+        4.8704,
+        0.4823,
+        -21.1586
+      ]
+    },
+    {
+      "id": "run_prep_sink_00_indirect_prep",
+      "label": "Drain: prep sink",
+      "category": "drain",
+      "file": "run_prep_sink_00_indirect_prep.glb",
+      "thumb": "thumbs/run_prep_sink_00_indirect_prep.png",
+      "size": [
+        0.631,
+        0.273,
+        0.351
+      ],
+      "tris": 124,
+      "pivot_at": [
+        3.9847,
+        0.1919,
+        -20.855
+      ]
+    },
+    {
+      "id": "run_floor_sink_kitchen_00_waste_fs_kitchen",
+      "label": "Drain: floor sink kitchen",
+      "category": "drain",
+      "file": "run_floor_sink_kitchen_00_waste_fs_kitchen.glb",
+      "thumb": "thumbs/run_floor_sink_kitchen_00_waste_fs_kitchen.png",
+      "size": [
+        0.766,
+        0.739,
+        0.187
+      ],
+      "tris": 324,
+      "pivot_at": [
+        4.6408,
+        -0.3536,
+        -20.6982
+      ]
+    },
+    {
+      "id": "run_mop_sink_00_waste_mop",
+      "label": "Drain: mop sink",
+      "category": "drain",
+      "file": "run_mop_sink_00_waste_mop.glb",
+      "thumb": "thumbs/run_mop_sink_00_waste_mop.png",
+      "size": [
+        2.377,
+        0.739,
+        0.484
+      ],
+      "tris": 412,
+      "pivot_at": [
+        6.105,
+        -0.3536,
+        -20.8465
+      ]
+    },
+    {
+      "id": "run_hand_sink_boh_00_waste_boh_sink",
+      "label": "Drain: hand sink boh",
+      "category": "drain",
+      "file": "run_hand_sink_boh_00_waste_boh_sink.glb",
+      "thumb": "thumbs/run_hand_sink_boh_00_waste_boh_sink.png",
+      "size": [
+        2.708,
+        3.415,
+        0.058
+      ],
+      "tris": 208,
+      "pivot_at": [
+        6.295,
+        -2.65,
+        -19.2
+      ]
+    },
+    {
+      "id": "run_sump_00_pumped_sump",
+      "label": "Drain: sump",
+      "category": "drain",
+      "file": "run_sump_00_pumped_sump.glb",
+      "thumb": "thumbs/run_sump_00_pumped_sump.png",
+      "size": [
+        1.456,
+        1.227,
+        0.118
+      ],
+      "tris": 208,
+      "pivot_at": [
+        6.0336,
+        -2.65,
+        -1.3653
+      ]
+    },
+    {
+      "id": "run_radiators_00_steam_rad",
+      "label": "Steam: radiators",
+      "category": "steam",
+      "file": "run_radiators_00_steam_rad.glb",
+      "thumb": "thumbs/run_radiators_00_steam_rad.png",
+      "size": [
+        0.306,
+        0.587,
+        0.12
+      ],
+      "tris": 176,
+      "pivot_at": [
+        0.1972,
+        -0.4221,
+        -1.9833
+      ]
+    },
+    {
+      "id": "run_radiators_01_steam_rad",
+      "label": "Steam: radiators",
+      "category": "steam",
+      "file": "run_radiators_01_steam_rad.glb",
+      "thumb": "thumbs/run_radiators_01_steam_rad.png",
+      "size": [
+        0.306,
+        0.587,
+        0.12
+      ],
+      "tris": 176,
+      "pivot_at": [
+        0.1972,
+        -0.4221,
+        -4.9833
+      ]
+    },
+    {
+      "id": "run_radiators_02_steam_rad",
+      "label": "Steam: radiators",
+      "category": "steam",
+      "file": "run_radiators_02_steam_rad.glb",
+      "thumb": "thumbs/run_radiators_02_steam_rad.png",
+      "size": [
+        0.306,
+        0.587,
+        0.12
+      ],
+      "tris": 176,
+      "pivot_at": [
+        0.1972,
+        -0.4221,
+        -7.9833
+      ]
+    },
+    {
+      "id": "run_rc_pos_00_circuit",
+      "label": "Power: rc pos",
+      "category": "power",
+      "file": "run_rc_pos_00_circuit.glb",
+      "thumb": "thumbs/run_rc_pos_00_circuit.png",
+      "size": [
+        0.778,
+        1.975,
+        11.878
+      ],
+      "tris": 172,
+      "pivot_at": [
+        4.98,
+        -0.66,
+        -9.43
+      ]
+    },
+    {
+      "id": "run_rc_pastry_00_circuit",
+      "label": "Power: rc pastry",
+      "category": "power",
+      "file": "run_rc_pastry_00_circuit.glb",
+      "thumb": "thumbs/run_rc_pastry_00_circuit.png",
+      "size": [
+        0.778,
+        1.975,
+        10.978
+      ],
+      "tris": 172,
+      "pivot_at": [
+        4.98,
+        -0.66,
+        -9.88
+      ]
+    },
+    {
+      "id": "run_rc_grind_00_circuit",
+      "label": "Power: rc grind",
+      "category": "power",
+      "file": "run_rc_grind_00_circuit.glb",
+      "thumb": "thumbs/run_rc_grind_00_circuit.png",
+      "size": [
+        0.778,
+        1.975,
+        9.878
+      ],
+      "tris": 172,
+      "pivot_at": [
+        4.98,
+        -0.66,
+        -10.43
+      ]
+    },
+    {
+      "id": "run_rc_espresso_00_circuit",
+      "label": "Power: rc espresso",
+      "category": "power",
+      "file": "run_rc_espresso_00_circuit.glb",
+      "thumb": "thumbs/run_rc_espresso_00_circuit.png",
+      "size": [
+        0.778,
+        1.975,
+        9.328
+      ],
+      "tris": 172,
+      "pivot_at": [
+        4.98,
+        -0.66,
+        -10.705
+      ]
+    },
+    {
+      "id": "run_rc_ice_00_circuit",
+      "label": "Power: rc ice",
+      "category": "power",
+      "file": "run_rc_ice_00_circuit.glb",
+      "thumb": "thumbs/run_rc_ice_00_circuit.png",
+      "size": [
+        0.778,
+        1.975,
+        7.428
+      ],
+      "tris": 172,
+      "pivot_at": [
+        4.98,
+        -0.66,
+        -11.655
+      ]
+    },
+    {
+      "id": "run_rc_fridge_00_circuit",
+      "label": "Power: rc fridge",
+      "category": "power",
+      "file": "run_rc_fridge_00_circuit.glb",
+      "thumb": "thumbs/run_rc_fridge_00_circuit.png",
+      "size": [
+        3.038,
+        1.975,
+        9.328
+      ],
+      "tris": 172,
+      "pivot_at": [
+        6.11,
+        -0.66,
+        -10.705
+      ]
+    },
+    {
+      "id": "run_rc_brewer_00_circuit",
+      "label": "Power: rc brewer",
+      "category": "power",
+      "file": "run_rc_brewer_00_circuit.glb",
+      "thumb": "thumbs/run_rc_brewer_00_circuit.png",
+      "size": [
+        3.038,
+        1.982,
+        11.878
+      ],
+      "tris": 172,
+      "pivot_at": [
+        6.11,
+        -0.66,
+        -9.43
+      ]
+    },
+    {
+      "id": "run_rc_reach_00_circuit",
+      "label": "Power: rc reach",
+      "category": "power",
+      "file": "run_rc_reach_00_circuit.glb",
+      "thumb": "thumbs/run_rc_reach_00_circuit.png",
+      "size": [
+        2.368,
+        1.975,
+        0.018
+      ],
+      "tris": 124,
+      "pivot_at": [
+        5.775,
+        -0.66,
+        -15.36
+      ]
+    },
+    {
+      "id": "run_rc_oven_00_circuit",
+      "label": "Power: rc oven",
+      "category": "power",
+      "file": "run_rc_oven_00_circuit.glb",
+      "thumb": "thumbs/run_rc_oven_00_circuit.png",
+      "size": [
+        3.038,
+        2.032,
+        1.508
+      ],
+      "tris": 172,
+      "pivot_at": [
+        6.11,
+        -0.66,
+        -16.105
+      ]
+    },
+    {
+      "id": "run_rc_dining_00_circuit",
+      "label": "Power: rc dining",
+      "category": "power",
+      "file": "run_rc_dining_00_circuit.glb",
+      "thumb": "thumbs/run_rc_dining_00_circuit.png",
+      "size": [
+        4.618,
+        1.975,
+        11.078
+      ],
+      "tris": 172,
+      "pivot_at": [
+        2.3,
+        -0.66,
+        -9.83
+      ]
+    },
+    {
+      "id": "run_rc_dining_01_circuit",
+      "label": "Power: rc dining",
+      "category": "power",
+      "file": "run_rc_dining_01_circuit.glb",
+      "thumb": "thumbs/run_rc_dining_01_circuit.png",
+      "size": [
+        4.618,
+        1.975,
+        7.578
+      ],
+      "tris": 172,
+      "pivot_at": [
+        2.3,
+        -0.66,
+        -11.58
+      ]
+    },
+    {
+      "id": "run_rc_sump_00_circuit",
+      "label": "Power: rc sump",
+      "category": "power",
+      "file": "run_rc_sump_00_circuit.glb",
+      "thumb": "thumbs/run_rc_sump_00_circuit.png",
+      "size": [
+        3.038,
+        2.608,
+        14.028
+      ],
+      "tris": 172,
+      "pivot_at": [
+        6.11,
+        -1.293,
+        -8.355
+      ]
+    },
+    {
+      "id": "run_water_heater_00_power_hardwired",
+      "label": "Power: water heater",
+      "category": "power",
+      "file": "run_water_heater_00_power_hardwired.glb",
+      "thumb": "thumbs/run_water_heater_00_power_hardwired.png",
+      "size": [
+        0.982,
+        2.685,
+        4.673
+      ],
+      "tris": 172,
+      "pivot_at": [
+        5.082,
+        -1.37,
+        -17.6875
+      ]
+    },
+    {
+      "id": "run_pou_bar_00_power_hardwired",
+      "label": "Power: pou bar",
+      "category": "power",
+      "file": "run_pou_bar_00_power_hardwired.glb",
+      "thumb": "thumbs/run_pou_bar_00_power_hardwired.png",
+      "size": [
+        2.888,
+        1.975,
+        5.832
+      ],
+      "tris": 172,
+      "pivot_at": [
+        6.035,
+        -0.66,
+        -12.453
+      ]
+    },
+    {
+      "id": "run_pou_lav_a_00_power_hardwired",
+      "label": "Power: pou lav a",
+      "category": "power",
+      "file": "run_pou_lav_a_00_power_hardwired.glb",
+      "thumb": "thumbs/run_pou_lav_a_00_power_hardwired.png",
+      "size": [
+        1.408,
+        1.975,
+        2.174
+      ],
+      "tris": 172,
+      "pivot_at": [
+        3.905,
+        -0.66,
+        -14.2819
+      ]
+    },
+    {
+      "id": "run_pou_lav_b_00_power_hardwired",
+      "label": "Power: pou lav b",
+      "category": "power",
+      "file": "run_pou_lav_b_00_power_hardwired.glb",
+      "thumb": "thumbs/run_pou_lav_b_00_power_hardwired.png",
+      "size": [
+        2.888,
+        1.975,
+        1.332
+      ],
+      "tris": 172,
+      "pivot_at": [
+        6.035,
+        -0.66,
+        -14.703
+      ]
+    },
+    {
+      "id": "run_window_bar_00_power_hardwired",
+      "label": "Power: window bar",
+      "category": "power",
+      "file": "run_window_bar_00_power_hardwired.glb",
+      "thumb": "thumbs/run_window_bar_00_power_hardwired.png",
+      "size": [
+        1.118,
+        1.975,
+        15.378
+      ],
+      "tris": 172,
+      "pivot_at": [
+        4.05,
+        -0.66,
+        -7.6799
+      ]
+    }
+  ]
+}
