@@ -7,6 +7,7 @@
    "size_in": 1.5,
    "material": "copper",
    "axis": "z",
+   "outside": "the city water main under the avenue",
    "path": [
     [
      6.6,
@@ -340,6 +341,7 @@
    "size_in": 4,
    "material": "cast_iron",
    "axis": "y",
+   "joins": "building_drain",
    "path": [
     [
      5.33,
@@ -417,6 +419,7 @@
    "material": "cast_iron",
    "axis": "z",
    "from": "building_drain",
+   "outside": "the combined sewer under the avenue",
    "path": [
     [
      4.1,
@@ -451,6 +454,7 @@
    "material": "cast_iron",
    "axis": "y",
    "from": "building_drain",
+   "outside": "fresh air at the sidewalk grille",
    "path": [
     [
      4.1,
@@ -627,6 +631,7 @@
    "size_in": 1.25,
    "material": "steel",
    "axis": "z",
+   "outside": "the gas main under the avenue",
    "path": [
     [
      0.7,
@@ -788,6 +793,7 @@
    "size_in": 3,
    "material": "steel",
    "axis": "z",
+   "outside": "the utility's street network under the sidewalk",
    "path": [
     [
      1.9,
