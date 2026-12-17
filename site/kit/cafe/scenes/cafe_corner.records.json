@@ -2938,9 +2938,9 @@
    "serves": "storefront",
    "why": "Plants in the display window right of the door, in the only daylight deep enough for them; they also mark the front end of the bar.",
    "p": [
-    6.6722,
+    6.5426,
     0.165,
-    -0.7309
+    -0.7578
    ],
    "q": [
     0.0,
@@ -2962,9 +2962,9 @@
    "serves": "storefront",
    "why": "Plants in the display window right of the door, in the only daylight deep enough for them; they also mark the front end of the bar.",
    "p": [
-    6.6722,
+    6.5426,
     0.165,
-    -2.2809
+    -2.3078
    ],
    "q": [
     0.0,
@@ -6153,9 +6153,9 @@
    "serves": "cafe_corner/tree_pits/00",
    "why": "A young street tree in each pit.",
    "p": [
-    10.4411,
+    10.364,
     0.14,
-    4.4359
+    4.6021
    ],
    "q": [
     0.0,
@@ -6176,9 +6176,9 @@
    "serves": "cafe_corner/tree_pits/01",
    "why": "A young street tree in each pit.",
    "p": [
-    18.5283,
+    18.3624,
     0.14,
-    4.4247
+    4.5025
    ],
    "q": [
     0.0,
@@ -6199,9 +6199,9 @@
    "serves": "cafe_corner/tree_pits/02",
    "why": "A young street tree in each pit.",
    "p": [
-    26.3919,
+    26.4082,
     0.14,
-    4.4806
+    4.6631
    ],
    "q": [
     0.0,
@@ -6222,9 +6222,9 @@
    "serves": "cafe_corner/tree_pits/03",
    "why": "A young street tree in each pit.",
    "p": [
-    34.3978,
+    34.5749,
     0.14,
-    4.6278
+    4.6749
    ],
    "q": [
     0.0,
@@ -6245,9 +6245,9 @@
    "serves": "cafe_corner/tree_pits/04",
    "why": "A young street tree in each pit.",
    "p": [
-    42.5382,
+    42.643,
     0.14,
-    4.6726
+    4.5224
    ],
    "q": [
     0.0,
