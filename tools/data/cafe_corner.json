@@ -1,7 +1,7 @@
 {
- "about": "The café corner: a neighbourhood espresso bar on the ground floor of a five-storey walk-up at a downtown corner, its cellar, and the street corner in front. Every object is placed by what it does: rows say what each thing serves and why it is where it is; mains and branches give every fixture its own supply, drain or circuit off shared mains that trace back to the street. Run: python3 tools/clutter_layout.py tools/data/cafe_corner.json. Units: metres, three.js axes (x east along the avenue from the café's side wall inner face, y up from the road, z toward the avenue; the storefront glass is at z = 0). Research: project files clutter/*.md.",
+ "about": "The café corner: a neighbourhood espresso bar on the ground floor of a five-storey walk-up at a downtown corner, its cellar, and the street corner in front. Every object is placed by what it does: rows say what each thing serves and why it is where it is; mains and branches give every fixture its own supply, drain or circuit off shared mains that trace back to the street. Run: python3 tools/place.py tools/data/cafe_corner.json. Units: metres, three.js axes (x east along the avenue from the café's side wall inner face, y up from the road, z toward the avenue; the storefront glass is at z = 0). Research: project files clutter/*.md.",
  "place": {
-  "id": "cafe_corner", "kit": "cafe", "runs_kit": "cafe_runs",
+  "id": "cafe_corner", "kit": "cafe", "runs_kit": "cafe_runs", "strict": true,
   "states": {"as_left": "As left: the afternoon the city emptied", "damaged": "10 years on", "ruined": "30 years on"}
  },
  "context": {
