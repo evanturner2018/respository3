@@ -3,11 +3,10 @@
  "place": {
   "id": "demo_room",
   "kit": "demo",
-  "strict": true,
-  "states": {"as_left": "As left", "damaged": "10 years on"}
+  "strict": true
  },
  "context": {"function": "a shop's back room"},
- "materials": {"copper": {"density_kg_m3": 8960, "scrap": true}},
+ "materials": {"copper": {"density_kg_m3": 8960}},
  "parts": {
   "sink": {"material": "porcelain", "tags": ["fixture"], "mass_kg": 20},
   "fridge": {"material": "steel", "tags": ["appliance"], "mass_kg": 60}
@@ -77,10 +76,5 @@
   ],
   "run_length": [{"branch": "hot_sink", "max": 6.1, "from_source": true,
                   "why": "hot water within 20 ft of pipe from the heater"}]
- },
- "decay": [
-  {"id": "fridge_open", "state": "damaged", "select": {"rows": ["fridge"]}, "do": {"swap": {"fridge": "fridge_open"}},
-   "why": "Someone looked for food; the door hangs open."},
-  {"id": "towels_gone", "state": "damaged", "select": {"rows": ["towels"]}, "do": "gone", "why": "Taken."}
- ]
+ }
 }

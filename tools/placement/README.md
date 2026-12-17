@@ -6,7 +6,7 @@ mains to where the service enters or leaves the place. The café corner (`tools/
 place built this way; `tests/placement/demo_place.json` is the smallest complete one, and the template to copy.
 
 ```
-python3 tools/place.py tools/data/<place>.json                      lay out, check, write scenes/records/runs
+python3 tools/place.py tools/data/<place>.json                      lay out, check, write scene/records/runs
 python3 tools/place.py tools/data/<place>.json --trace <row|id>     what feeds it, step by step, to the outside
 python3 tools/place.py tools/data/<place>.json --plan plan.png [--trace <row>]   top view, runs coloured by service
 python3 tests/test_placement.py                                     the layers' tests
@@ -24,8 +24,7 @@ Each layer reads only what the layers before it made.
 | 2 routing | `services.py` | mains, and one branch per fixture port |
 | 3 needs graph | `graph.py` | what feeds what, back to the outside; audits ports and chains |
 | 4 checks | `checks.py` | code rules (clear, apart, within, run_length), clashes, tees |
-| 5 decay | `decay.py` | later states as seeded events |
-| 6 output | `output.py` | layouts for the viewer, world records, runs for the runs kit |
+| 5 output | `output.py` | the layout for the viewer, world records, runs for the runs kit |
 
 `model.py` holds the place and its records, `geom.py` the maths, `plan.py` the top-view drawing.
 
@@ -34,10 +33,11 @@ Each layer reads only what the layers before it made.
 Metres, three.js axes (Y up, the place's own frame). Keys run top to bottom in this order.
 
 **place**: `id`, `kit` (the kit most parts come from), `runs_kit` (the kit `tools/build_runs_kit.py <place>` builds
-from the runs; leave it out to lay out and trace before any pipe is modelled), `states` (`{id: label}`, first is as
-built), `strict` (audit findings fail the build; set it on every new place).
+from the runs; leave it out to lay out and trace before any pipe is modelled), `strict` (audit findings fail the
+build; set it on every new place).
 
-**context**, **materials**: free notes copied into the records (materials: density, what breaks or burns).
+**context**, **materials**: free notes copied into the records (materials: density, what burns). Places carry no
+age or destruction for now (DESIGN.md §8): what happens to a place over time is left to the game's simulated systems.
 
 **parts**: per part, what the kit can't know: `kit` (if not the place's), `material`, `tags`, `mass_kg`,
 `place_by: "origin"`, `structure` (clear zones ignore it). The kit's `kit.json` gives each part `size` and, written by
@@ -84,11 +84,6 @@ fixture down to its main), `end` (the fitting: stop, valve, trap, airgap, box), 
 `within` (`{a, b, max}`, from `port_a` to `port_b` if given), `run_length` (`{branch, max, from_source}`). Always run:
 no pipe through another, every branch on its own main, and the needs audit.
 
-**decay**: events, in order, each in one state: `select` (`rows`, `parts`, `tags`, `id_prefix`, and for runs
-`services`, `materials`), `chance`, `do` (`"gone"`, `{"swap": {part: part}}`, `{"fall": {...}}`, `{"turn": {...}}`),
-`add` (rows placed new), `sets` (state the game reads), `looks` (kit looks from this state on). A swapped part may
-come from another kit, and keeps the old part's builder `origin` where it was (a tree's trunk stays in its pit).
-
 ## The needs graph
 
 Every placed thing gets a chain of steps toward the outside (`graph.py`):
@@ -109,10 +104,9 @@ there. In a strict place these are FAILs, otherwise notes.
 
 ## Outputs
 
-Into `site/kit/<kit>/scenes/`: `<place>_<state>.json` (a kitbash-scene layout per state, each object with its record
-id), `<place>.records.json` (records with what they serve and why, the kept checks, per later state only the deltas,
-and `trace`: the graph as `next` steps, `outside` ends and port-to-port `links`), `<place>.runs.json` (the runs, for
-the runs kit).
+Into `site/kit/<kit>/scenes/`: `<place>.json` (a kitbash-scene layout, each object with its record id),
+`<place>.records.json` (records with what they serve and why, the kept checks, and `trace`: the graph as `next` steps,
+`outside` ends and port-to-port `links`), `<place>.runs.json` (the runs, for the runs kit).
 
 The records are also what the game reads: these layers lay out places, and Unreal's PCG only spawns their records
 (DESIGN.md §9, decided 2026-12-17). Treat the record format as the contract with the game: change it on purpose, in

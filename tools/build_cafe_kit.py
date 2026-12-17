@@ -48,8 +48,8 @@ COLUMN_Z = (-4.0, -8.5, -13.0, -17.0)
 CHUTE_Z = (-16.2, -17.4)             # sidewalk cellar doors on the side street, and the opening below them
 
 # --------------------------------------------------------------------------- materials
-def _plaster(name, paint, stain=0.0, mould=0.0, seed=101):
-    return flat(tx.make_plaster(TEX, name, seed=seed, paint=paint, stain=stain, mould=mould))
+def _plaster(name, paint, seed=101):
+    return flat(tx.make_plaster(TEX, name, seed=seed, paint=paint))
 
 
 PLASTER_WHITE = _plaster("plaster_white", (0.86, 0.86, 0.83), seed=103)
@@ -63,8 +63,6 @@ MATERIALS = {
     "subway":       mat((1, 1, 1), rough=1.0, tile=0.3048, **tx.make_subway(TEX)),
     "plaster":      mat((1, 1, 1), rough=1.0, tile=2.0, **_plaster("plaster", (0.78, 0.72, 0.60))),
     "plaster_white": mat((1, 1, 1), rough=1.0, tile=2.0, **PLASTER_WHITE),
-    "plaster_stained": mat((1, 1, 1), rough=1.0, tile=2.0, **_plaster("plaster_stained", (0.74, 0.70, 0.60), stain=0.7, mould=0.25, seed=105)),
-    "plaster_ruined": mat((1, 1, 1), rough=1.0, tile=2.0, **_plaster("plaster_ruined", (0.62, 0.58, 0.50), stain=1.0, mould=0.9, seed=109)),
     "wood":         mat((1, 1, 1), rough=1.0, tile=0.8, **tx.make_wood(TEX, "wood", tint=(0.30, 0.16, 0.08))),
     "wood_light":   mat((1, 1, 1), rough=1.0, tile=0.8, **tx.make_wood(TEX, "wood_light", seed=113, tint=(0.62, 0.44, 0.26))),
     "subfloor":     mat((1, 1, 1), rough=1.0, tile=1.2, **flat(tx.make_wood(TEX, "subfloor", seed=117, tint=(0.42, 0.33, 0.22)))),
@@ -75,7 +73,6 @@ MATERIALS = {
     "rubble":       mat((1, 1, 1), rough=1.0, tile=1.4, **tx.make_stone(TEX)),
     "chalk":        mat((1, 1, 1), rough=1.0, tile=1.0, **flat(tx.make_chalk(TEX))),
     "paint_green":  mat((1, 1, 1), metal=0.2, rough=1.0, tile=1.0, **tx.make_paint(TEX, "paint_green", (0.06, 0.19, 0.13), 61)),
-    "rust":         mat((1, 1, 1), metal=0.6, rough=1.0, tile=0.8, **tx.make_rust(TEX)),
     # plain
     "castiron":     mat((0.03, 0.03, 0.03), metal=0.6, rough=0.55),
     "chrome":       mat((0.90, 0.90, 0.90), metal=1.0, rough=0.12),
@@ -109,11 +106,7 @@ MATERIALS = {
     "canvas_cream": mat((0.80, 0.76, 0.64), rough=0.9),
     "terracotta":   mat((0.60, 0.30, 0.18), rough=0.85),
     "leaf":         mat((0.10, 0.30, 0.07), rough=0.6),
-    "leaf_dry":     mat((0.42, 0.30, 0.12), rough=0.85),
     "grime":        mat((0.16, 0.13, 0.09), rough=0.95),
-    "chunk_plaster": mat((0.80, 0.78, 0.72), rough=0.95),
-    "chunk_brick":  mat((0.45, 0.20, 0.13), rough=0.9),
-    "droppings":    mat((0.84, 0.83, 0.78), rough=0.9),
     "art_a":        mat((0.70, 0.30, 0.12), rough=0.6),
     "art_b":        mat((0.12, 0.30, 0.45), rough=0.6),
     "art_c":        mat((0.85, 0.72, 0.30), rough=0.6),
@@ -125,7 +118,7 @@ MATERIALS = {
 }
 
 SHELL = ["hex", "boh_floor", "subfloor", "concrete", "rubble", "subway", "tin", "ceiling", "plaster",
-         "plaster_white", "plaster_stained", "plaster_ruined"]
+         "plaster_white"]
 _dark = {"cafe_glow_*": {"emissiveIntensity": 0}}
 _xray = {f"cafe_{m}": {"opacity": 0.12} for m in SHELL}
 LOOKS = [
@@ -223,8 +216,7 @@ def legs4(bm, xs, zs, h, r, m, feet=True):
 
 
 # =========================================================================== shell (modelled in the place's frame)
-SKIN = {"as_left": ("plaster", "plaster_white"), "damaged": ("plaster_stained", "plaster_stained"),
-        "ruined": ("plaster_ruined", "plaster_ruined")}
+FOH, BOH = "plaster", "plaster_white"   # wall finish in the dining room, and in the toilets and back of house
 TILE_TOP = FL + 1.22                 # toilet wainscot height
 
 
@@ -271,11 +263,11 @@ def window_frame(bm, z):
     B(bm, (0.012, 0.03), (SILL - 0.15, SILL - 0.03), (z0, z1), "wood")                  # apron
 
 
-def p_walls(bm, state="as_left"):
+def p_walls(bm):
     """What lines the brick (the masonry kit's storey bays, laid by the place data): furred-out plaster on the side
     and rear walls with plastered window reveals, the party wall's brick left bare in the dining room, subway tile in
     toilet B, tile behind the back-of-house sinks; and the side windows."""
-    foh, boh = SKIN[state]
+    foh, boh = FOH, BOH
     holes = [(z - WIN_W / 2, z + WIN_W / 2, SILL, HEAD) for z in WIN_Z]
     wall(bm, "z", 0, -12.74, BRICK_IN, 0.012, FL, CEIL, foh, holes)
     wall(bm, "z", -12.74, REAR_IN, BRICK_IN, 0.012, FL, CEIL, boh)
@@ -306,9 +298,9 @@ def storefront_lites():
     return disp, tr
 
 
-def p_storefront(bm, state="as_left"):
+def p_storefront(bm):
     """Cast-iron piers, panelled bulkhead, mullions, prism-glass transom frame, sign band with made-up letters."""
-    g = "paint_green" if state != "ruined" else "rust"
+    g = "paint_green"
     B(bm, (-SIDE_T, 0.35), (0, 4.3), (0, 0.1), "paint_green")
     B(bm, (7.27, W + PARTY_T), (0, 4.3), (0, 0.1), "paint_green")
     for x0, x1 in ((-SIDE_T - 0.03, 0.38), (7.24, W + PARTY_T)):
@@ -340,83 +332,29 @@ def p_storefront(bm, state="as_left"):
     B(bm, (-SIDE_T - 0.08, W + PARTY_T + 0.08), (4.2, 4.3), (0.0, 0.36), g)
     for x in (0.0, 7.6):
         Bc(bm, (0.12, 0.3, 0.16), (x, 3.97, 0.24), g)                                     # cornice brackets
-    rng = random.Random(9)
     for i in range(9):                                                                   # sign letters
-        if state == "ruined" and rng.random() < 0.45:
-            continue
         glyphs(bm, 1, (1.55 + i * 0.5, 3.66, 0.163), 0.07, "gold", seed=70 + i, depth=0.012)
     # the same band round the corner on the side street (one storey of storefront return)
     B(bm, (-SIDE_T - 0.16, -SIDE_T), (3.55, 4.12), (0.1, -1.6), "paint_green")
     for i in range(3):
-        if state == "ruined" and rng.random() < 0.45:
-            continue
         # letters on the side-street face (-x): build facing +z then they read from the corner; kept simple
         Bc(bm, (0.012, 0.3, 0.2), (-SIDE_T - 0.165, 3.84, -0.2 - i * 0.45), "gold")
 
 
-def shards(bm, x0, x1, y0, y1, z, rng, keep=0.35, m="glass"):
-    """Broken pane: jagged triangles still held by the frame, round the edges of a lite in the plane z."""
-    per = []
-    L = 2 * (x1 - x0) + 2 * (y1 - y0)
-    n = max(8, int(L / 0.18))
-    for i in range(n):
-        t = (i + rng.random() * 0.6) / n * L
-        if t < x1 - x0:
-            per.append(((x0 + t, y0), (0, 1)))
-        elif t < (x1 - x0) + (y1 - y0):
-            per.append(((x1, y0 + t - (x1 - x0)), (-1, 0)))
-        elif t < 2 * (x1 - x0) + (y1 - y0):
-            per.append(((x1 - (t - (x1 - x0) - (y1 - y0)), y1), (0, -1)))
-        else:
-            per.append(((x0, y1 - (t - 2 * (x1 - x0) - (y1 - y0))), (1, 0)))
-    from kitlib import _M
-    for (a, na), (b, _) in zip(per, per[1:] + per[:1]):
-        if rng.random() > keep:
-            continue
-        depth = rng.uniform(0.04, 0.45) * min(x1 - x0, y1 - y0)
-        mx, my = (a[0] + b[0]) / 2 + na[0] * depth, (a[1] + b[1]) / 2 + na[1] * depth
-        vs = [bm.verts.new(V((p[0], p[1], z))) for p in (a, b, (mx, my))]
-        try:
-            bm.faces.new(vs).material_index = _M[m]
-        except ValueError:
-            pass
-
-
-def p_storefront_glass(bm, state="as_left"):
+def p_storefront_glass(bm):
     disp, tr = storefront_lites()
-    rng = random.Random(11)
     for x0, x1, y0, y1 in disp:
-        if state == "as_left":
-            B(bm, (x0, x1), (y0, y1), (0.035, 0.045), "glass")
-        else:
-            shards(bm, x0, x1, y0, y1, 0.04, rng, keep=0.45 if state == "damaged" else 0.12)
+        B(bm, (x0, x1), (y0, y1), (0.035, 0.045), "glass")
     for x0, x1, y0, y1 in tr:
-        if state == "as_left" or (state == "damaged" and rng.random() < 0.7) or rng.random() < 0.3:
-            B(bm, (x0, x1), (y0, y1), (0.035, 0.045), "glass_prism")
-        else:
-            shards(bm, x0, x1, y0, y1, 0.04, rng, keep=0.4, m="glass_prism")
+        B(bm, (x0, x1), (y0, y1), (0.035, 0.045), "glass_prism")
 
 
-def p_side_glass(bm, state="as_left"):
-    rng = random.Random(13)
+def p_side_glass(bm):
     mid = (SILL + HEAD) / 2
     for z in WIN_Z:
         z0, z1 = z - WIN_W / 2 + 0.07, z + WIN_W / 2 - 0.07
         for y0, y1 in ((SILL + 0.08, mid - 0.035), (mid + 0.035, HEAD - 0.08)):
-            if state == "as_left" or (state == "damaged" and rng.random() < 0.5):
-                B(bm, (-0.165, -0.155), (y0, y1), (z0, z1), "glass")
-            else:
-                # the pane's plane is x = -0.16: build in a z-x swapped frame by hand
-                from kitlib import _M
-                lo = random.Random(rng.random())
-                for k in range(lo.randint(2, 5)):
-                    zc = lo.uniform(z0, z1)
-                    yc = lo.choice((y0, y1))
-                    s = lo.uniform(0.08, 0.25)
-                    sgn = 1 if yc == y0 else -1
-                    vs = [bm.verts.new(V((-0.16, yc, zc - s))), bm.verts.new(V((-0.16, yc, zc + s))),
-                          bm.verts.new(V((-0.16, yc + sgn * lo.uniform(0.1, 0.5), zc + lo.uniform(-s, s))))]
-                    bm.faces.new(vs).material_index = _M["glass"]
+            B(bm, (-0.165, -0.155), (y0, y1), (z0, z1), "glass")
 
 
 def room_skin(bm, along, a0, a1, plane, toward, holes, upper):
@@ -442,24 +380,24 @@ def casing(bm, along, x0, x1, plane, toward, top=FL + 2.13):
         B(bm, (t0, t1), (top, top + 0.1), (x0 - 0.08, x1 + 0.08), "wood")
 
 
-def p_partitions(bm, state="as_left"):
+def p_partitions(bm):
     """The toilet block (two single-user rooms either side of a wet-wall chase) and the back-of-house partition."""
-    foh, boh = SKIN[state]
+    foh, boh = FOH, BOH
     dh = FL + 2.13
     holes = [(DOOR_STAFF[0], DOOR_STAFF[1], FL, dh), (DOOR_A[0], DOOR_A[1], FL, dh), (DOOR_B[0], DOOR_B[1], FL, dh)]
     wall(bm, "x", 0, W, FRONT_Z[0], FRONT_Z[1], FL, CEIL, foh, holes)
     B(bm, (0, TA_X[0]), (FL, CEIL), (FRONT_Z[1], FRONT_Z[1] - 0.006), boh)               # BOH side of the partition
     wall(bm, "x", 0, TA_X[0], FRONT_Z[1], FRONT_Z[1] - 0.006, FL, CEIL, boh, [holes[0]])
-    room_skin(bm, "x", TA_X[1], CHASE_X[0], FRONT_Z[1], -1, [holes[1]], SKIN[state][1])
-    room_skin(bm, "x", CHASE_X[1], W, FRONT_Z[1], -1, [holes[2]], SKIN[state][1])
+    room_skin(bm, "x", TA_X[1], CHASE_X[0], FRONT_Z[1], -1, [holes[1]], boh)
+    room_skin(bm, "x", CHASE_X[1], W, FRONT_Z[1], -1, [holes[2]], boh)
     wall(bm, "z", FRONT_Z[1], BACK_Z[1], TA_X[0], TA_X[1], FL, CEIL, boh)               # toilet A west wall
-    room_skin(bm, "z", FRONT_Z[1], BACK_Z[0], TA_X[1], 1, [], SKIN[state][1])
+    room_skin(bm, "z", FRONT_Z[1], BACK_Z[0], TA_X[1], 1, [], boh)
     B(bm, CHASE_X, (FL, CEIL), (FRONT_Z[1], BACK_Z[0]), "plaster_white")                  # the chase
-    room_skin(bm, "z", FRONT_Z[1], BACK_Z[0], CHASE_X[0], -1, [], SKIN[state][1])
-    room_skin(bm, "z", FRONT_Z[1], BACK_Z[0], CHASE_X[1], 1, [], SKIN[state][1])
+    room_skin(bm, "z", FRONT_Z[1], BACK_Z[0], CHASE_X[0], -1, [], boh)
+    room_skin(bm, "z", FRONT_Z[1], BACK_Z[0], CHASE_X[1], 1, [], boh)
     wall(bm, "x", TA_X[0], W, BACK_Z[0], BACK_Z[1], FL, CEIL, boh)                       # back wall
-    room_skin(bm, "x", TA_X[1], CHASE_X[0], BACK_Z[0], 1, [], SKIN[state][1])
-    room_skin(bm, "x", CHASE_X[1], W, BACK_Z[0], 1, [], SKIN[state][1])
+    room_skin(bm, "x", TA_X[1], CHASE_X[0], BACK_Z[0], 1, [], boh)
+    room_skin(bm, "x", CHASE_X[1], W, BACK_Z[0], 1, [], boh)
     for x0, x1 in (DOOR_STAFF, DOOR_A, DOOR_B):
         casing(bm, "x", x0, x1, FRONT_Z[0], 1)
         casing(bm, "x", x0, x1, FRONT_Z[1] - 0.008, -1)
@@ -467,51 +405,14 @@ def p_partitions(bm, state="as_left"):
         B(bm, xs, (FL, FL + 0.12), (FRONT_Z[0], FRONT_Z[0] + 0.015), "wood")
 
 
-def p_ceiling(bm, state="as_left"):
+def p_ceiling(bm):
     """Pressed tin over the dining room, plaster over the toilets and the back of house. Faces point down only and
     the materials are one-sided, so the ceiling hides itself from above and the room shows from any angle."""
-    rng = random.Random(17)
-    if state == "as_left":
-        quad_down(bm, (0, W), (0, FRONT_Z[0]), CEIL, "tin")
-    else:
-        keep = 0.86 if state == "damaged" else 0.3
-        x = 0.0
-        while x < W - 1e-6:
-            z = 0.0
-            while z > FRONT_Z[0] + 1e-6:
-                x1, z1 = min(W, x + 0.61), max(FRONT_Z[0], z - 0.61)
-                if rng.random() < keep:
-                    drop = rng.uniform(0.0, 0.25) if rng.random() < (0.08 if state == "damaged" else 0.35) else 0
-                    f = quad_down(bm, (x, x1), (z, z1), CEIL, "tin")
-                    if drop:   # a plate hanging by one edge
-                        for v in f.verts[:2]:
-                            v.co.z -= drop
-                z = z1
-            x = x1
+    quad_down(bm, (0, W), (0, FRONT_Z[0]), CEIL, "tin")
     plaster = [((TA_X[1], W), (FRONT_Z[1], BACK_Z[0])), ((0, TA_X[0]), (FRONT_Z[1], BACK_Z[1])),
                ((0, W), (BACK_Z[1], -D))]
     for xs, zs in plaster:
-        if state == "as_left":
-            quad_down(bm, xs, zs, CEIL, "ceiling")
-            continue
-        x = xs[0]
-        while x < xs[1] - 1e-6:
-            z = zs[0]
-            while z > zs[1] + 1e-6:
-                x1, z1 = min(xs[1], x + 0.6), max(zs[1], z - 0.6)
-                if rng.random() < (0.9 if state == "damaged" else 0.45):
-                    quad_down(bm, (x, x1), (z, z1), CEIL, "ceiling")
-                z = z1
-            x = x1
-    if state == "ruined":   # the floor above shows where the ceiling came down: its joists and lath
-        z = -0.2
-        while z > -D + 0.1:
-            B(bm, (0, W), (CEIL + 0.03, CEIL + 0.28), (z - 0.035, z + 0.035), "subfloor")
-            z -= 0.406
-        for i in range(60):
-            x0 = rng.uniform(0, W - 1.2)
-            zz = rng.uniform(-D + 0.5, -0.5)
-            B(bm, (x0, x0 + rng.uniform(0.4, 1.2)), (CEIL + 0.012, CEIL + 0.022), (zz, zz - 0.035), "subfloor")
+        quad_down(bm, xs, zs, CEIL, "ceiling")
 
 
 def p_cellar(bm):
@@ -573,7 +474,7 @@ def p_cellar_stair(bm):
     R(bm, (x1 + 0.02, FL + 0.9, STAIR_Z[0] - 0.05), (x1 + 0.02, CELLAR + 0.9, bot[1] + 0.1), 0.02, "wood")
 
 
-def door_leaf(bm, x0, x1, zc, hinge, open_deg, kind, state="as_left"):
+def door_leaf(bm, x0, x1, zc, hinge, open_deg, kind):
     """A door leaf in an opening x0..x1 of a wall along x centred at zc, hinged at 'l' (x0) or 'r' (x1), swung
     open_deg toward -z. kind: front (glazed storefront door), toilet, staff."""
     w = x1 - x0 - 0.01
@@ -594,17 +495,12 @@ def door_leaf(bm, x0, x1, zc, hinge, open_deg, kind, state="as_left"):
     t = 0.045
     y0 = FL + 0.01
     if kind == "front":
-        g = "paint_green" if state != "ruined" else "rust"
+        g = "paint_green"
         piece(0, 0.13, y0, y0 + h, -t / 2, t / 2, g)
         piece(w - 0.13, w, y0, y0 + h, -t / 2, t / 2, g)
         piece(0.13, w - 0.13, y0, y0 + 0.3, -t / 2, t / 2, g)
         piece(0.13, w - 0.13, y0 + h - 0.15, y0 + h, -t / 2, t / 2, g)
-        if state == "as_left":
-            piece(0.13, w - 0.13, y0 + 0.3, y0 + h - 0.15, -0.004, 0.004, "glass")
-        elif state == "damaged":
-            for k in range(5):
-                u = 0.13 + k * (w - 0.26) / 5
-                piece(u, u + 0.05, y0 + h - 0.15 - (0.25 + 0.15 * (k % 3)), y0 + h - 0.15, -0.004, 0.004, "glass")
+        piece(0.13, w - 0.13, y0 + 0.3, y0 + h - 0.15, -0.004, 0.004, "glass")
         for v in (-t / 2 - 0.03, t / 2 + 0.03):                                       # pull handles
             c = at(w - 0.07, y0 + 1.05, v)
             Bc(bm, (0.025, 0.35, 0.025), c, "brass", yaw=yaw)
@@ -628,13 +524,8 @@ def door_leaf(bm, x0, x1, zc, hinge, open_deg, kind, state="as_left"):
                 glyphs(bm, 5, (x0 + 0.3, y0 + 1.53, zc + t / 2 + 0.004), 0.012, "black", seed=31)
 
 
-def make_door(x0, x1, zc, hinge, open_deg, kind, state="as_left"):
-    return lambda bm: door_leaf(bm, x0, x1, zc, hinge, open_deg, kind, state)
-
-
-def p_cellar_water(bm):
-    """Ground water in the cellar once the pumps stopped: 0.55 m deep."""
-    B(bm, (0.01, W - 0.01), (CELLAR + 0.53, CELLAR + 0.55), (-0.01, -D + 0.01), "water")
+def make_door(x0, x1, zc, hinge, open_deg, kind):
+    return lambda bm: door_leaf(bm, x0, x1, zc, hinge, open_deg, kind)
 
 
 # =========================================================================== dining room
@@ -702,16 +593,6 @@ def p_chair(bm):
     Tube(bm, [(-0.1, 0.45, -0.16), (-0.09, 0.62, -0.2), (0.0, 0.7, -0.22), (0.09, 0.62, -0.2), (0.1, 0.45, -0.16)],
          0.011, "wood")
     Ring(bm, 0.165, 0.009, (0, 0.2, -0.015), "wood")
-
-
-def p_chair_broken(bm):
-    """The same chair after years of damp: back hoop snapped off, one leg gone."""
-    Cy(bm, 0.205, 0.025, (0, 0.43, 0), "wood", segs=20)
-    Ring(bm, 0.2, 0.014, (0, 0.425, 0), "wood")
-    R(bm, (-0.15, 0.43, 0.11), (-0.19, 0, 0.17), 0.015, "wood")
-    for sx in (-1, 1):
-        Tube(bm, [(sx * 0.15, 0, -0.2), (sx * 0.14, 0.43, -0.14), (sx * 0.145, 0.55, -0.18)], 0.015, "wood")
-    R(bm, (0.15, 0.43, 0.11), (0.165, 0.2, 0.14), 0.015, "wood")
 
 
 def p_table_communal(bm):
@@ -1230,35 +1111,21 @@ def p_coat_hooks(bm):
         Tube(bm, [(x, 1.6, 0.02), (x, 1.6, 0.06), (x, 1.63, 0.08)], 0.006, "brass", segs=6)
 
 
-def p_awning(bm, state="as_left"):
-    """Retractable storefront awning, 6.9 m wide, 1.5 m projection, striped canvas, scalloped valance. Every state
-    keeps the steel frame and the end valance strips, so the variants share one bounding box and swap in place."""
+def p_awning(bm):
+    """Retractable storefront awning, 6.9 m wide, 1.5 m projection, striped canvas, scalloped valance."""
     w = 6.9
     n = 14
     sw = w / n
-    rng = random.Random(21)
-    frame = "rust" if state == "ruined" else "castiron"
+    frame = "castiron"
     B(bm, (-w / 2, w / 2), (0.0, 0.12), (-0.08, 0.04), frame)                          # roller box (at the wall)
     for i in range(n):
         x0 = -w / 2 + i * sw
         cloth = "canvas_green" if i % 2 else "canvas_cream"
-        end = i in (0, n - 1)
-        torn = (state == "damaged" and rng.random() < 0.25) or (state == "ruined" and rng.random() < 0.85)
-        if not torn and state != "ruined":
-            Bc(bm, (sw, 0.008, 1.55), (x0 + sw / 2, -0.35, 0.7), cloth, tilt=25)
-        if end or not torn:
-            Bc(bm, (sw, 0.22, 0.008), (x0 + sw / 2, -0.82, 1.43), cloth)
+        Bc(bm, (sw, 0.008, 1.55), (x0 + sw / 2, -0.35, 0.7), cloth, tilt=25)
+        Bc(bm, (sw, 0.22, 0.008), (x0 + sw / 2, -0.82, 1.43), cloth)
     R(bm, (-w / 2, -0.7, 1.43), (w / 2, -0.7, 1.43), 0.02, frame)
     for x in (-w / 2 + 0.2, w / 2 - 0.2):
         R(bm, (x, 0.05, -0.02), (x, -0.68, 1.4), 0.02, frame)
-
-
-def p_awning_damaged(bm):
-    p_awning(bm, "damaged")
-
-
-def p_awning_ruined(bm):
-    p_awning(bm, "ruined")
 
 
 def p_aframe(bm):
@@ -1917,59 +1784,6 @@ def p_napkin(bm):
     Lump(bm, 0.035, (0, 0.02, 0), "paper", squash=(1.2, 0.5, 1), rough=0.4, seed=7)
 
 
-# =========================================================================== years later
-def p_debris_plaster(bm):
-    rng = random.Random(171)
-    for i in range(18):
-        Lump(bm, rng.uniform(0.02, 0.08), (rng.uniform(-0.3, 0.3), 0.02, rng.uniform(-0.25, 0.25)),
-             rng.choice(["chunk_plaster", "chunk_plaster", "chunk_brick"]),
-             squash=(1, 0.4, 1), rough=0.35, seed=i, subdiv=1)
-    B(bm, (-0.35, 0.35), (0, 0.006), (-0.3, 0.3), "grime")
-
-
-def p_tin_plate(bm):
-    """A pressed-tin ceiling plate that came down, bent."""
-    Bc(bm, (0.61, 0.006, 0.4), (0, 0.06, -0.1), "rust", tilt=12)
-    Bc(bm, (0.61, 0.006, 0.25), (0, 0.02, 0.2), "rust", tilt=-4)
-
-
-def p_glass_shards(bm):
-    from kitlib import _M
-    rng = random.Random(181)
-    for i in range(40):
-        c = (rng.uniform(-0.5, 0.5), 0.003, rng.uniform(-0.35, 0.35))
-        s = rng.uniform(0.02, 0.09)
-        vs = [bm.verts.new(V((c[0] + s * math.cos(a), 0.003 + rng.uniform(0, 0.004), c[2] + s * math.sin(a))))
-              for a in sorted(rng.uniform(0, 6.28) for _ in range(3))]
-        bm.faces.new(vs).material_index = _M["glass"]
-    B(bm, (-0.5, 0.5), (0, 0.001), (-0.35, 0.35), "grime")
-
-
-def p_rubbish(bm):
-    """Paper cups and crumpled wrappers, blown in or dropped."""
-    rng = random.Random(201)
-    for i in range(10):
-        Lump(bm, rng.uniform(0.03, 0.06), (rng.uniform(-0.4, 0.4), 0.02, rng.uniform(-0.3, 0.3)),
-             rng.choice(["paper", "kraft", "grime"]), squash=(1.2, 0.5, 1), rough=0.4, seed=i, subdiv=1)
-    for i in range(3):
-        Bc(bm, (0.04, 0.13, 0.04), (rng.uniform(-0.4, 0.4), 0.02, rng.uniform(-0.3, 0.3)), "paper", yaw=rng.uniform(0, 180), tilt=90)
-
-
-def p_droppings(bm):
-    """Pigeon droppings under where they roost (sign band, awning frame, ledges)."""
-    rng = random.Random(211)
-    for i in range(30):
-        Cy(bm, rng.uniform(0.008, 0.02), 0.003, (rng.uniform(-0.3, 0.3), 0, rng.uniform(-0.15, 0.15)), "droppings", segs=6)
-
-
-def p_nest(bm):
-    rng = random.Random(221)
-    for i in range(30):
-        a = rng.uniform(0, 6.28)
-        R(bm, (math.cos(a) * 0.1, rng.uniform(0, 0.06), math.sin(a) * 0.1),
-          (math.cos(a + 1.5) * 0.12, rng.uniform(0, 0.07), math.sin(a + 1.5) * 0.12), 0.003, "leaf_dry", segs=4)
-
-
 def p_fai(bm):
     """Fresh-air inlet grille on the storefront base: the house trap in the cellar breathes through it."""
     Cz(bm, 0.085, 0.025, (0, 0.085, 0.012), "castiron", segs=18)
@@ -1989,8 +1803,7 @@ WALL_HUNG = ["hand_sink", "soap", "towel", "sign_wash", "pendant_table", "pendan
              "coat_hooks", "elec_service", "cellar_light", "floor_sink", "sump"]
 SMALL = ["knock_box", "pitcher", "tamp_station", "tip_jar", "cup_tower", "airpot", "blender", "syrup_rack", "coffee_bag",
          "carafe", "sugar_caddy", "napkins", "stirrers", "cup_ceramic", "cup_paper", "glass_water", "plate", "croissant",
-         "muffin", "laptop", "newspaper", "napkin", "debris_plaster", "tin_plate", "glass_shards", "rubbish",
-         "droppings", "nest", "herb_pot", "receptacle", "grade_card",
+         "muffin", "laptop", "newspaper", "napkin", "herb_pot", "receptacle", "grade_card",
          "sign_wash", "restroom_sign", "case_cups", "case_small", "case_coffee", "paper_pack", "sheet_pans"]
 
 
@@ -2000,48 +1813,26 @@ BOXY = ["front_counter", "back_bar", "window_bar", "table_communal", "condiment_
         "case_small", "case_coffee", "pos", "wall_shelf"]
 
 
-def shell(fn, *a):
-    return lambda bm: fn(bm, *a)
-
-
 PARTS = [
     # room shell, in the place's frame
     ("floor", "Floor & joists", "shell", p_floor),
-    ("walls", "Walls", "shell", shell(p_walls, "as_left")),
-    ("walls_damaged", "Walls, 10 yr", "shell", shell(p_walls, "damaged")),
-    ("walls_ruined", "Walls, 30 yr", "shell", shell(p_walls, "ruined")),
-    ("storefront", "Storefront", "shell", shell(p_storefront, "as_left")),
-    ("storefront_ruined", "Storefront, 30 yr", "shell", shell(p_storefront, "ruined")),
-    ("storefront_glass", "Storefront glass", "shell", shell(p_storefront_glass, "as_left")),
-    ("storefront_glass_broken", "Storefront glass, broken", "shell", shell(p_storefront_glass, "damaged")),
-    ("storefront_glass_gone", "Storefront glass, gone", "shell", shell(p_storefront_glass, "ruined")),
-    ("side_glass", "Side windows", "shell", shell(p_side_glass, "as_left")),
-    ("side_glass_broken", "Side windows, broken", "shell", shell(p_side_glass, "damaged")),
-    ("side_glass_gone", "Side windows, gone", "shell", shell(p_side_glass, "ruined")),
-    ("partitions", "Toilets & BOH walls", "shell", shell(p_partitions, "as_left")),
-    ("partitions_damaged", "Toilets & BOH walls, 10 yr", "shell", shell(p_partitions, "damaged")),
-    ("partitions_ruined", "Toilets & BOH walls, 30 yr", "shell", shell(p_partitions, "ruined")),
-    ("ceiling", "Tin ceiling", "shell", shell(p_ceiling, "as_left")),
-    ("ceiling_damaged", "Tin ceiling, 10 yr", "shell", shell(p_ceiling, "damaged")),
-    ("ceiling_ruined", "Tin ceiling, 30 yr", "shell", shell(p_ceiling, "ruined")),
+    ("walls", "Walls", "shell", p_walls),
+    ("storefront", "Storefront", "shell", p_storefront),
+    ("storefront_glass", "Storefront glass", "shell", p_storefront_glass),
+    ("side_glass", "Side windows", "shell", p_side_glass),
+    ("partitions", "Toilets & BOH walls", "shell", p_partitions),
+    ("ceiling", "Tin ceiling", "shell", p_ceiling),
     ("cellar", "Cellar", "shell", p_cellar),
     ("cellar_stair", "Cellar stair", "shell", p_cellar_stair),
-    ("cellar_water", "Cellar flood", "shell", p_cellar_water),
     ("door_front", "Front door", "doors", make_door(*DOOR_X, 0.04, "l", 0, "front")),
-    ("door_front_broken", "Front door, glass broken", "doors", make_door(*DOOR_X, 0.04, "l", 0, "front", "damaged")),
-    ("door_front_ruined", "Front door, hanging open", "doors", make_door(*DOOR_X, 0.04, "l", 65, "front", "ruined")),
     ("door_a", "Toilet A door", "doors", make_door(*DOOR_A, -12.74, "r", 0, "toilet")),
-    ("door_a_open", "Toilet A door, open", "doors", make_door(*DOOR_A, -12.74, "r", 80, "toilet")),
     ("door_b", "Toilet B door", "doors", make_door(*DOOR_B, -12.74, "l", 0, "toilet")),
-    ("door_b_open", "Toilet B door, open", "doors", make_door(*DOOR_B, -12.74, "l", 80, "toilet")),
     ("door_staff", "Staff door", "doors", make_door(*DOOR_STAFF, -12.74, "l", 0, "staff")),
-    ("door_staff_open", "Staff door, open", "doors", make_door(*DOOR_STAFF, -12.74, "l", 85, "staff")),
     # dining room and street front
     ("window_bar", "Window bar", "dining", p_window_bar),
     ("stool", "Bar stool", "dining", p_stool),
     ("table_two", "Two-top table", "dining", p_table_two),
     ("chair", "Bentwood chair", "dining", p_chair),
-    ("chair_broken", "Bentwood chair, broken", "dining", p_chair_broken),
     ("table_communal", "Communal table", "dining", p_table_communal),
     ("condiment_station", "Condiment station", "dining", p_condiment),
     ("pendant_table", "Pendant (tables)", "dining", p_pendant_table),
@@ -2055,9 +1846,7 @@ PARTS = [
     ("radiator", "Steam radiator", "dining", p_radiator),
     ("receptacle", "Receptacle", "dining", p_receptacle),
     ("coat_hooks", "Coat hooks", "dining", p_coat_hooks),
-    ("awning", "Awning", "dining", shell(p_awning, "as_left")),
-    ("awning_damaged", "Awning, torn", "dining", p_awning_damaged),
-    ("awning_ruined", "Awning, frame only", "dining", p_awning_ruined),
+    ("awning", "Awning", "dining", p_awning),
     ("aframe", "A-frame board", "dining", p_aframe),
     ("table_outdoor", "Sidewalk table", "dining", p_table_outdoor),
     ("chair_outdoor", "Sidewalk chair", "dining", p_chair_outdoor),
@@ -2158,13 +1947,6 @@ PARTS = [
     ("laptop", "Laptop", "left", p_laptop),
     ("newspaper", "Newspaper", "left", p_newspaper),
     ("napkin", "Napkin", "left", p_napkin),
-    # years later
-    ("debris_plaster", "Fallen plaster", "decay", p_debris_plaster),
-    ("tin_plate", "Fallen tin plate", "decay", p_tin_plate),
-    ("glass_shards", "Glass shards", "decay", p_glass_shards),
-    ("rubbish", "Rubbish", "decay", p_rubbish),
-    ("droppings", "Pigeon droppings", "decay", p_droppings),
-    ("nest", "Pigeon nest", "decay", p_nest),
 ]
 
 
@@ -2177,14 +1959,12 @@ def opts_for(pid, cat):
     return o
 
 
-SCENES = [{"id": f"cafe_corner_{s}", "label": label, "file": f"scenes/cafe_corner_{s}.json", "note": note}
-          for s, label, note in (("as_left", "Café corner, as left", "The day the city emptied"),
-                                 ("damaged", "Café corner, 10 years", "Looted, power off, glass broken"),
-                                 ("ruined", "Café corner, 30 years", "Ceiling down, cellar flooded, trees"))]
-# the layout as left again, for reviewing the services: shell and paving see-through, each run lit in its service's colour
-SCENES.insert(1, {"id": "cafe_corner_services", "label": "Café corner, services traced",
-                  "file": "scenes/cafe_corner_as_left.json", "note": "See-through walls; every pipe, drain and circuit in its colour",
-                  "looks": {"cafe": "xray", "street": "xray", "masonry": "xray", "cafe_runs": "traced"}})
+SCENES = [{"id": "cafe_corner", "label": "Café corner", "file": "scenes/cafe_corner.json",
+           "note": "The day the city emptied"},
+          # the same layout again, for reviewing the services: shell and paving see-through, each run lit in its colour
+          {"id": "cafe_corner_services", "label": "Café corner, services traced", "file": "scenes/cafe_corner.json",
+           "note": "See-through walls; every pipe, drain and circuit in its colour",
+           "looks": {"cafe": "xray", "street": "xray", "masonry": "xray", "cafe_runs": "traced"}}]
 
 if __name__ == "__main__":
     run("cafe", "Café corner", MATERIALS, [(*p[:4], opts_for(p[0], p[2])) for p in PARTS], fmt="gltf", uv="cube",
