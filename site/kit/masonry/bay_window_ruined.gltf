@@ -499,14 +499,14 @@
 		{
 			"bufferView":15,
 			"componentType":5126,
-			"count":22168,
+			"count":65560,
 			"max":[
 				2,
 				2.555000066757202,
-				1.6613324880599976
+				1.6552748680114746
 			],
 			"min":[
-				-2.086364984512329,
+				-2.0844571590423584,
 				-0.009999990463256836,
 				0
 			],
@@ -515,19 +515,19 @@
 		{
 			"bufferView":16,
 			"componentType":5126,
-			"count":22168,
+			"count":65560,
 			"type":"VEC3"
 		},
 		{
 			"bufferView":17,
 			"componentType":5126,
-			"count":22168,
+			"count":65560,
 			"type":"VEC2"
 		},
 		{
 			"bufferView":18,
-			"componentType":5123,
-			"count":46404,
+			"componentType":5125,
+			"count":94230,
 			"type":"SCALAR"
 		},
 		{
@@ -575,7 +575,7 @@
 			],
 			"min":[
 				-0.7945577502250671,
-				0.23709502816200256,
+				0.23961281776428223,
 				0
 			],
 			"type":"VEC3"
@@ -692,74 +692,74 @@
 		},
 		{
 			"buffer":0,
-			"byteLength":266016,
+			"byteLength":786720,
 			"byteOffset":395688,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":266016,
-			"byteOffset":661704,
+			"byteLength":786720,
+			"byteOffset":1182408,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":177344,
-			"byteOffset":927720,
+			"byteLength":524480,
+			"byteOffset":1969128,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":92808,
-			"byteOffset":1105064,
+			"byteLength":376920,
+			"byteOffset":2493608,
 			"target":34963
 		},
 		{
 			"buffer":0,
 			"byteLength":4032,
-			"byteOffset":1197872,
+			"byteOffset":2870528,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":4032,
-			"byteOffset":1201904,
+			"byteOffset":2874560,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":2688,
-			"byteOffset":1205936,
+			"byteOffset":2878592,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":1008,
-			"byteOffset":1208624,
+			"byteOffset":2881280,
 			"target":34963
 		},
 		{
 			"buffer":0,
 			"byteLength":576,
-			"byteOffset":1209632,
+			"byteOffset":2882288,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":576,
-			"byteOffset":1210208,
+			"byteOffset":2882864,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":384,
-			"byteOffset":1210784,
+			"byteOffset":2883440,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":528,
-			"byteOffset":1211168,
+			"byteOffset":2883824,
 			"target":34963
 		}
 	],
@@ -771,7 +771,7 @@
 	],
 	"buffers":[
 		{
-			"byteLength":1211696,
+			"byteLength":2884352,
 			"uri":"bay_window_ruined.bin"
 		}
 	]

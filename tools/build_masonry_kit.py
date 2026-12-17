@@ -21,7 +21,7 @@ import zlib
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import kitlib  # noqa: E402  (imports bpy first)
-from kitlib import Matrix, Vector, mat, run  # noqa: E402
+from kitlib import Matrix, Vector, bmesh, mat, run  # noqa: E402
 import masonry_layout as ml  # noqa: E402
 import textures as tx  # noqa: E402
 
@@ -234,7 +234,7 @@ def bay_builder(bay, state=None):
                 else:
                     strips.setdefault((m["z0"], m["z1"]), []).append((m["x0"], m["x1"]))
             elif f[0] == "chipped":
-                mortar_at(bm, m, *chip(m, f[1], f[2]), W)
+                crumble(bm, m, f[1], f[2], W)
         for (z0, z1), xs in strips.items():
             xs.sort()
             run = [list(xs[0])]
@@ -292,6 +292,82 @@ def chip(m, keep, from_left):
     return (x0, x0 + cut, z0, z1) if from_left else (x1 - cut, x1, z0, z1)
 
 
+def crumble(bm, m, keep, from_left, W, M=None, both=False):
+    """A broken mortar piece: solid where it held, then short uneven segments toward the break that lose
+    depth and thickness, and some drop out, so the broken edge is ragged rather than a straight cut.
+    Seeded by the piece's id. both=True breaks both ends (a piece that came away with a brick)."""
+    rng = random.Random(zlib.crc32((m["id"] + ("/b" if both else "")).encode()))
+    ax = 2 if m["band"] == "head" else 0          # the piece's long axis: z for head joints, x for beds
+    x0, x1, z0, z1 = chip(m, keep, from_left)
+    lo, hi = list(mortar_box(x0, x1, z0, z1, W)[0]), list(mortar_box(x0, x1, z0, z1, W)[1])
+    a, b = lo[ax], hi[ax]
+    length = b - a
+    ragged = min(length, max(0.02, length * rng.uniform(0.3, 0.6)))
+    # the break is at b if the piece was kept from its low end (left / bottom), else at a
+    brk_hi = from_left
+    edges = [a + ragged if brk_hi else a, b if brk_hi else b - ragged]
+    solid = (a, edges[0]) if brk_hi else (edges[1], b)
+    if both:  # broken at both ends: ragged on each side of a solid middle
+        solid = (a + ragged / 2, b - ragged / 2)
+    if solid[1] - solid[0] > 0.004:
+        s_lo, s_hi = lo[:], hi[:]
+        s_lo[ax], s_hi[ax] = solid
+        flat_box(bm, s_lo, s_hi, "mortar", M=M)
+    spans = []
+    if both or brk_hi:
+        spans.append((solid[1], b, +1))
+    if both or not brk_hi:
+        spans.append((a, solid[0], -1))
+    thin = 1 if ax == 0 else 0                      # the axis across the joint (z for beds, x for heads)
+    for s0, s1, d in spans:
+        x = s0 if d > 0 else s1
+        end = s1 if d > 0 else s0
+        while (end - x) * d > 0.001:
+            seg = min(abs(end - x), rng.uniform(0.006, 0.02))
+            t = (abs(x - (s0 if d > 0 else s1)) + seg / 2) / max(1e-6, s1 - s0)   # 0 at the solid, 1 at the break
+            nxt = x + seg * d
+            if rng.random() > 0.55 * t:                                    # some bits are gone
+                g_lo, g_hi = lo[:], hi[:]
+                g_lo[ax], g_hi[ax] = min(x, nxt), max(x, nxt)
+                g_lo[1] += rng.uniform(0, 0.06) * t                         # eaten back from the face
+                g_hi[1] -= rng.uniform(0, 0.04) * t
+                th = (hi[2 if thin else 0] - lo[2 if thin else 0])
+                k = 2 if thin else 0
+                shrink = rng.uniform(0, 0.45) * t * th
+                if rng.random() < 0.5:
+                    g_lo[k] += shrink
+                else:
+                    g_hi[k] -= shrink
+                if g_hi[1] - g_lo[1] > 0.005:
+                    flat_box(bm, g_lo, g_hi, "mortar", M=M)
+            x = nxt
+
+
+def chunk(bm, dims, m, M, rng):
+    """An irregular lump (a crumb of mortar): an icosahedron with every vertex pushed in or out, scaled to
+    dims, flat faces."""
+    layers = _layers(bm)
+    tmp = bmesh.new()
+    bmesh.ops.create_icosphere(tmp, subdivisions=1, radius=0.5)
+    pos = {v: Vector((v.co.x * dims[0], v.co.y * dims[1], v.co.z * dims[2])) * rng.uniform(0.65, 1.2) for v in tmp.verts}
+    R = M.to_3x3()
+    for f in tmp.faces:
+        pts = [pos[v] for v in f.verts]
+        n = (pts[1] - pts[0]).cross(pts[2] - pts[0]).normalized()
+        if n.dot(sum(pts, Vector()) / 3) < 0:
+            pts.reverse()
+            n = -n
+        ax = max(range(3), key=lambda i: abs(n[i]))
+        verts, uvs = [], {}
+        for p in pts:
+            v = bm.verts.new(M @ p)
+            v[layers[0]] = R @ n
+            uvs[v] = _uv(p, ax)
+            verts.append(v)
+        _face(bm, verts, m, uvs, layers)
+    tmp.free()
+
+
 def mortar_box(x0, x1, z0, z1, W):
     return ((x0 - W / 2) * MM, FRONT + REC, z0 * MM), ((x1 - W / 2) * MM, 0.0, z1 * MM)
 
@@ -319,7 +395,7 @@ def rubble(bm, pieces, stuck, crumbs, W, seed):
                           edge_ok=p.get("kind") == "brick", stuck=stuck.get(p["id"], [])))
     for m, frac in crumbs:
         size = max(0.015, frac * max(m["x1"] - m["x0"], m["z1"] - m["z0"]) * MM)
-        items.append(dict(p=m, dims=(size, rng.uniform(0.02, 0.06), rng.uniform(0.007, 0.011)), centre=None,
+        items.append(dict(p=m, dims=(size, rng.uniform(0.02, 0.05), rng.uniform(0.008, 0.016)), centre=None,
                           z=m["z0"], mat="mortar", edge_ok=False, stuck=[]))
     for it in sorted(items, key=lambda it: -it["z"]):  # the highest came down first and lies lowest... roughly
         p, (L, D, H) = it["p"], it["dims"]
@@ -342,11 +418,12 @@ def rubble(bm, pieces, stuck, crumbs, W, seed):
         R = Matrix.Rotation(math.radians(yaw), 3, "Z") @ Matrix.Rotation(math.radians(tx), 3, "X") @ \
             Matrix.Rotation(math.radians(ty), 3, "Y") @ E
         M = Matrix.Translation(Vector((cx, cy, base + hz))) @ R.to_4x4()
-        bevelled(bm, (-L / 2, -D / 2, -H / 2), (L / 2, D / 2, H / 2), it["mat"], BEV if it["centre"] else 0.002, M=M)
+        if it["centre"] is None:  # a crumb of mortar: an irregular lump
+            chunk(bm, (L, D, H), "mortar", M, random.Random(zlib.crc32(p["id"].encode())))
+        else:
+            bevelled(bm, (-L / 2, -D / 2, -H / 2), (L / 2, D / 2, H / 2), it["mat"], BEV, M=M)
         for m, keep in it["stuck"]:  # mortar that came away with this brick, in its place on the brick's faces
-            lo, hi = mortar_box(*chip(m, keep, rng.random() < 0.5), W)
-            local = Matrix.Translation(-it["centre"])
-            flat_box(bm, lo, hi, "mortar", M=M @ local)
+            crumble(bm, m, keep, rng.random() < 0.5, W, M=M @ Matrix.Translation(-it["centre"]), both=True)
         for i, k in cells:
             hf[i][k] = max(hf[i][k], base + hz * 1.8)
 

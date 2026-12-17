@@ -278,9 +278,9 @@
       "size": [
         4.005,
         3.01,
-        1.592
+        1.568
       ],
-      "tris": 36470
+      "tris": 46216
     },
     {
       "id": "bay_window_ruined",
@@ -289,11 +289,11 @@
       "file": "bay_window_ruined.gltf",
       "thumb": "thumbs/bay_window_ruined.png",
       "size": [
-        4.092,
+        4.09,
         2.565,
-        1.776
+        1.77
       ],
-      "tris": 33720
+      "tris": 49662
     }
   ]
 }
