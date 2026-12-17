@@ -53,6 +53,17 @@ def dashed(d, pts, fill, width, dash):
                 left = dash[i]
 
 
+def wrap(text, f, width):
+    lines = [""]
+    for word in text.split():
+        trial = (lines[-1] + " " + word).strip()
+        if lines[-1] and f.getlength(trial) > width:
+            lines.append(word)
+        else:
+            lines[-1] = trial
+    return lines
+
+
 def draw(place, out, focus=(), max_w=1100, max_h=2300):
     g = place.graph
     hot = set()
@@ -69,8 +80,13 @@ def draw(place, out, focus=(), max_w=1100, max_h=2300):
     x0, z0 = min(xs) - 1.5, min(zs) - 1.5
     s = min(max_w / (max(xs) + 1.5 - x0), max_h / (max(zs) + 1.5 - z0))
     services = [k for k in STYLE if any(r["service"] == k for r in runs)]
-    head = 64 + 26 * math.ceil(len(services) / 4)
-    W, H = max(int((max(xs) + 1.5 - x0) * s), 560), int((max(zs) + 1.5 - z0) * s) + head + 40
+    W = max(int((max(xs) + 1.5 - x0) * s), 560)
+    sub = "street at the bottom, all floors overlaid; rings are risers and drops"
+    if focus:
+        sub = "tracing " + ", ".join(g.short(n) for n in focus) + " to the outside; " + sub
+    sub = wrap(sub, font(14), (W - 24) * SS)
+    head = 64 + 20 * len(sub) + 30 * math.ceil(len(services) / 4)
+    H = int((max(zs) + 1.5 - z0) * s) + head + 40
     img = Image.new("RGB", (W * SS, H * SS), SURFACE)
     d = ImageDraw.Draw(img)
 
@@ -113,7 +129,7 @@ def draw(place, out, focus=(), max_w=1100, max_h=2300):
         boxes.append(box)
         d.text((box[0], box[1]), text, font=f, fill=fill, stroke_width=2 * SS, stroke_fill=SURFACE)
 
-    small, tiny = font(13), font(11)
+    small, tiny = font(16), font(13)
     for r in runs:
         n = g.node(r)
         if r["kind"] != "main" or (hot and n not in hot):
@@ -127,20 +143,17 @@ def draw(place, out, focus=(), max_w=1100, max_h=2300):
             f = feet[r.id]
             label(*px(sum(p[0] for p in f) / 4, sum(p[1] for p in f) / 4), r.row, tiny, TEXT if r.id in focus else TEXT2)
     # title, legend, scale
-    title = f"{place.pid}: services from above"
-    sub = "street at the bottom, all floors overlaid; rings are risers and drops"
-    if focus:
-        sub = "tracing " + ", ".join(g.short(n) for n in focus) + " to the outside; " + sub
-    d.text((12 * SS, 8 * SS), title, font=font(18), fill=TEXT)
-    d.text((12 * SS, 32 * SS), sub, font=font(12), fill=TEXT2)
+    d.text((12 * SS, 8 * SS), f"{place.pid}: services from above", font=font(22), fill=TEXT)
+    for i, line in enumerate(sub):
+        d.text((12 * SS, (38 + 20 * i) * SS), line, font=font(14), fill=TEXT2)
     for i, k in enumerate(services):
         col, dash, name = STYLE[k]
-        lx, ly = (12 + (i % 4) * (W - 24) / 4) * SS, (62 + 26 * (i // 4)) * SS
+        lx, ly = (12 + (i % 4) * (W - 24) / 4) * SS, (56 + 20 * len(sub) + 30 * (i // 4)) * SS
         dashed(d, [(lx, ly), (lx + 34 * SS, ly)], col, 4 * SS, dash)
-        d.text((lx + 42 * SS, ly - 8 * SS), name, font=font(13), fill=TEXT)
+        d.text((lx + 42 * SS, ly - 10 * SS), name, font=font(15), fill=TEXT)
     bx, by = 12 * SS, (H - 22) * SS
     d.line([(bx, by), (bx + 5 * s * SS, by)], fill=TEXT, width=2 * SS)
     for i in range(6):
         d.line([(bx + i * s * SS, by - 5 * SS), (bx + i * s * SS, by)], fill=TEXT, width=SS)
-    d.text((bx + 5 * s * SS + 8 * SS, by - 9 * SS), "5 m", font=font(12), fill=TEXT2)
+    d.text((bx + 5 * s * SS + 8 * SS, by - 10 * SS), "5 m", font=font(14), fill=TEXT2)
     img.resize((W, H), Image.LANCZOS).save(out)
