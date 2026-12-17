@@ -297,8 +297,8 @@ def chip(m, keep, from_left):
     return (x0, x0 + cut, z0, z1) if from_left else (x1 - cut, x1, z0, z1)
 
 
-CELL = (0.022, 0.034)  # mortar breaks on a jittered grid of cells about this size (m), along the joint and through it
-BORDER = 0.045         # how far in from an exposed edge the mortar crumbles; deeper than that it stays solid
+CELL = (0.028, 0.042)  # mortar breaks on a jittered grid of cells about this size (m), along the joint and through it
+BORDER = 0.04          # how far in from an exposed edge the mortar crumbles; deeper than that it stays solid
 
 
 def crumble(bm, m, supports, W, M=None, tag=""):
@@ -308,6 +308,7 @@ def crumble(bm, m, supports, W, M=None, tag=""):
     each cell is kept or lost by a seeded roll that grows likelier toward the edge; kept cells shrink a little.
     The rest is one solid box. Seeded by the piece's id, so it breaks the same way every time."""
     rng = random.Random(zlib.crc32((m["id"] + tag).encode()))
+    FACES = "all" if M is not None else "front left right top bottom"  # on the wall the back is hidden
     ax = 2 if m["band"] == "head" else 0          # along the joint: z for head joints, x for beds
     k = 0 if ax == 2 else 2                        # across the joint (its thickness)
     lo0, hi0 = mortar_box(m["x0"], m["x1"], m["z0"], m["z1"], W)
@@ -326,7 +327,7 @@ def crumble(bm, m, supports, W, M=None, tag=""):
         if cb - ca > 0.004:
             lo, hi = list(lo0), list(hi0)
             lo[ax], hi[ax], lo[1] = ca, cb, cy
-            flat_box(bm, lo, hi, "mortar", M=M)
+            flat_box(bm, lo, hi, "mortar", faces=FACES, M=M)
         # grid cells over the border band: along the joint at the open ends, and the front strip
         xs = [a]
         while xs[-1] < b - 0.003:
@@ -357,7 +358,7 @@ def crumble(bm, m, supports, W, M=None, tag=""):
                     lo[ax] += shave
                 else:
                     hi[ax] -= shave
-                flat_box(bm, lo, hi, "mortar", M=M)
+                flat_box(bm, lo, hi, "mortar", faces=FACES, M=M)
 
 
 def chunk(bm, dims, m, M, rng):
