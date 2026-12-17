@@ -330,42 +330,6 @@
       ]
     },
     {
-      "id": "street_tree",
-      "label": "Street tree",
-      "category": "street",
-      "file": "street_tree.gltf",
-      "thumb": "thumbs/street_tree.png",
-      "size": [
-        2.809,
-        5.96,
-        2.996
-      ],
-      "tris": 4792,
-      "origin": [
-        -0.1737,
-        -0.0,
-        0.1872
-      ]
-    },
-    {
-      "id": "street_tree_grown",
-      "label": "Street tree, 30 years",
-      "category": "street",
-      "file": "street_tree_grown.gltf",
-      "thumb": "thumbs/street_tree_grown.png",
-      "size": [
-        7.876,
-        10.748,
-        7.619
-      ],
-      "tris": 5540,
-      "origin": [
-        -0.2513,
-        -0.0,
-        0.0168
-      ]
-    },
-    {
       "id": "tree_pit",
       "label": "Tree pit and guard",
       "category": "street",

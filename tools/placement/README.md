@@ -86,7 +86,8 @@ no pipe through another, every branch on its own main, and the needs audit.
 
 **decay**: events, in order, each in one state: `select` (`rows`, `parts`, `tags`, `id_prefix`, and for runs
 `services`, `materials`), `chance`, `do` (`"gone"`, `{"swap": {part: part}}`, `{"fall": {...}}`, `{"turn": {...}}`),
-`add` (rows placed new), `sets` (state the game reads), `looks` (kit looks from this state on).
+`add` (rows placed new), `sets` (state the game reads), `looks` (kit looks from this state on). A swapped part may
+come from another kit, and keeps the old part's builder `origin` where it was (a tree's trunk stays in its pit).
 
 ## The needs graph
 

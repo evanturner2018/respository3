@@ -108,11 +108,8 @@ MATERIALS = {
     "canvas_green": mat((0.06, 0.19, 0.12), rough=0.9),
     "canvas_cream": mat((0.80, 0.76, 0.64), rough=0.9),
     "terracotta":   mat((0.60, 0.30, 0.18), rough=0.85),
-    "soil":         mat((0.11, 0.08, 0.05), rough=0.97),
     "leaf":         mat((0.10, 0.30, 0.07), rough=0.6),
     "leaf_dry":     mat((0.42, 0.30, 0.12), rough=0.85),
-    "moss":         mat((0.16, 0.30, 0.06), rough=0.95),
-    "bark":         mat((0.30, 0.27, 0.22), rough=0.9),
     "grime":        mat((0.16, 0.13, 0.09), rough=0.95),
     "chunk_plaster": mat((0.80, 0.78, 0.72), rough=0.95),
     "chunk_brick":  mat((0.45, 0.20, 0.13), rough=0.9),
@@ -1178,32 +1175,6 @@ def p_art_b(bm):
     art(bm, 2)
 
 
-def p_plant_floor(bm, dead=False):
-    """Fiddle-leaf fig in a terracotta pot, by the window for the light."""
-    Lathe(bm, [(0.13, 0), (0.18, 0.34), (0.19, 0.36)], (0, 0, 0), "terracotta", segs=18)
-    Cy(bm, 0.17, 0.02, (0, 0.32, 0), "soil", segs=18)
-    rng = random.Random(4)
-    R(bm, (0, 0.33, 0), (0.02, 1.2, 0.01), 0.02, "bark")
-    for i in range(22 if not dead else 0):
-        y = rng.uniform(0.6, 1.4)
-        a = rng.uniform(0, 6.28)
-        c = (math.cos(a) * rng.uniform(0.08, 0.3), y, math.sin(a) * rng.uniform(0.08, 0.3))
-        Bc(bm, (0.16, 0.01, 0.22), c, "leaf", yaw=math.degrees(-a) + 90, tilt=rng.uniform(-40, 20))
-    if dead:
-        for i in range(5):
-            a = rng.uniform(0, 6.28)
-            R(bm, (0.01, rng.uniform(0.6, 1.0), 0), (math.cos(a) * 0.25, rng.uniform(0.9, 1.25), math.sin(a) * 0.25),
-              0.007, "bark", segs=5)
-        for i in range(8):
-            a = rng.uniform(0, 6.28)
-            Bc(bm, (0.12, 0.005, 0.16), (math.cos(a) * rng.uniform(0.2, 0.5), 0.005, math.sin(a) * rng.uniform(0.2, 0.5)),
-               "leaf_dry", yaw=rng.uniform(0, 180))
-
-
-def p_plant_dead(bm):
-    p_plant_floor(bm, dead=True)
-
-
 def p_herb_pot(bm):
     Lathe(bm, [(0.055, 0), (0.07, 0.11), (0.075, 0.12)], (0, 0, 0), "terracotta", segs=14)
     rng = random.Random(8)
@@ -1974,17 +1945,8 @@ def p_glass_shards(bm):
     B(bm, (-0.5, 0.5), (0, 0.001), (-0.35, 0.35), "grime")
 
 
-def p_leaves(bm):
-    """Dry leaves blown in through the broken storefront and piled against things."""
-    rng = random.Random(191)
-    for i in range(70):
-        r = rng.uniform(0, 0.5) ** 1.5 * 1.4
-        a = rng.uniform(0, 6.28)
-        Bc(bm, (0.06, 0.004, 0.08), (math.cos(a) * r, 0.004 + (0.5 - r) * 0.06 * rng.random(), math.sin(a) * r * 0.7),
-           rng.choice(["leaf_dry", "leaf_dry", "grime", "kraft"]), yaw=rng.uniform(0, 180), tilt=rng.uniform(-20, 20))
-
-
-def p_litter(bm):
+def p_rubbish(bm):
+    """Paper cups and crumpled wrappers, blown in or dropped."""
     rng = random.Random(201)
     for i in range(10):
         Lump(bm, rng.uniform(0.03, 0.06), (rng.uniform(-0.4, 0.4), 0.02, rng.uniform(-0.3, 0.3)),
@@ -2008,55 +1970,6 @@ def p_nest(bm):
           (math.cos(a + 1.5) * 0.12, rng.uniform(0, 0.07), math.sin(a + 1.5) * 0.12), 0.003, "leaf_dry", segs=4)
 
 
-def p_weeds(bm):
-    """A clump of weeds where light and wet dirt collect."""
-    rng = random.Random(231)
-    for i in range(14):
-        a = rng.uniform(0, 6.28)
-        h = rng.uniform(0.15, 0.4)
-        Tube(bm, [(0, 0, 0), (math.cos(a) * 0.05, h * 0.6, math.sin(a) * 0.05), (math.cos(a) * 0.14, h, math.sin(a) * 0.14)],
-             0.006, "leaf", segs=4)
-        Bc(bm, (0.04, 0.005, 0.09), (math.cos(a) * 0.1, h * 0.8, math.sin(a) * 0.1), "leaf", yaw=math.degrees(-a), tilt=30)
-
-
-def p_fern(bm):
-    rng = random.Random(241)
-    for i in range(9):
-        a = i * 0.7
-        pts = [(0, 0, 0), (math.cos(a) * 0.15, 0.25, math.sin(a) * 0.15), (math.cos(a) * 0.35, 0.3, math.sin(a) * 0.35)]
-        Tube(bm, pts, 0.005, "leaf", segs=4)
-        for t in range(5):
-            p = (math.cos(a) * (0.1 + t * 0.05), 0.2 + 0.02 * t, math.sin(a) * (0.1 + t * 0.05))
-            Bc(bm, (0.12, 0.004, 0.03), p, "leaf", yaw=math.degrees(-a) + 90, tilt=rng.uniform(-10, 10))
-
-
-def p_moss(bm):
-    rng = random.Random(251)
-    for i in range(12):
-        Lump(bm, rng.uniform(0.05, 0.15), (rng.uniform(-0.3, 0.3), 0.0, rng.uniform(-0.3, 0.3)), "moss",
-             squash=(1, 0.12, 1), seed=i, subdiv=1)
-
-
-def p_sapling(bm, h=1.3, seed=261):
-    """Tree-of-heaven sapling (the first tree into an abandoned city): pinnate leaves on a thin stem."""
-    rng = random.Random(seed)
-    R(bm, (0, 0, 0), (0.03, h, 0.0), 0.015 * h, "bark", segs=6)
-    for i in range(int(6 * h)):
-        y = rng.uniform(h * 0.4, h)
-        a = rng.uniform(0, 6.28)
-        L = rng.uniform(0.25, 0.45) * min(1.5, h)
-        tip = (math.cos(a) * L, y + 0.1, math.sin(a) * L)
-        R(bm, (0.02, y, 0), tip, 0.004, "leaf", segs=4)
-        for t in range(5):
-            f = (t + 1) / 6
-            p = (tip[0] * f, y + 0.1 * f, tip[2] * f)
-            Bc(bm, (0.14, 0.004, 0.04), p, "leaf", yaw=math.degrees(-a) + 90, tilt=rng.uniform(-20, 20))
-
-
-def p_ailanthus(bm):
-    p_sapling(bm, h=3.2, seed=271)
-
-
 def p_fai(bm):
     """Fresh-air inlet grille on the storefront base: the house trap in the cellar breathes through it."""
     Cz(bm, 0.085, 0.025, (0, 0.085, 0.012), "castiron", segs=18)
@@ -2076,8 +1989,8 @@ WALL_HUNG = ["hand_sink", "soap", "towel", "sign_wash", "pendant_table", "pendan
              "coat_hooks", "elec_service", "cellar_light", "floor_sink", "sump"]
 SMALL = ["knock_box", "pitcher", "tamp_station", "tip_jar", "cup_tower", "airpot", "blender", "syrup_rack", "coffee_bag",
          "carafe", "sugar_caddy", "napkins", "stirrers", "cup_ceramic", "cup_paper", "glass_water", "plate", "croissant",
-         "muffin", "laptop", "newspaper", "napkin", "debris_plaster", "tin_plate", "glass_shards", "leaves", "litter",
-         "droppings", "nest", "weeds", "fern", "moss", "sapling", "ailanthus", "herb_pot", "receptacle", "grade_card",
+         "muffin", "laptop", "newspaper", "napkin", "debris_plaster", "tin_plate", "glass_shards", "rubbish",
+         "droppings", "nest", "herb_pot", "receptacle", "grade_card",
          "sign_wash", "restroom_sign", "case_cups", "case_small", "case_coffee", "paper_pack", "sheet_pans"]
 
 
@@ -2138,8 +2051,6 @@ PARTS = [
     ("grade_card", "Inspection grade card", "dining", p_grade_card),
     ("art_a", "Framed print A", "dining", p_art_a),
     ("art_b", "Framed print B", "dining", p_art_b),
-    ("plant_floor", "Fig tree in pot", "dining", p_plant_floor),
-    ("plant_dead", "Fig tree, dead", "dining", p_plant_dead),
     ("herb_pot", "Herb pot", "dining", p_herb_pot),
     ("radiator", "Steam radiator", "dining", p_radiator),
     ("receptacle", "Receptacle", "dining", p_receptacle),
@@ -2251,15 +2162,9 @@ PARTS = [
     ("debris_plaster", "Fallen plaster", "decay", p_debris_plaster),
     ("tin_plate", "Fallen tin plate", "decay", p_tin_plate),
     ("glass_shards", "Glass shards", "decay", p_glass_shards),
-    ("leaves", "Dead leaves", "decay", p_leaves),
-    ("litter", "Litter", "decay", p_litter),
+    ("rubbish", "Rubbish", "decay", p_rubbish),
     ("droppings", "Pigeon droppings", "decay", p_droppings),
     ("nest", "Pigeon nest", "decay", p_nest),
-    ("weeds", "Weeds", "decay", p_weeds),
-    ("fern", "Fern", "decay", p_fern),
-    ("moss", "Moss", "decay", p_moss),
-    ("sapling", "Tree-of-heaven sapling", "decay", p_sapling),
-    ("ailanthus", "Tree-of-heaven", "decay", p_ailanthus),
 ]
 
 

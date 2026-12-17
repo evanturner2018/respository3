@@ -936,42 +936,6 @@
       "mount": 1.2
     },
     {
-      "id": "plant_floor",
-      "label": "Fig tree in pot",
-      "category": "dining",
-      "file": "plant_floor.gltf",
-      "thumb": "thumbs/plant_floor.png",
-      "size": [
-        0.694,
-        1.412,
-        0.717
-      ],
-      "tris": 464,
-      "origin": [
-        -0.0306,
-        -0.0,
-        -0.0079
-      ]
-    },
-    {
-      "id": "plant_dead",
-      "label": "Fig tree, dead",
-      "category": "dining",
-      "file": "plant_dead.gltf",
-      "thumb": "thumbs/plant_dead.png",
-      "size": [
-        0.817,
-        1.2,
-        0.808
-      ],
-      "tris": 376,
-      "origin": [
-        -0.0891,
-        -0.0,
-        -0.0576
-      ]
-    },
-    {
       "id": "herb_pot",
       "label": "Herb pot",
       "category": "dining",
@@ -3110,29 +3074,11 @@
       ]
     },
     {
-      "id": "leaves",
-      "label": "Dead leaves",
+      "id": "rubbish",
+      "label": "Rubbish",
       "category": "decay",
-      "file": "leaves.gltf",
-      "thumb": "thumbs/leaves.png",
-      "size": [
-        1.017,
-        0.057,
-        0.688
-      ],
-      "tris": 840,
-      "origin": [
-        0.027,
-        0.0109,
-        -0.0153
-      ]
-    },
-    {
-      "id": "litter",
-      "label": "Litter",
-      "category": "decay",
-      "file": "litter.gltf",
-      "thumb": "thumbs/litter.png",
+      "file": "rubbish.gltf",
+      "thumb": "thumbs/rubbish.png",
       "size": [
         0.763,
         0.067,
@@ -3170,81 +3116,6 @@
         0.241
       ],
       "tris": 360
-    },
-    {
-      "id": "weeds",
-      "label": "Weeds",
-      "category": "decay",
-      "file": "weeds.gltf",
-      "thumb": "thumbs/weeds.png",
-      "size": [
-        0.245,
-        0.395,
-        0.286
-      ],
-      "tris": 448,
-      "origin": [
-        -0.0224,
-        0.0021,
-        0.0004
-      ]
-    },
-    {
-      "id": "fern",
-      "label": "Fern",
-      "category": "decay",
-      "file": "fern.gltf",
-      "thumb": "thumbs/fern.png",
-      "size": [
-        0.683,
-        0.307,
-        0.691
-      ],
-      "tris": 720
-    },
-    {
-      "id": "moss",
-      "label": "Moss",
-      "category": "decay",
-      "file": "moss.gltf",
-      "thumb": "thumbs/moss.png",
-      "size": [
-        0.659,
-        0.034,
-        0.769
-      ],
-      "tris": 240
-    },
-    {
-      "id": "sapling",
-      "label": "Tree-of-heaven sapling",
-      "category": "decay",
-      "file": "sapling.gltf",
-      "thumb": "thumbs/sapling.png",
-      "size": [
-        1.053,
-        1.32,
-        1.004
-      ],
-      "tris": 524
-    },
-    {
-      "id": "ailanthus",
-      "label": "Tree-of-heaven",
-      "category": "decay",
-      "file": "ailanthus.gltf",
-      "thumb": "thumbs/ailanthus.png",
-      "size": [
-        1.188,
-        3.284,
-        1.009
-      ],
-      "tris": 1388,
-      "origin": [
-        -0.0069,
-        0.0004,
-        0.0402
-      ]
     }
   ]
 }

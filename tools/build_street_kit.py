@@ -90,10 +90,6 @@ MATERIALS = {
     "glass":          mat((0.05, 0.07, 0.07), rough=0.03, alpha=0.35),
     "screen":         mat((0.04, 0.06, 0.07), rough=0.15),
     "water":          mat((0.05, 0.06, 0.04), rough=0.02, alpha=0.85),
-    "bark":           mat((0.30, 0.27, 0.22), rough=0.9),
-    "bark_pale":      mat((0.20, 0.19, 0.15), rough=0.85),
-    "leaf":           mat((0.06, 0.17, 0.04), rough=0.7),
-    "leaf_b":         mat((0.09, 0.21, 0.05), rough=0.7),
     "hose":           mat((0.12, 0.25, 0.55), rough=0.55),
     "hose_black":     mat((0.04, 0.04, 0.04), rough=0.6),
     # powered: these go dark with the "Power off" look
@@ -452,44 +448,6 @@ def p_pump_hose(bm):
 
 
 # =========================================================================== props (pivot bottom centre, front +z)
-def tree(bm, height, spread, trunk, seed, limbs, blobs):
-    """A street tree: tapered trunk, limbs from a clear stem, leaf masses at the limb ends."""
-    rng = random.Random(seed)
-    clear = height * 0.38
-    Lathe(bm, [(trunk * 0.75, 0), (trunk * 0.55, 0.25), (trunk / 2, clear * 0.6), (trunk * 0.42, clear)], (0, 0, 0),
-          "bark_pale", segs=10, cap_start=False)
-    top = (0, height * 0.75, 0)
-    R(bm, (0, clear - 0.05, 0), top, trunk * 0.32, "bark_pale", segs=8)
-    tips = []
-    for i in range(limbs):
-        a = 2 * math.pi * (i + rng.uniform(-0.2, 0.2)) / limbs
-        y0 = clear + (height * 0.75 - clear) * i / limbs * 0.8
-        reach = spread / 2 * rng.uniform(0.6, 0.95)
-        rise = height * rng.uniform(0.2, 0.35)
-        mid = (math.cos(a) * reach * 0.5, y0 + rise * 0.6, math.sin(a) * reach * 0.5)
-        tip = (math.cos(a) * reach, min(height * 0.9, y0 + rise), math.sin(a) * reach)
-        R(bm, (0, y0, 0), mid, trunk * 0.22, "bark_pale", segs=6)
-        R(bm, mid, tip, trunk * 0.12, "bark_pale", segs=5)
-        tips += [tip, mid]
-    tips.append((0, height * 0.82, 0))
-    for k in range(blobs):
-        c = tips[k % len(tips)]
-        j = spread * 0.12
-        c = (c[0] + rng.uniform(-j, j), c[1] + rng.uniform(-j * 0.6, j), c[2] + rng.uniform(-j, j))
-        r = spread * rng.uniform(0.17, 0.24)
-        Lump(bm, r, c, rng.choice(("leaf", "leaf_b")), squash=(1, 0.75, 1), rough=0.3, seed=seed + k, subdiv=3)
-    # crown cap so it reads as one canopy from a distance
-    Lump(bm, spread * 0.42, (0, height - spread * 0.32, 0), "leaf", squash=(1, 0.6, 1), rough=0.25, seed=seed + 99, subdiv=3)
-
-
-def p_street_tree(bm):
-    tree(bm, 6.0, 2.5, 0.15, 11, limbs=6, blobs=13)
-
-
-def p_street_tree_grown(bm):
-    tree(bm, 10.0, 5.6, 0.42, 17, limbs=9, blobs=15)
-
-
 def p_tree_pit(bm):
     w, d = PIT[1], PIT[0]
     B(bm, (-w / 2, w / 2), (0.0, 0.14), (-d / 2, d / 2), "soil")
@@ -949,8 +907,6 @@ PARTS = [
     ("trench_damaged", "Service dig, flooded", "work", p_trench_damaged, PLACE),
     ("trench_ruined", "Service dig, silted up", "work", p_trench_ruined, PLACE),
     ("pump_hose", "Pump hoses", "work", p_pump_hose, PLACE),
-    ("street_tree", "Street tree", "street", p_street_tree, {}),
-    ("street_tree_grown", "Street tree, 30 years", "street", p_street_tree_grown, {}),
     ("tree_pit", "Tree pit and guard", "street", p_tree_pit, {}),
     ("hydrant", "Hydrant", "street", p_hydrant, {}),
     ("lamp_pole", "Street light", "street", p_lamp_pole, {}),
