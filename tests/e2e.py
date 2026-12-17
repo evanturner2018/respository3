@@ -92,11 +92,14 @@ async def state(page):
 
 
 async def world_bounds(page):
+    """The selected part's exact world bounds: every vertex, and every copy of an instanced mesh (leaves)."""
     return await page.evaluate(f"""(() => {{ const o = {ED}.selected; o.updateMatrixWorld(true);
       const mn = [1e9, 1e9, 1e9], mx = [-1e9, -1e9, -1e9], v = o.position.clone();
-      o.traverse(m => {{ if (!m.isMesh) return; const p = m.geometry.attributes.position;
-        for (let i = 0; i < p.count; i++) {{ v.fromBufferAttribute(p, i).applyMatrix4(m.matrixWorld);
-          ['x','y','z'].forEach((k, j) => {{ mn[j] = Math.min(mn[j], v[k]); mx[j] = Math.max(mx[j], v[k]); }}); }} }});
+      o.traverse(m => {{ if (!m.isMesh) return; const p = m.geometry.attributes.position, w = m.matrixWorld.clone();
+        for (let c = 0; c < (m.isInstancedMesh ? m.count : 1); c++) {{
+          if (m.isInstancedMesh) {{ m.getMatrixAt(c, w); w.premultiply(m.matrixWorld); }}
+          for (let i = 0; i < p.count; i++) {{ v.fromBufferAttribute(p, i).applyMatrix4(w);
+            ['x','y','z'].forEach((k, j) => {{ mn[j] = Math.min(mn[j], v[k]); mx[j] = Math.max(mx[j], v[k]); }}); }} }} }});
       return {{ min: mn.map(x => +x.toFixed(3)), max: mx.map(x => +x.toFixed(3)) }}; }})()""")
 
 
@@ -610,8 +613,8 @@ async def t_nature(page):
     scene = json.loads((SITE / "kit" / "nature" / kit["scenes"][0]["file"]).read_text())
     comp = kit["composites"]
     assert set(comp) == {p["id"] for p in kit["parts"]}, "a composite entry for every plant"
-    assert all(any("within 15%" in f for f in c["check"]) for c in comp.values() if "height_m" in c and "state" not in c), \
-        "a living tree is the size of its species at its age"
+    assert all(any("within 15%" in f for f in c["check"]) for c in comp.values() if "height_m" in c), \
+        "a tree is the size of its species at its age"
     await page.click("#menuBtn")
     await page.click("#kitList .kit:has(.name:text-is('Nature'))")
     await page.click("#menuBtn")
@@ -624,9 +627,10 @@ async def t_nature(page):
         size = next(p["size"] for p in kit["parts"] if p["id"] == part)
         assert close([b["max"][i] - b["min"][i] for i in range(3)], size, 0.02), (part, b, size)
     tints = await page.evaluate(f"""(() => {{ let n = 0; const bad = []; {ED}.root.traverse(o => {{ if (!o.isMesh) return; n++;
-      if (!o.geometry.attributes.color || ![o.material].flat().every(m => m.vertexColors)) bad.push(o.name); }});
+      if (!o.geometry.attributes.color || ![o.material].flat().every(m => m.vertexColors)
+          || (o.isInstancedMesh && !o.instanceColor)) bad.push(o.name); }});
       return [n, bad]; }})()""")
-    assert tints[0] >= 4 and not tints[1], f"meshes without their tints: {tints}"
+    assert tints[0] >= 4 and not tints[1], f"meshes without their tints (leaves: each copy's too): {tints}"
     opacity = f"""(name => {{ let v = null; {ED}.root.traverse(o => {{ for (const m of [o.material].flat())
       if (m?.name === name) v = m.opacity; }}); return v; }})"""
     await page.click("#menuBtn")
@@ -648,10 +652,54 @@ async def t_nature(page):
     assert not page.errors, page.errors
 
 
+async def t_leaves(page):
+    """A tree's leaves are copies of a few leaf shapes (instanced), each copy with its own tint. A crop keeps the
+    leaves whose centre is inside the box, whole, and an export writes every leaf out as plain geometry: Unreal's
+    glTF importer doesn't read EXT_mesh_gpu_instancing."""
+    import json
+    import struct
+    kit = json.loads((SITE / "kit" / "nature" / "kit.json").read_text())
+    part = next(p for p in kit["parts"] if p["id"] == "plane_15")
+    await page.click("#menuBtn")
+    await page.click("#kitList .kit:has(.name:text-is('Nature'))")
+    await page.mouse.click(375, 300)  # close the drawer
+    await add(page, "plane_15")
+    count = f"""(() => {{ let meshes = 0, copies = 0, tris = 0; {ED}.selected.traverse(o => {{ if (!o.isMesh) return;
+      const n = (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3;
+      if (o.isInstancedMesh) {{ meshes++; copies += o.count; }} tris += n * (o.isInstancedMesh ? o.count : 1); }});
+      return {{ meshes, copies, tris }}; }})()"""
+    whole = await page.evaluate(count)
+    assert [whole["meshes"], whole["copies"]] == [part["instances"]["meshes"], part["instances"]["copies"]], \
+        (whole, part["instances"])
+    assert whole["tris"] == part["tris"], (whole, part["tris"])
+
+    # crop the top of the crown off: the leaves above the box go, and the ones kept stay whole
+    await page.click('[data-tab="crop"]')
+    await page.click('[data-act="cropStart"]')
+    for _ in range(8):
+        await page.click('[data-act="cropFace"][data-axis="y"][data-side="max"][data-dir="-1"]')
+    top = await page.evaluate(f"{ED}.crop.box.max.y")
+    await page.click('[data-act="cropApply"]')
+    await wait_for(page, f"!!{ED}.selected?.userData.crop")
+    cropped = await page.evaluate(count)
+    assert cropped["meshes"] and 0 < cropped["copies"] < whole["copies"], (cropped, whole)
+    b = await world_bounds(page)
+    assert top - 0.01 <= b["max"][1] <= top + 0.35, (b, top)  # a whole leaf can reach past the box by its length
+
+    # the export: every leaf as plain geometry with its tint in COLOR_0, nothing instanced
+    data = Path(await export_glb(page, "/tmp/kitbash_leaves.glb")).read_bytes()
+    gltf = json.loads(data[20:20 + struct.unpack_from("<I", data, 12)[0]])
+    assert "EXT_mesh_gpu_instancing" not in json.dumps(gltf), "an export Unreal can import carries no instancing"
+    prims = [p for n in gltf["nodes"] if "mesh" in n for p in gltf["meshes"][n["mesh"]]["primitives"]]
+    tris = sum(gltf["accessors"][p.get("indices", p["attributes"]["POSITION"])]["count"] // 3 for p in prims)
+    assert tris == cropped["tris"], ("every leaf exported", tris, cropped["tris"])
+    assert all("COLOR_0" in p["attributes"] for p in prims), "tints exported"
+
+
 SCENARIOS = {"editor": t_editor, "tabs": t_tabs, "center": t_center, "handles": t_handles,
              "crop": t_crop, "lock": t_lock, "panels": t_panels, "import": t_import, "memory": t_memory,
              "race": t_race, "looks": t_looks, "masonry": t_masonry,
-             "terrain": t_terrain, "scenes": t_scenes, "dig": t_dig, "nature": t_nature}
+             "terrain": t_terrain, "scenes": t_scenes, "dig": t_dig, "nature": t_nature, "leaves": t_leaves}
 
 
 async def main(names):

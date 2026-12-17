@@ -8,7 +8,13 @@
 		{
 			"name":"Scene",
 			"nodes":[
-				0
+				0,
+				1,
+				2,
+				3,
+				4,
+				5,
+				6
 			]
 		}
 	],
@@ -16,6 +22,90 @@
 		{
 			"mesh":0,
 			"name":"ailanthus_6"
+		},
+		{
+			"mesh":1,
+			"name":"ailanthus_6.ailanthus_0",
+			"extensions":{
+				"EXT_mesh_gpu_instancing":{
+					"attributes":{
+						"TRANSLATION":26,
+						"ROTATION":27,
+						"SCALE":28,
+						"_COLOR_0":29
+					}
+				}
+			}
+		},
+		{
+			"mesh":2,
+			"name":"ailanthus_6.ailanthus_1",
+			"extensions":{
+				"EXT_mesh_gpu_instancing":{
+					"attributes":{
+						"TRANSLATION":30,
+						"ROTATION":31,
+						"SCALE":32,
+						"_COLOR_0":33
+					}
+				}
+			}
+		},
+		{
+			"mesh":3,
+			"name":"ailanthus_6.ailanthus_2",
+			"extensions":{
+				"EXT_mesh_gpu_instancing":{
+					"attributes":{
+						"TRANSLATION":34,
+						"ROTATION":35,
+						"SCALE":36,
+						"_COLOR_0":37
+					}
+				}
+			}
+		},
+		{
+			"mesh":4,
+			"name":"ailanthus_6.ailanthus_3",
+			"extensions":{
+				"EXT_mesh_gpu_instancing":{
+					"attributes":{
+						"TRANSLATION":38,
+						"ROTATION":39,
+						"SCALE":40,
+						"_COLOR_0":41
+					}
+				}
+			}
+		},
+		{
+			"mesh":5,
+			"name":"ailanthus_6.ailanthus_4",
+			"extensions":{
+				"EXT_mesh_gpu_instancing":{
+					"attributes":{
+						"TRANSLATION":42,
+						"ROTATION":43,
+						"SCALE":44,
+						"_COLOR_0":45
+					}
+				}
+			}
+		},
+		{
+			"mesh":6,
+			"name":"ailanthus_6.ailanthus_5",
+			"extensions":{
+				"EXT_mesh_gpu_instancing":{
+					"attributes":{
+						"TRANSLATION":46,
+						"ROTATION":47,
+						"SCALE":48,
+						"_COLOR_0":49
+					}
+				}
+			}
 		}
 	],
 	"materials":[
@@ -63,15 +153,89 @@
 					},
 					"indices":4,
 					"material":0
-				},
+				}
+			]
+		},
+		{
+			"name":"ailanthus_6.ailanthus_0",
+			"primitives":[
 				{
 					"attributes":{
 						"POSITION":5,
 						"NORMAL":6,
-						"TEXCOORD_0":7,
-						"COLOR_0":8
+						"COLOR_0":7
 					},
-					"indices":9,
+					"indices":8,
+					"material":1
+				}
+			]
+		},
+		{
+			"name":"ailanthus_6.ailanthus_1",
+			"primitives":[
+				{
+					"attributes":{
+						"POSITION":9,
+						"NORMAL":10,
+						"COLOR_0":11
+					},
+					"indices":12,
+					"material":1
+				}
+			]
+		},
+		{
+			"name":"ailanthus_6.ailanthus_2",
+			"primitives":[
+				{
+					"attributes":{
+						"POSITION":13,
+						"NORMAL":14,
+						"COLOR_0":15
+					},
+					"indices":12,
+					"material":1
+				}
+			]
+		},
+		{
+			"name":"ailanthus_6.ailanthus_3",
+			"primitives":[
+				{
+					"attributes":{
+						"POSITION":16,
+						"NORMAL":17,
+						"COLOR_0":18
+					},
+					"indices":19,
+					"material":1
+				}
+			]
+		},
+		{
+			"name":"ailanthus_6.ailanthus_4",
+			"primitives":[
+				{
+					"attributes":{
+						"POSITION":20,
+						"NORMAL":21,
+						"COLOR_0":22
+					},
+					"indices":19,
+					"material":1
+				}
+			]
+		},
+		{
+			"name":"ailanthus_6.ailanthus_5",
+			"primitives":[
+				{
+					"attributes":{
+						"POSITION":23,
+						"NORMAL":24,
+						"COLOR_0":25
+					},
+					"indices":8,
 					"material":1
 				}
 			]
@@ -112,144 +276,650 @@
 		{
 			"bufferView":0,
 			"componentType":5126,
-			"count":139,
+			"count":97,
 			"max":[
-				0.8610839247703552,
-				6.224702835083008,
-				0.8583285212516785
+				0.743708610534668,
+				6.082219123840332,
+				0.5095196962356567
 			],
 			"min":[
-				-0.8517941832542419,
+				-0.7751375436782837,
 				0,
-				-0.6828859448432922
+				-0.5246616005897522
 			],
 			"type":"VEC3"
 		},
 		{
 			"bufferView":1,
 			"componentType":5126,
-			"count":139,
+			"count":97,
 			"type":"VEC3"
 		},
 		{
 			"bufferView":2,
 			"componentType":5126,
-			"count":139,
+			"count":97,
 			"type":"VEC2"
 		},
 		{
 			"bufferView":3,
 			"componentType":5126,
-			"count":139,
+			"count":97,
 			"type":"VEC3"
 		},
 		{
 			"bufferView":4,
 			"componentType":5123,
-			"count":591,
+			"count":405,
 			"type":"SCALAR"
 		},
 		{
 			"bufferView":5,
 			"componentType":5126,
-			"count":4248,
+			"count":314,
 			"max":[
-				1.6289002895355225,
-				6.55868673324585,
-				1.5051411390304565
+				0.09823322296142578,
+				0,
+				0
 			],
 			"min":[
-				-1.6289002895355225,
-				3.3340864181518555,
-				-1.5051411390304565
+				-0.08284305781126022,
+				-0.12990354001522064,
+				-0.6885642409324646
 			],
 			"type":"VEC3"
 		},
 		{
 			"bufferView":6,
 			"componentType":5126,
-			"count":4248,
+			"count":314,
 			"type":"VEC3"
 		},
 		{
 			"bufferView":7,
 			"componentType":5126,
-			"count":4248,
-			"type":"VEC2"
-		},
-		{
-			"bufferView":8,
-			"componentType":5126,
-			"count":4248,
+			"count":314,
 			"type":"VEC3"
 		},
 		{
-			"bufferView":9,
+			"bufferView":8,
 			"componentType":5123,
-			"count":6708,
+			"count":1050,
 			"type":"SCALAR"
+		},
+		{
+			"bufferView":9,
+			"componentType":5126,
+			"count":250,
+			"max":[
+				0.10132084786891937,
+				0.0008423056569881737,
+				0
+			],
+			"min":[
+				-0.09153829514980316,
+				-0.07856369763612747,
+				-0.6887378096580505
+			],
+			"type":"VEC3"
+		},
+		{
+			"bufferView":10,
+			"componentType":5126,
+			"count":250,
+			"type":"VEC3"
+		},
+		{
+			"bufferView":11,
+			"componentType":5126,
+			"count":250,
+			"type":"VEC3"
+		},
+		{
+			"bufferView":12,
+			"componentType":5123,
+			"count":834,
+			"type":"SCALAR"
+		},
+		{
+			"bufferView":13,
+			"componentType":5126,
+			"count":250,
+			"max":[
+				0.09923376142978668,
+				0,
+				0
+			],
+			"min":[
+				-0.08805225789546967,
+				-0.10930649191141129,
+				-0.6858684420585632
+			],
+			"type":"VEC3"
+		},
+		{
+			"bufferView":14,
+			"componentType":5126,
+			"count":250,
+			"type":"VEC3"
+		},
+		{
+			"bufferView":15,
+			"componentType":5126,
+			"count":250,
+			"type":"VEC3"
+		},
+		{
+			"bufferView":16,
+			"componentType":5126,
+			"count":346,
+			"max":[
+				0.09490474313497543,
+				0,
+				0
+			],
+			"min":[
+				-0.09565102308988571,
+				-0.14361102879047394,
+				-0.6868363618850708
+			],
+			"type":"VEC3"
+		},
+		{
+			"bufferView":17,
+			"componentType":5126,
+			"count":346,
+			"type":"VEC3"
+		},
+		{
+			"bufferView":18,
+			"componentType":5126,
+			"count":346,
+			"type":"VEC3"
+		},
+		{
+			"bufferView":19,
+			"componentType":5123,
+			"count":1158,
+			"type":"SCALAR"
+		},
+		{
+			"bufferView":20,
+			"componentType":5126,
+			"count":346,
+			"max":[
+				0.09104768186807632,
+				0,
+				0
+			],
+			"min":[
+				-0.09664126485586166,
+				-0.12253543734550476,
+				-0.6863110065460205
+			],
+			"type":"VEC3"
+		},
+		{
+			"bufferView":21,
+			"componentType":5126,
+			"count":346,
+			"type":"VEC3"
+		},
+		{
+			"bufferView":22,
+			"componentType":5126,
+			"count":346,
+			"type":"VEC3"
+		},
+		{
+			"bufferView":23,
+			"componentType":5126,
+			"count":314,
+			"max":[
+				0.08406246453523636,
+				0,
+				0
+			],
+			"min":[
+				-0.10325752198696136,
+				-0.15222430229187012,
+				-0.6874638795852661
+			],
+			"type":"VEC3"
+		},
+		{
+			"bufferView":24,
+			"componentType":5126,
+			"count":314,
+			"type":"VEC3"
+		},
+		{
+			"bufferView":25,
+			"componentType":5126,
+			"count":314,
+			"type":"VEC3"
+		},
+		{
+			"bufferView":26,
+			"componentType":5126,
+			"count":11,
+			"type":"VEC3"
+		},
+		{
+			"bufferView":27,
+			"componentType":5126,
+			"count":11,
+			"type":"VEC4"
+		},
+		{
+			"bufferView":28,
+			"componentType":5126,
+			"count":11,
+			"type":"VEC3"
+		},
+		{
+			"bufferView":29,
+			"componentType":5126,
+			"count":11,
+			"type":"VEC3"
+		},
+		{
+			"bufferView":30,
+			"componentType":5126,
+			"count":4,
+			"type":"VEC3"
+		},
+		{
+			"bufferView":31,
+			"componentType":5126,
+			"count":4,
+			"type":"VEC4"
+		},
+		{
+			"bufferView":32,
+			"componentType":5126,
+			"count":4,
+			"type":"VEC3"
+		},
+		{
+			"bufferView":33,
+			"componentType":5126,
+			"count":4,
+			"type":"VEC3"
+		},
+		{
+			"bufferView":34,
+			"componentType":5126,
+			"count":3,
+			"type":"VEC3"
+		},
+		{
+			"bufferView":35,
+			"componentType":5126,
+			"count":3,
+			"type":"VEC4"
+		},
+		{
+			"bufferView":36,
+			"componentType":5126,
+			"count":3,
+			"type":"VEC3"
+		},
+		{
+			"bufferView":37,
+			"componentType":5126,
+			"count":3,
+			"type":"VEC3"
+		},
+		{
+			"bufferView":38,
+			"componentType":5126,
+			"count":11,
+			"type":"VEC3"
+		},
+		{
+			"bufferView":39,
+			"componentType":5126,
+			"count":11,
+			"type":"VEC4"
+		},
+		{
+			"bufferView":40,
+			"componentType":5126,
+			"count":11,
+			"type":"VEC3"
+		},
+		{
+			"bufferView":41,
+			"componentType":5126,
+			"count":11,
+			"type":"VEC3"
+		},
+		{
+			"bufferView":42,
+			"componentType":5126,
+			"count":10,
+			"type":"VEC3"
+		},
+		{
+			"bufferView":43,
+			"componentType":5126,
+			"count":10,
+			"type":"VEC4"
+		},
+		{
+			"bufferView":44,
+			"componentType":5126,
+			"count":10,
+			"type":"VEC3"
+		},
+		{
+			"bufferView":45,
+			"componentType":5126,
+			"count":10,
+			"type":"VEC3"
+		},
+		{
+			"bufferView":46,
+			"componentType":5126,
+			"count":6,
+			"type":"VEC3"
+		},
+		{
+			"bufferView":47,
+			"componentType":5126,
+			"count":6,
+			"type":"VEC4"
+		},
+		{
+			"bufferView":48,
+			"componentType":5126,
+			"count":6,
+			"type":"VEC3"
+		},
+		{
+			"bufferView":49,
+			"componentType":5126,
+			"count":6,
+			"type":"VEC3"
 		}
 	],
 	"bufferViews":[
 		{
 			"buffer":0,
-			"byteLength":1668,
+			"byteLength":1164,
 			"byteOffset":0,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":1668,
-			"byteOffset":1668,
+			"byteLength":1164,
+			"byteOffset":1164,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":1112,
-			"byteOffset":3336,
+			"byteLength":776,
+			"byteOffset":2328,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":1668,
-			"byteOffset":4448,
+			"byteLength":1164,
+			"byteOffset":3104,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":1182,
-			"byteOffset":6116,
+			"byteLength":810,
+			"byteOffset":4268,
 			"target":34963
 		},
 		{
 			"buffer":0,
-			"byteLength":50976,
-			"byteOffset":7300,
+			"byteLength":3768,
+			"byteOffset":5080,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":50976,
-			"byteOffset":58276,
+			"byteLength":3768,
+			"byteOffset":8848,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":33984,
-			"byteOffset":109252,
+			"byteLength":3768,
+			"byteOffset":12616,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":50976,
-			"byteOffset":143236,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":13416,
-			"byteOffset":194212,
+			"byteLength":2100,
+			"byteOffset":16384,
 			"target":34963
+		},
+		{
+			"buffer":0,
+			"byteLength":3000,
+			"byteOffset":18484,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":3000,
+			"byteOffset":21484,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":3000,
+			"byteOffset":24484,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":1668,
+			"byteOffset":27484,
+			"target":34963
+		},
+		{
+			"buffer":0,
+			"byteLength":3000,
+			"byteOffset":29152,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":3000,
+			"byteOffset":32152,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":3000,
+			"byteOffset":35152,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":4152,
+			"byteOffset":38152,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":4152,
+			"byteOffset":42304,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":4152,
+			"byteOffset":46456,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":2316,
+			"byteOffset":50608,
+			"target":34963
+		},
+		{
+			"buffer":0,
+			"byteLength":4152,
+			"byteOffset":52924,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":4152,
+			"byteOffset":57076,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":4152,
+			"byteOffset":61228,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":3768,
+			"byteOffset":65380,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":3768,
+			"byteOffset":69148,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":3768,
+			"byteOffset":72916,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":132,
+			"byteOffset":76684
+		},
+		{
+			"buffer":0,
+			"byteLength":176,
+			"byteOffset":76816
+		},
+		{
+			"buffer":0,
+			"byteLength":132,
+			"byteOffset":76992
+		},
+		{
+			"buffer":0,
+			"byteLength":132,
+			"byteOffset":77124
+		},
+		{
+			"buffer":0,
+			"byteLength":48,
+			"byteOffset":77256
+		},
+		{
+			"buffer":0,
+			"byteLength":64,
+			"byteOffset":77304
+		},
+		{
+			"buffer":0,
+			"byteLength":48,
+			"byteOffset":77368
+		},
+		{
+			"buffer":0,
+			"byteLength":48,
+			"byteOffset":77416
+		},
+		{
+			"buffer":0,
+			"byteLength":36,
+			"byteOffset":77464
+		},
+		{
+			"buffer":0,
+			"byteLength":48,
+			"byteOffset":77500
+		},
+		{
+			"buffer":0,
+			"byteLength":36,
+			"byteOffset":77548
+		},
+		{
+			"buffer":0,
+			"byteLength":36,
+			"byteOffset":77584
+		},
+		{
+			"buffer":0,
+			"byteLength":132,
+			"byteOffset":77620
+		},
+		{
+			"buffer":0,
+			"byteLength":176,
+			"byteOffset":77752
+		},
+		{
+			"buffer":0,
+			"byteLength":132,
+			"byteOffset":77928
+		},
+		{
+			"buffer":0,
+			"byteLength":132,
+			"byteOffset":78060
+		},
+		{
+			"buffer":0,
+			"byteLength":120,
+			"byteOffset":78192
+		},
+		{
+			"buffer":0,
+			"byteLength":160,
+			"byteOffset":78312
+		},
+		{
+			"buffer":0,
+			"byteLength":120,
+			"byteOffset":78472
+		},
+		{
+			"buffer":0,
+			"byteLength":120,
+			"byteOffset":78592
+		},
+		{
+			"buffer":0,
+			"byteLength":72,
+			"byteOffset":78712
+		},
+		{
+			"buffer":0,
+			"byteLength":96,
+			"byteOffset":78784
+		},
+		{
+			"buffer":0,
+			"byteLength":72,
+			"byteOffset":78880
+		},
+		{
+			"buffer":0,
+			"byteLength":72,
+			"byteOffset":78952
 		}
 	],
 	"samplers":[
@@ -260,8 +930,14 @@
 	],
 	"buffers":[
 		{
-			"byteLength":207628,
+			"byteLength":79024,
 			"uri":"ailanthus_6.bin"
 		}
+	],
+	"extensionsUsed":[
+		"EXT_mesh_gpu_instancing"
+	],
+	"extensionsRequired":[
+		"EXT_mesh_gpu_instancing"
 	]
 }

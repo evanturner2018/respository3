@@ -333,12 +333,129 @@ def glyphs(bm, count, origin, cell, m, seed, depth=0.006, vertical=False, yaw=0.
             box(bm, (length + t, depth, t), V(o) + Y @ V(local), m, rot=Y @ Matrix.Rotation(-math.radians(ang), 3, "Y"))
 
 
+# --------------------------------------------------------------------------- instances
+# A builder may also set `builder.instances` while it runs: small meshes (a tree's few leaf shapes) that each appear
+# many times. The part's file stores each once, with a place, turn, size and tint per copy (glTF
+# EXT_mesh_gpu_instancing), instead of every copy as plain geometry. One entry per mesh:
+#   {"name": "leaf_plane_0", "build": fn(bm) making the mesh in its own frame (like a builder),
+#    "copies": [(at, x_axis, y_axis, z_axis, size, (r, g, b)), ...]}   (Blender axes; the copy's axes unit and square)
+# The tint multiplies the mesh's own colour attribute, so its materials must be vcol ones.
+_SETS = {}  # part object name -> its built instance sets, until run() has written and pictured the part
+
+
+def _instance_set(pid, g, mats):
+    import numpy as np
+    ob = build_part(f"{pid}.{g['name']}", g["build"], mats, bevel=0, uv="own")
+    c = g["copies"]
+    return {"ob": ob, "at": np.array([k[0] for k in c], float).reshape(-1, 3),
+            "axes": np.array([k[1:4] for k in c], float).reshape(-1, 3, 3).transpose(0, 2, 1),  # columns x, y, z
+            "size": np.array([k[4] for k in c], float), "tint": np.array([k[5] for k in c], float).reshape(-1, 3),
+            "verts": np.array([v.co[:] for v in ob.data.vertices], float).reshape(-1, 3)}
+
+
+def _copies(s):
+    """Every vertex of every copy of an instance set, in the part's frame: (copies, vertices, 3)."""
+    import numpy as np
+    return s["at"][:, None, :] + s["size"][:, None, None] * np.einsum("nij,mj->nmi", s["axes"], s["verts"])
+
+
+def _extent(points, sets):
+    import numpy as np
+    pts = [np.array(points, float).reshape(-1, 3)] + [_copies(s).reshape(-1, 3) for s in sets]
+    pts = np.vstack(pts)
+    return Vector(pts.min(0)), Vector(pts.max(0))
+
+
+def _write_instances(path, sets):
+    """Adds the copies to an exported .gltf: each instance mesh's node gets EXT_mesh_gpu_instancing (translation,
+    rotation, scale and _COLOR_0 per copy, appended to the part's .bin). The extension has no fallback, so it is
+    marked required (Khronos EXT_mesh_gpu_instancing README); the viewer's scene export writes copies out as plain
+    geometry for tools without it (Unreal's glTF importer)."""
+    import numpy as np
+    with open(path) as f:
+        g = json.load(f)
+    bin_path = os.path.join(os.path.dirname(path), g["buffers"][0]["uri"])
+    with open(bin_path, "rb") as f:
+        blob = bytearray(f.read())
+
+    def put(arr, kind):
+        blob.extend(b"\0" * (-len(blob) % 4))
+        a = np.ascontiguousarray(arr, dtype="<f4")
+        g["bufferViews"].append({"buffer": 0, "byteLength": a.nbytes, "byteOffset": len(blob)})
+        blob.extend(a.tobytes())
+        g["accessors"].append({"bufferView": len(g["bufferViews"]) - 1, "componentType": 5126, "count": len(a),
+                               "type": kind})
+        return len(g["accessors"]) - 1
+    C = np.array([[1.0, 0, 0], [0, 0, 1.0], [0, -1.0, 0]])   # Blender (Z up) to glTF (Y up): (x, y, z) -> (x, z, -y)
+    nodes = {n.get("name"): n for n in g["nodes"]}
+    for s in sets:
+        R = np.einsum("ij,njk,lk->nil", C, s["axes"], C)
+        q = [Matrix(r.tolist()).to_quaternion() for r in R]
+        attrs = {"TRANSLATION": put(s["at"] @ C.T, "VEC3"),
+                 "ROTATION": put([(k.x, k.y, k.z, k.w) for k in q], "VEC4"),
+                 "SCALE": put(np.repeat(s["size"][:, None], 3, axis=1), "VEC3"),
+                 "_COLOR_0": put(s["tint"], "VEC3")}
+        nodes[s["ob"].name].setdefault("extensions", {})["EXT_mesh_gpu_instancing"] = {"attributes": attrs}
+    for k in ("extensionsUsed", "extensionsRequired"):
+        if "EXT_mesh_gpu_instancing" not in g.setdefault(k, []):
+            g[k].append("EXT_mesh_gpu_instancing")
+    g["buffers"][0]["byteLength"] = len(blob)
+    with open(bin_path, "wb") as f:
+        f.write(blob)
+    with open(path, "w") as f:
+        json.dump(g, f, indent="\t", separators=(",", ":"))
+
+
+def _merged(name, sets, mats):
+    """Every copy of a part's instance sets as one plain mesh object, tinted (for the part's thumbnail)."""
+    import numpy as np
+    verts, faces, mi, cols = [], [], [], []
+    base = 0
+    for s in sets:
+        tm = s["ob"].data
+        n, m = len(s["at"]), len(tm.vertices)
+        verts.append(_copies(s).reshape(-1, 3))
+        polys = [tuple(p.vertices) for p in tm.polygons]
+        faces += [tuple(base + k * m + i for i in p) for k in range(n) for p in polys]
+        mi += [p.material_index for p in tm.polygons] * n
+        own = np.ones((m, 4))
+        if VCOL in tm.color_attributes:
+            tm.color_attributes[VCOL].data.foreach_get("color", own.reshape(-1))
+        c = own[None, :, :].repeat(n, 0)
+        c[:, :, :3] *= s["tint"][:, None, :]
+        cols.append(c.reshape(-1, 4))
+        base += n * m
+    me = bpy.data.meshes.new(name)
+    me.from_pydata(np.vstack(verts).tolist(), [], faces)
+    for m_ in mats.values():
+        me.materials.append(m_)
+    me.polygons.foreach_set("material_index", mi)
+    ca = me.color_attributes.new(VCOL, "FLOAT_COLOR", "POINT")
+    ca.data.foreach_set("color", np.vstack(cols).reshape(-1))
+    ob = bpy.data.objects.new(name, me)
+    bpy.context.scene.collection.objects.link(ob)
+    return ob
+
+
+def _remove(ob):
+    me = ob.data
+    bpy.data.objects.remove(ob)
+    bpy.data.meshes.remove(me)
+
+
 # --------------------------------------------------------------------------- build / export
 def build_part(pid, builder, mats, bevel=0.008, uv="smart", recenter=False, cube=2.0):
     bm = bmesh.new()
     builder(bm)
+    sets = [_instance_set(pid, g, mats) for g in getattr(builder, "instances", None) or []]
     shift = Vector()
-    if recenter:  # pivot = bottom centre of whatever the builder made
+    if recenter and sets:  # pivot = bottom centre of whatever the builder made, every copy of its instances too
+        lo, hi = _extent([v.co[:] for v in bm.verts], sets)
+        shift = Vector((-(lo.x + hi.x) / 2, -(lo.y + hi.y) / 2, -lo.z))
+        bmesh.ops.translate(bm, vec=shift, verts=bm.verts)
+        for s in sets:
+            s["at"] = s["at"] + shift[:]
+    elif recenter:  # pivot = bottom centre of whatever the builder made
         lo = Vector((min(v.co[i] for v in bm.verts) for i in range(3)))
         hi = Vector((max(v.co[i] for v in bm.verts) for i in range(3)))
         shift = Vector((-(lo.x + hi.x) / 2, -(lo.y + hi.y) / 2, -lo.z))
@@ -351,6 +468,8 @@ def build_part(pid, builder, mats, bevel=0.008, uv="smart", recenter=False, cube
     ob = bpy.data.objects.new(pid, me)
     ob["pivot_at"] = (-shift.x, -shift.z, shift.y)  # where the pivot sat in the builder's frame, three.js axes
     bpy.context.scene.collection.objects.link(ob)
+    if sets:
+        _SETS[ob.name] = sets
     for p in me.polygons:
         p.use_smooth = True
     if "cn" in me.attributes:  # per-vertex normals a builder set (layer "cn"): crisp faces, softly shaded bevels
@@ -399,16 +518,21 @@ def tri_count(ob):
     return len(ob.data.loop_triangles)
 
 
-def export_part(ob, out, pid, fmt="glb", image_format="AUTO"):
+def export_part(ob, out, pid, fmt="glb", image_format="AUTO", sets=()):
     """Writes one part. "glb" is a single self-contained file. "gltf" writes <pid>.gltf + <pid>.bin and puts
     images in a shared textures/ folder, so a textured kit stores each texture once instead of once per part.
+    sets: the part's instance sets (see builder.instances), written as instanced nodes ("gltf" only).
     Returns the file name."""
+    keep = {ob} | {s["ob"] for s in sets}
     for o in bpy.context.scene.objects:
-        o.select_set(o is ob)
+        o.select_set(o in keep)
     name = f"{pid}.{fmt}"
     kw = dict(export_format="GLB") if fmt == "glb" else dict(export_format="GLTF_SEPARATE", export_texture_dir="textures")
     bpy.ops.export_scene.gltf(filepath=os.path.join(out, name), use_selection=True, export_yup=True,
                               export_apply=True, export_materials="EXPORT", export_image_format=image_format, **kw)
+    if sets:
+        assert fmt == "gltf", "instances are written into .gltf parts only"
+        _write_instances(os.path.join(out, name), sets)
     return name
 
 
@@ -439,10 +563,12 @@ def setup_render():
 
 
 def render_thumb(ob, cam, path):
+    """Pictures one object, or a list of them together."""
+    obs = ob if isinstance(ob, list) else [ob]
     for o in bpy.context.scene.objects:
         if o.type == "MESH":
-            o.hide_render = o is not ob
-    bb = [ob.matrix_world @ Vector(c) for c in ob.bound_box]
+            o.hide_render = o not in obs
+    bb = [o.matrix_world @ Vector(c) for o in obs for c in o.bound_box]
     lo = Vector((min(v.x for v in bb), min(v.y for v in bb), min(v.z for v in bb)))
     hi = Vector((max(v.x for v in bb), max(v.y for v in bb), max(v.z for v in bb)))
     center, radius = (lo + hi) / 2, (hi - lo).length / 2
@@ -485,11 +611,19 @@ def run(kit_id, label, materials, parts, extra=None, bevel=0.008, uv="smart", fm
             continue
         ob = build_part(pid, fn, mats, bevel=opts.get("bevel", bevel), uv=opts.get("uv", uv),
                         recenter=opts.get("recenter", recenter), cube=opts.get("cube", 2.0))
-        file = export_part(ob, args.out, pid, fmt, image_format)
-        d = ob.dimensions
+        sets = _SETS.pop(ob.name, [])
+        file = export_part(ob, args.out, pid, fmt, image_format, sets)
+        if sets:  # the part's size and triangles count every copy
+            lo, hi = _extent([v.co[:] for v in ob.data.vertices], sets)
+            d = hi - lo
+        else:
+            d = ob.dimensions
         entry = {"id": pid, "label": plabel, "category": cat, "file": file, "thumb": f"thumbs/{pid}.png",
                  "size": [round(d.x, 3), round(d.z, 3), round(d.y, 3)],  # three.js axes (Y up), metres
-                 "tris": tri_count(ob), **opts.get("manifest", {})}   # e.g. the terrain's "volume"
+                 "tris": tri_count(ob) + sum(tri_count(s["ob"]) * len(s["at"]) for s in sets),
+                 **opts.get("manifest", {})}   # e.g. the terrain's "volume"
+        if sets:
+            entry["instances"] = {"meshes": len(sets), "copies": sum(len(s["at"]) for s in sets)}
         pa = list(ob["pivot_at"])
         if opts.get("place_frame"):  # authored in a place's frame (room shells, service runs): it sits at pivot_at
             entry["pivot_at"] = [round(v, 4) for v in pa]
@@ -507,7 +641,12 @@ def run(kit_id, label, materials, parts, extra=None, bevel=0.008, uv="smart", fm
             meta["mount"] = round(pa[1], 4)
         entry.update(meta)
         if cam:
-            render_thumb(ob, cam, os.path.join(args.out, "thumbs", pid + ".png"))
+            shown = [ob] + ([_merged(pid + ".copies", sets, mats)] if sets else [])
+            render_thumb(shown, cam, os.path.join(args.out, "thumbs", pid + ".png"))
+            for o in shown[1:]:
+                _remove(o)
+        for s in sets:
+            _remove(s["ob"])
         manifest["parts"].append(entry)
         ob.hide_render = True
         print(f"built {pid}: {entry['tris']} tris, size {entry['size']}", flush=True)

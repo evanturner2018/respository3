@@ -5,6 +5,7 @@ export function disposeTree(root) {
   const textures = new Set();
   root.traverse((o) => {
     o.geometry?.dispose();
+    if (o.isInstancedMesh) o.dispose(); // its per-copy buffers
     for (const m of [o.material].flat().filter(Boolean)) {
       for (const v of Object.values(m)) if (v?.isTexture) textures.add(v);
       m.dispose();
@@ -13,7 +14,13 @@ export function disposeTree(root) {
   textures.forEach((t) => t.dispose());
 }
 
-/** Disposes only geometry created for this object (e.g. by cropping); shared kit geometry stays. */
+/**
+ * Disposes only what was made for this object: geometry made by cropping, and an instanced mesh's per-copy buffers
+ * (each placed copy has its own). Shared kit geometry stays.
+ */
 export function disposeOwnedGeometry(root) {
-  root.traverse((o) => { if (o.geometry?.userData.owned) o.geometry.dispose(); });
+  root.traverse((o) => {
+    if (o.geometry?.userData.owned) o.geometry.dispose();
+    if (o.isInstancedMesh) o.dispose();
+  });
 }

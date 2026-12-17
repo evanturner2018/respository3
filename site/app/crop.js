@@ -69,7 +69,10 @@ export function clipGeometry(geometry, planes) {
   return geo;
 }
 
-/** Clips every mesh under `root` by planes given in root's own space. Empty meshes are removed. */
+/**
+ * Clips every mesh under `root` by planes given in root's own space. Empty meshes are removed.
+ * Instanced meshes (a tree's leaves) keep the copies whose centre is inside: each copy is a whole leaf.
+ */
 export function clipObject(root, planes) {
   root.updateMatrixWorld(true);
   const rootInv = root.matrixWorld.clone().invert();
@@ -80,11 +83,39 @@ export function clipObject(root, planes) {
     const meshToRoot = rootInv.clone().multiply(o.matrixWorld);
     const rootToMesh = meshToRoot.clone().invert();
     const local = planes.map((p) => p.clone().applyMatrix4(rootToMesh));
-    o.geometry = clipGeometry(o.geometry, local);
-    if (!o.geometry.attributes.position.count) empty.push(o);
+    if (o.isInstancedMesh) keepInstances(o, local);
+    else o.geometry = clipGeometry(o.geometry, local);
+    if (!o.geometry.attributes.position.count || (o.isInstancedMesh && !o.count)) empty.push(o);
   });
   empty.forEach((o) => o.removeFromParent());
   return root;
+}
+
+/** Keeps the copies of an instanced mesh whose centre is inside every plane (planes in the mesh's space). */
+function keepInstances(o, planes) {
+  const g = o.geometry, m = new THREE.Matrix4(), p = new THREE.Vector3(), keep = [];
+  if (!g.boundingSphere) g.computeBoundingSphere();
+  for (let i = 0; i < o.count; i++) {
+    o.getMatrixAt(i, m);
+    p.copy(g.boundingSphere.center).applyMatrix4(m);
+    if (planes.every((pl) => pl.distanceToPoint(p) >= -EPS)) keep.push(i);
+  }
+  const pick = (a) => {
+    const arr = new a.array.constructor(keep.length * a.itemSize);
+    keep.forEach((i, k) => arr.set(a.array.subarray(i * a.itemSize, (i + 1) * a.itemSize), k * a.itemSize));
+    return new THREE.InstancedBufferAttribute(arr, a.itemSize, a.normalized);
+  };
+  o.instanceMatrix = pick(o.instanceMatrix); // this placed copy's own buffers (clone() copies them)
+  if (o.instanceColor) o.instanceColor = pick(o.instanceColor);
+  o.count = keep.length;
+  // the exact box of what's left, so the cropped piece's pivot lands on its real bottom
+  const box = new THREE.Box3(), pos = g.attributes.position;
+  for (let i = 0; i < o.count; i++) {
+    o.getMatrixAt(i, m);
+    for (let k = 0; k < pos.count; k++) box.expandByPoint(p.fromBufferAttribute(pos, k).applyMatrix4(m));
+  }
+  o.boundingBox = box;
+  o.boundingSphere = null;
 }
 
 export const planesFromArrays = (arr) => (arr || []).map(([x, y, z, c]) => new THREE.Plane(new THREE.Vector3(x, y, z), c));
