@@ -1,0 +1,176 @@
+"""Tests for the functional placement layers (tools/placement/). No browser or Blender needed:
+
+    python3 tests/test_placement.py          (or: python3 -m pytest tests/test_placement.py)
+
+Most tests build tests/placement/demo_place.json, a complete small place, against a manifest-only kit in a temporary
+root, after one edit each. The last checks that the café corner still builds to the scenes committed for it.
+"""
+import json
+import os
+import shutil
+import sys
+import tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+import placement  # noqa: E402
+from placement import output  # noqa: E402
+
+DEMO = os.path.join(HERE, "placement", "demo_place.json")
+
+
+def demo(edit=None, write=False, keep=False):
+    """Builds the demo place (after `edit(data)`) in a temporary root holding only the demo kit's manifest."""
+    data = json.load(open(DEMO))
+    if edit:
+        edit(data)
+    root = tempfile.mkdtemp()
+    os.makedirs(os.path.join(root, "site", "kit", "demo"))
+    shutil.copy(os.path.join(HERE, "placement", "demo_kit.json"), os.path.join(root, "site", "kit", "demo", "kit.json"))
+    place = placement.build(data, root=root, write=write)
+    if not keep:
+        shutil.rmtree(root)
+    return place
+
+
+def main_of(data, mid):
+    return next(m for m in data["mains"] if m["id"] == mid)
+
+
+def test_demo_builds_clean():
+    place = demo()
+    assert not place.fail, place.fail
+    assert any(n.startswith("services: all 11 ports") for n in place.notes), place.notes
+
+
+def test_every_fixture_traces_to_the_outside():
+    g = demo().graph
+    for rid, r in g.recs.items():
+        if g.place.meta(r.part).get("ports"):
+            assert g.reaches_outside(rid), rid
+    sink = g.reach("demo_room/sink/00")
+    # the hot tap leads through the heater, and the heater on through its own cold branch and circuit
+    for n in ("demo_room/heater/00", "demo_room/heater/00/cold_heater", "demo_room/heater/00/circuit",
+              "demo_room/water_service", "demo_room/elec_service", "demo_room/stack", "demo_room/building_drain"):
+        assert n in sink, n
+
+
+def test_cords_and_inline_valves_connect():
+    g = demo().graph
+    assert g.next["demo_room/fridge/00"] == ["demo_room/rc_fridge/00"]
+    assert g.via[("demo_room/fridge/00", "demo_room/rc_fridge/00")] == "a 6 ft cord reaches its outlet"
+    assert g.inline["demo_room/water_service"] == ["demo_room/shutoff/00"]
+    # a non-port within check is only a distance rule, never a connection
+    assert "demo_room/sink/00" not in g.next.get("demo_room/sink/00/towels00", [])
+
+
+def test_open_port_fails_a_strict_place():
+    def no_cord(d):
+        d["checks"]["within"] = [k for k in d["checks"]["within"] if k["id"] != "cord_fridge"]
+    place = demo(no_cord)
+    assert any("open port: fridge.power" in f for f in place.fail), place.fail
+
+
+def test_open_ports_can_be_listed():
+    def no_cord(d):
+        d["checks"]["within"] = [k for k in d["checks"]["within"] if k["id"] != "cord_fridge"]
+        for layer in d["layers"]:
+            for row in layer["rows"]:
+                if row["id"] in ("fridge", "rc_fridge"):
+                    row["open"] = ["power"]
+    assert not demo(no_cord).fail
+
+
+def test_valve_off_its_pipe_is_an_open_port():
+    def lift(d):
+        d["layers"][1]["rows"][3]["at"] = [[2.8, 0.4, 1.4, 0]]
+    place = demo(lift)
+    assert any("open port: shutoff.axis" in f for f in place.fail), place.fail
+
+
+def test_missing_outside_names_where_the_chain_ends():
+    def no_sewer(d):
+        del main_of(d, "building_drain")["outside"]
+    place = demo(no_sewer)
+    assert len(place.fail) == 1 and "building_drain (drain) ends a chain that 1 more mains lead into" in place.fail[0], \
+        place.fail
+
+
+def test_stack_needs_joins():
+    def no_joins(d):
+        del main_of(d, "stack")["joins"]
+    place = demo(no_joins)
+    assert any("stack (drain) ends a chain" in f for f in place.fail), place.fail
+
+
+def test_lenient_place_notes_instead_of_failing():
+    def lenient(d):
+        d["place"]["strict"] = False
+        del main_of(d, "building_drain")["outside"]
+    place = demo(lenient)
+    assert not place.fail and any("building_drain" in n for n in place.log)
+
+
+def test_rows_are_seeded_independently():
+    a = {r.id: (r.p, r.q) for r in demo().recs}
+    def move_valve(d):
+        d["layers"][1]["rows"][3]["at"] = [[2.8, 0.25, 1.0, 0]]
+    b = {r.id: (r.p, r.q) for r in demo(move_valve).recs}
+    assert a.keys() == b.keys()
+    moved = [k for k in a if a[k] != b[k]]
+    assert moved == ["demo_room/shutoff/00"], moved
+    assert a == {r.id: (r.p, r.q) for r in demo().recs}   # same data, same place
+
+
+def test_decay_states():
+    place = demo()
+    dmg = {r.id: r for r in place.states_recs["damaged"]}
+    assert dmg["demo_room/sink/00/towels00"].gone
+    assert dmg["demo_room/fridge/00"].part == "fridge_open"
+    assert place.hits == {"fridge_open": 1, "towels_gone": 1}
+
+
+def test_written_files_carry_the_trace():
+    place = demo(write=True, keep=True)
+    sd = os.path.join(place.root, "site", "kit", "demo", "scenes")
+    try:
+        assert sorted(os.listdir(sd)) == ["demo_room.records.json", "demo_room.runs.json", "demo_room_as_left.json",
+                                          "demo_room_damaged.json"]
+        rec = json.load(open(os.path.join(sd, "demo_room.records.json")))
+        assert rec["trace"]["outside"]["demo_room/water_service"] == "the city water main under the street"
+        assert rec["trace"]["next"]["demo_room/fridge/00"] == ["demo_room/rc_fridge/00"]
+    finally:
+        shutil.rmtree(place.root)
+
+
+def test_cafe_builds_to_its_committed_scenes():
+    data = os.path.join(ROOT, "tools", "data", "cafe_corner.json")
+    if not os.path.exists(data):
+        return
+    place = placement.build(data, write=False)
+    sd = os.path.join(ROOT, "site", "kit", "cafe", "scenes")
+    looks = output.looks(place)
+    for st in place.states:
+        want = json.load(open(os.path.join(sd, f"cafe_corner_{st}.json")))
+        assert output.layout(place.states_recs[st], looks[st]) == want, st
+    runs = json.load(open(os.path.join(sd, "cafe_corner.runs.json")))
+    assert json.loads(json.dumps({"place": place.pid, "runs": place.runs})) == runs
+    rec = output.records(place, place.states_recs, place.notes, place.hits)
+    want = json.load(open(os.path.join(sd, "cafe_corner.records.json")))
+    want.pop("trace", None)
+    assert json.loads(json.dumps(rec)) == want
+
+
+if __name__ == "__main__":
+    bad = 0
+    for name, fn in list(globals().items()):
+        if name.startswith("test_") and callable(fn):
+            try:
+                fn()
+                print("ok  ", name)
+            except Exception as e:  # noqa: BLE001
+                bad += 1
+                print("FAIL", name, "-", type(e).__name__, str(e)[:300])
+    print(f"{bad} failed" if bad else "all passed")
+    sys.exit(1 if bad else 0)

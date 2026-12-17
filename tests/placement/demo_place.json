@@ -1,0 +1,86 @@
+{
+ "about": "The smallest complete place: a back room with a hand sink, its water heater, a staff fridge on a cord, a panel and a main shutoff. tests/test_placement.py builds it with the manifest-only kit in demo_kit.json. Copy it to start a new place.",
+ "place": {
+  "id": "demo_room",
+  "kit": "demo",
+  "strict": true,
+  "states": {"as_left": "As left", "damaged": "10 years on"}
+ },
+ "context": {"function": "a shop's back room"},
+ "materials": {"copper": {"density_kg_m3": 8960, "scrap": true}},
+ "parts": {
+  "sink": {"material": "porcelain", "tags": ["fixture"], "mass_kg": 20},
+  "fridge": {"material": "steel", "tags": ["appliance"], "mass_kg": 60}
+ },
+ "layers": [
+  {"id": "building", "rows": [
+   {"id": "shell", "fixed": ["room"], "serves": "building",
+    "why": "A back room, 6 by 4 m; the street is beyond the front wall (+z)."}
+  ]},
+  {"id": "wet", "rows": [
+   {"id": "sink", "part": "sink", "at": [[0.5, 0, -1.75, 0]], "serves": "staff",
+    "why": "Hand washing on the back wall, where the water main and the stack run."},
+   {"id": "towels", "part": "towels", "attach": {"to": "sink", "offsets": [[0.45, 0, -0.19, 0]]},
+    "why": "Paper towels beside the sink they serve."},
+   {"id": "heater", "part": "heater", "at": [[2.2, 0, -1.7, 0]], "serves": {"row": "sink"},
+    "why": "Hot water for the sink, close to it so the hot run stays short."},
+   {"id": "shutoff", "part": "valve", "at": [[2.8, 0.25, 1.4, 0]], "serves": "building",
+    "why": "The main shutoff, just inside the front wall where the water service enters."}
+  ]},
+  {"id": "power", "rows": [
+   {"id": "panel", "part": "panel", "at": [[-2.6, 1.2, -1.95, 0]], "serves": "building",
+    "why": "The panel on the back wall, under where the service drop comes in."},
+   {"id": "fridge", "part": "fridge", "at": [[-1.8, 0, -1.6, 0]], "serves": "staff", "why": "The staff fridge."},
+   {"id": "rc_fridge", "part": "receptacle", "at": [[-1.6, 0.4, -1.97, 0]], "serves": {"row": "fridge"},
+    "why": "The fridge's own outlet, behind it."}
+  ]}
+ ],
+ "mains": [
+  {"id": "water_service", "service": "cold", "size_in": 1, "material": "copper", "axis": "z",
+   "path": [[2.8, 0.3, 2.6], [2.8, 0.3, -1.9]], "outside": "the city water main under the street",
+   "why": "The water service, in through the front wall."},
+  {"id": "cold_main", "service": "cold", "size_in": 0.75, "material": "copper", "axis": "x", "from": "water_service",
+   "path": [[2.6, 0.6, -1.85], [-0.3, 0.6, -1.85]], "why": "Cold along the back wall."},
+  {"id": "hot_main", "service": "hot", "size_in": 0.5, "material": "copper", "axis": "x",
+   "start": {"row": "heater", "port": "hot_out"},
+   "path": [[2.3, 1.8, -1.7], [2.3, 1.8, -1.95], [0.2, 1.8, -1.95]], "why": "Hot from the heater, high on the back wall."},
+  {"id": "building_drain", "service": "drain", "size_in": 3, "material": "cast_iron", "axis": "z",
+   "path": [[-1.0, -0.6, -1.8], [-1.0, -0.6, 2.6]], "outside": "the city sewer under the street",
+   "why": "Under the floor, out to the sewer."},
+  {"id": "stack", "service": "drain", "size_in": 3, "material": "cast_iron", "axis": "y", "joins": "building_drain",
+   "path": [[-1.0, -0.6, -1.8], [-1.0, 3.0, -1.8]], "why": "The waste stack, into the head of the building drain."},
+  {"id": "elec_service", "service": "power", "size_in": 1, "material": "steel", "axis": "z",
+   "path": [[-2.8, 2.6, 2.6], [-2.8, 2.6, -2.0], [-2.6, 2.6, -2.0]], "end": {"row": "panel", "port": "feed"},
+   "outside": "the utility's service drop", "why": "The service, along the ceiling to the top of the panel."},
+  {"id": "panel_bus", "service": "power", "size_in": 0.75, "axis": "x", "start": {"row": "panel", "port": "bus"},
+   "path": [[-2.6, 0.3, -2.0], [2.5, 0.3, -2.0]], "why": "Circuits leave the bottom of the panel along the wall."}
+ ],
+ "branches": [
+  {"id": "cold_sink", "main": "cold_main", "to": "sink", "port": "cold", "service": "cold", "size_in": 0.5, "end": "stop",
+   "why": "The sink's own cold supply, with its stop."},
+  {"id": "hot_sink", "main": "hot_main", "to": "sink", "port": "hot", "service": "hot", "size_in": 0.5, "end": "stop",
+   "why": "The sink's own hot supply."},
+  {"id": "cold_heater", "main": "cold_main", "to": "heater", "port": "cold_in", "service": "cold", "size_in": 0.5,
+   "end": "valve", "why": "The heater's cold feed, with its own valve."},
+  {"id": "waste_sink", "main": "stack", "to": "sink", "port": "drain", "service": "drain", "size_in": 1.5,
+   "material": "cast_iron", "drain": true, "end": "trap", "why": "The sink's trap arm to the stack."},
+  {"id": "circuit", "main": "panel_bus", "to": ["heater", "rc_fridge"], "port": "power", "service": "power",
+   "size_in": 0.5, "end": "box", "why": "One circuit each: the heater hardwired, the fridge's outlet."}
+ ],
+ "checks": {
+  "clear": [{"id": "panel_front", "rect": [-2.95, -1.9, -2.25, -1.0],
+             "why": "working space in front of the panel (NEC 110.26)"}],
+  "within": [
+   {"id": "towels_by_sink", "a": "towels", "b": "sink", "max": 1.0, "why": "towels within reach of the sink"},
+   {"id": "cord_fridge", "a": "fridge", "port_a": "power", "b": "rc_fridge", "port_b": "power", "max": 1.83,
+    "why": "a 6 ft cord reaches its outlet"}
+  ],
+  "run_length": [{"branch": "hot_sink", "max": 6.1, "from_source": true,
+                  "why": "hot water within 20 ft of pipe from the heater"}]
+ },
+ "decay": [
+  {"id": "fridge_open", "state": "damaged", "select": {"rows": ["fridge"]}, "do": {"swap": {"fridge": "fridge_open"}},
+   "why": "Someone looked for food; the door hangs open."},
+  {"id": "towels_gone", "state": "damaged", "select": {"rows": ["towels"]}, "do": "gone", "why": "Taken."}
+ ]
+}
