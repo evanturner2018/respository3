@@ -21,9 +21,11 @@ phone   download .glb → arrange in Nomad → export .glb → hand back to Clau
 | `site/kit/scifi/` | Sci-fi sample kit: one `.glb` per part, `thumbs/`, `kit.json` manifest |
 | `site/kit/alley/` | Used-future alley kit: 40 parts, shared grime `textures/`, three looks |
 | `site/kit/masonry/` | Brick-up kit: a brick and 4 m wall bays built brick by brick from data, with Damaged and Ruined states |
+| `site/kit/terrain/` | Ground tiles (hillside, river bank, cliff with scree), 32 m square, from ImmSim's ground generator |
 | `site/vendor/three/` | three.js r170, vendored so the site has no CDN dependency |
 | `tools/build_scifi_kit.py`, `tools/build_alley_kit.py` | Regenerate the kits (`pip install bpy`, then run them) |
 | `tools/build_masonry_kit.py`, `tools/masonry_layout.py`, `tools/data/masonry.json` | The masonry kit: data, brick layout and the check that it tiles exactly |
+| `tools/build_terrain_kit.py`, `tools/generate_ground.py`, `tools/data/terrain.json` | The terrain kit: ground intent per tile, the game's offline ground generator (needs `fastscapelib==0.3.0`, scipy), and the bake of its ground layers |
 | `tools/kitlib.py`, `tools/textures.py` | Shared kit-building code and seamless procedural textures |
 | `.github/workflows/pages.yml` | Deploys `site/` to GitHub Pages |
 | `tests/` | Phone-size browser tests (`e2e.py`) and a builder for Fab-style import fixtures |

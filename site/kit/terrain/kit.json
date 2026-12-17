@@ -1,0 +1,125 @@
+{
+  "kit": "terrain",
+  "label": "Terrain (ground tiles)",
+  "units": "metres",
+  "grid": 0.5,
+  "pivot": "bottom-centre",
+  "front": "+Z (three.js) / -Y (Blender)",
+  "looks": [
+    {
+      "id": "dry",
+      "label": "Dry",
+      "materials": {}
+    },
+    {
+      "id": "rain",
+      "label": "After rain",
+      "materials": {
+        "terrain_hillside": {
+          "roughness": 0.45,
+          "envMapIntensity": 1.5
+        },
+        "terrain_riverbank": {
+          "roughness": 0.45,
+          "envMapIntensity": 1.5
+        },
+        "terrain_cliff": {
+          "roughness": 0.45,
+          "envMapIntensity": 1.5
+        },
+        "terrain_boulder": {
+          "roughness": 0.35,
+          "envMapIntensity": 1.6
+        },
+        "terrain_water": {
+          "opacity": 0.8,
+          "envMapIntensity": 2
+        }
+      }
+    }
+  ],
+  "source": "tools/data/terrain.json through tools/generate_ground.py (DESIGN.md section 11)",
+  "tile_m": 32,
+  "tiles": {
+    "hillside": {
+      "layers_pct": {
+        "sediment": 0.0,
+        "mud": 7.2,
+        "soil": 17.2,
+        "grass": 75.6,
+        "rock": 0.0,
+        "scree": 0.0
+      },
+      "relief_m": 7.97,
+      "max_slope_deg": 45.7,
+      "water_level_m": null
+    },
+    "riverbank": {
+      "layers_pct": {
+        "sediment": 29.1,
+        "mud": 3.0,
+        "soil": 8.7,
+        "grass": 58.8,
+        "rock": 0.3,
+        "scree": 0.1
+      },
+      "relief_m": 7.23,
+      "max_slope_deg": 54.8,
+      "water_level_m": -0.6
+    },
+    "cliff": {
+      "layers_pct": {
+        "sediment": 0.0,
+        "mud": 4.9,
+        "soil": 1.5,
+        "grass": 73.1,
+        "rock": 9.3,
+        "scree": 11.2
+      },
+      "relief_m": 11.59,
+      "max_slope_deg": 78.2,
+      "water_level_m": null
+    }
+  },
+  "parts": [
+    {
+      "id": "hillside",
+      "label": "Hillside with gullies",
+      "category": "ground",
+      "file": "hillside.gltf",
+      "thumb": "thumbs/hillside.png",
+      "size": [
+        32.0,
+        8.968,
+        32.0
+      ],
+      "tris": 34302
+    },
+    {
+      "id": "riverbank",
+      "label": "River bank, cut bank and bar",
+      "category": "ground",
+      "file": "riverbank.gltf",
+      "thumb": "thumbs/riverbank.png",
+      "size": [
+        32.0,
+        8.226,
+        32.0
+      ],
+      "tris": 34304
+    },
+    {
+      "id": "cliff",
+      "label": "Cliff with scree",
+      "category": "ground",
+      "file": "cliff.gltf",
+      "thumb": "thumbs/cliff.png",
+      "size": [
+        32.0,
+        12.592,
+        32.0
+      ],
+      "tris": 36002
+    }
+  ]
+}
