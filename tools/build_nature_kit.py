@@ -8,11 +8,13 @@ A plant is a composite part (DESIGN.md in ImmSim1, §9 Composite parts), like a 
 branch paths and leaves on them, laid out by one branching rule from its species' numbers (nature_layout.py), never
 a list of branches. The pieces are shared, so improving one improves every plant that uses it: the bark tube and
 each species' bark texture, each species' leaf (modelled from its real outline and size), the fruit and flowers.
-Dead, fallen and dried-out are seeded states of the same layout. Ivy grows over a masonry bay in the bay's own frame,
-so it sits on the bay at the same position and turn.
+A fallen log is laid out from a grown tree's trunk. Ivy grows over a masonry bay in the bay's own frame, so it sits
+on the bay at the same position and turn.
 
-The viewer has no shadows, so every leaf and bark ring is tinted by how open it is to the sky (Beer-Lambert through
-the plant's own leaves), and a tree's leaf normals lean out from its crown so the crown shades as one volume.
+Leaves are instances (kitlib's builder.instances, written as glTF EXT_mesh_gpu_instancing): a species has a few
+seeded variants of its leaf, and every leaf on a plant is a copy of one of them with its own place, turn, size and
+tint, so a tree's thousands of detailed leaves cost little more than their positions. The viewer has no shadows, so
+every leaf and bark ring is tinted by how open it is to the sky (Beer-Lambert through the plant's own leaves).
 """
 import json
 import math
@@ -238,14 +240,13 @@ def _cap(acc, ring, p, t, r, end, m, rng, v, reps=0):
 _TPL = {}
 
 
-def template(shape, variant=0, petiole=True, simple=False):
-    """A leaf shape's mesh (nature_layout.leaf_mesh), a few seeded variants of each compound leaf; a big tree's
-    leaves, seen from metres away, can be drawn without their petiole's sliver and by their lobe tips alone."""
-    t = SPEC["leaves"][shape]
-    key = (shape, variant if t["kind"] == "pinnate" else 0, petiole, simple)
+def template(shape, variant=0, petiole=True):
+    """A leaf shape's mesh (nature_layout.leaf_mesh) in one of its seeded variants, built once."""
+    key = (shape, variant, petiole)
     if key not in _TPL:
-        v, tris, _ = nl.leaf_mesh(t, random.Random(97 + key[1]), petiole=petiole, simple=simple)
-        _TPL[key] = (v, tris, (t["length_mm"] + t.get("petiole_mm", 0)) / 1000)
+        t = SPEC["leaves"][shape]
+        v, tris, _, tone = nl.leaf_mesh(t, variant, petiole=petiole)
+        _TPL[key] = (v, tris, tone, (t["length_mm"] + t.get("petiole_mm", 0)) / 1000)
     return _TPL[key]
 
 
@@ -259,28 +260,52 @@ def leaf_tint(l, rng):
     return (c[0] * v * rng.uniform(0.9, 1.12), c[1] * v, c[2] * v * rng.uniform(0.85, 1.1))
 
 
-def leaf(acc, l, out=None, curl=0.0, tint=None, petiole=True, simple=False):
-    """A leaf's template placed on its twig: y along `axis`, z out of the upper face (`normal`), at its size.
-    out: the crown's outward direction there; the leaf's front is turned to face it and its normal leans into it."""
+def leaf_shape(shape, variant, m, petiole):
+    """Builds one leaf shape's mesh in its own frame (kitlib instances): every copy of it on the plant shares it, each
+    copy tinted by how open it is to the sky; the mesh's own shade (paler veins, darker toward the stalk) is its
+    colour attribute."""
+    def build(bm):
+        verts, tris, tone, _ = template(shape, variant, petiole)
+        col = bm.verts.layers.float_color.new(kitlib.VCOL)
+        vs = []
+        for p, k in zip(verts, tone):
+            v = bm.verts.new(p)
+            v[col] = (k, k, k, 1.0)
+            vs.append(v)
+        for a, b, c in tris:
+            try:
+                f = bm.faces.new((vs[a], vs[b], vs[c]))
+            except ValueError:  # a degenerate or doubled face: skip it
+                continue
+            f.material_index = kitlib._M[m]
+    return build
+
+
+def leaf_copy(l):
+    """Where one leaf goes: its place on its twig, its axes (y along it, z out of its upper face), size and tint."""
+    Y = norm(l["axis"])
+    Z = norm(sub(l["normal"], mul(Y, dot(l["normal"], Y))))
+    return (l["p"], cross(Y, Z), Y, Z, l["size"], leaf_tint(l, random.Random(l["seed"])))
+
+
+def leaf(acc, l, curl=0.0, tint=None):
+    """A leaf as plain geometry (a dried, fallen one, each curled its own way): its shape placed with y along `axis`
+    and z out of its upper face (`normal`), at its size."""
     rng = random.Random(l["seed"])
-    verts, tris, L = template(l["shape"], l["seed"] % 4, petiole, simple)
+    verts, tris, tone, L = template(l["shape"], l["seed"] % nl.VARIANTS)
     Y, Z = l["axis"], l["normal"]
-    flip = out is not None and dot(Z, out) < 0
-    front = mul(Z, -1) if flip else Z
     X = norm(cross(Y, Z))
     s = l["size"]
-    n = norm(add(mul(front, 0.45), out)) if out is not None else front
     c = tint or leaf_tint(l, rng)
+    n = Z
     base = len(acc.v)
-    for x, y, z in verts:
+    for (x, y, z), k in zip(verts, tone):
         if curl:   # a dried leaf curls: its edges and tip lift
             z += curl * (abs(x) * 0.9 + y * 0.35) * (1 + 0.3 * math.sin(7 * y / max(L, 1e-6)))
         p = add(l["p"], mul(add(add(mul(X, x), mul(Y, y)), mul(Z, z)), s))
-        k = 0.84 + 0.16 * min(1.0, max(0.0, y / L))      # darker toward the stalk
         acc.vert(p, n, tint_mul(c, k))
     for a, b, cc in tris:
-        idx = (base + a, base + cc, base + b) if flip else (base + a, base + b, base + cc)
-        acc.face(idx, l["mat"])
+        acc.face((base + a, base + b, base + cc), l["mat"])
 
 
 def sliver(acc, p, q, w, m, tint):
@@ -540,17 +565,14 @@ def plant_builder(pid):
             tube(acc, b, m, bark_tile.get(m), rng, flare=flare, base_cap=base_cap, tint=tint)
             for f in b.fruit:
                 fruit(acc, f, random.Random(f["seed"]))
-        crown = lay.get("crown")
-        lr = lay.get("rule", {}).get("leaves", {}) if lay["form"] == "tree" else {}
-        petioles, simple = lr.get("petioles", True), lr.get("simple", False)
+        shapes = {}   # every living leaf is a copy of one of its species' few leaf shapes (kitlib instances)
         for l in nl.all_leaves(lay):
-            out = None
-            if crown is not None and lay["form"] == "tree" and not lay.get("raised"):
-                zc = crown.z0 + (crown.z1 - crown.z0) * crown.w
-                out = norm(sub(l["c"], (crown.ax, crown.ay, zc)))
             if "stalk" in l:   # ivy: the leaf's own stalk out from the stem
                 sliver(acc, l["stalk"], l["p"], 0.002, "ivy_stem", grey(0.9))
-            leaf(acc, l, out=out, petiole=petioles, simple=simple)
+            key = (l["shape"], l["seed"] % nl.VARIANTS, l["mat"], "stalk" not in l)
+            shapes.setdefault(key, []).append(leaf_copy(l))
+        build.instances = [{"name": f"{s}_{v}", "build": leaf_shape(s, v, m, pet), "copies": c}
+                           for (s, v, m, pet), c in sorted(shapes.items())]
         for pc in lay.get("pieces", []):
             if pc["kind"] == "cushion":
                 cushion(acc, pc, random.Random(pc["seed"]))
@@ -571,8 +593,7 @@ def composite_entry(pid, lay, facts):
     br = lay["branches"]
     leaves = nl.all_leaves(lay)
     wood = nl.wood_volume(lay)
-    dead = lay.get("state") == "dead_tree" or lay.get("lying")
-    dens = SPEC["materials"]["Material.DeadWood" if dead else "Material.Wood"]["density_kg_m3"]
+    dens = SPEC["materials"]["Material.DeadWood" if lay.get("lying") else "Material.Wood"]["density_kg_m3"]
     leaf_m2 = sum(l["area"] for l in leaves)
     e = {"species": lay.get("species"), "form": lay["form"],
          "children": {"bark": f"{pid}/b<path>s<segment>", "leaf": f"{pid}/l<path>-<k>", "fruit": f"{pid}/f<path>-<k>"},
@@ -580,7 +601,7 @@ def composite_entry(pid, lay, facts):
          "fruit": sum(len(b.fruit) for b in br), "wood_m3": round(wood, 4),
          "mass_kg": round(wood * dens + leaf_m2 * SPEC["materials"]["Material.Leaf"]["areal_kg_m2"], 1),
          "why": part.get("why", ""), "check": facts}
-    for k in ("age", "seed", "state", "replaces", "fits"):
+    for k in ("age", "seed", "replaces", "fits"):
         if part.get(k) is not None:
             e[k] = part[k]
     if lay.get("leaves_grown") and lay["leaves_grown"] > len(leaves):
@@ -606,11 +627,11 @@ def gallery(sizes):
     big trees at the back, the ivy on its masonry bays in the middle (three.js axes, metres; +z is the front)."""
     why = {p["id"]: p["why"] for p in SPEC["parts"]}
     rows = [  # (parts, gap between them); masonry bays carry their ivy
-        (["moss", "litter", "fig", "fig_dead"], 0.5),
+        (["moss", "litter", "fig"], 0.5),
         (["fern", "weeds", "grass", "cattail"], 0.5),
         (["ailanthus_1", "sumac", "ailanthus_6", "plane_15"], 1.0),
         (["bay_plain", "bay_window", "log"], 1.5),
-        (["plane_45_dead", "ailanthus_25"], 2.0),
+        (["ailanthus_25"], 2.0),
         (["plane_45", "silver_maple_40"], 2.0),
     ]
     ivy = {"bay_plain": "ivy_bay", "bay_window": "ivy_bay_window"}

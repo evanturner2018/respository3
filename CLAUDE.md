@@ -30,12 +30,17 @@ in mobile Safari and keep changes small and reliable. Prototype stage: prefer si
   in kit.json `solid.materials`), x fastest, then y, then z (three.js axes, metres, origin `[-16, 0, -16]`).
   The block's sides and top are air and its bottom layer solid. A site's `records` (the cliff's subway `tube`) are
   cut in after the beds. kitlib's per-part `manifest` option puts `volume` in the part's kit.json entry.
-  Nature: composite plants (recipe + deltas, like masonry). `tools/data/nature.json` holds leaf templates, species (growth
-  rules, `stages` by `until` age, height, spread and trunk width by age, with sources), states (dead tree, dried-out pot
-  plant) and parts (species, age, seed, rule deltas, `why`, and `replaces` or `fits` for the part it stands in for or
-  sits on). `tools/nature_layout.py` (numpy, no Blender) grows each part and checks it: branches in a crown envelope,
+  Nature: composite plants (recipe + deltas, like masonry). `tools/data/nature.json` holds leaf templates (outline,
+  lobes and teeth, fold, droop, with sources), species (growth rules with `bends` and `zigzag_deg` for where, how much
+  and which way branches turn, `stages` by `until` age, height, spread and trunk width by age, with sources) and parts
+  (species, age, seed, rule deltas, `why`, and `replaces` or `fits` for the part it stands in for or sits on).
+  `tools/nature_layout.py` (numpy, no Blender) grows each part and checks it: branches in a crown envelope,
   pipe-model radii fitted to the trunk width, ivy by space colonization over a masonry bay's face; run it alone to see
-  the checks. `tools/build_nature_kit.py` meshes the layout. Child ids are `<part>/b<path>s<segment>` (bark),
+  the checks. `tools/build_nature_kit.py` meshes the layout. Leaves are instances: each species has `VARIANTS` (6)
+  leaf meshes, and a part's leaves are copies of them (kitlib: a builder's `instances` list becomes nodes with
+  `EXT_mesh_gpu_instancing`, glTF parts only; each copy's tint goes in `_COLOR_0`). The viewer's crop keeps whole
+  copies and its Export writes them out as plain geometry (Unreal's glTF importer doesn't read the extension).
+  Child ids are `<part>/b<path>s<segment>` (bark),
   `<part>/l<path>-<k>` (leaf), `<part>/f<path>-<k>` (fruit); kit.json `composites` holds each part's counts, mass and
   checks. Nature materials use kitlib's `vcol=True` (base colour times the COLOR_0 attribute, which holds how open each
   spot is to the sky, standing in for shadows), so every mesh made with them must carry that attribute. Ivy parts are
@@ -90,7 +95,8 @@ in mobile Safari and keep changes small and reliable. Prototype stage: prefer si
     (selection tabs; buttons are data-driven via `data-act`), `toolbar.js` (top bar, export sheet).
   Pointer handler order matters: TransformControls (touch handles) and CropTool, then the Editor, then OrbitControls.
   Create them in that order (see main.js).
-- Memory: geometry made for one placed part (crops) is marked `geometry.userData.owned` and freed when the part goes;
+- Memory: geometry made for one placed part (crops) is marked `geometry.userData.owned` and freed when the part goes,
+  with its instanced meshes' per-copy buffers;
   anything loaded only for a moment (imports, thumbnails) goes through `disposeTree`.
 - Security: `index.html` has a Content-Security-Policy that only allows this site's own files plus blob:/data:.
   It allows the inline import map by hash; if you edit the import map, update the hash (tests/e2e.py checks it).

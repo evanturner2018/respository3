@@ -94,7 +94,7 @@
     "Material.DeadWood": {
       "density_kg_m3": 550,
       "break_energy_j": 150,
-      "about": "seasoned standing deadwood, starting value"
+      "about": "seasoned deadwood (a fallen log), starting value"
     },
     "Material.Leaf": {
       "areal_kg_m2": 0.12,
@@ -110,19 +110,19 @@
         "leaf": "plane_15/l<path>-<k>",
         "fruit": "plane_15/f<path>-<k>"
       },
-      "branches": 309,
-      "bark_segments": 1055,
-      "leaves": 2062,
-      "fruit": 13,
-      "wood_m3": 0.3519,
-      "mass_kg": 310.2,
+      "branches": 280,
+      "bark_segments": 998,
+      "leaves": 1769,
+      "fruit": 9,
+      "wood_m3": 0.3429,
+      "mass_kg": 301.1,
       "why": "A street tree 15 years after planting, its crown raised 2.5 m to clear the sidewalk.",
       "check": [
-        "309 branches, 1055 segments: every one reaches the ground through its parents",
-        "2062 leaves (2062 on twigs and stems, every one on its twig)",
-        "13 flowers and fruit, each at the tip of its stalk or twig",
-        "radii only shrink toward the tips, and no branch is thicker than its parent where it joins (pipe model: radius ~ load^0.48, area exponent 0.96)",
-        "9.6 m tall, 6.3 m across, trunk 25 cm: within 15% of the species at 15 years (9.5 m, 6.5 m, 25 cm)",
+        "280 branches, 998 segments: every one reaches the ground through its parents",
+        "1769 leaves (1769 on twigs and stems, every one on its twig)",
+        "9 flowers and fruit, each at the tip of its stalk or twig",
+        "radii only shrink toward the tips, and no branch is thicker than its parent where it joins (pipe model: radius ~ load^0.49, area exponent 0.98)",
+        "9.6 m tall, 6.2 m across, trunk 25 cm: within 15% of the species at 15 years (9.5 m, 6.5 m, 25 cm)",
         "nothing under the ground"
       ],
       "age": 15,
@@ -130,8 +130,8 @@
       "replaces": "street/street_tree",
       "label": "London plane",
       "latin": "Platanus \u00d7 acerifolia",
-      "height_m": 9.6,
-      "spread_m": 6.29,
+      "height_m": 9.57,
+      "spread_m": 6.24,
       "dbh_cm": 25.0
     },
     "plane_45": {
@@ -142,59 +142,29 @@
         "leaf": "plane_45/l<path>-<k>",
         "fruit": "plane_45/f<path>-<k>"
       },
-      "branches": 869,
-      "bark_segments": 4592,
+      "branches": 991,
+      "bark_segments": 5582,
       "leaves": 4000,
-      "fruit": 36,
-      "wood_m3": 3.4349,
-      "mass_kg": 2957.8,
+      "fruit": 26,
+      "wood_m3": 3.5523,
+      "mass_kg": 3057.9,
       "why": "The street tree 30 years on, never pruned again.",
       "check": [
-        "869 branches, 4592 segments: every one reaches the ground through its parents",
+        "991 branches, 5582 segments: every one reaches the ground through its parents",
         "4000 leaves (4000 on twigs and stems, every one on its twig)",
-        "36 flowers and fruit, each at the tip of its stalk or twig",
-        "radii only shrink toward the tips, and no branch is thicker than its parent where it joins (pipe model: radius ~ load^0.55, area exponent 1.09)",
-        "19.8 m tall, 14.3 m across, trunk 62 cm: within 15% of the species at 45 years (20.0 m, 15.0 m, 62 cm)",
+        "26 flowers and fruit, each at the tip of its stalk or twig",
+        "radii only shrink toward the tips, and no branch is thicker than its parent where it joins (pipe model: radius ~ load^0.54, area exponent 1.09)",
+        "20.4 m tall, 15.1 m across, trunk 62 cm: within 15% of the species at 45 years (20.0 m, 15.0 m, 62 cm)",
         "nothing under the ground"
       ],
       "age": 45,
       "seed": 12,
       "replaces": "street/street_tree_grown",
-      "leaves_grown": 5915,
+      "leaves_grown": 6761,
       "label": "London plane",
       "latin": "Platanus \u00d7 acerifolia",
-      "height_m": 19.85,
-      "spread_m": 14.31,
-      "dbh_cm": 62.0
-    },
-    "plane_45_dead": {
-      "species": "london_plane",
-      "form": "tree",
-      "children": {
-        "bark": "plane_45_dead/b<path>s<segment>",
-        "leaf": "plane_45_dead/l<path>-<k>",
-        "fruit": "plane_45_dead/f<path>-<k>"
-      },
-      "branches": 69,
-      "bark_segments": 789,
-      "leaves": 0,
-      "fruit": 0,
-      "wood_m3": 2.9682,
-      "mass_kg": 1632.5,
-      "why": "The same tree standing dead: twigs gone, top snapped, bark flaked off.",
-      "check": [
-        "69 branches, 789 segments: every one reaches the ground through its parents",
-        "radii only shrink toward the tips, and no branch is thicker than its parent where it joins (pipe model: radius ~ load^0.55, area exponent 1.09)",
-        "nothing under the ground"
-      ],
-      "age": 45,
-      "seed": 12,
-      "state": "dead_tree",
-      "leaves_grown": 5915,
-      "label": "London plane",
-      "latin": "Platanus \u00d7 acerifolia",
-      "height_m": 17.91,
-      "spread_m": 12.47,
+      "height_m": 20.41,
+      "spread_m": 15.08,
       "dbh_cm": 62.0
     },
     "ailanthus_1": {
@@ -207,16 +177,16 @@
       },
       "branches": 1,
       "bark_segments": 5,
-      "leaves": 9,
+      "leaves": 8,
       "fruit": 0,
       "wood_m3": 0.0002,
       "mass_kg": 0.2,
       "why": "A first-year tree-of-heaven: one stem and its big compound leaves, up through a crack.",
       "check": [
         "1 branch, 5 segments: every one reaches the ground through its parents",
-        "9 leaves (9 on twigs and stems, every one on its twig)",
-        "radii only shrink toward the tips, and no branch is thicker than its parent where it joins (pipe model: radius ~ load^0.35, area exponent 0.70)",
-        "1.6 m tall, 1.5 m across, trunk 2 cm: within 15% of the species at 1 year (1.5 m, 1.4 m, 2 cm)",
+        "8 leaves (8 on twigs and stems, every one on its twig)",
+        "radii only shrink toward the tips, and no branch is thicker than its parent where it joins (pipe model: radius ~ load^0.37, area exponent 0.74)",
+        "1.7 m tall, 1.6 m across, trunk 2 cm: within 15% of the species at 1 year (1.5 m, 1.4 m, 2 cm)",
         "nothing under the ground"
       ],
       "age": 1,
@@ -224,8 +194,8 @@
       "replaces": "cafe/sapling",
       "label": "Tree-of-heaven",
       "latin": "Ailanthus altissima",
-      "height_m": 1.65,
-      "spread_m": 1.45,
+      "height_m": 1.72,
+      "spread_m": 1.55,
       "dbh_cm": 1.8
     },
     "ailanthus_6": {
@@ -236,18 +206,18 @@
         "leaf": "ailanthus_6/l<path>-<k>",
         "fruit": "ailanthus_6/f<path>-<k>"
       },
-      "branches": 5,
-      "bark_segments": 48,
-      "leaves": 56,
+      "branches": 4,
+      "bark_segments": 33,
+      "leaves": 45,
       "fruit": 0,
-      "wood_m3": 0.0406,
-      "mass_kg": 34.7,
+      "wood_m3": 0.0386,
+      "mass_kg": 33.0,
       "why": "Six years on: a few stout branches with the leaves bunched at their tips.",
       "check": [
-        "5 branches, 48 segments: every one reaches the ground through its parents",
-        "56 leaves (56 on twigs and stems, every one on its twig)",
-        "radii only shrink toward the tips, and no branch is thicker than its parent where it joins (pipe model: radius ~ load^0.52, area exponent 1.03)",
-        "6.7 m tall, 3.3 m across, trunk 10 cm: within 15% of the species at 6 years (6.5 m, 3.6 m, 10 cm)",
+        "4 branches, 33 segments: every one reaches the ground through its parents",
+        "45 leaves (45 on twigs and stems, every one on its twig)",
+        "radii only shrink toward the tips, and no branch is thicker than its parent where it joins (pipe model: radius ~ load^0.54, area exponent 1.09)",
+        "6.7 m tall, 3.0 m across, trunk 10 cm: within 15% of the species at 6 years (6.5 m, 3.6 m, 10 cm)",
         "nothing under the ground"
       ],
       "age": 6,
@@ -255,8 +225,8 @@
       "replaces": "cafe/ailanthus",
       "label": "Tree-of-heaven",
       "latin": "Ailanthus altissima",
-      "height_m": 6.69,
-      "spread_m": 3.3,
+      "height_m": 6.7,
+      "spread_m": 3.04,
       "dbh_cm": 10.0
     },
     "ailanthus_25": {
@@ -267,28 +237,28 @@
         "leaf": "ailanthus_25/l<path>-<k>",
         "fruit": "ailanthus_25/f<path>-<k>"
       },
-      "branches": 48,
-      "bark_segments": 422,
+      "branches": 42,
+      "bark_segments": 354,
       "leaves": 330,
-      "fruit": 13,
-      "wood_m3": 0.8614,
-      "mass_kg": 733.8,
+      "fruit": 12,
+      "wood_m3": 0.7991,
+      "mass_kg": 681.6,
       "why": "A grown tree-of-heaven over a vacant lot, with its seed clusters.",
       "check": [
-        "48 branches, 422 segments: every one reaches the ground through its parents",
+        "42 branches, 354 segments: every one reaches the ground through its parents",
         "330 leaves (330 on twigs and stems, every one on its twig)",
-        "13 flowers and fruit, each at the tip of its stalk or twig",
+        "12 flowers and fruit, each at the tip of its stalk or twig",
         "radii only shrink toward the tips, and no branch is thicker than its parent where it joins (pipe model: radius ~ load^0.55, area exponent 1.11)",
-        "15.3 m tall, 9.2 m across, trunk 32 cm: within 15% of the species at 25 years (15.0 m, 9.5 m, 32 cm)",
+        "15.4 m tall, 9.0 m across, trunk 32 cm: within 15% of the species at 25 years (15.0 m, 9.5 m, 32 cm)",
         "nothing under the ground"
       ],
       "age": 25,
       "seed": 23,
-      "leaves_grown": 389,
+      "leaves_grown": 346,
       "label": "Tree-of-heaven",
       "latin": "Ailanthus altissima",
-      "height_m": 15.34,
-      "spread_m": 9.17,
+      "height_m": 15.37,
+      "spread_m": 8.98,
       "dbh_cm": 32.0
     },
     "silver_maple_40": {
@@ -299,27 +269,27 @@
         "leaf": "silver_maple_40/l<path>-<k>",
         "fruit": "silver_maple_40/f<path>-<k>"
       },
-      "branches": 907,
-      "bark_segments": 4464,
+      "branches": 735,
+      "bark_segments": 3750,
       "leaves": 3400,
       "fruit": 0,
-      "wood_m3": 3.0998,
-      "mass_kg": 2643.9,
+      "wood_m3": 2.9935,
+      "mass_kg": 2563.3,
       "why": "A river-bank silver maple: a short trunk dividing into big ascending limbs.",
       "check": [
-        "907 branches, 4464 segments: every one reaches the ground through its parents",
+        "735 branches, 3750 segments: every one reaches the ground through its parents",
         "3400 leaves (3400 on twigs and stems, every one on its twig)",
-        "radii only shrink toward the tips, and no branch is thicker than its parent where it joins (pipe model: radius ~ load^0.56, area exponent 1.12)",
-        "21.2 m tall, 14.5 m across, trunk 55 cm: within 15% of the species at 40 years (21.0 m, 15.0 m, 55 cm)",
+        "radii only shrink toward the tips, and no branch is thicker than its parent where it joins (pipe model: radius ~ load^0.56, area exponent 1.13)",
+        "20.2 m tall, 15.2 m across, trunk 55 cm: within 15% of the species at 40 years (21.0 m, 15.0 m, 55 cm)",
         "nothing under the ground"
       ],
       "age": 40,
       "seed": 31,
-      "leaves_grown": 5462,
+      "leaves_grown": 3896,
       "label": "Silver maple",
       "latin": "Acer saccharinum",
-      "height_m": 21.23,
-      "spread_m": 14.55,
+      "height_m": 20.24,
+      "spread_m": 15.24,
       "dbh_cm": 55.0
     },
     "log": {
@@ -330,15 +300,15 @@
         "leaf": "log/l<path>-<k>",
         "fruit": "log/f<path>-<k>"
       },
-      "branches": 3,
-      "bark_segments": 22,
+      "branches": 1,
+      "bark_segments": 19,
       "leaves": 0,
       "fruit": 0,
-      "wood_m3": 1.2193,
-      "mass_kg": 670.6,
+      "wood_m3": 1.215,
+      "mass_kg": 668.3,
       "why": "The silver maple's trunk where it fell, its limbs broken to stubs.",
       "check": [
-        "3 branches, 22 segments: the log and the stubs of its limbs are one piece, every stub starts on the log",
+        "1 branch, 19 segments: the log and the stubs of its limbs are one piece, every stub starts on the log",
         "radii only shrink toward the tips, and no branch is thicker than its parent where it joins",
         "nothing under the ground but the log's 3 cm bed"
       ],
@@ -353,27 +323,27 @@
         "leaf": "sumac/l<path>-<k>",
         "fruit": "sumac/f<path>-<k>"
       },
-      "branches": 21,
-      "bark_segments": 111,
-      "leaves": 161,
-      "fruit": 11,
-      "wood_m3": 0.0425,
-      "mass_kg": 36.4,
+      "branches": 22,
+      "bark_segments": 110,
+      "leaves": 153,
+      "fruit": 9,
+      "wood_m3": 0.0427,
+      "mass_kg": 36.7,
       "why": "A sumac thicket's stems, compound leaves at the tips and red fruit cones.",
       "check": [
-        "21 branches, 111 segments: every one reaches the ground through its parents",
-        "161 leaves (161 on twigs and stems, every one on its twig)",
-        "11 flowers and fruit, each at the tip of its stalk or twig",
-        "radii only shrink toward the tips, and no branch is thicker than its parent where it joins (pipe model: radius ~ load^0.37, area exponent 0.73)",
-        "4.0 m tall, 3.5 m across, trunk 6 cm: within 15% of the species at 8 years (3.6 m, 3.4 m, 6 cm)",
+        "22 branches, 110 segments: every one reaches the ground through its parents",
+        "153 leaves (153 on twigs and stems, every one on its twig)",
+        "9 flowers and fruit, each at the tip of its stalk or twig",
+        "radii only shrink toward the tips, and no branch is thicker than its parent where it joins (pipe model: radius ~ load^0.37, area exponent 0.74)",
+        "3.8 m tall, 3.6 m across, trunk 6 cm: within 15% of the species at 8 years (3.6 m, 3.4 m, 6 cm)",
         "nothing under the ground"
       ],
       "age": 8,
       "seed": 41,
       "label": "Staghorn sumac",
       "latin": "Rhus typhina",
-      "height_m": 3.99,
-      "spread_m": 3.49,
+      "height_m": 3.82,
+      "spread_m": 3.58,
       "dbh_cm": 6.0
     },
     "fern": {
@@ -408,17 +378,17 @@
         "leaf": "weeds/l<path>-<k>",
         "fruit": "weeds/f<path>-<k>"
       },
-      "branches": 5,
-      "bark_segments": 18,
-      "leaves": 35,
-      "fruit": 5,
+      "branches": 6,
+      "bark_segments": 21,
+      "leaves": 40,
+      "fruit": 6,
       "wood_m3": 0.0,
       "mass_kg": 0.0,
       "why": "Dandelion, plantain and crabgrass along a crack in the paving.",
       "check": [
-        "5 branches, 18 segments: every one reaches the ground through its parents",
-        "35 leaves from the crown at the ground",
-        "5 flowers and fruit, each at the tip of its stalk or twig",
+        "6 branches, 21 segments: every one reaches the ground through its parents",
+        "40 leaves from the crown at the ground",
+        "6 flowers and fruit, each at the tip of its stalk or twig",
         "radii only shrink toward the tips, and no branch is thicker than its parent where it joins",
         "nothing under the ground"
       ],
@@ -541,7 +511,7 @@
       "leaves": 816,
       "fruit": 0,
       "wood_m3": 0.0074,
-      "mass_kg": 7.2,
+      "mass_kg": 7.3,
       "why": "Boston ivy up a 4 x 3 m brick bay; place it on masonry/bay_plain at the same position and turn.",
       "check": [
         "214 branches, 1157 segments: every one reaches the foot of the wall through its parents",
@@ -566,7 +536,7 @@
       "leaves": 777,
       "fruit": 0,
       "wood_m3": 0.0071,
-      "mass_kg": 6.9,
+      "mass_kg": 7.0,
       "why": "Boston ivy round a window bay, clear of the opening; place it on masonry/bay_window at the same position and turn.",
       "check": [
         "190 branches, 1076 segments: every one reaches the foot of the wall through its parents",
@@ -597,7 +567,7 @@
         "1 branch, 8 segments: every one reaches the soil in its pot through its parents",
         "14 leaves (14 on twigs and stems, every one on its twig)",
         "radii only shrink toward the tips, and no branch is thicker than its parent where it joins (pipe model: radius ~ load^0.29, area exponent 0.57)",
-        "1.2 m tall, 0.6 m across, trunk 3 cm: within 15% of the species at 4 years (1.1 m, 0.7 m, 3 cm)",
+        "1.2 m tall, 0.7 m across, trunk 3 cm: within 15% of the species at 4 years (1.1 m, 0.7 m, 3 cm)",
         "nothing under the ground"
       ],
       "age": 4,
@@ -605,42 +575,8 @@
       "replaces": "cafe/plant_floor",
       "label": "Fiddle-leaf fig",
       "latin": "Ficus lyrata",
-      "height_m": 1.21,
-      "spread_m": 0.6,
-      "dbh_cm": 2.6
-    },
-    "fig_dead": {
-      "species": "fiddle_leaf_fig",
-      "form": "tree",
-      "children": {
-        "bark": "fig_dead/b<path>s<segment>",
-        "leaf": "fig_dead/l<path>-<k>",
-        "fruit": "fig_dead/f<path>-<k>"
-      },
-      "branches": 1,
-      "bark_segments": 8,
-      "leaves": 3,
-      "fruit": 0,
-      "wood_m3": 0.0003,
-      "mass_kg": 0.3,
-      "why": "The same fig after the caf\u00e9 closed: leaves dropped round the pot.",
-      "check": [
-        "1 branch, 8 segments: every one reaches the soil in its pot through its parents",
-        "3 leaves (3 on twigs and stems, every one on its twig)",
-        "radii only shrink toward the tips, and no branch is thicker than its parent where it joins (pipe model: radius ~ load^0.29, area exponent 0.57)",
-        "12 dry leaves, each lying on the ground or on the leaves under it, clear of the 38 cm pot and pointing away from it",
-        "nothing under the ground"
-      ],
-      "age": 4,
-      "seed": 71,
-      "state": "dead_potted",
-      "replaces": "cafe/plant_dead",
-      "leaves_grown": 14,
-      "pieces": 12,
-      "label": "Fiddle-leaf fig",
-      "latin": "Ficus lyrata",
-      "height_m": 0.94,
-      "spread_m": 0.58,
+      "height_m": 1.18,
+      "spread_m": 0.65,
       "dbh_cm": 2.6
     }
   },
@@ -660,15 +596,19 @@
       "file": "plane_15.gltf",
       "thumb": "thumbs/plane_15.png",
       "size": [
-        6.066,
-        9.614,
-        6.317
+        5.563,
+        9.55,
+        6.215
       ],
-      "tris": 10517,
+      "tris": 82237,
+      "instances": {
+        "meshes": 6,
+        "copies": 1769
+      },
       "origin": [
-        -0.1274,
-        0.0069,
-        0.0163
+        0.0024,
+        0.005,
+        0.1456
       ]
     },
     {
@@ -678,33 +618,19 @@
       "file": "plane_45.gltf",
       "thumb": "thumbs/plane_45.png",
       "size": [
-        14.32,
-        19.89,
-        13.926
+        15.114,
+        20.418,
+        13.324
       ],
-      "tris": 32988,
+      "tris": 202235,
+      "instances": {
+        "meshes": 6,
+        "copies": 4000
+      },
       "origin": [
-        0.1322,
-        0.0179,
-        -0.0431
-      ]
-    },
-    {
-      "id": "plane_45_dead",
-      "label": "London plane, dead",
-      "category": "trees",
-      "file": "plane_45_dead.gltf",
-      "thumb": "thumbs/plane_45_dead.png",
-      "size": [
-        11.297,
-        17.929,
-        12.473
-      ],
-      "tris": 3793,
-      "origin": [
-        1.1362,
-        0.0179,
-        -0.2766
+        -0.0933,
+        0.0204,
+        -0.0581
       ]
     },
     {
@@ -714,15 +640,19 @@
       "file": "ailanthus_1.gltf",
       "thumb": "thumbs/ailanthus_1.png",
       "size": [
-        1.503,
-        1.558,
-        1.32
+        1.499,
+        1.618,
+        1.589
       ],
-      "tris": 416,
+      "tris": 2680,
+      "instances": {
+        "meshes": 3,
+        "copies": 8
+      },
       "origin": [
-        0.1423,
+        0.0008,
         0.0007,
-        -0.1769
+        0.0334
       ]
     },
     {
@@ -732,15 +662,19 @@
       "file": "ailanthus_6.gltf",
       "thumb": "thumbs/ailanthus_6.png",
       "size": [
-        3.258,
-        6.559,
-        3.01
+        2.878,
+        6.57,
+        2.523
       ],
-      "tris": 2433,
+      "tris": 16137,
+      "instances": {
+        "meshes": 6,
+        "copies": 45
+      },
       "origin": [
-        -0.0511,
+        0.2502,
         0.0018,
-        0.2627
+        -0.3989
       ]
     },
     {
@@ -750,15 +684,19 @@
       "file": "ailanthus_25.gltf",
       "thumb": "thumbs/ailanthus_25.png",
       "size": [
-        9.001,
-        15.395,
-        8.952
+        8.743,
+        15.291,
+        8.904
       ],
-      "tris": 14959,
+      "tris": 113920,
+      "instances": {
+        "meshes": 6,
+        "copies": 330
+      },
       "origin": [
-        0.4653,
-        0.0386,
-        -0.3947
+        0.2782,
+        0.0374,
+        -0.5119
       ]
     },
     {
@@ -768,15 +706,19 @@
       "file": "silver_maple_40.gltf",
       "thumb": "thumbs/silver_maple_40.png",
       "size": [
-        13.235,
-        21.246,
-        14.515
+        13.769,
+        20.199,
+        15.215
       ],
-      "tris": 37930,
+      "tris": 193659,
+      "instances": {
+        "meshes": 6,
+        "copies": 3400
+      },
       "origin": [
-        -0.3127,
-        0.0107,
-        0.1523
+        -0.3521,
+        0.0108,
+        -0.1527
       ]
     },
     {
@@ -786,15 +728,15 @@
       "file": "log.gltf",
       "thumb": "thumbs/log.png",
       "size": [
-        8.898,
-        0.865,
-        2.345
+        8.697,
+        0.599,
+        2.749
       ],
-      "tris": 102,
+      "tris": 72,
       "origin": [
-        -4.2199,
-        0.0268,
-        0.891
+        -4.1147,
+        0.0287,
+        1.0928
       ]
     },
     {
@@ -804,15 +746,19 @@
       "file": "sumac.gltf",
       "thumb": "thumbs/sumac.png",
       "size": [
-        3.479,
-        3.977,
-        3.109
+        3.26,
+        3.75,
+        3.524
       ],
-      "tris": 7864,
+      "tris": 25352,
+      "instances": {
+        "meshes": 6,
+        "copies": 153
+      },
       "origin": [
-        -0.0588,
-        0.0097,
-        -0.0687
+        -0.2264,
+        0.0089,
+        -0.1379
       ]
     },
     {
@@ -822,15 +768,19 @@
       "file": "fern.gltf",
       "thumb": "thumbs/fern.png",
       "size": [
-        1.287,
-        0.78,
-        1.551
+        1.239,
+        0.784,
+        1.523
       ],
-      "tris": 4905,
+      "tris": 10038,
+      "instances": {
+        "meshes": 6,
+        "copies": 9
+      },
       "origin": [
-        -0.0808,
+        -0.114,
         0.0005,
-        -0.0203
+        -0.0698
       ]
     },
     {
@@ -840,16 +790,15 @@
       "file": "weeds.gltf",
       "thumb": "thumbs/weeds.png",
       "size": [
-        0.737,
-        0.374,
-        0.326
+        0.768,
+        0.391,
+        0.345
       ],
-      "tris": 751,
-      "origin": [
-        -0.0181,
-        0.0237,
-        0.0261
-      ]
+      "tris": 1309,
+      "instances": {
+        "meshes": 15,
+        "copies": 40
+      }
     },
     {
       "id": "grass",
@@ -858,11 +807,15 @@
       "file": "grass.gltf",
       "thumb": "thumbs/grass.png",
       "size": [
-        0.859,
-        0.874,
-        0.871
+        0.817,
+        0.845,
+        0.807
       ],
-      "tris": 927
+      "tris": 1878,
+      "instances": {
+        "meshes": 6,
+        "copies": 49
+      }
     },
     {
       "id": "cattail",
@@ -871,15 +824,19 @@
       "file": "cattail.gltf",
       "thumb": "thumbs/cattail.png",
       "size": [
-        1.631,
-        1.937,
-        1.383
+        1.939,
+        1.871,
+        2.008
       ],
-      "tris": 463,
+      "tris": 1192,
+      "instances": {
+        "meshes": 6,
+        "copies": 27
+      },
       "origin": [
-        -0.1607,
-        0.0005,
-        -0.0103
+        0.0746,
+        0.0007,
+        0.027
       ]
     },
     {
@@ -907,15 +864,15 @@
       "file": "litter.gltf",
       "thumb": "thumbs/litter.png",
       "size": [
-        1.17,
-        0.173,
-        0.962
+        1.162,
+        0.172,
+        0.961
       ],
-      "tris": 1684,
+      "tris": 5702,
       "origin": [
-        -0.049,
-        0.0022,
-        -0.0528
+        -0.0523,
+        0.0027,
+        -0.0564
       ]
     },
     {
@@ -925,11 +882,15 @@
       "file": "ivy_bay.gltf",
       "thumb": "thumbs/ivy_bay.png",
       "size": [
-        4.069,
-        3.132,
-        0.16
+        4.068,
+        3.133,
+        0.163
       ],
-      "tris": 10277
+      "tris": 32309,
+      "instances": {
+        "meshes": 6,
+        "copies": 816
+      }
     },
     {
       "id": "ivy_bay_window",
@@ -938,11 +899,15 @@
       "file": "ivy_bay_window.gltf",
       "thumb": "thumbs/ivy_bay_window.png",
       "size": [
-        4.113,
-        3.074,
-        0.162
+        4.109,
+        3.076,
+        0.161
       ],
-      "tris": 9687
+      "tris": 30666,
+      "instances": {
+        "meshes": 6,
+        "copies": 777
+      }
     },
     {
       "id": "fig",
@@ -951,33 +916,19 @@
       "file": "fig.gltf",
       "thumb": "thumbs/fig.png",
       "size": [
-        0.571,
-        1.554,
-        0.634
+        0.676,
+        1.514,
+        0.6
       ],
-      "tris": 718,
+      "tris": 1054,
+      "instances": {
+        "meshes": 5,
+        "copies": 14
+      },
       "origin": [
-        -0.0222,
+        0.1074,
         -0.0,
-        -0.0191
-      ]
-    },
-    {
-      "id": "fig_dead",
-      "label": "Fiddle-leaf fig, dead",
-      "category": "indoor",
-      "file": "fig_dead.gltf",
-      "thumb": "thumbs/fig_dead.png",
-      "size": [
-        1.842,
-        1.335,
-        1.343
-      ],
-      "tris": 745,
-      "origin": [
-        -0.0031,
-        -0.0,
-        -0.0547
+        0.0078
       ]
     }
   ]

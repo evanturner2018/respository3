@@ -3,14 +3,14 @@ front -y, the plant's foot at the origin.
 
 A plant is a composite (DESIGN.md §9 Composite parts, recipe plus deltas): bark segments along branch paths and
 leaves placed on them, by one branching rule whose numbers come from its species, the way a wall bay is a brick
-plus a bond. `grow(spec, part_id)` lays a part out from its species, age, seed and state; `check(lay)` proves it
+plus a bond. `grow(spec, part_id)` lays a part out from its species, age and seed; `check(lay)` proves it
 hangs together and returns the facts it checked (raises AssertionError otherwise):
 - every bark segment reaches the ground through its parents (a fallen log lies on it instead),
 - every leaf, flower and fruit sits on its twig or stalk,
 - radii only shrink toward the tips, and a branch is never thicker than its parent where it joins,
 - height, crown spread and trunk diameter are within tolerance of the species at that age,
 - nothing is under the ground.
-Dead and fallen are seeded states of a grown layout. Ivy grows over a masonry bay (tools/data/masonry.json), clear
+A fallen log is laid out from a grown tree's trunk. Ivy grows over a masonry bay (tools/data/masonry.json), clear
 of its openings, in the bay's own frame.
 
 Ids are positional, like a brick's course and slot: a branch's path is its stem's index, then each child's index
@@ -121,46 +121,90 @@ def merged(base, over):
 
 
 # --------------------------------------------------------------------------- leaf shapes
-def leaf_mesh(t, rng=None, petiole=True, simple=False):
+VARIANTS = 6  # seeded variants of each leaf shape (a leaf takes the one its seed picks)
+
+
+def leaf_mesh(t, variant=0, petiole=True):
     """A leaf template as a small mesh in the leaf's own frame: x across, y along from the petiole's base (where it
-    meets the twig), z out of the blade's upper face; metres at size 1. Returns (verts, tris, area m²).
-    Kinds: profile (simple leaves: rows of [y, half-width] along the midrib), palmate (lobes fanned from the top of
-    the petiole), pinnate (leaflets along a rachis), blade (grass and cattail: a strap that arches over).
-    petiole=False leaves out a petiole's sliver; simple=True draws a palmate leaf by its lobe tips alone (a big
-    tree's leaves, seen from metres away: half the vertices, so twice the leaves for the same size)."""
+    meets the twig), z out of the blade's upper face; metres at size 1. Returns (verts, tris, area m², tone), tone a
+    shade per vertex (paler along the veins, darker toward the stalk).
+    Kinds: profile (simple leaves: rows of [y, half-width] along the midrib), palmate (toothed lobes fanned from the
+    top of the petiole), pinnate (leaflets along a rachis), blade (grass and cattail: a keeled strap that bends over).
+    `variant` seeds how this one differs from the shape's other variants: how far it droops, cups and curls, how it
+    sways to one side and twists; a blade also bends at its own place along it, by its own amount, toward its own side.
+    petiole=False leaves out the petiole's sliver (an ivy leaf's stalk is drawn from its stem)."""
+    rng = random.Random(7919 * (variant + 1))
+    v = {"rng": rng, "droop": rng.uniform(0.55, 1.45), "cup": rng.uniform(0.6, 1.4), "sway": rng.uniform(-1, 1),
+         "twist": rng.uniform(-1, 1)}
     k = t["kind"]
     if k == "profile":
-        return _profile(t, t["length_mm"] / 1000, t["width_mm"] / 1000, t.get("petiole_mm", 0) / 1000, sliver=petiole)
-    if k == "palmate":
-        return _palmate(t, sliver=petiole, simple=simple)
-    if k == "pinnate":
-        return _pinnate(t, rng or random.Random(0))
-    if k == "blade":
-        return _blade(t)
-    raise ValueError(k)
+        out = _profile(t, t["length_mm"] / 1000, t["width_mm"] / 1000, t.get("petiole_mm", 0) / 1000, v, sliver=petiole)
+    elif k == "palmate":
+        out = _palmate(t, v, sliver=petiole)
+    elif k == "pinnate":
+        out = _pinnate(t, v)
+    elif k == "blade":
+        out = _blade(t, v)
+    else:
+        raise ValueError(k)
+    verts, tris, area, tone = out
+    return (verts if k == "blade" else _sway(verts, t, v)), tris, area, tone
 
 
-def _profile(t, L, W, pet, y0=0.0, flat=False, sliver=True):
+def _sway(verts, t, v):
+    """The whole leaf bowed to one side and twisted about its midrib, more toward the tip (seeded per variant)."""
+    L = max((p[1] for p in verts), default=0.0) or 1.0
+    sw = t.get("sway", 0.06) * v["sway"]
+    tw = math.radians(t.get("twist_deg", 8)) * v["twist"]
+    out = []
+    for x, y, z in verts:
+        u = max(0.0, y / L)
+        a = tw * u
+        x, z = x * math.cos(a) - z * math.sin(a), x * math.sin(a) + z * math.cos(a)
+        out.append((x + sw * L * u * u, y, z))
+    return out
+
+
+def _tone(y, L, vein=1.0):
+    return (0.84 + 0.16 * min(1.0, max(0.0, y / L))) * vein
+
+
+def _smooth(rows, n):
+    """The outline rows resampled at n even steps along the midrib, through a smooth curve (Catmull-Rom)."""
+    ys, ws = [r[0] for r in rows], [r[1] for r in rows]
+    out = []
+    for i in range(n):
+        y = i / (n - 1)
+        k = max(0, min(len(ys) - 2, next((j for j in range(len(ys) - 1) if y <= ys[j + 1]), len(ys) - 2)))
+        f = (y - ys[k]) / max(ys[k + 1] - ys[k], 1e-9)
+        p0, p1, p2, p3 = ws[max(k - 1, 0)], ws[k], ws[k + 1], ws[min(k + 2, len(ws) - 1)]
+        w = 0.5 * (2 * p1 + (p2 - p0) * f + (2 * p0 - 5 * p1 + 4 * p2 - p3) * f * f + (3 * p1 - p0 - 3 * p2 + p3) * f ** 3)
+        out.append([y, max(0.0, w) if i < n - 1 else ws[-1]])
+    return out
+
+
+def _profile(t, L, W, pet, v, y0=0.0, sliver=True):
     """Rows of [y, w] (y 0..1 along the blade, w 0..1 of the half-width): a midrib vertex and two edge vertices per
-    row, cupped (edges lifted) and drooping toward the tip. flat: no midrib vertices (two per row, half the faces)."""
-    rows = t["rows"]
-    cup = t.get("cup", 0.12)
-    droop = t.get("droop", 0.1)
-    verts, tris = [], []
-    idx = []
-    for y, w in rows:
+    row, folded along the midrib (edges lifted: `cup`), drooping toward the tip, the margin waved (`wave`)."""
+    rows = _smooth(t["rows"], t["smooth"]) if t.get("smooth") else t["rows"]
+    cup = t.get("cup", 0.12) * v["cup"]
+    droop = t.get("droop", 0.1) * v["droop"]
+    wave = t.get("wave", 0.0)
+    ph = v["rng"].uniform(0, 2 * math.pi)
+    verts, tris, tone, idx = [], [], [], []
+    for i, (y, w) in enumerate(rows):
         yy = y0 + pet + y * L
         z = -droop * L * y * y
         hw = w * W / 2
         if w <= 1e-6:
             idx.append([len(verts)])
             verts.append((0.0, yy, z))
-        elif flat:
-            idx.append([len(verts), len(verts) + 1])
-            verts += [(-hw, yy, z + cup * hw), (hw, yy, z + cup * hw)]
+            tone.append(_tone(yy - y0, L + pet))
         else:
+            wz = wave * W * math.sin(ph + 9.0 * y) if 0 < i < len(rows) - 1 else 0.0
             idx.append([len(verts), len(verts) + 1, len(verts) + 2])
-            verts += [(-hw, yy, z + cup * hw), (0.0, yy, z), (hw, yy, z + cup * hw)]
+            verts += [(-hw, yy, z + cup * hw + wz), (0.0, yy, z), (hw, yy, z + cup * hw - wz)]
+            tone += [_tone(yy - y0, L + pet), _tone(yy - y0, L + pet, 1.08), _tone(yy - y0, L + pet)]
     for a, b in zip(idx, idx[1:]):
         if len(a) == 1 and len(b) == 1:
             continue
@@ -175,38 +219,92 @@ def _profile(t, L, W, pet, y0=0.0, flat=False, sliver=True):
         base = idx[0][len(idx[0]) // 2]
         w = max(0.0015, W * 0.012)
         verts += [(-w, y0, 0.0), (w, y0, 0.0)]
+        tone += [0.8, 0.8]
         tris.append((len(verts) - 2, len(verts) - 1, base))
     area = sum((rows[i + 1][0] - rows[i][0]) * (rows[i][1] + rows[i + 1][1]) / 2 for i in range(len(rows) - 1)) * L * W
-    return verts, tris, area
+    return verts, tris, area, tone
 
 
-def _palmate(t, sliver=True, simple=False):
-    """Lobes fanned from the top of the petiole: lobe tips and the sinuses between them, one fan of triangles
-    (simple: the lobe tips alone)."""
+def _palmate(t, v, sliver=True):
+    """A palmate leaf (plane, maple, ivy): lobes fanned from the top of the petiole, each lobe's sides bowed out
+    (`broad`) and toothed toward its tip (`teeth`: per side of the biggest lobe, and how deep), the blade pleated along
+    its main veins (one to each lobe tip: `fold`) and drooping toward the tips. One fan of triangles from the top of
+    the petiole round the margin, so its corners are the leaf's whole outline."""
     L, W, pet = t["length_mm"] / 1000, t["width_mm"] / 1000, t.get("petiole_mm", 0) / 1000
+    rng = v["rng"]
     sinus = t.get("sinus", 0.4)
-    droop = t.get("droop", 0.08)
-    lobes = sorted(t["lobes"], key=lambda l: l[0])            # [angle from the midrib (deg), length (of L)]
-    base = t.get("base_deg", 150)
-    # outline round from one side of the base to the other: base, (lobe tip, sinus)..., lobe tip, base
-    pts = [] if simple else [(-base, t.get("base_len", 0.12))]
-    for i, (a, l) in enumerate(lobes):
-        pts.append((a, l))
-        if i + 1 < len(lobes) and not simple:
-            a2, l2 = lobes[i + 1]
-            pts.append(((a + a2) / 2, min(l, l2) * (1 - sinus)))
-    if not simple:
-        pts.append((base, t.get("base_len", 0.12)))
+    lobes = [(a + rng.gauss(0, 2.5), l * rng.uniform(0.95, 1.05)) for a, l in sorted(t["lobes"], key=lambda l: l[0])]
+    base, base_len = t.get("base_deg", 150), t.get("base_len", 0.12)
+    n_teeth, depth = t.get("teeth", [0, 0.0])
+    broad = t.get("broad", 0.6)
+    fold = t.get("fold", 0.04) * v["cup"]
+    droop = t.get("droop", 0.08) * v["droop"]
+    lmax = max(l for _, l in lobes)
     sx = W / max(2 * L * max(math.sin(math.radians(min(abs(a), 90))) * l for a, l in lobes), 1e-6)
-    J = (0.0, pet, 0.0)
-    verts = [J]
-    for a, l in pts:
-        r = l * L
-        x, y = r * math.sin(math.radians(a)) * sx, r * math.cos(math.radians(a))
-        verts.append((x, pet + y, -droop * (r / L) ** 2 * L))
-    n = len(pts)
-    tris = [(0, i + 1, i + 2) for i in range(n - 1)] + ([] if simple else [(0, n, 1)])
-    tris = [(a, c, b) for a, b, c in tris]                    # wound so +z is the upper face
+
+    def xy(a, r):
+        return (r * L * math.sin(math.radians(a)) * sx, pet + r * L * math.cos(math.radians(a)))
+
+    def side(S, T, size):
+        """The margin from a sinus (or the base) S toward a lobe's tip T, both ends left out: bowed out from the chord
+        by `broad`, toothed on its outer part, each tooth's point toward the tip. Points as (x, y, vein weight)."""
+        n = round(n_teeth * size)
+        us = [0.5] if n == 0 else []
+        for k in range(n):   # a tooth: its notch, then its point a little nearer the tip
+            uk = 0.3 + 0.55 * (k + 1) / (n + 1)
+            us += [uk - 0.55 * 0.55 / (n + 1), uk]
+        mx, my = (S[0] + T[0]) / 2, (S[1] + T[1]) / 2
+        cx, cy = T[0] - S[0], T[1] - S[1]
+        out_ = (-cy, cx)                       # one of the chord's normals: turn it away from the lobe's axis (J to T)
+        ax, ay = T[0], T[1] - pet
+        al = math.hypot(ax, ay) or 1.0
+        side_of = ((mx * ay - (my - pet) * ax) / al)  # which side of the axis the chord's middle lies
+        if (out_[0] * ay - out_[1] * ax) * side_of < 0:
+            out_ = (-out_[0], -out_[1])
+        ol = math.hypot(*out_) or 1.0
+        C = (mx + out_[0] / ol * broad * 0.5 * math.hypot(cx, cy), my + out_[1] / ol * broad * 0.5 * math.hypot(cx, cy))
+        res = []
+        for j, u in enumerate(us):
+            x = (1 - u) ** 2 * S[0] + 2 * u * (1 - u) * C[0] + u * u * T[0]
+            y = (1 - u) ** 2 * S[1] + 2 * u * (1 - u) * C[1] + u * u * T[1]
+            if n and j % 2 == 1:   # a tooth's point: out square to the margin
+                tx = 2 * (1 - u) * (C[0] - S[0]) + 2 * u * (T[0] - C[0])
+                ty = 2 * (1 - u) * (C[1] - S[1]) + 2 * u * (T[1] - C[1])
+                tl = math.hypot(tx, ty) or 1.0
+                nx, ny = -ty / tl, tx / tl
+                if nx * out_[0] + ny * out_[1] < 0:
+                    nx, ny = -nx, -ny
+                d = depth * L * size * rng.uniform(0.75, 1.2)
+                x, y = x + nx * d + tx / tl * d * 0.3, y + ny * d + ty / tl * d * 0.3
+            res.append((x, y, u ** 2))
+        return res
+    # round the outline from one side of the base to the other, the angle from J only growing
+    rim = [(*xy(-base, base_len), 0.0)]
+    prev = xy(-base, base_len)
+    for i, (a, l) in enumerate(lobes):
+        size = l / lmax
+        tip = xy(a, l)
+        rim += side(prev, tip, size)
+        rim.append((*tip, 1.0))
+        nxt = xy(base, base_len) if i + 1 == len(lobes) else xy((a + lobes[i + 1][0]) / 2, min(l, lobes[i + 1][1]) * (1 - sinus))
+        rim += list(reversed(side(nxt, tip, size)))
+        rim.append((*nxt, 0.0))
+        prev = nxt
+    # keep the fan's angles in order (a tooth may not reach back past its neighbour)
+    J = (0.0, pet)
+    ang = lambda p: math.atan2(p[0] - J[0], p[1] - J[1])
+    for i in range(1, len(rim) - 1):
+        if not ang(rim[i - 1]) < ang(rim[i]) < ang(rim[i + 1]):
+            mx, my = (rim[i - 1][0] + rim[i + 1][0]) / 2, (rim[i - 1][1] + rim[i + 1][1]) / 2
+            rim[i] = (mx, my, rim[i][2])
+    verts, tone = [(0.0, pet, 0.0)], [_tone(pet, L + pet)]
+    for x, y, w in rim:
+        r = math.hypot(x / sx, y - pet) / L
+        z = -droop * L * r * r + fold * L * r * (1 - w)
+        verts.append((x, y, z))
+        tone.append(_tone(y, L + pet, 0.96 + 0.1 * w))
+    n = len(rim)
+    tris = [(0, i + 2, i + 1) for i in range(n - 1)]       # wound so +z is the upper face
     area = 0.0
     for a, b, c in tris:
         p, q, r = verts[a], verts[b], verts[c]
@@ -214,19 +312,23 @@ def _palmate(t, sliver=True, simple=False):
     if pet > 0 and sliver:
         w = max(0.0015, W * 0.012)
         verts += [(-w, 0.0, 0.0), (w, 0.0, 0.0)]
+        tone += [0.8, 0.8]
         tris.append((len(verts) - 2, len(verts) - 1, 0))
-    return verts, tris, area
+    return verts, tris, area, tone
 
 
-def _pinnate(t, rng):
-    """Leaflets in pairs along a rachis that arches down; leaflet count and sizes vary leaf to leaf."""
+def _pinnate(t, v):
+    """Leaflets in pairs along a rachis that arches down and sways to a side; the pairs fold up into a shallow V
+    (`fold_deg`), and leaflet count and sizes vary leaf to leaf."""
+    rng = v["rng"]
     L, pet = t["length_mm"] / 1000, t.get("petiole_mm", 0) / 1000
     lf = t["leaflet"]
     lL, lW = lf["length_mm"] / 1000, lf["width_mm"] / 1000
     pairs = rng.randint(*t["pairs"])
-    arch = t.get("arch", 0.15)
+    arch = t.get("arch", 0.15) * v["droop"]
     rw0, rw1 = t.get("rachis_mm", [6, 2])
-    verts, tris = [], []
+    fold = math.radians(t.get("fold_deg", 12)) * v["cup"]
+    verts, tris, tone = [], [], []
 
     def centre(y):  # rachis centreline at distance y along it (arching down, in the leaf's frame)
         u = y / L
@@ -235,13 +337,13 @@ def _pinnate(t, rng):
     def tangent(y):
         u = y / L
         return norm((0.0, 1.0, -2 * arch * u))
-    # rachis: a flat strip, tapering
-    n = 3
+    n = 4   # rachis: a flat strip, tapering
     for i in range(n + 1):
         y = L * i / n
         c = centre(y)
         w = lerp(rw0, rw1, i / n) / 2000
         verts += [(c[0] - w, c[1], c[2]), (c[0] + w, c[1], c[2])]
+        tone += [_tone(y, L, 0.95)] * 2
         if i:
             a = len(verts) - 4
             tris += [(a, a + 1, a + 3), (a, a + 3, a + 2)]
@@ -252,7 +354,6 @@ def _pinnate(t, rng):
     items = [(y, s) for y in slots for s in (-1, 1)]
     if t.get("terminal", True):
         items.append((L, 0))
-    flat = lf.get("flat", True)
     for y, side in items:
         u = (y - pet) / max(L - pet, 1e-6)
         sc = interp(sizes, u) * rng.uniform(0.88, 1.08)
@@ -260,62 +361,81 @@ def _pinnate(t, rng):
         if side == 0:
             d = tg
         else:  # turned out from the rachis by `ang`, in the blade's plane
-            d = norm(rotate(tg, (0.0, 0.0, 1.0), -side * ang))
+            d = norm(rotate(tg, (0.0, 0.0, 1.0), -side * (ang + rng.gauss(0, 4))))
         across = norm(cross(d, (0.0, 0.0, 1.0)))
         nrm = norm(cross(across, d))
-        lv, lt, la = _profile(lf, lL * sc, lW * sc, 0.0, flat=flat)
+        if side:  # each side of the pair lifted a little about its own axis: the leaf folds into a V
+            across, nrm = rotate(across, d, side * math.degrees(fold)), rotate(nrm, d, side * math.degrees(fold))
+        lv, lt, la, lto = _profile(lf, lL * sc, lW * sc, 0.0, {"rng": rng, "droop": v["droop"], "cup": v["cup"]})
         base = len(verts)
         for x, yy, z in lv:
-            p = add(add(c, mul(across, x)), add(mul(d, yy), mul(nrm, z)))
-            verts.append(p)
+            verts.append(add(add(c, mul(across, x)), add(mul(d, yy), mul(nrm, z))))
+        tone += lto
         tris += [(a + base, b + base, c_ + base) for a, b, c_ in lt]
         area += la
-    return verts, tris, area
+    return verts, tris, area, tone
 
 
-def _blade(t):
-    """A strap leaf (grass, cattail) rising along +y and arching over toward -z, twisting a little."""
+def _blade(t, v):
+    """A strap leaf (grass, cattail) rising along +y and keeled (folded along its midrib: `keel`). It bends back,
+    away from its upper face: how far (`arch_deg`) and where along it (`bend_at`: 1 evenly, 3 near the tip) are seeded
+    per variant, and so are a bend to one side (`side_deg`) and a twist (`twist_deg`), which carry the bend round, so
+    the blade curves in three dimensions; some are kinked (`kink`: chance and degrees), snapped over at one point."""
+    rng = v["rng"]
     L, W = t["length_mm"] / 1000, t["width_mm"] / 1000
     rows = t.get("rows", [[0, 1], [0.5, 0.9], [0.85, 0.6], [1, 0]])
-    arch = math.radians(t.get("arch_deg", 60))   # how far the tip has turned from the base's direction
-    twist = math.radians(t.get("twist_deg", 20))
-    verts, tris, idx = [], [], []
-    # centreline: the direction turns by arch * u^1.5 from +y toward -z
-    pos = (0.0, 0.0, 0.0)
-    cl = []
-    steps = 24
+    arch = t.get("arch_deg", 60) * v["droop"]
+    p = rng.uniform(*t.get("bend_at", [1.2, 2.6]))
+    lat = t.get("side_deg", 25) * rng.uniform(-1, 1)
+    twist = t.get("twist_deg", 20) * v["twist"]
+    keel = t.get("keel", 0.3)
+    kc, kd = t.get("kink", [0.0, [0, 0]])
+    ku, ka = (rng.uniform(0.35, 0.8), rng.uniform(*kd)) if rng.random() < kc else (None, 0.0)
+    segs = t.get("segments", 8)
+    steps = segs * 4
+    d, s, n = (0.0, 1.0, 0.0), (1.0, 0.0, 0.0), (0.0, 0.0, 1.0)   # along, across, out of the upper face
+    pos, cl = (0.0, 0.0, 0.0), []
+
+    def turned(u):   # how far it has bent back by u (degrees)
+        k = ka / (1 + math.exp(-(u - ku) / 0.012)) if ku is not None else 0.0
+        return arch * u ** p + k
     for i in range(steps + 1):
         u = i / steps
-        a = arch * u ** 1.5
-        cl.append((u, pos, a))
-        if i < steps:
-            pos = add(pos, mul((0.0, math.cos(a), -math.sin(a)), L / steps))
-    for y, w in rows:
-        j = min(range(len(cl)), key=lambda k: abs(cl[k][0] - y))
-        _, c, a = cl[j]
-        hw = w * W / 2
-        tw = twist * y
-        side = (math.cos(tw), math.sin(tw) * math.sin(a), math.sin(tw) * math.cos(a))
+        cl.append((u, pos, s, n))
+        if i == steps:
+            break
+        db = turned((i + 1) / steps) - turned(u)
+        d, n = rotate(d, s, -db), rotate(n, s, -db)                       # back, away from the upper face
+        d, s = rotate(d, n, lat / steps), rotate(s, n, lat / steps)       # to one side
+        s, n = rotate(s, d, twist / steps), rotate(n, d, twist / steps)   # twisting, so the bend goes round
+        pos = add(pos, mul(d, L / steps))
+    verts, tris, tone, idx = [], [], [], []
+    for j in range(segs + 1):
+        u, c, s, n = cl[j * 4]
+        hw = interp(rows, u) * W / 2
         if hw <= 1e-6:
             idx.append([len(verts)])
             verts.append(c)
+            tone.append(_tone(u, 0.3))
         else:
-            idx.append([len(verts), len(verts) + 1])
-            verts += [sub(c, mul(side, hw)), add(c, mul(side, hw))]
+            lift = mul(n, keel * hw)
+            idx.append([len(verts), len(verts) + 1, len(verts) + 2])
+            verts += [add(sub(c, mul(s, hw)), lift), c, add(add(c, mul(s, hw)), lift)]
+            tone += [_tone(u, 0.3), _tone(u, 0.3, 1.06), _tone(u, 0.3)]
     for a, b in zip(idx, idx[1:]):
         if len(b) == 1:
-            tris.append((a[0], a[1], b[0]))
+            tris += [(a[0], a[1], b[0]), (a[1], a[2], b[0])]
         elif len(a) == 1:
-            tris.append((a[0], b[1], b[0]))
+            tris += [(a[0], b[1], b[0]), (a[0], b[2], b[1])]
         else:
-            tris += [(a[0], a[1], b[1]), (a[0], b[1], b[0])]
+            tris += [(a[0], a[1], b[1]), (a[0], b[1], b[0]), (a[1], a[2], b[2]), (a[1], b[2], b[1])]
     area = sum((rows[i + 1][0] - rows[i][0]) * (rows[i][1] + rows[i + 1][1]) / 2 for i in range(len(rows) - 1)) * L * W
-    return verts, tris, area
+    return verts, tris, area, tone
 
 
 def leaf_area(spec, shape):
     t = spec["leaves"][shape]
-    return leaf_mesh(t, random.Random(1))[2]
+    return leaf_mesh(t)[2]
 
 
 # --------------------------------------------------------------------------- the crown envelope
@@ -428,15 +548,32 @@ class Branch:
         self.fruit = []
 
 
-def extend(p0, d, L, seg, up, wobble, rng, crown=None, slack=1.0, min_steps=1):
+def extend(p0, d, L, seg, up, wobble, rng, crown=None, slack=1.0, min_steps=1, bends=(), zigzag=0.0, span=None):
     """A branch's points: from p0 along d for L, turning toward the vertical by `up` degrees a metre (negative sags)
-    and wandering by `wobble`; it stops where it would leave the crown."""
+    and wandering by `wobble`; it stops where it would leave the crown.
+    up may be a table [[share of the branch's length, degrees a metre], ...]: a branch that sags first, then turns up.
+    bends: [(at, degrees, width, toward)] smooth turns, each centred `at` along the branch (a share of its length),
+    spread over `width` (a share: narrow is a kink, wide a sweep), toward `toward` degrees round the branch from its
+    upper side (see bends_for). zigzag: degrees it swings at each step, one way then the other (a twig, bud to bud).
+    span: the length the shares refer to (a branch that grows to the crown's edge: the reach it is expected to have)."""
     n = max(1, int(math.ceil(L / seg)))
     step = L / n
+    span = span or L
     pts = [p0]
+    ref = perp(d)
+    turns = [(at * span, deg, max(w * span, 1e-3), norm(rotate(ref, d, ax))) for at, deg, w, ax in bends]
     for i in range(n):
-        if up:
-            d = bend(d, UP if up > 0 else (0.0, 0.0, -1.0), abs(up) * step)
+        s0, s1 = i * step, (i + 1) * step
+        u = interp(up, (s0 + s1) / 2 / span) if isinstance(up, list) else up
+        if u:
+            d = bend(d, UP if u > 0 else (0.0, 0.0, -1.0), abs(u) * step)
+        for at, deg, w, e in turns:   # the share of each bend that falls in this step
+            a = deg * (_cdf((s1 - at) / w) - _cdf((s0 - at) / w))
+            e_ = sub(e, mul(d, dot(e, d)))
+            if abs(a) > 1e-6 and length(e_) > 1e-6:
+                d = norm(rotate(d, norm(cross(d, norm(e_))), a))
+        if zigzag:
+            d = norm(rotate(d, ref, zigzag * (0.5 if i == 0 else 1.0) * (1 if i % 2 else -1)))
         if wobble:
             d = jitter(d, wobble * step, rng)
         p = add(pts[-1], mul(d, step))
@@ -444,6 +581,26 @@ def extend(p0, d, L, seg, up, wobble, rng, crown=None, slack=1.0, min_steps=1):
             break
         pts.append(p)
     return pts
+
+
+def _cdf(x):
+    return 0.5 * (1 + math.erf(x / math.sqrt(2)))
+
+
+def bends_for(rule, rng):
+    """A branch's own bends, drawn from its level's numbers: rule {"n": [min, max] bends, "deg": [min, max] each turns,
+    "width": [min, max] share of the length each spreads over, "at": [first, last] share where they may fall,
+    "toward": [min, max] degrees round the branch from its upper side (0 up, 180 down; default any side)}.
+    A list of rules draws from each in turn: a sweep down, then a curve back up."""
+    if not rule:
+        return []
+    if isinstance(rule, list):
+        return [b for r in rule for b in bends_for(r, rng)]
+    out = []
+    for _ in range(rng.randint(*rule.get("n", [1, 2]))):
+        out.append((rng.uniform(*rule.get("at", [0.1, 0.9])), rng.uniform(*rule["deg"]), rng.uniform(*rule.get("width", [0.05, 0.25])),
+                    rng.uniform(*rule.get("toward", [0, 360]))))
+    return out
 
 
 def polyline_length(pts):
@@ -577,7 +734,7 @@ def _tree(spec, sp, part, rng):
     for path, foot, hk, d0 in stems:
         L0 = hk * tr["leader"]
         trunk = Branch(path, 0, None, 0.0, extend(foot, d0, L0, tr.get("seg_m", 0.5), tr.get("up_deg_m", 2),
-                                                   tr.get("wobble_deg_m", 3), rng))
+                                                   tr.get("wobble_deg_m", 3), rng, bends=bends_for(tr.get("bends"), rng)))
         branches.append(trunk)
         forks = tr.get("forks")
         if forks:  # decurrent: the trunk divides into leaders that fill the crown (silver maple, sumac)
@@ -589,7 +746,8 @@ def _tree(spec, sp, part, rng):
                 d, _ = child_dir(trunk.dir(trunk.length), ra + j * 360 / nf + rng.gauss(0, 15), ang)
                 rest = max(0.3, (hk - top[2]) / max(d[2], 0.3)) * rng.uniform(0.85, 1.0)
                 pts = extend(top, d, rest, tr.get("seg_m", 0.5), tr.get("fork_up_deg_m", 4),
-                             tr.get("wobble_deg_m", 3) * 1.5, rng, crown, 1.04, min_steps=2)
+                             tr.get("wobble_deg_m", 3) * 1.5, rng, crown, 1.04, min_steps=2,
+                             bends=bends_for(tr.get("fork_bends", tr.get("bends")), rng))
                 f = Branch(f"{path}f{j}", 0, trunk.path, trunk.length, pts)
                 trunk.kids.append(f)
                 branches.append(f)
@@ -627,11 +785,8 @@ def _tree(spec, sp, part, rng):
     _radii(branches, rule["twig_r_m"], D, H, tr)
     lay = {"species": part["species"], "age": age, "branches": branches, "crown": crown,
            "ref": {"height_m": H, "spread_m": S, "dbh_m": D}, "bark": sp["bark"], "rule": rule, "leaves_grown": grown}
-    st = part.get("state")
-    if st:
-        _state(spec, lay, spec["states"][st], rng, part)
     pot = part.get("pot")
-    if pot:  # grown in a pot: the plant stands on the soil, its dropped leaves on the floor round the pot
+    if pot:  # grown in a pot: the plant stands on the soil
         h = pot["soil_m"]
         for b in lay["branches"]:
             b.pts = [(p[0], p[1], p[2] + h) for p in b.pts]
@@ -670,12 +825,14 @@ def _children(par, lv, level, crown, rng, clear, out):
         if d[2] < lv.get("down", -1.0):
             continue
         seg, up, wob, slack = lv.get("seg_m", 0.3), lv.get("up_deg_m", 0), lv.get("wobble_deg_m", 8), lv.get("slack", 1.0)
+        bends, zz = bends_for(lv.get("bends"), rng), lv.get("zigzag_deg", 0.0)
         if lv.get("length") == "reach":  # grows until it meets the crown's edge, then stops short of it by a share
-            pts = extend(p, d, lv.get("max_m", 50.0), seg, up, wob, rng, crown, slack)
+            span = max(crown.reach(p, d, lv.get("max_m", 50.0)), seg)
+            pts = extend(p, d, lv.get("max_m", 50.0), seg, up, wob, rng, crown, slack, bends=bends, zigzag=zz, span=span)
             pts = trim(pts, polyline_length(pts) * rng.uniform(*lv.get("reach", [0.75, 1.0])))
         else:
             Lc = rng.uniform(*lv["length_m"]) if "length_m" in lv else (L - s) * rng.uniform(*lv["length"])
-            pts = extend(p, d, min(Lc, lv.get("max_m", 1e9)), seg, up, wob, rng, crown, slack)
+            pts = extend(p, d, min(Lc, lv.get("max_m", 1e9)), seg, up, wob, rng, crown, slack, bends=bends, zigzag=zz)
         if len(pts) < 2 or polyline_length(pts) < lv.get("min_m", 0.05):
             continue
         c = Branch(f"{par.path}.{k}", level, par.path, s, pts)
@@ -785,62 +942,6 @@ def _topo(branches, by):
     return out
 
 
-def _state(spec, lay, st, rng, part):
-    """Seeded states of a grown plant; radii stay as the living plant grew them.
-    Dead tree: leaves and fruit fall, the finest twigs go, then a share of the next level; the leader snaps at some
-    height and some limbs break. Dried out (a potted plant): all but the top few leaves drop and lie round it, and
-    those few hang brown."""
-    br = lay["branches"]
-    leaves = sorted((l for b in br for l in b.leaves), key=lambda l: -l["p"][2])
-    keep = set(id(l) for l in leaves[:st.get("keep_leaves", 0)])
-    for b in br:
-        b.leaves = [l for l in b.leaves if id(l) in keep]
-        b.fruit = []
-        for l in b.leaves:
-            l["mat"] = st.get("leaf_mat", l["mat"])
-            down = (0.0, 0.0, -1.0)
-            ang = min(st.get("droop_deg", 0), math.degrees(math.acos(max(-1.0, min(1.0, dot(l["axis"], down))))))
-            ax = cross(l["axis"], down)
-            if ang > 0 and length(ax) > 1e-9:  # the blade hangs from its petiole: turned down about its base
-                ax = norm(ax)
-                l["axis"], l["normal"] = norm(rotate(l["axis"], ax, ang)), norm(rotate(l["normal"], ax, ang))
-    drop = st.get("drop", {})
-    gone = set()
-    for b in sorted(br, key=lambda b: b.level):
-        if b.parent in gone:
-            gone.add(b.path)
-            continue
-        share = drop.get(str(b.level), 0.0)
-        if share and rng.random() < share:
-            gone.add(b.path)
-    br = [b for b in br if b.path not in gone]
-    if "break_top" in st:
-        zcut = lay["ref"]["height_m"] * rng.uniform(*st["break_top"])
-        for b in br:
-            if b.level == 0 and b.pts[-1][2] > zcut:
-                b.cut(b.s_at_height(zcut), "broken")
-    for b in br:
-        if b.level >= 1 and rng.random() < st.get("break", 0.0):
-            b.cut(b.length * rng.uniform(0.25, 0.7), "broken")
-    # anything whose base is now past its parent's broken end went with it
-    changed = True
-    while changed:
-        alive = {b.path: b for b in br}
-        keep_b = [b for b in br if b.parent is None or (b.parent in alive and b.at <= alive[b.parent].length + 1e-9)]
-        changed = len(keep_b) < len(br)
-        br = keep_b
-    for b in br:
-        b.kids = [k for k in b.kids if k in br]
-        b.bark = st.get("bark", b.bark)
-        if b.end == "tip" and st.get("tips") == "broken":
-            b.end = "broken"
-    lay["branches"] = br
-    lay["state"] = part.get("state")
-    if "litter" in st:
-        lt = st["litter"]
-        lay["pieces"] = _litter(spec, part, rng, (0.0, 0.0), lt, lt.get("avoid_m", 0.0))["pieces"]
-
-
 # --------------------------------------------------------------------------- rosettes: leaves from one point
 def _rosette(spec, sp, part, rng):
     """Leaves fanned from a crown at ground level (dandelion, fern, grass, cattail), in groups each with its own
@@ -876,7 +977,8 @@ def _rosette(spec, sp, part, rng):
                 d = norm(rotate(UP, norm(cross(UP, az)), lean))
                 foot = add((cx, cy, 0.0), mul(az, rng.uniform(0, g.get("spread_m", 0.02))))
                 h = rng.uniform(*st["height_m"])
-                pts = extend(foot, d, h, h / st.get("segs", 4), st.get("up_deg_m", 0), st.get("wobble_deg_m", 10), rng)
+                pts = extend(foot, d, h, h / st.get("segs", 4), st.get("up_deg_m", 0), st.get("wobble_deg_m", 10), rng,
+                             bends=bends_for(st.get("bends"), rng))
                 b = Branch(f"{gi}.{j}", 0, None, 0.0, pts)
                 b.r = [st["r_mm"][0] / 1000 + (st["r_mm"][1] - st["r_mm"][0]) / 1000 * i / (len(pts) - 1)
                        for i in range(len(pts))]
@@ -1118,10 +1220,9 @@ def _moss(spec, part, rng):
             "bark": None, "rule": m}
 
 
-def _litter(spec, part, rng, centre, lt, avoid=0.0):
+def _litter(spec, part, rng, centre, lt):
     """Leaves that have fallen and dried: each a leaf of the trees above, curled, lying where it landed, piled
-    deeper toward the middle of the drift (a heightfield keeps them resting on each other, never inside).
-    avoid: round a pot, leaves land outside this radius with their tips pointing away from it."""
+    deeper toward the middle of the drift (a heightfield keeps them resting on each other, never inside)."""
     pieces = []
     n = lt["count"]
     rx, ry = lt["size_m"][0] / 2, lt["size_m"][1] / 2
@@ -1129,18 +1230,11 @@ def _litter(spec, part, rng, centre, lt, avoid=0.0):
     hf = {}
     shapes = lt["leaves"]
     for i in range(n):
-        for _ in range(30):
-            a, d = rng.uniform(0, 2 * math.pi), math.sqrt(rng.random()) ** lt.get("pile", 1.3)
-            x, y = centre[0] + d * rx * math.cos(a), centre[1] + d * ry * math.sin(a)
-            if math.hypot(x - centre[0], y - centre[1]) >= avoid:
-                break
-        else:
-            continue
+        a, d = rng.uniform(0, 2 * math.pi), math.sqrt(rng.random()) ** lt.get("pile", 1.3)
+        x, y = centre[0] + d * rx * math.cos(a), centre[1] + d * ry * math.sin(a)
         shape = rng.choices([s for s, _ in shapes], [w for _, w in shapes])[0]
         size = rng.uniform(0.7, 1.05) * lt.get("scale", 1.0)
         yaw = rng.uniform(0, 360)
-        if avoid:
-            yaw = math.degrees(math.atan2(y - centre[1], x - centre[0])) + rng.uniform(-45, 45)
         key = (int(x / cell), int(y / cell))
         base = max(hf.get((key[0] + i_, key[1] + j_), 0.0) for i_ in (-1, 0, 1) for j_ in (-1, 0, 1))
         tilt = rng.uniform(-12, 12) if base > 0.004 else rng.uniform(-4, 4)
@@ -1295,7 +1389,7 @@ def fill_leaves(spec, lay):
         t = spec["leaves"][l["shape"]]
         a = _AREA.get(l["shape"])
         if a is None:
-            a = _AREA[l["shape"]] = leaf_mesh(t, random.Random(1))[2]
+            a = _AREA[l["shape"]] = leaf_mesh(t)[2]
         L = (t["length_mm"] + t.get("petiole_mm", 0)) / 1000 * l["size"]
         l["area"] = a * l["size"] ** 2
         l["c"] = add(l["p"], mul(l["axis"], L * 0.55))
@@ -1376,7 +1470,7 @@ def check(spec, lay, tol=None):
                      + (f" (pipe model: radius ~ load^{pipe:.2f}, area exponent {2 * pipe:.2f})" if pipe else ""))
     # size against the species
     ref = lay.get("ref")
-    if ref and not lay.get("state"):
+    if ref:
         st = stats(lay)
         H, S, D = ref["height_m"], ref["spread_m"], ref["dbh_m"]
         assert abs(st["height_m"] - H) <= tol * H, f"height {st['height_m']:.2f} m, species {H:.2f} m"
@@ -1388,14 +1482,7 @@ def check(spec, lay, tol=None):
     pcs = lay.get("pieces", [])
     if any(p["kind"] == "dry_leaf" for p in pcs):
         n = sum(1 for p in pcs if p["kind"] == "dry_leaf")
-        if lay.get("pot"):
-            rim = max(r for r, _ in lay["pot"]["profile"])
-            for p in pcs:
-                rad = math.hypot(p["p"][0], p["p"][1])
-                out = math.cos(math.radians(p["yaw"]) - math.atan2(p["p"][1], p["p"][0]))
-                assert rad > rim and out > 0.7, f"dry leaf {p['id']} is in the pot's way"
-        facts.append(f"{n} dry leaves, each lying on the ground or on the leaves under it"
-                     + (f", clear of the {rim * 200:.0f} cm pot and pointing away from it" if lay.get("pot") else ""))
+        facts.append(f"{n} dry leaves, each lying on the ground or on the leaves under it")
     if any(p["kind"] == "cushion" for p in pcs):
         facts.append(f"{sum(1 for p in pcs if p['kind'] == 'cushion')} cushions on the ground, none inside another")
     # ground

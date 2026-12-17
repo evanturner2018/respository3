@@ -23,7 +23,7 @@ phone   download .glb → arrange in Nomad → export .glb → hand back to Clau
 | `site/kit/street/` | Street corner kit for the café corner: ground in the café's frame, street furniture, work zone |
 | `site/kit/masonry/` | Brick-up kit: a brick and 4 m wall bays built brick by brick from data, with Damaged and Ruined states |
 | `site/kit/terrain/` | Ground tiles (hillside, river bank, cliff with scree), 32 m square, from ImmSim's ground generator; solid and diggable (one `.vol` per tile) |
-| `site/kit/nature/` | Trees, ivy and ground plants grown from species data: bark segments and modelled leaves, with dead and dried-out states, and a gallery scene |
+| `site/kit/nature/` | Trees, ivy and ground plants grown from species data: bark segments, and leaves placed as instanced copies of a few modelled leaf shapes; a gallery scene |
 | `site/vendor/three/` | three.js r170, vendored so the site has no CDN dependency |
 | `tools/build_scifi_kit.py`, `tools/build_alley_kit.py` | Regenerate the kits (`pip install bpy`, then run them) |
 | `tools/build_masonry_kit.py`, `tools/masonry_layout.py`, `tools/data/masonry.json` | The masonry kit: data, brick layout and the check that it tiles exactly |
@@ -58,6 +58,7 @@ phone   download .glb → arrange in Nomad → export .glb → hand back to Clau
 - **Undo** in the top bar. The scene autosaves on the device.
 - **Export:** builds `kitbash_scene.glb` (metres, Y-up, shared materials), then opens the share sheet,
   so you can send it to Claude or save it to Files. The layout is embedded, so it can be rebuilt exactly.
+  Instanced leaves are written out as plain geometry, so Unreal can import them.
 
 ## Kits
 
@@ -85,15 +86,19 @@ phone   download .glb → arrange in Nomad → export .glb → hand back to Clau
   topsoil, clay subsoil and weathered rock over limestone, shale and sandstone beds, with a subway tube under the cliff.
   Holes cut through the beds, rubble falls into them, and holes and tunnels are shaded darker the more shut in they are.
   Looks: *Dry* and *After rain*.
-- **Nature** (trees and plants): 19 parts grown from `tools/data/nature.json`: London plane (15 and 45 years, and
-  standing dead), tree-of-heaven (1, 6 and 25 years), silver maple (40 years) and a log fallen from one, staghorn sumac,
-  ostrich fern, crack weeds, meadow grass, cattails, cushion moss, leaf litter, Boston ivy for the two masonry bays, and a
-  fiddle-leaf fig in its pot (healthy and dried out). Each plant is a composite like the brick walls: bark segments
-  along branches that all reach the ground through their parents, thinning toward the tips, and modelled leaves set by
-  the species' rule, sized to published heights, spreads and trunk widths for its age. `python3 tools/nature_layout.py`
+- **Nature** (trees and plants): 17 parts grown from `tools/data/nature.json`: London plane (15 and 45 years),
+  tree-of-heaven (1, 6 and 25 years), silver maple (40 years) and a log fallen from one, staghorn sumac, ostrich fern,
+  crack weeds, meadow grass, cattails, cushion moss, leaf litter, Boston ivy for the two masonry bays, and a fiddle-leaf
+  fig in its pot. Each plant is a composite like the brick walls: bark segments along branches that all reach the
+  ground through their parents, thinning toward the tips and bending the way the species does (zig-zag plane twigs,
+  maple limbs that sweep down and then up), and leaves set by the species' rule, sized to published heights, spreads
+  and trunk widths for its age. Each species has 6 modelled leaf shapes with its outline (lobes, teeth or leaflets),
+  fold, droop and curl, and every leaf on a plant is an instanced copy of one of them. `python3 tools/nature_layout.py`
   checks it. Each ivy part is built in its bay's frame: place it on the masonry bay at the same position and turn.
   There are no shadows in the viewer, so leaves and twigs are shaded by how open they are to the sky.
   ☰ → Scenes → *Nature gallery* lays everything out. Looks: *Summer*, *Autumn* and *Bare (branches only)*.
+  The part files use `EXT_mesh_gpu_instancing`, which Unreal's glTF importer doesn't read: bring plants into Unreal
+  through the viewer's Export, which writes every leaf out as plain geometry.
 - **Street corner** (for the café corner place): sidewalks, the corner with its ramps, the avenue and side street,
   a water-service dig (as dug, flooded, silted up) with its pump hoses, street furniture, a work zone, neighbour
   ground floors, and 30-year versions of the paving and the tree. Ground parts are modelled in the café's frame and
