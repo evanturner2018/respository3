@@ -445,7 +445,7 @@ async def t_memory(page):
 async def t_masonry(page):
     """The brick-up kit: every part loads, bays are 4 x 3 m, and the layout check passed when it was built."""
     kit = __import__("json").loads((SITE / "kit" / "masonry" / "kit.json").read_text())
-    assert all(len(c["check"]) == 5 for c in kit["composites"].values()), "layout check facts"
+    assert all(len(c["check"]) == 6 for c in kit["composites"].values()), "layout check facts"
     await page.click("#menuBtn")
     await page.click("#kitList li:nth-child(3) .kit")  # Masonry
     for part in [p["id"] for p in kit["parts"]]:
@@ -457,9 +457,29 @@ async def t_masonry(page):
     assert not page.errors, page.errors
 
 
+async def t_terrain(page):
+    """The terrain kit: every ground tile loads at 32 m square, with its baked ground and the shared water."""
+    kit = __import__("json").loads((SITE / "kit" / "terrain" / "kit.json").read_text())
+    await page.click("#menuBtn")
+    await page.click("#kitList li:nth-child(4) .kit")  # Terrain
+    await page.click("#menuBtn")
+    assert await page.evaluate("[...document.querySelectorAll('#lookSeg button')].map(b => b.textContent)") == \
+        [look["label"] for look in kit["looks"]]
+    await page.mouse.click(375, 300)
+    for part in [p["id"] for p in kit["parts"]]:
+        await add(page, part)
+        b = await world_bounds(page)
+        assert close([b["max"][0] - b["min"][0], b["max"][2] - b["min"][2]], [32, 32], 0.01), (part, b)
+    names = await page.evaluate(f"""(() => {{ const s = new Set(); {ED}.root.traverse(o => {{
+      for (const m of [o.material].flat()) if (m?.name) s.add(m.name); }}); return [...s].sort(); }})()""")
+    assert {"terrain_hillside", "terrain_riverbank", "terrain_cliff", "terrain_water", "terrain_boulder"} <= set(names), names
+    assert not page.errors, page.errors
+
+
 SCENARIOS = {"editor": t_editor, "tabs": t_tabs, "center": t_center, "handles": t_handles,
              "crop": t_crop, "lock": t_lock, "panels": t_panels, "import": t_import, "memory": t_memory,
-             "race": t_race, "looks": t_looks, "masonry": t_masonry}
+             "race": t_race, "looks": t_looks, "masonry": t_masonry,
+             "terrain": t_terrain}
 
 
 async def main(names):

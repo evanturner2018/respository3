@@ -21,9 +21,11 @@ phone   download .glb → arrange in Nomad → export .glb → hand back to Clau
 | `site/kit/scifi/` | Sci-fi sample kit: one `.glb` per part, `thumbs/`, `kit.json` manifest |
 | `site/kit/alley/` | Used-future alley kit: 40 parts, shared grime `textures/`, three looks |
 | `site/kit/masonry/` | Brick-up kit: a brick and 4 m wall bays built brick by brick from data, with Damaged and Ruined states |
+| `site/kit/terrain/` | Ground tiles (hillside, river bank, cliff with scree), 32 m square, from ImmSim's ground generator |
 | `site/vendor/three/` | three.js r170, vendored so the site has no CDN dependency |
 | `tools/build_scifi_kit.py`, `tools/build_alley_kit.py` | Regenerate the kits (`pip install bpy`, then run them) |
 | `tools/build_masonry_kit.py`, `tools/masonry_layout.py`, `tools/data/masonry.json` | The masonry kit: data, brick layout and the check that it tiles exactly |
+| `tools/build_terrain_kit.py`, `tools/generate_ground.py`, `tools/data/terrain.json` | The terrain kit: ground intent per tile, the game's offline ground generator (needs `fastscapelib==0.3.0`, scipy), and the bake of its ground layers |
 | `tools/kitlib.py`, `tools/textures.py` | Shared kit-building code and seamless procedural textures |
 | `.github/workflows/pages.yml` | Deploys `site/` to GitHub Pages |
 | `tests/` | Phone-size browser tests (`e2e.py`) and a builder for Fab-style import fixtures |
@@ -62,11 +64,15 @@ phone   download .glb → arrange in Nomad → export .glb → hand back to Clau
 - **Masonry** (brick up): a brick, a plain wall bay, a window bay (stone sill and lintel), and the window bay
   Damaged and Ruined. Every brick is modelled (44 triangles, every edge bevelled), textured as porous clay in sandy
   mortar, and laid with a little seeded noise like a bricklayer's hand, all from `tools/data/masonry.json`: a 250 x 125 x 75 mm
-  module in running bond, so a 4 x 3 m bay is 16 bricks by 40 courses and bays tile side by side and stack.
+  module. The wall is solid brick, 240 mm thick and brick on both faces: two wythes in running bond tied by a header
+  course every 5th course (common bond), so a 4 x 3 m bay is 16 bricks by 40 courses per face and bays tile side by
+  side and stack (every 10 courses). Openings are a joint wider than the grid, so jambs are bare brick ends.
   `python3 tools/masonry_layout.py` proves it (no gaps or overlaps, noise inside half a joint). Mortar is parts too.
   Damaged and Ruined are seeded: missing, loose and fallen bricks, a broken top, anything cut off from the ground falls,
-  and mortar next to a lost brick stays chipped on the wall, comes away stuck to a fallen brick, or falls as crumbs.
-  Pivot is the wall's bottom centre, so the rubble sticks out in front. Looks: *Dry* and *Rain-soaked*.
+  and mortar next to a lost brick breaks on a grid of small cells (along the joint and through its depth), keeping only
+  what a standing brick still backs; it stays chipped on the wall, comes away stuck to a fallen brick, or
+  falls as irregular crumbs.
+  Back-face bricks fall behind the wall, front-face ones in front. Pivot is the wall's bottom centre. Looks: *Dry* and *Rain-soaked*.
 - **Looks** (☰ → Look): the alley comes as *Grimy*, *Rain-slick neon* or *Chrome & glass*. A look restyles every
   part of the kit at once, is saved with the scene (and undoable), and is what the export carries.
 - **Lighting** (☰ → Day / Night): night is dark with neon-coloured reflections, for judging the neon looks.

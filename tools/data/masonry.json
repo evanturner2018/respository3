@@ -55,9 +55,8 @@
       "tile_m": 0.5
     }
   },
-  "backing_mm": 115,
   "bond": {
-    "kind": "running",
+    "kind": "common",
     "offset_mm": 125,
     "laying": {
       "about": "a bricklayer's hand: per-brick offsets seeded from the brick id; must stay inside half a joint",
@@ -65,7 +64,9 @@
       "proud_mm": 1.5,
       "tilt_deg": 0.35,
       "turn_deg": 0.3
-    }
+    },
+    "header_every": 5,
+    "about": "Common bond: two wythes of stretchers in running bond, tied by a course of headers through the wall every header_every courses (old downtown load-bearing brick)."
   },
   "bays": [
     {

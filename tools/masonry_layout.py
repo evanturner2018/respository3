@@ -52,68 +52,95 @@ def _minus(iv, cuts):
     return out
 
 
+def wythes(spec, c):
+    """The rows of brick in course c: (name, y0, y1 in mm from the front face, module, brick length, phase, id letter).
+    Common bond: two wythes of stretchers in running bond (the back one half a brick out of step with the front),
+    tied every `header_every`th course by a course of headers laid through the whole wall."""
+    bl, bd, _ = spec["brick"]["size_mm"]
+    L, _, h = module(spec)
+    off = spec["bond"]["offset_mm"]
+    T = wall_mm(spec)
+    rec = spec["mortar"]["recess_mm"]
+    every = spec["bond"].get("header_every")
+    if every and c % every == every - 1:
+        return [("header", 0, T, off, bd, 0, "h", (rec, T - rec))]
+    phase = 0 if c % 2 == 0 else off
+    return [("front", 0, bd, L, bl, phase, "s", (rec, bd)),
+            ("back", T - bd, T, L, bl, (phase + off) % L, "b", (T - bd, T - rec))]
+
+
+def wall_mm(spec):
+    """Wall thickness: two wythes and the collar joint between them, which is one header's length."""
+    bl, bd, _ = spec["brick"]["size_mm"]
+    return bl if spec["bond"].get("header_every") else bd
+
+
 def layout(spec, bay):
     L, C, h = module(spec)
     W, H = bay["width_mm"], bay["height_mm"]
-    off = spec["bond"]["offset_mm"]
+    T = wall_mm(spec)
     vs = voids(spec, bay)
     courses = H // C
     bricks, mortar = [], []
     for c in range(courses):
         zc = c * C
-        cuts = [(v["x0"], v["x1"]) for v in vs if v["z0"] <= zc and v["z1"] >= zc + C]
-        phase = 0 if c % 2 == 0 else off
-        slot = 0
-        s = phase - L
-        row = []
-        while s < W:
-            p, q = s + h, s + L - h
-            p, q = max(p, 0), min(q, W)  # at the bay edge a brick is cut with no joint: it meets its neighbour's half
-            for a, b in cuts:  # at a void it stops half a joint short, so the void's edge is mortar
-                if q > a - h and p < b + h:
-                    if p < a - h:
-                        q = a - h
-                    elif q > b + h:
-                        p = b + h
-                    else:
-                        q = p
-            if q > p:
-                row.append((p, q))
-                bricks.append(dict(id=f"{bay['id']}/c{c:02d}s{slot:02d}", course=c, slot=slot, x0=p, x1=q,
-                                   z0=zc + h, z1=zc + C - h))
-            slot += 1
-            s += L
-        # mortar in this course, as parts too: head joints between the bricks, and half beds below and
-        # above them cut at the head joints' centres, so each piece belongs to one brick's bed
-        free = _minus([(0, W)], cuts)
-        heads = _minus(free, row)
-        # cut only at joints with a brick on both sides, so no bed piece is left touching nothing
-        ends = {q for _, q in row}
-        starts = {p for p, _ in row}
-        cuts_at = sorted({(a + b) // 2 for a, b in heads if a in ends and b in starts})
+        # what the course stops at, and the joint it leaves there: an opening is laid a joint wider than its grid
+        # size (the jambs are bare brick ends, as a mason sizes openings); a sill or lintel stone is mortared
+        cuts = [(v["x0"] - h, v["x1"] + h, 0) if v["kind"] == "opening" else (v["x0"], v["x1"], h)
+                for v in vs if v["z0"] <= zc and v["z1"] >= zc + C]
         k = 0
-        for z0, z1 in ((zc, zc + h), (zc + C - h, zc + C)):
-            for x0, x1 in free:
-                xs = [x0] + [x for x in cuts_at if x0 < x < x1] + [x1]
-                for a, b in zip(xs, xs[1:]):
-                    mortar.append(dict(id=f"{bay['id']}/c{c:02d}m{k:02d}", course=c, x0=a, x1=b, z0=z0, z1=z1,
-                                       band="bottom" if z0 == zc else "top"))
-                    k += 1
-        for x0, x1 in heads:
-            mortar.append(dict(id=f"{bay['id']}/c{c:02d}m{k:02d}", course=c, x0=x0, x1=x1, z0=zc + h, z1=zc + C - h,
-                               band="head"))
-            k += 1
-    stones = [dict(v, id=f"{bay['id']}/{v['kind']}{i}") for i, v in enumerate(vs) if v["kind"] != "opening"]
+        for wy, y0, y1, mod, length, phase, letter, (my0, my1) in wythes(spec, c):
+            slot = 0
+            s = phase - mod
+            row = []
+            while s < W:
+                p, q = s + h, s + mod - h
+                p, q = max(p, 0), min(q, W)  # at the bay edge a brick is cut with no joint: it meets its neighbour's half
+                for a, b, g in cuts:  # at a stone it stops half a joint short, so the stone is mortared
+                    if q > a - g and p < b + g:
+                        if p < a - g:
+                            q = a - g
+                        elif q > b + g:
+                            p = b + g
+                        else:
+                            q = p
+                if q > p:
+                    row.append((p, q))
+                    bricks.append(dict(id=f"{bay['id']}/c{c:02d}{letter}{slot:02d}", course=c, slot=slot, wythe=wy,
+                                       x0=p, x1=q, z0=zc + h, z1=zc + C - h, y0=y0, y1=y1))
+                slot += 1
+                s += mod
+            # mortar, as parts too: head joints between the bricks, and half beds below and above them cut at
+            # the head joints' centres (only where a brick is on both sides), so each piece belongs to one bed
+            free = _minus([(0, W)], [(a, b) for a, b, _ in cuts])
+            heads = _minus(free, row)
+            ends = {q for _, q in row}
+            starts = {p for p, _ in row}
+            cuts_at = sorted({(a + b) // 2 for a, b in heads if a in ends and b in starts})
+            for z0, z1 in ((zc, zc + h), (zc + C - h, zc + C)):
+                for x0, x1 in free:
+                    xs = [x0] + [x for x in cuts_at if x0 < x < x1] + [x1]
+                    for a, b in zip(xs, xs[1:]):
+                        mortar.append(dict(id=f"{bay['id']}/c{c:02d}m{k:02d}", course=c, wythe=wy, x0=a, x1=b,
+                                           z0=z0, z1=z1, y0=my0, y1=my1, band="bottom" if z0 == zc else "top"))
+                        k += 1
+            for x0, x1 in heads:
+                mortar.append(dict(id=f"{bay['id']}/c{c:02d}m{k:02d}", course=c, wythe=wy, x0=x0, x1=x1,
+                                   z0=zc + h, z1=zc + C - h, y0=my0, y1=my1, band="head"))
+                k += 1
+    stones = [dict(v, id=f"{bay['id']}/{v['kind']}{i}", y0=0, y1=T, wythe="through")
+              for i, v in enumerate(vs) if v["kind"] != "opening"]
     # what each mortar piece touches: the bricks or stones it is bedded between ("ground" under course 0)
-    solids = [(b["id"], b["course"], b["course"] + 1, b["x0"], b["x1"]) for b in bricks] + \
-             [(t["id"], t["z0"] // C, t["z1"] // C, t["x0"], t["x1"]) for t in stones]
+    solids = [(b["id"], b["course"], b["course"] + 1, b["x0"], b["x1"], b["y0"], b["y1"]) for b in bricks] + \
+             [(t["id"], t["z0"] // C, t["z1"] // C, t["x0"], t["x1"], 0, T) for t in stones]
     for m in mortar:
         c = m["course"]
+        ys = [sd for sd in solids if min(sd[6], m["y1"]) > max(sd[5], m["y0"])]
         if m["band"] == "head":
-            near = [i for i, c0, c1, a, b in solids if c0 <= c < c1 and (abs(a - m["x1"]) <= 2 * h or abs(b - m["x0"]) <= 2 * h)]
+            near = [i for i, c0, c1, a, b, _, _ in ys if c0 <= c < c1 and (abs(a - m["x1"]) <= 2 * h or abs(b - m["x0"]) <= 2 * h)]
         else:
             other = c - 1 if m["band"] == "bottom" else c + 1
-            near = [i for i, c0, c1, a, b in solids if (c0 <= c < c1 or c0 <= other < c1) and min(b, m["x1"]) > max(a, m["x0"])]
+            near = [i for i, c0, c1, a, b, _, _ in ys if (c0 <= c < c1 or c0 <= other < c1) and min(b, m["x1"]) > max(a, m["x0"])]
             if m["band"] == "bottom" and c == 0:
                 near.append("ground")
         assert near, f"mortar {m['id']} touches nothing"
@@ -129,47 +156,64 @@ def check(spec, lay):
     off = spec["bond"]["offset_mm"]
     bl = spec["brick"]["size_mm"][0]
     facts = []
+    import math
+    bd = spec["brick"]["size_mm"][1]
+    every = spec["bond"].get("header_every") or 1
+    period = 2 * every // math.gcd(2, every)
     assert W % L == 0, f"bay width {W} is not a whole number of {L} mm modules"
-    assert H % (2 * C) == 0, f"bay height {H} is not a whole number of two-course ({2 * C} mm) repeats"
+    assert H % C == 0 and (H // C) % period == 0, f"bay height {H} is not a whole number of {period}-course repeats"
     assert 2 * off == L, "running bond needs a half-module offset"
-    facts.append(f"{W} mm = {W // L} modules of {L} mm, {H} mm = {H // C} courses of {C} mm (even, so bays stack)")
+    if spec["bond"].get("header_every"):
+        assert bd + 2 * h == off, "a header (brick width plus a joint) must fill half a module"
+        assert wall_mm(spec) == 2 * bd + 2 * h, "two wythes and the collar joint must be one header long"
+        facts.append(f"common bond: two wythes of {bd} mm and a {2 * h} mm collar joint make the {wall_mm(spec)} mm wall, "
+                     f"one header long; a header course every {every} courses ties them")
+    facts.append(f"{W} mm = {W // L} modules of {L} mm, {H} mm = {H // C} courses of {C} mm "
+                 f"(a whole number of {period}-course repeats, so bays stack)")
     for v in lay["voids"]:
         assert v["x0"] % off == 0 and v["x1"] % off == 0, f"{v['kind']} x edges must sit on the {off} mm half-brick grid"
         assert v["z0"] % C == 0 and v["z1"] % C == 0, f"{v['kind']} z edges must sit on course lines"
         assert 0 <= v["x0"] < v["x1"] <= W and 0 <= v["z0"] < v["z1"] <= H, f"{v['kind']} is outside the bay"
-    facts.append("every opening, sill and lintel edge is on the half-brick grid and on a course line")
+    facts.append(f"every opening, sill and lintel edge is on the half-brick grid and on a course line; an opening is laid "
+                 f"{2 * h} mm wider than its grid size, so its jambs are bare brick ends")
     total = 0
+    nw = 0
     for c in range(lay["courses"]):
         zc = c * C
-        cells = [(b["x0"], b["x1"], b["z0"], b["z1"]) for b in lay["bricks"] if b["course"] == c]
-        cells += [(m["x0"], m["x1"], m["z0"], m["z1"]) for m in lay["mortar"] if m["course"] == c]
-        cells += [(max(v["x0"], 0), min(v["x1"], W), zc, zc + C) for v in lay["voids"] if v["z0"] <= zc and v["z1"] >= zc + C]
-        # sweep each horizontal band of the course: the pieces must cover [0, W] once, end to end
-        for z0, z1 in ((zc, zc + h), (zc + h, zc + C - h), (zc + C - h, zc + C)):
-            band = sorted((a, b) for a, b, p, q in cells if p <= z0 and q >= z1)
-            x = 0
-            for a, b in band:
-                assert a == x, f"course {c}, z {z0}-{z1}: {'gap' if a > x else 'overlap'} at x={x}"
-                x = b
-            assert x == W, f"course {c}: ends at {x}, not {W}"
-        total += sum((b - a) * (q - p) for a, b, p, q in cells)
-        row = sorted((b["x0"], b["x1"]) for b in lay["bricks"] if b["course"] == c)
-        for a, b in row:
-            assert (b - a) in (bl, bl // 2, bl // 2 - h), f"course {c}: brick piece of {b - a} mm"
-        # tiling with the next bay: what is cut at the right edge is completed by the left edge's piece
-        left = row[0][0] == 0 and (row[0][1] - row[0][0]) or 0
-        right = row[-1][1] == W and (row[-1][1] - row[-1][0]) or 0
-        assert left + right in (0, bl), f"course {c}: edge halves {left} + {right} do not make a brick"
+        for wy in sorted({b["wythe"] for b in lay["bricks"] if b["course"] == c} |
+                         {m["wythe"] for m in lay["mortar"] if m["course"] == c}):
+            nw += 1
+            cells = [(b["x0"], b["x1"], b["z0"], b["z1"]) for b in lay["bricks"] if b["course"] == c and b["wythe"] == wy]
+            cells += [(m["x0"], m["x1"], m["z0"], m["z1"]) for m in lay["mortar"] if m["course"] == c and m["wythe"] == wy]
+            cells += [(max(v["x0"] - g, 0), min(v["x1"] + g, W), zc, zc + C) for v in lay["voids"]
+                      if v["z0"] <= zc and v["z1"] >= zc + C for g in [h if v["kind"] == "opening" else 0]]
+            # sweep each horizontal band of the course: the pieces must cover [0, W] once, end to end
+            for z0, z1 in ((zc, zc + h), (zc + h, zc + C - h), (zc + C - h, zc + C)):
+                band = sorted((a, b) for a, b, p, q in cells if p <= z0 and q >= z1)
+                x = 0
+                for a, b in band:
+                    assert a == x, f"course {c} {wy}, z {z0}-{z1}: {'gap' if a > x else 'overlap'} at x={x}"
+                    x = b
+                assert x == W, f"course {c} {wy}: ends at {x}, not {W}"
+            total += sum((b - a) * (q - p) for a, b, p, q in cells)
+            row = sorted((b["x0"], b["x1"]) for b in lay["bricks"] if b["course"] == c and b["wythe"] == wy)
+            full = bd if wy == "header" else bl
+            for a, b in row:
+                assert (b - a) in (full, bl // 2, bl // 2 - h), f"course {c} {wy}: brick piece of {b - a} mm"
+            # tiling with the next bay: what is cut at the right edge is completed by the left edge's piece
+            left = row[0][0] == 0 and (row[0][1] - row[0][0]) or 0
+            right = row[-1][1] == W and (row[-1][1] - row[-1][0]) or 0
+            assert left + right in (0, full), f"course {c} {wy}: edge halves {left} + {right} do not make a brick"
     lay_ = spec["bond"].get("laying")
     if lay_:  # the bricklayer's noise must stay inside half a joint, so neighbours never touch
         import math
         reach = lay_["offset_mm"] + math.hypot(bl, spec["brick"]["size_mm"][2]) / 2 * math.sin(math.radians(lay_["tilt_deg"]))
         assert reach < h, f"laying noise reaches {reach:.2f} mm, more than half a joint ({h} mm)"
         facts.append(f"laying noise moves a brick at most {reach:.1f} mm, inside the {h} mm half joint")
-    assert total == W * H, f"pieces cover {total} mm², bay is {W * H}"
-    facts.append(f"each of the {lay['courses']} courses is covered once, end to end, by bricks, mortar and voids "
-                 f"(total {total / 1e6:.2f} m² = the bay)")
-    facts.append(f"brick pieces are whole ({bl} mm) or halves ({bl // 2} mm at a bay edge, {bl // 2 - h} mm at a jamb); "
+    assert total == W * C * nw, f"pieces cover {total} mm², the rows are {W * C * nw}"
+    facts.append(f"each of the {lay['courses']} courses is covered once, end to end, in every wythe, by bricks, mortar "
+                 f"and voids ({nw} rows of {W * C / 1e6:.2f} m²)")
+    facts.append(f"brick pieces are whole ({bl} mm stretchers, {bd} mm headers) or halves ({bl // 2} mm at a bay edge, {bl // 2 - h} mm at a jamb); "
                  "the halves at the two bay edges add up to one brick, so bays tile side by side")
     return facts
 
@@ -182,6 +226,8 @@ def _supported(pieces, C, joint):
 
     def touch(a, b):
         (p, a0, a1), (q, b0, b1) = a, b
+        if min(p["y1"], q["y1"]) <= max(p["y0"], q["y0"]):  # different wythes only meet through headers
+            return False
         over = min(p["x1"], q["x1"]) - max(p["x0"], q["x0"])
         if (a1 == b0 or b1 == a0) and over > 0:
             return True

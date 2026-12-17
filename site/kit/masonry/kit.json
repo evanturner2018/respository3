@@ -81,26 +81,31 @@
   "composites": {
     "bay_plain": {
       "child": "brick",
-      "child_id": "bay_plain/c<course>s<slot>",
-      "bond": "running",
+      "child_id": "bay_plain/c<course><s|b|h><slot>",
+      "bond": "common",
+      "header_every": 5,
+      "wall_mm": 240,
       "size_mm": [
         4000,
         3000
       ],
       "openings": [],
-      "bricks": 660,
+      "bricks": 1312,
       "check": [
-        "4000 mm = 16 modules of 250 mm, 3000 mm = 40 courses of 75 mm (even, so bays stack)",
-        "every opening, sill and lintel edge is on the half-brick grid and on a course line",
+        "common bond: two wythes of 115 mm and a 10 mm collar joint make the 240 mm wall, one header long; a header course every 5 courses ties them",
+        "4000 mm = 16 modules of 250 mm, 3000 mm = 40 courses of 75 mm (a whole number of 10-course repeats, so bays stack)",
+        "every opening, sill and lintel edge is on the half-brick grid and on a course line; an opening is laid 10 mm wider than its grid size, so its jambs are bare brick ends",
         "laying noise moves a brick at most 2.0 mm, inside the 5 mm half joint",
-        "each of the 40 courses is covered once, end to end, by bricks, mortar and voids (total 12.00 m\u00b2 = the bay)",
-        "brick pieces are whole (240 mm) or halves (120 mm at a bay edge, 115 mm at a jamb); the halves at the two bay edges add up to one brick, so bays tile side by side"
+        "each of the 40 courses is covered once, end to end, in every wythe, by bricks, mortar and voids (72 rows of 0.30 m\u00b2)",
+        "brick pieces are whole (240 mm stretchers, 115 mm headers) or halves (120 mm at a bay edge, 115 mm at a jamb); the halves at the two bay edges add up to one brick, so bays tile side by side"
       ]
     },
     "bay_window": {
       "child": "brick",
-      "child_id": "bay_window/c<course>s<slot>",
-      "bond": "running",
+      "child_id": "bay_window/c<course><s|b|h><slot>",
+      "bond": "common",
+      "header_every": 5,
+      "wall_mm": 240,
       "size_mm": [
         4000,
         3000
@@ -123,19 +128,22 @@
           }
         }
       ],
-      "bricks": 572,
+      "bricks": 1131,
       "check": [
-        "4000 mm = 16 modules of 250 mm, 3000 mm = 40 courses of 75 mm (even, so bays stack)",
-        "every opening, sill and lintel edge is on the half-brick grid and on a course line",
+        "common bond: two wythes of 115 mm and a 10 mm collar joint make the 240 mm wall, one header long; a header course every 5 courses ties them",
+        "4000 mm = 16 modules of 250 mm, 3000 mm = 40 courses of 75 mm (a whole number of 10-course repeats, so bays stack)",
+        "every opening, sill and lintel edge is on the half-brick grid and on a course line; an opening is laid 10 mm wider than its grid size, so its jambs are bare brick ends",
         "laying noise moves a brick at most 2.0 mm, inside the 5 mm half joint",
-        "each of the 40 courses is covered once, end to end, by bricks, mortar and voids (total 12.00 m\u00b2 = the bay)",
-        "brick pieces are whole (240 mm) or halves (120 mm at a bay edge, 115 mm at a jamb); the halves at the two bay edges add up to one brick, so bays tile side by side"
+        "each of the 40 courses is covered once, end to end, in every wythe, by bricks, mortar and voids (72 rows of 0.30 m\u00b2)",
+        "brick pieces are whole (240 mm stretchers, 115 mm headers) or halves (120 mm at a bay edge, 115 mm at a jamb); the halves at the two bay edges add up to one brick, so bays tile side by side"
       ]
     },
     "bay_window_damaged": {
       "child": "brick",
-      "child_id": "bay_window/c<course>s<slot>",
-      "bond": "running",
+      "child_id": "bay_window/c<course><s|b|h><slot>",
+      "bond": "common",
+      "header_every": 5,
+      "wall_mm": 240,
       "size_mm": [
         4000,
         3000
@@ -158,32 +166,35 @@
           }
         }
       ],
-      "bricks": 572,
+      "bricks": 1131,
       "check": [
-        "4000 mm = 16 modules of 250 mm, 3000 mm = 40 courses of 75 mm (even, so bays stack)",
-        "every opening, sill and lintel edge is on the half-brick grid and on a course line",
+        "common bond: two wythes of 115 mm and a 10 mm collar joint make the 240 mm wall, one header long; a header course every 5 courses ties them",
+        "4000 mm = 16 modules of 250 mm, 3000 mm = 40 courses of 75 mm (a whole number of 10-course repeats, so bays stack)",
+        "every opening, sill and lintel edge is on the half-brick grid and on a course line; an opening is laid 10 mm wider than its grid size, so its jambs are bare brick ends",
         "laying noise moves a brick at most 2.0 mm, inside the 5 mm half joint",
-        "each of the 40 courses is covered once, end to end, by bricks, mortar and voids (total 12.00 m\u00b2 = the bay)",
-        "brick pieces are whole (240 mm) or halves (120 mm at a bay edge, 115 mm at a jamb); the halves at the two bay edges add up to one brick, so bays tile side by side"
+        "each of the 40 courses is covered once, end to end, in every wythe, by bricks, mortar and voids (72 rows of 0.30 m\u00b2)",
+        "brick pieces are whole (240 mm stretchers, 115 mm headers) or halves (120 mm at a bay edge, 115 mm at a jamb); the halves at the two bay edges add up to one brick, so bays tile side by side"
       ],
       "state": "damaged",
       "seed": 7,
       "delta": {
-        "gone": 54,
-        "loose": 59,
-        "fallen_shown": 32,
+        "gone": 108,
+        "loose": 96,
+        "fallen_shown": 73,
         "mortar": {
-          "chipped": 187,
-          "stuck": 53,
-          "crumb": 55,
-          "gone": 86
+          "chipped": 341,
+          "stuck": 151,
+          "crumb": 94,
+          "gone": 161
         }
       }
     },
     "bay_window_ruined": {
       "child": "brick",
-      "child_id": "bay_window/c<course>s<slot>",
-      "bond": "running",
+      "child_id": "bay_window/c<course><s|b|h><slot>",
+      "bond": "common",
+      "header_every": 5,
+      "wall_mm": 240,
       "size_mm": [
         4000,
         3000
@@ -206,25 +217,26 @@
           }
         }
       ],
-      "bricks": 572,
+      "bricks": 1131,
       "check": [
-        "4000 mm = 16 modules of 250 mm, 3000 mm = 40 courses of 75 mm (even, so bays stack)",
-        "every opening, sill and lintel edge is on the half-brick grid and on a course line",
+        "common bond: two wythes of 115 mm and a 10 mm collar joint make the 240 mm wall, one header long; a header course every 5 courses ties them",
+        "4000 mm = 16 modules of 250 mm, 3000 mm = 40 courses of 75 mm (a whole number of 10-course repeats, so bays stack)",
+        "every opening, sill and lintel edge is on the half-brick grid and on a course line; an opening is laid 10 mm wider than its grid size, so its jambs are bare brick ends",
         "laying noise moves a brick at most 2.0 mm, inside the 5 mm half joint",
-        "each of the 40 courses is covered once, end to end, by bricks, mortar and voids (total 12.00 m\u00b2 = the bay)",
-        "brick pieces are whole (240 mm) or halves (120 mm at a bay edge, 115 mm at a jamb); the halves at the two bay edges add up to one brick, so bays tile side by side"
+        "each of the 40 courses is covered once, end to end, in every wythe, by bricks, mortar and voids (72 rows of 0.30 m\u00b2)",
+        "brick pieces are whole (240 mm stretchers, 115 mm headers) or halves (120 mm at a bay edge, 115 mm at a jamb); the halves at the two bay edges add up to one brick, so bays tile side by side"
       ],
       "state": "ruined",
       "seed": 11,
       "delta": {
-        "gone": 248,
-        "loose": 61,
-        "fallen_shown": 86,
+        "gone": 474,
+        "loose": 111,
+        "fallen_shown": 160,
         "mortar": {
-          "chipped": 261,
-          "stuck": 180,
-          "crumb": 137,
-          "gone": 496
+          "chipped": 493,
+          "stuck": 375,
+          "crumb": 244,
+          "gone": 921
         }
       }
     }
@@ -252,9 +264,9 @@
       "size": [
         4.0,
         3.0,
-        0.232
+        0.244
       ],
-      "tris": 36452
+      "tris": 72928
     },
     {
       "id": "bay_window",
@@ -265,9 +277,9 @@
       "size": [
         4.0,
         3.0,
-        0.26
+        0.272
       ],
-      "tris": 32544
+      "tris": 63742
     },
     {
       "id": "bay_window_damaged",
@@ -276,11 +288,11 @@
       "file": "bay_window_damaged.gltf",
       "thumb": "thumbs/bay_window_damaged.png",
       "size": [
-        4.005,
-        3.01,
-        1.592
+        4.024,
+        3.117,
+        2.831
       ],
-      "tris": 36470
+      "tris": 88602
     },
     {
       "id": "bay_window_ruined",
@@ -289,11 +301,11 @@
       "file": "bay_window_ruined.gltf",
       "thumb": "thumbs/bay_window_ruined.png",
       "size": [
-        4.092,
-        2.565,
-        1.776
+        4.012,
+        2.644,
+        2.955
       ],
-      "tris": 33720
+      "tris": 88900
     }
   ]
 }
