@@ -252,23 +252,12 @@ def make_brick_wall(out, name="brickwall", seed=91, tint=(0.46, 0.20, 0.13)):
     return _write(out, name, color, rough, (1 - joint) * 0.7 + grain * 0.2, 3.0)
 
 
-def make_plaster(out, name="plaster", seed=101, paint=(0.80, 0.77, 0.70), stain=0.0, mould=0.0):
-    """Painted plaster. stain adds tide-marked water stains running down; mould adds dark speckled colonies."""
+def make_plaster(out, name="plaster", seed=101, paint=(0.80, 0.77, 0.70)):
+    """Painted plaster."""
     roller = noise(seed, 1.0, stretch=(1.0, 0.3))
-    blotch = noise(seed + 1, 2.8)
     color = np.asarray(paint) * (0.95 + 0.06 * roller[..., None])
     rough = 0.8 + 0.05 * roller
     height = roller * 0.2
-    if stain:
-        drip = noise(seed + 2, 2.4, stretch=(0.15, 1.0))
-        wet = smooth_step(drip * 0.6 + blotch * 0.4, 0.62 - 0.12 * stain, 0.7 - 0.1 * stain)
-        tide = smooth_step(drip * 0.6 + blotch * 0.4, 0.6 - 0.12 * stain, 0.62 - 0.12 * stain) * (1 - wet)
-        color = lerp(color, (0.52, 0.42, 0.28), wet * 0.6)
-        color = lerp(color, (0.36, 0.26, 0.15), tide * 0.8)
-    if mould:
-        spot = smooth_step(noise(seed + 3, 0.8), 0.7, 0.8) * smooth_step(blotch, 0.55 - 0.2 * mould, 0.7 - 0.2 * mould)
-        color = lerp(color, (0.08, 0.09, 0.06), spot * 0.85)
-        height = height - spot * 0.3
     return _write(out, name, color, rough, height, 1.2)
 
 
@@ -352,9 +341,8 @@ def make_chalk(out, name="chalkboard", seed=161):
 
 
 # --------------------------------------------------------------------------- street (tools/build_street_kit.py)
-def make_flag(out, name="flag", seed=171, ruin=0.0):
-    """One 5 x 5 ft broom-finished sidewalk flag with its scored joint at the tile edge (map at tile=1.524).
-    ruin adds hairline cracks with grime and moss in them, and darker weathering."""
+def make_flag(out, name="flag", seed=171):
+    """One 5 x 5 ft broom-finished sidewalk flag with its scored joint at the tile edge (map at tile=1.524)."""
     u, v = _grid()
     e = np.minimum(np.minimum(u, 1 - u), np.minimum(v, 1 - v)) * 1524   # mm to the joint
     joint = 1 - smooth_step(e, 3.0, 7.0)
@@ -362,47 +350,13 @@ def make_flag(out, name="flag", seed=171, ruin=0.0):
     broom = noise(seed + 1, 0.8, stretch=(1.0, 0.05))
     blotch = noise(seed + 2, 2.8)
     gum = smooth_step(noise(seed + 3, 0.15), 0.93, 0.95)
-    color = lerp((0.60, 0.59, 0.56), (0.38, 0.37, 0.35), smooth_step(blotch, 0.4, 0.9) * (0.5 + 0.4 * ruin))
+    color = lerp((0.60, 0.59, 0.56), (0.38, 0.37, 0.35), smooth_step(blotch, 0.4, 0.9) * 0.5)
     color = color * (0.9 + 0.14 * grain[..., None] + 0.05 * broom[..., None])
-    color = lerp(color, (0.17, 0.17, 0.18), gum * 0.8 * (1 - ruin))
+    color = lerp(color, (0.17, 0.17, 0.18), gum * 0.8)
     height = grain * 0.5 + broom * 0.3 - joint
-    if ruin:
-        crack = 1 - smooth_step(np.abs(noise(seed + 4, 2.0) - 0.5), 0.0, 0.006 + 0.004 * ruin)
-        crack = np.maximum(crack, 1 - smooth_step(np.abs(noise(seed + 5, 1.9) - 0.5), 0.0, 0.004))
-        color = lerp(color, (0.10, 0.10, 0.08), crack * 0.9)
-        moss = smooth_step(noise(seed + 6, 2.2), 0.45, 0.7) * np.maximum(joint, crack)
-        color = lerp(color, (0.16, 0.24, 0.07), moss * ruin * 0.85)
-        color = lerp(color, (0.22, 0.20, 0.16), smooth_step(noise(seed + 7, 2.6), 0.5, 0.9) * 0.45 * ruin)
-        height = height - crack * 0.6
     color = lerp(color, (0.20, 0.19, 0.18), joint * 0.85)
     rough = 0.9 - 0.1 * gum + 0.05 * joint
     return _write(out, name, color, rough, height, 1.8)
-
-
-def make_asphalt_ruined(out, name="asphalt_ruined", seed=181):
-    """Asphalt after 30 years: alligator cracking with weeds and moss coming up through it, faded and grey."""
-    u, v = _grid()
-    grain = noise(seed, 0.3)
-    agg = smooth_step(grain, 0.55, 0.7)
-    pts = np.random.default_rng(seed).uniform(0, 1, (70, 2))
-    d1 = np.full(u.shape, 9.0)
-    d2 = np.full(u.shape, 9.0)
-    for px, py in pts:
-        for ox in (-1, 0, 1):
-            for oy in (-1, 0, 1):
-                d = np.sqrt((u - px - ox) ** 2 + (v - py - oy) ** 2)
-                d2 = np.minimum(d2, np.maximum(d1, d))
-                d1 = np.minimum(d1, d)
-    alligator = (1 - smooth_step(d2 - d1, 0.0, 0.006)) * smooth_step(noise(seed + 1, 2.6), 0.4, 0.6)
-    long_ = 1 - smooth_step(np.abs(noise(seed + 2, 2.0) - 0.5), 0.0, 0.01)
-    crack = np.maximum(alligator, long_)
-    green = smooth_step(noise(seed + 3, 1.6), 0.35, 0.6) * crack
-    color = lerp((0.30, 0.30, 0.29), (0.45, 0.44, 0.41), agg * 0.6)
-    color = lerp(color, (0.17, 0.17, 0.16), smooth_step(noise(seed + 4, 2.6), 0.5, 0.9) * 0.5)
-    color = lerp(color, (0.05, 0.05, 0.04), crack * 0.85)
-    color = lerp(color, (0.17, 0.28, 0.06), green)
-    rough = 0.95 - 0.1 * crack
-    return _write(out, name, color, rough, agg * 0.5 - crack * 0.7, 2.4)
 
 
 def make_granite(out, name="granite", seed=191):

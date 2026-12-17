@@ -5,7 +5,6 @@ transform, what it serves and why.
 A part's function data comes from two places, merged here: kit.json (written by the kit builder: ports, surfaces,
 mount, pivot_at, size, origin) and the place data's "parts" entry (material, tags, mass; anything the kit can't know).
 """
-import copy
 import json
 import math
 import os
@@ -23,12 +22,7 @@ class Rec:
     def __init__(self, rid, kit, part, p, q, row, serves=None, s=1.0, why="", locked=False):
         self.id, self.kit, self.part, self.p, self.q, self.row = rid, kit, part, list(p), list(q), row
         self.serves, self.s, self.why, self.locked = serves, s, why, locked
-        self.gone, self.state, self.events = False, {}, []
-
-    def copy(self):
-        r = copy.copy(self)
-        r.p, r.q, r.state, r.events = list(self.p), list(self.q), dict(self.state), list(self.events)
-        return r
+        self.gone = False
 
 
 class Place:
@@ -37,7 +31,6 @@ class Place:
         self.data = json.load(open(data)) if isinstance(data, str) else data
         self.root = root
         self.pid = self.data["place"]["id"]
-        self.states = list(self.data["place"].get("states") or ["as_left", "damaged", "ruined"])
         self.kits = {}
         self.recs = []          # in placement order
         self.by_row = {}

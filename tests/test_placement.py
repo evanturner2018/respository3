@@ -138,30 +138,11 @@ def test_run_lays_parts_end_to_end():
     assert "run towel_run: its parts add up to 0.900 m, the run is 1.000 m" in short.fail, short.fail
 
 
-def test_decay_states():
-    place = demo()
-    dmg = {r.id: r for r in place.states_recs["damaged"]}
-    assert dmg["demo_room/sink/00/towels00"].gone
-    assert dmg["demo_room/fridge/00"].part == "fridge_open"
-    assert place.hits == {"fridge_open": 1, "towels_gone": 1}
-
-
-def test_swap_keeps_the_builder_origin():
-    """A swapped part keeps its builder's origin where the old one had it: the open fridge's body stays where the
-    closed one stood, and its pivot moves 0.25 m forward with the door swung out in front."""
-    place = demo()
-    before = next(r for r in place.recs if r.id == "demo_room/fridge/00")
-    after = next(r for r in place.states_recs["damaged"] if r.id == "demo_room/fridge/00")
-    assert (after.part, after.kit) == ("fridge_open", "demo")
-    assert [round(v, 3) for v in after.p] == [round(v, 3) for v in (before.p[0], before.p[1], before.p[2] + 0.25)]
-
-
 def test_written_files_carry_the_trace():
     place = demo(write=True, keep=True)
     sd = os.path.join(place.root, "site", "kit", "demo", "scenes")
     try:
-        assert sorted(os.listdir(sd)) == ["demo_room.records.json", "demo_room.runs.json", "demo_room_as_left.json",
-                                          "demo_room_damaged.json"]
+        assert sorted(os.listdir(sd)) == ["demo_room.json", "demo_room.records.json", "demo_room.runs.json"]
         rec = json.load(open(os.path.join(sd, "demo_room.records.json")))
         assert rec["trace"]["outside"]["demo_room/water_service"] == "the city water main under the street"
         assert rec["trace"]["next"]["demo_room/fridge/00"] == ["demo_room/rc_fridge/00"]
@@ -175,13 +156,10 @@ def test_cafe_builds_to_its_committed_scenes():
         return
     place = placement.build(data, write=False)
     sd = os.path.join(ROOT, "site", "kit", "cafe", "scenes")
-    looks = output.looks(place)
-    for st in place.states:
-        want = json.load(open(os.path.join(sd, f"cafe_corner_{st}.json")))
-        assert output.layout(place.states_recs[st], looks[st]) == want, st
+    assert output.layout(place.recs) == json.load(open(os.path.join(sd, "cafe_corner.json")))
     runs = json.load(open(os.path.join(sd, "cafe_corner.runs.json")))
     assert json.loads(json.dumps({"place": place.pid, "runs": place.runs})) == runs
-    rec = output.records(place, place.states_recs, place.notes, place.hits)
+    rec = output.records(place, place.notes)
     want = json.load(open(os.path.join(sd, "cafe_corner.records.json")))
     want.pop("trace", None)
     assert json.loads(json.dumps(rec)) == want

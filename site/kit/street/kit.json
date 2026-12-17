@@ -26,13 +26,7 @@
         "street_sidewalk": {
           "opacity": 0.12
         },
-        "street_sidewalk_ruined": {
-          "opacity": 0.12
-        },
         "street_asphalt": {
-          "opacity": 0.12
-        },
-        "street_asphalt_ruined": {
           "opacity": 0.12
         },
         "street_curb": {
@@ -56,13 +50,7 @@
         "street_sidewalk": {
           "opacity": 0.12
         },
-        "street_sidewalk_ruined": {
-          "opacity": 0.12
-        },
         "street_asphalt": {
-          "opacity": 0.12
-        },
-        "street_asphalt_ruined": {
           "opacity": 0.12
         },
         "street_curb": {
@@ -114,24 +102,6 @@
       ]
     },
     {
-      "id": "avenue_sidewalk_ruined",
-      "label": "Avenue sidewalk, 30 years",
-      "category": "ground",
-      "file": "avenue_sidewalk_ruined.gltf",
-      "thumb": "thumbs/avenue_sidewalk_ruined.png",
-      "size": [
-        46.33,
-        0.727,
-        5.79
-      ],
-      "tris": 648,
-      "pivot_at": [
-        22.835,
-        -0.3,
-        2.995
-      ]
-    },
-    {
       "id": "side_sidewalk",
       "label": "Side street sidewalk",
       "category": "ground",
@@ -143,24 +113,6 @@
         28.1
       ],
       "tris": 72,
-      "pivot_at": [
-        -2.765,
-        -0.3,
-        -13.95
-      ]
-    },
-    {
-      "id": "side_sidewalk_ruined",
-      "label": "Side street sidewalk, 30 years",
-      "category": "ground",
-      "file": "side_sidewalk_ruined.gltf",
-      "thumb": "thumbs/side_sidewalk_ruined.png",
-      "size": [
-        4.87,
-        0.579,
-        28.1
-      ],
-      "tris": 144,
       "pivot_at": [
         -2.765,
         -0.3,
@@ -186,47 +138,11 @@
       ]
     },
     {
-      "id": "corner_ruined",
-      "label": "Corner and ramps, 30 years",
-      "category": "ground",
-      "file": "corner_ruined.gltf",
-      "thumb": "thumbs/corner_ruined.png",
-      "size": [
-        4.87,
-        0.45,
-        5.79
-      ],
-      "tris": 4892,
-      "pivot_at": [
-        -2.765,
-        -0.3,
-        2.995
-      ]
-    },
-    {
       "id": "road_avenue",
       "label": "Avenue",
       "category": "ground",
       "file": "road_avenue.gltf",
       "thumb": "thumbs/road_avenue.png",
-      "size": [
-        60.0,
-        0.45,
-        11.76
-      ],
-      "tris": 252,
-      "pivot_at": [
-        16.0,
-        -0.3,
-        11.47
-      ]
-    },
-    {
-      "id": "road_avenue_ruined",
-      "label": "Avenue, 30 years",
-      "category": "ground",
-      "file": "road_avenue_ruined.gltf",
-      "thumb": "thumbs/road_avenue_ruined.png",
       "size": [
         60.0,
         0.45,
@@ -269,42 +185,6 @@
         1.95
       ],
       "tris": 564,
-      "pivot_at": [
-        6.65,
-        -2.05,
-        6.675
-      ]
-    },
-    {
-      "id": "trench_damaged",
-      "label": "Service dig, flooded",
-      "category": "work",
-      "file": "trench_damaged.gltf",
-      "thumb": "thumbs/trench_damaged.png",
-      "size": [
-        1.4,
-        2.0,
-        1.95
-      ],
-      "tris": 516,
-      "pivot_at": [
-        6.65,
-        -2.05,
-        6.675
-      ]
-    },
-    {
-      "id": "trench_ruined",
-      "label": "Service dig, silted up",
-      "category": "work",
-      "file": "trench_ruined.gltf",
-      "thumb": "thumbs/trench_ruined.png",
-      "size": [
-        1.4,
-        2.1,
-        1.95
-      ],
-      "tris": 496,
       "pivot_at": [
         6.65,
         -2.05,
@@ -544,20 +424,6 @@
       "flush": true
     },
     {
-      "id": "cellar_doors_rust",
-      "label": "Cellar doors, rusted",
-      "category": "street",
-      "file": "cellar_doors_rust.gltf",
-      "thumb": "thumbs/cellar_doors_rust.png",
-      "size": [
-        1.2,
-        0.113,
-        1.4
-      ],
-      "tris": 1704,
-      "flush": true
-    },
-    {
       "id": "cone",
       "label": "Cone",
       "category": "work",
@@ -615,19 +481,6 @@
       "category": "work",
       "file": "road_plate.gltf",
       "thumb": "thumbs/road_plate.png",
-      "size": [
-        1.52,
-        0.027,
-        3.05
-      ],
-      "tris": 340
-    },
-    {
-      "id": "road_plate_rust",
-      "label": "Road plate, rusted",
-      "category": "work",
-      "file": "road_plate_rust.gltf",
-      "thumb": "thumbs/road_plate_rust.png",
       "size": [
         1.52,
         0.027,

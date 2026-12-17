@@ -7,6 +7,9 @@ in mobile Safari and keep changes small and reliable. Prototype stage: prefer si
 - Units are metres. Blender is Z-up; glTF/three.js is Y-up (the glTF exporter converts).
 - Part pivot = bottom centre. Front faces -Y in Blender, which is +Z in three.js.
 - Modular sizes snap to a 0.5 m grid; walls are 2 m wide x 3 m tall.
+- No authored age or destruction for now (DESIGN.md §8): build parts and places as left, with no aged, damaged or
+  ruined variants and no decay states. They come later, from the game's simulated systems, or by hand only where those
+  don't produce them. Exceptions: the masonry kit's Damaged and Ruined bays, and some handcrafted ruins.
 - Materials are named `<kit>_<name>` and shared by name across a kit's parts in the viewer.
   Sci-fi: plain PBR (`scifi_hull`, `scifi_dark`, `scifi_accent`, `scifi_glow`, `scifi_glass`).
   Alley: tiling procedural grime textures (concrete, ground, worn paint, rust, metal) + neon/glass/wet materials.
@@ -44,7 +47,7 @@ in mobile Safari and keep changes small and reliable. Prototype stage: prefer si
   Café (`cafe`, `cafe_runs`): a generated place. `tools/place.py tools/data/cafe_corner.json` places every object
   from rows that say what it serves and why, routes each fixture's own supply, drain and circuit off shared mains, traces
   every service to where it enters or leaves, runs the checks (clearances, code distances, no pipe through another) and
-  writes the scenes and records to `site/kit/cafe/scenes/`. `tools/build_runs_kit.py cafe_corner` then builds one part
+  writes the scene and records to `site/kit/cafe/scenes/`. `tools/build_runs_kit.py cafe_corner` then builds one part
   per run (`cafe_runs`, place frame); rerun the layout after it so run records pick up their pivots. Edit the data,
   never the scene files. Its brick walls and the neighbours' fronts are masonry bays laid by the data; the café kit
   only lines them (plaster, tile) and fits their windows. Its plants and street trees are nature parts (a parts

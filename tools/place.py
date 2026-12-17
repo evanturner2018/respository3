@@ -1,6 +1,6 @@
 """Lay out a place from data, through the functional placement layers (tools/placement/, format in its README.md).
 
-    python3 tools/place.py tools/data/cafe_corner.json                  lay out, check, write scenes, records, runs
+    python3 tools/place.py tools/data/cafe_corner.json                  lay out, check, write scene, records, runs
     python3 tools/place.py tools/data/cafe_corner.json --trace sink_3comp
                                        also print what feeds a row's parts (or a record or main), to the outside
     python3 tools/place.py tools/data/cafe_corner.json --plan plan.png [--trace sink_3comp]
