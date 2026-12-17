@@ -33,7 +33,7 @@
     {
       "id": "cafe",
       "label": "Caf\u00e9 corner",
-      "note": "Caf\u00e9, toilets, kitchen, cellar \u00b7 3 states",
+      "note": "Caf\u00e9, toilets, kitchen, cellar \u00b7 as left",
       "manifest": "cafe/kit.json"
     },
     {

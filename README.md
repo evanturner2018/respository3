@@ -95,12 +95,12 @@ phone   download .glb → arrange in Nomad → export .glb → hand back to Clau
   There are no shadows in the viewer, so leaves and twigs are shaded by how open they are to the sky.
   ☰ → Scenes → *Nature gallery* lays everything out. Looks: *Summer*, *Autumn* and *Bare (branches only)*.
 - **Street corner** (for the café corner place): sidewalks, the corner with its ramps, the avenue and side street,
-  a water-service dig (as dug, flooded, silted up) with its pump hoses, street furniture, a work zone, neighbour
-  ground floors, and 30-year versions of the paving and the tree. Ground parts are modelled in the café's frame and
-  carry `pivot_at`; flush parts (grates, covers, cellar doors) pivot at their top. Looks: *Lit*, *Power off*, *X-ray*.
+  a water-service dig with its pump hoses, street furniture, a work zone and shopfronts for the neighbours' ground
+  floors. Ground parts are modelled in the café's frame and carry `pivot_at`; flush parts (grates, covers, cellar
+  doors) pivot at their top. Looks: *Lit*, *Power off*, *X-ray*.
 - **Café corner** and **Café services**: a corner café, inside and out, laid out by function from
-  `tools/data/cafe_corner.json`: 160 hand-modelled parts and one part per pipe, drain and circuit. Its three
-  states (as left, 10 years, 30 years) load from ☰ → Scenes; tap a part to read why it's there.
+  `tools/data/cafe_corner.json`: hand-modelled parts and one part per pipe, drain and circuit, as left the day the
+  city emptied. It loads from ☰ → Scenes (also with its services traced); tap a part to read why it's there.
   Services looks: *Plain* and *Traced* (each service in its own colour).
 - **Looks** (☰ → Look): the alley comes as *Grimy*, *Rain-slick neon* or *Chrome & glass*. A look restyles every
   part of the kit at once, is saved with the scene (and undoable), and is what the export carries.

@@ -53,9 +53,7 @@ SIDE_LANE = (-11.5, -7.3)                    # the side street's travel lane (x)
 MATERIALS = {
     # tiling, at their real sizes (tile = metres per texture repeat)
     "sidewalk":       mat((1, 1, 1), rough=1.0, tile=1.524, **tx.make_flag(TEX, "sidewalk")),
-    "sidewalk_ruined": mat((1, 1, 1), rough=1.0, tile=1.524, **tx.make_flag(TEX, "sidewalk_ruined", seed=173, ruin=1.0)),
     "asphalt":        mat((1, 1, 1), rough=1.0, tile=3.0, **tx.make_asphalt(TEX, "asphalt")),
-    "asphalt_ruined": mat((1, 1, 1), rough=1.0, tile=3.0, **tx.make_asphalt_ruined(TEX)),
     "curb":           mat((1, 1, 1), rough=1.0, tile=1.0, **flat(tx.make_granite(TEX, "curb"))),
     "soil":           mat((1, 1, 1), rough=1.0, tile=1.5, **tx.make_soil(TEX, "soil")),
     "mud":            mat((1, 1, 1), rough=1.0, tile=1.5, **flat(tx.make_soil(TEX, "mud", seed=205, wet=1.0))),
@@ -68,7 +66,6 @@ MATERIALS = {
     "timber":         mat((1, 1, 1), rough=1.0, tile=0.8, **flat(tx.make_wood(TEX, "timber", seed=243, tint=(0.36, 0.26, 0.15)))),
     # plain
     "paint_white":    mat((0.85, 0.85, 0.82), rough=0.6),
-    "paint_white_worn": mat((0.48, 0.48, 0.45), rough=0.8),
     "paint_yellow":   mat((0.85, 0.62, 0.06), rough=0.55),
     "orange":         mat((0.95, 0.30, 0.02), rough=0.45),
     "reflective":     mat((0.95, 0.95, 0.95), metal=0.3, rough=0.2),
@@ -99,7 +96,7 @@ MATERIALS = {
     "glow_green":     mat((0.30, 1.0, 0.60), rough=0.3, emit=(0.10, 1.0, 0.50), strength=1.8),
 }
 
-GROUND = ["sidewalk", "sidewalk_ruined", "asphalt", "asphalt_ruined", "curb", "soil", "mud", "domes"]
+GROUND = ["sidewalk", "asphalt", "curb", "soil", "mud", "domes"]
 _dark = {"street_glow_*": {"emissiveIntensity": 0}}
 _xray = {f"street_{m}": {"opacity": 0.12} for m in GROUND}
 LOOKS = [
@@ -171,61 +168,22 @@ def slab(bm, x0, x1, z0, z1, y0, y1, m, holes=()):
 
 
 # =========================================================================== ground (modelled in the café's frame)
-def heaved(rng, cx, cz, n=3):
-    """Flags lifted by a street tree's roots beside its pit: footprints and tilts (for the ruined sidewalk)."""
-    out = []
-    f = 1.524
-    spots = [(cx - PIT[1] / 2 - f / 2, cz), (cx + PIT[1] / 2 + f / 2, cz), (cx, cz - PIT[0] / 2 - f / 2 - 0.05)]
-    for x, z in rng.sample(spots, n):
-        out.append((x - f / 2 + 0.01, x + f / 2 - 0.01, z - f / 2 + 0.01, z + f / 2 - 0.01,
-                    rng.uniform(-9, 9), rng.uniform(-6, 6), rng.uniform(0.04, 0.12)))
-    return out
-
-
-def lift_flags(bm, flags, m):
-    for x0, x1, z0, z1, tilt, roll, lift in flags:
-        Bc(bm, (x1 - x0, 0.1, z1 - z0), ((x0 + x1) / 2, WALK - 0.05 + lift, (z0 + z1) / 2), m, tilt=tilt, roll=roll)
-
-
-def p_avenue_sidewalk(bm, ruined=False):
-    walk = "sidewalk_ruined" if ruined else "sidewalk"
+def p_avenue_sidewalk(bm):
+    walk = "sidewalk"
     pits = [(x - PIT[1] / 2, x + PIT[1] / 2, PIT_Z - PIT[0] / 2, PIT_Z + PIT[0] / 2) for x in PIT_X]
-    flags = []
-    if ruined:
-        rng = random.Random(303)
-        for x in PIT_X:
-            flags += heaved(rng, x, PIT_Z, n=rng.choice((1, 2, 2, 3)))
     curb_in = CURB_AV - 0.15
-    slab(bm, WALL_OUT, EAST, BLDG_Z, curb_in, -0.1, WALK, walk, pits + [f[:4] for f in flags])
-    lift_flags(bm, flags, walk)
+    slab(bm, WALL_OUT, EAST, BLDG_Z, curb_in, -0.1, WALK, walk, pits)
     B(bm, (WALL_OUT, EAST), (-0.3, WALK), (curb_in, CURB_AV), "curb")                  # granite curb
     slab(bm, WALL_OUT, EAST, CURB_AV, CURB_AV + GUTTER, -0.1, 0.004, walk,            # concrete gutter strip
          [(TRENCH[0], TRENCH[1], TRENCH[2], TRENCH[3])])
 
 
-def p_avenue_sidewalk_ruined(bm):
-    p_avenue_sidewalk(bm, ruined=True)
-
-
-def p_side_sidewalk(bm, ruined=False):
-    walk = "sidewalk_ruined" if ruined else "sidewalk"
-    flags = []
-    if ruined:
-        rng = random.Random(307)
-        f = 1.524
-        for z in (-6.0, -22.5):
-            x = CURB_SIDE + 0.15 + f / 2 + 0.2
-            flags.append((x - f / 2, x + f / 2, z - f / 2, z + f / 2, rng.uniform(-6, 6), rng.uniform(-8, 8),
-                          rng.uniform(0.03, 0.08)))
+def p_side_sidewalk(bm):
+    walk = "sidewalk"
     curb_in = CURB_SIDE + 0.15
-    slab(bm, curb_in, WALL_OUT, NORTH, BLDG_Z, -0.1, WALK, walk, [CELLAR_HOLE] + [f[:4] for f in flags])
-    lift_flags(bm, flags, walk)
+    slab(bm, curb_in, WALL_OUT, NORTH, BLDG_Z, -0.1, WALK, walk, [CELLAR_HOLE])
     B(bm, (CURB_SIDE, curb_in), (-0.3, WALK), (NORTH, BLDG_Z), "curb")
     B(bm, (CURB_SIDE - GUTTER, CURB_SIDE), (-0.1, 0.004), (NORTH, BLDG_Z), walk)
-
-
-def p_side_sidewalk_ruined(bm):
-    p_side_sidewalk(bm, ruined=True)
 
 
 # the corner: a heightfield over the quadrant, its outside points pulled onto the curb line
@@ -270,8 +228,8 @@ def ramp_at(x, z):
     return y, m
 
 
-def p_corner(bm, ruined=False):
-    walk = "sidewalk_ruined" if ruined else "sidewalk"
+def p_corner(bm):
+    walk = "sidewalk"
     step = 0.1
     nx, nz = int(round((CX1 - CX0) / step)), int(round((CZ1 - CZ0) / step))
     xs = [CX0 + (CX1 - CX0) * i / nx for i in range(nx + 1)]
@@ -346,13 +304,9 @@ def p_corner(bm, ruined=False):
             f.normal_flip()
 
 
-def p_corner_ruined(bm):
-    p_corner(bm, ruined=True)
-
-
-def p_road_avenue(bm, ruined=False):
-    ash = "asphalt_ruined" if ruined else "asphalt"
-    paint = "paint_white_worn" if ruined else "paint_white"
+def p_road_avenue(bm):
+    ash = "asphalt"
+    paint = "paint_white"
     slab(bm, FAR_SIDE, EAST, CURB_AV, FAR_AV, -0.25, 0.0, ash, [TRENCH])
     # far curb, on the other side of the avenue
     B(bm, (FAR_SIDE, EAST), (-0.3, WALK), (FAR_AV, FAR_AV + 0.15), "curb")
@@ -371,10 +325,6 @@ def p_road_avenue(bm, ruined=False):
     B(bm, (-0.2, 0.4), (0.0, 0.004), (LANES[1], LANES[3]), paint)                        # stop bar
 
 
-def p_road_avenue_ruined(bm):
-    p_road_avenue(bm, ruined=True)
-
-
 def p_road_side(bm):
     slab(bm, FAR_SIDE, CURB_SIDE, NORTH, CURB_AV, -0.25, 0.0, "asphalt")
     x = FAR_SIDE + 0.3
@@ -387,7 +337,7 @@ def p_road_side(bm):
 
 
 # --------------------------------------------------------------------------- the dig
-def p_trench(bm, state="as_left"):
+def p_trench(bm):
     x0, x1, z0, z1 = TRENCH
     bot = TRENCH_BOT
     # soil walls (faces looking into the trench) and the floor, as thin slabs so both sides read
@@ -395,38 +345,22 @@ def p_trench(bm, state="as_left"):
                    ((x0 - 0.05, x1 + 0.05), (z0 - 0.05, z0)), ((x0 - 0.05, x1 + 0.05), (z1, z1 + 0.05))):
         B(bm, xs, (bot, -0.25), zs, "soil")
     B(bm, (x0, x1), (bot - 0.05, bot), (z0, z1), "mud")
-    if state == "ruined":                                           # silted up nearly to the road
-        B(bm, (x0, x1), (bot, -0.35), (z0, z1), "mud")
-    else:
-        Lump(bm, 0.25, (x0 + 0.35, bot + 0.01, z0 + 0.5), "water", squash=(1.4, 0.02, 1.0), rough=0.1, seed=3, subdiv=2)
-    if state == "damaged":                                          # standing water to -0.9
-        B(bm, (x0 + 0.001, x1 - 0.001), (bot, -0.9), (z0 + 0.001, z1 - 0.001), "water")
+    Lump(bm, 0.25, (x0 + 0.35, bot + 0.01, z0 + 0.5), "water", squash=(1.4, 0.02, 1.0), rough=0.1, seed=3, subdiv=2)
     # shoring: plywood sheets on the long (z) walls, uprights, and two hydraulic struts across x
     t = 0.019
-    top = -0.25 if state != "ruined" else -0.15
+    top = -0.25
     for xp, s in ((x0, 1), (x1, -1)):
         B(bm, (xp, xp + s * t), (bot + 0.1, top + 0.15), (z0 + 0.05, z1 - 0.05), "plywood")
         for zc in (z0 + 0.45, z1 - 0.45):
             B(bm, (xp + s * t, xp + s * (t + 0.09)), (bot + 0.15, top + 0.2), (zc - 0.045, zc + 0.045), "timber")
     for zc in (z0 + 0.45, z1 - 0.45):
-        for i, yy in enumerate((-0.6, -1.4)):
+        for yy in (-0.6, -1.4):
             a = x0 + t + 0.09
             b = x1 - t - 0.09
-            if state == "damaged" and zc > z0 + 1 and i == 0:       # this strut let go and lies in the water
-                R(bm, (a + 0.1, bot + 0.07, zc - 0.2), (b - 0.05, bot + 0.3, zc + 0.15), 0.035, "plastic_yellow")
-                continue
             Cx(bm, 0.04, (b - a) * 0.55, (a + (b - a) * 0.275, yy, zc), "plastic_yellow", segs=10)
             Cx(bm, 0.022, (b - a) * 0.5, (a + (b - a) * 0.75, yy, zc), "galv", segs=8)
             for xe, s in ((a, 1), (b, -1)):
                 B(bm, (xe, xe + s * 0.02), (yy - 0.08, yy + 0.08), (zc - 0.06, zc + 0.06), "galv")
-
-
-def p_trench_damaged(bm):
-    p_trench(bm, "damaged")
-
-
-def p_trench_ruined(bm):
-    p_trench(bm, "ruined")
 
 
 PUMP = (8.3, 0.0, 7.2)
@@ -683,24 +617,20 @@ def p_valve_box(bm):
     B(bm, (-0.06, 0.06), (0.0, 0.004), (-0.012, 0.012), "castiron")
 
 
-def p_cellar_doors(bm, rust=False):
-    plate = "rust" if rust else "diamond"
+def p_cellar_doors(bm):
+    plate = "diamond"
     w, d = 1.2, 1.4
     for x0, x1 in ((-w / 2 + 0.05, -0.005), (0.005, w / 2 - 0.05)):
         B(bm, (x0, x1), (-0.012, 0.0), (-d / 2 + 0.05, d / 2 - 0.05), plate)
         for z in (-0.4, 0.4):                                             # strap hinges along the outer edge
             xe = x0 if x0 < 0 else x1
             B(bm, (xe - 0.01 if x0 < 0 else xe - 0.18, xe + 0.18 if x0 < 0 else xe + 0.01), (0.0, 0.006),
-              (z - 0.025, z + 0.025), "rust" if rust else "castiron")
-    Ring(bm, 0.04, 0.008, (-0.06, 0.006, 0.2), "castiron" if not rust else "rust", axis="y", segs=12)  # lift ring
+              (z - 0.025, z + 0.025), "castiron")
+    Ring(bm, 0.04, 0.008, (-0.06, 0.006, 0.2), "castiron", axis="y", segs=12)  # lift ring
     # angle-iron frame around the opening, flush with the walk
     for xs, zs in (((-w / 2, w / 2), (-d / 2, -d / 2 + 0.05)), ((-w / 2, w / 2), (d / 2 - 0.05, d / 2)),
                    ((-w / 2, -w / 2 + 0.05), (-d / 2, d / 2)), ((w / 2 - 0.05, w / 2), (-d / 2, d / 2))):
-        B(bm, xs, (-0.1, 0.0), zs, "rust" if rust else "steel")
-
-
-def p_cellar_doors_rust(bm):
-    p_cellar_doors(bm, rust=True)
+        B(bm, xs, (-0.1, 0.0), zs, "steel")
 
 
 # --------------------------------------------------------------------------- work zone
@@ -763,14 +693,10 @@ def p_sign_stand(bm):
     Cy(bm, 0.05, 0.08, (0, 0.5, 0), "black", segs=10)                     # spring
 
 
-def p_road_plate(bm, rust=False):
-    B(bm, (-0.76, 0.76), (0, 0.025), (-1.525, 1.525), "rust" if rust else "diamond")
+def p_road_plate(bm):
+    B(bm, (-0.76, 0.76), (0, 0.025), (-1.525, 1.525), "diamond")
     for x in (-0.6, 0.6):                                                  # pick holes
         Cy(bm, 0.03, 0.002, (x, 0.025, -1.4), "black", segs=10)
-
-
-def p_road_plate_rust(bm):
-    p_road_plate(bm, rust=True)
 
 
 def p_spoil_pile(bm):
@@ -895,17 +821,11 @@ def p_facade_side(bm):
 PLACE = {"place_frame": True, "recenter": True, "bevel": 0}
 PARTS = [
     ("avenue_sidewalk", "Avenue sidewalk", "ground", p_avenue_sidewalk, PLACE),
-    ("avenue_sidewalk_ruined", "Avenue sidewalk, 30 years", "ground", p_avenue_sidewalk_ruined, PLACE),
     ("side_sidewalk", "Side street sidewalk", "ground", p_side_sidewalk, PLACE),
-    ("side_sidewalk_ruined", "Side street sidewalk, 30 years", "ground", p_side_sidewalk_ruined, PLACE),
     ("corner", "Corner and ramps", "ground", p_corner, PLACE),
-    ("corner_ruined", "Corner and ramps, 30 years", "ground", p_corner_ruined, PLACE),
     ("road_avenue", "Avenue", "ground", p_road_avenue, PLACE),
-    ("road_avenue_ruined", "Avenue, 30 years", "ground", p_road_avenue_ruined, PLACE),
     ("road_side", "Side street", "ground", p_road_side, PLACE),
     ("trench", "Service dig", "work", p_trench, PLACE),
-    ("trench_damaged", "Service dig, flooded", "work", p_trench_damaged, PLACE),
-    ("trench_ruined", "Service dig, silted up", "work", p_trench_ruined, PLACE),
     ("pump_hose", "Pump hoses", "work", p_pump_hose, PLACE),
     ("tree_pit", "Tree pit and guard", "street", p_tree_pit, {}),
     ("hydrant", "Hydrant", "street", p_hydrant, {}),
@@ -922,13 +842,11 @@ PARTS = [
     ("manhole_cover", "Manhole cover", "street", p_manhole_cover, {}),
     ("valve_box", "Valve box", "street", p_valve_box, {}),
     ("cellar_doors", "Cellar doors", "street", p_cellar_doors, {}),
-    ("cellar_doors_rust", "Cellar doors, rusted", "street", p_cellar_doors_rust, {}),
     ("cone", "Cone", "work", p_cone, {}),
     ("drum", "Drum", "work", p_drum, {}),
     ("barricade", "Barricade", "work", p_barricade, {}),
     ("sign_stand", "Sign stand", "work", p_sign_stand, {}),
     ("road_plate", "Road plate", "work", p_road_plate, {}),
-    ("road_plate_rust", "Road plate, rusted", "work", p_road_plate_rust, {}),
     ("spoil_pile", "Spoil pile", "work", p_spoil_pile, {}),
     ("trench_ladder", "Ladder", "work", p_trench_ladder, {}),
     ("pipe_stock", "Pipe stock", "work", p_pipe_stock, {}),
@@ -942,10 +860,9 @@ PARTS = [
 
 # Flush parts (catch basin, covers, cellar doors) are modelled with their top at y = 0, and that is their pivot,
 # so they place at the surface they sit in. Shopfronts keep their masonry bay's frame, so they sit on their bay.
-FLUSH = {"catch_basin", "manhole_cover", "valve_box", "cellar_doors", "cellar_doors_rust"}
+FLUSH = {"catch_basin", "manhole_cover", "valve_box", "cellar_doors"}
 FACADES = {"facade_a", "facade_b", "facade_c", "facade_side"}
-BOXY = {"muni_meter", "job_box",
-        "road_plate", "road_plate_rust", "cellar_doors", "cellar_doors_rust"}
+BOXY = {"muni_meter", "job_box", "road_plate", "cellar_doors"}
 
 
 def opts_for(pid, o):

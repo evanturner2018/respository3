@@ -52,12 +52,6 @@
         },
         "cafe_plaster_white": {
           "opacity": 0.12
-        },
-        "cafe_plaster_stained": {
-          "opacity": 0.12
-        },
-        "cafe_plaster_ruined": {
-          "opacity": 0.12
         }
       }
     },
@@ -95,12 +89,6 @@
         "cafe_plaster_white": {
           "opacity": 0.12
         },
-        "cafe_plaster_stained": {
-          "opacity": 0.12
-        },
-        "cafe_plaster_ruined": {
-          "opacity": 0.12
-        },
         "cafe_glow_*": {
           "emissiveIntensity": 0
         }
@@ -109,15 +97,15 @@
   ],
   "scenes": [
     {
-      "id": "cafe_corner_as_left",
-      "label": "Caf\u00e9 corner, as left",
-      "file": "scenes/cafe_corner_as_left.json",
+      "id": "cafe_corner",
+      "label": "Caf\u00e9 corner",
+      "file": "scenes/cafe_corner.json",
       "note": "The day the city emptied"
     },
     {
       "id": "cafe_corner_services",
       "label": "Caf\u00e9 corner, services traced",
-      "file": "scenes/cafe_corner_as_left.json",
+      "file": "scenes/cafe_corner.json",
       "note": "See-through walls; every pipe, drain and circuit in its colour",
       "looks": {
         "cafe": "xray",
@@ -125,18 +113,6 @@
         "masonry": "xray",
         "cafe_runs": "traced"
       }
-    },
-    {
-      "id": "cafe_corner_damaged",
-      "label": "Caf\u00e9 corner, 10 years",
-      "file": "scenes/cafe_corner_damaged.json",
-      "note": "Looted, power off, glass broken"
-    },
-    {
-      "id": "cafe_corner_ruined",
-      "label": "Caf\u00e9 corner, 30 years",
-      "file": "scenes/cafe_corner_ruined.json",
-      "note": "Ceiling down, cellar flooded, trees"
     }
   ],
   "place": {
@@ -183,42 +159,6 @@
       ]
     },
     {
-      "id": "walls_damaged",
-      "label": "Walls, 10 yr",
-      "category": "shell",
-      "file": "walls_damaged.gltf",
-      "thumb": "thumbs/walls_damaged.png",
-      "size": [
-        7.84,
-        3.96,
-        21.5
-      ],
-      "tris": 588,
-      "pivot_at": [
-        3.7,
-        0.165,
-        -10.75
-      ]
-    },
-    {
-      "id": "walls_ruined",
-      "label": "Walls, 30 yr",
-      "category": "shell",
-      "file": "walls_ruined.gltf",
-      "thumb": "thumbs/walls_ruined.png",
-      "size": [
-        7.84,
-        3.96,
-        21.5
-      ],
-      "tris": 588,
-      "pivot_at": [
-        3.7,
-        0.165,
-        -10.75
-      ]
-    },
-    {
       "id": "storefront",
       "label": "Storefront",
       "category": "shell",
@@ -230,24 +170,6 @@
         1.96
       ],
       "tris": 960,
-      "pivot_at": [
-        3.7195,
-        0.0,
-        -0.62
-      ]
-    },
-    {
-      "id": "storefront_ruined",
-      "label": "Storefront, 30 yr",
-      "category": "shell",
-      "file": "storefront_ruined.gltf",
-      "thumb": "thumbs/storefront_ruined.png",
-      "size": [
-        8.441,
-        4.3,
-        1.96
-      ],
-      "tris": 744,
       "pivot_at": [
         3.7195,
         0.0,
@@ -273,42 +195,6 @@
       ]
     },
     {
-      "id": "storefront_glass_broken",
-      "label": "Storefront glass, broken",
-      "category": "shell",
-      "file": "storefront_glass_broken.gltf",
-      "thumb": "thumbs/storefront_glass_broken.png",
-      "size": [
-        6.87,
-        2.79,
-        0.01
-      ],
-      "tris": 160,
-      "pivot_at": [
-        3.81,
-        0.66,
-        0.04
-      ]
-    },
-    {
-      "id": "storefront_glass_gone",
-      "label": "Storefront glass, gone",
-      "category": "shell",
-      "file": "storefront_glass_gone.gltf",
-      "thumb": "thumbs/storefront_glass_gone.png",
-      "size": [
-        6.865,
-        2.79,
-        0.01
-      ],
-      "tris": 87,
-      "pivot_at": [
-        3.8125,
-        0.66,
-        0.04
-      ]
-    },
-    {
       "id": "side_glass",
       "label": "Side windows",
       "category": "shell",
@@ -327,83 +213,11 @@
       ]
     },
     {
-      "id": "side_glass_broken",
-      "label": "Side windows, broken",
-      "category": "shell",
-      "file": "side_glass_broken.gltf",
-      "thumb": "thumbs/side_glass_broken.png",
-      "size": [
-        0.01,
-        2.165,
-        7.46
-      ],
-      "tris": 54,
-      "pivot_at": [
-        -0.16,
-        1.13,
-        -5.45
-      ]
-    },
-    {
-      "id": "side_glass_gone",
-      "label": "Side windows, gone",
-      "category": "shell",
-      "file": "side_glass_gone.gltf",
-      "thumb": "thumbs/side_glass_gone.png",
-      "size": [
-        0.0,
-        2.165,
-        7.145
-      ],
-      "tris": 22,
-      "pivot_at": [
-        -0.16,
-        1.13,
-        -5.3138
-      ]
-    },
-    {
       "id": "partitions",
       "label": "Toilets & BOH walls",
       "category": "shell",
       "file": "partitions.gltf",
       "thumb": "thumbs/partitions.png",
-      "size": [
-        7.62,
-        3.96,
-        2.7
-      ],
-      "tris": 756,
-      "pivot_at": [
-        3.81,
-        0.165,
-        -14.01
-      ]
-    },
-    {
-      "id": "partitions_damaged",
-      "label": "Toilets & BOH walls, 10 yr",
-      "category": "shell",
-      "file": "partitions_damaged.gltf",
-      "thumb": "thumbs/partitions_damaged.png",
-      "size": [
-        7.62,
-        3.96,
-        2.7
-      ],
-      "tris": 756,
-      "pivot_at": [
-        3.81,
-        0.165,
-        -14.01
-      ]
-    },
-    {
-      "id": "partitions_ruined",
-      "label": "Toilets & BOH walls, 30 yr",
-      "category": "shell",
-      "file": "partitions_ruined.gltf",
-      "thumb": "thumbs/partitions_ruined.png",
       "size": [
         7.62,
         3.96,
@@ -431,42 +245,6 @@
       "pivot_at": [
         3.81,
         4.125,
-        -10.67
-      ]
-    },
-    {
-      "id": "ceiling_damaged",
-      "label": "Tin ceiling, 10 yr",
-      "category": "shell",
-      "file": "ceiling_damaged.gltf",
-      "thumb": "thumbs/ceiling_damaged.png",
-      "size": [
-        7.62,
-        0.231,
-        21.34
-      ],
-      "tris": 808,
-      "pivot_at": [
-        3.81,
-        3.8935,
-        -10.67
-      ]
-    },
-    {
-      "id": "ceiling_ruined",
-      "label": "Tin ceiling, 30 yr",
-      "category": "shell",
-      "file": "ceiling_ruined.gltf",
-      "thumb": "thumbs/ceiling_ruined.png",
-      "size": [
-        7.62,
-        0.527,
-        21.34
-      ],
-      "tris": 1694,
-      "pivot_at": [
-        3.81,
-        3.878,
         -10.67
       ]
     },
@@ -507,24 +285,6 @@
       ]
     },
     {
-      "id": "cellar_water",
-      "label": "Cellar flood",
-      "category": "shell",
-      "file": "cellar_water.gltf",
-      "thumb": "thumbs/cellar_water.png",
-      "size": [
-        7.6,
-        0.02,
-        21.32
-      ],
-      "tris": 12,
-      "pivot_at": [
-        3.81,
-        -2.02,
-        -10.67
-      ]
-    },
-    {
       "id": "door_front",
       "label": "Front door",
       "category": "doors",
@@ -540,42 +300,6 @@
         4.95,
         0.175,
         0.04
-      ]
-    },
-    {
-      "id": "door_front_broken",
-      "label": "Front door, glass broken",
-      "category": "doors",
-      "file": "door_front_broken.gltf",
-      "thumb": "thumbs/door_front_broken.png",
-      "size": [
-        0.89,
-        2.56,
-        0.13
-      ],
-      "tris": 1296,
-      "pivot_at": [
-        4.95,
-        0.175,
-        0.04
-      ]
-    },
-    {
-      "id": "door_front_ruined",
-      "label": "Front door, hanging open",
-      "category": "doors",
-      "file": "door_front_ruined.gltf",
-      "thumb": "thumbs/door_front_ruined.png",
-      "size": [
-        0.43,
-        2.56,
-        0.825
-      ],
-      "tris": 756,
-      "pivot_at": [
-        4.7002,
-        0.175,
-        -0.3633
       ]
     },
     {
@@ -597,24 +321,6 @@
       ]
     },
     {
-      "id": "door_a_open",
-      "label": "Toilet A door, open",
-      "category": "doors",
-      "file": "door_a_open.gltf",
-      "thumb": "thumbs/door_a_open.png",
-      "size": [
-        0.278,
-        2.12,
-        0.897
-      ],
-      "tris": 1296,
-      "pivot_at": [
-        4.9698,
-        0.175,
-        -13.1848
-      ]
-    },
-    {
       "id": "door_b",
       "label": "Toilet B door",
       "category": "doors",
@@ -633,24 +339,6 @@
       ]
     },
     {
-      "id": "door_b_open",
-      "label": "Toilet B door, open",
-      "category": "doors",
-      "file": "door_b_open.gltf",
-      "thumb": "thumbs/door_b_open.png",
-      "size": [
-        0.278,
-        2.12,
-        0.897
-      ],
-      "tris": 1296,
-      "pivot_at": [
-        5.7102,
-        0.175,
-        -13.1848
-      ]
-    },
-    {
       "id": "door_staff",
       "label": "Staff door",
       "category": "doors",
@@ -666,24 +354,6 @@
         1.455,
         0.175,
         -12.7413
-      ]
-    },
-    {
-      "id": "door_staff_open",
-      "label": "Staff door, open",
-      "category": "doors",
-      "file": "door_staff_open.gltf",
-      "thumb": "thumbs/door_staff_open.png",
-      "size": [
-        0.211,
-        2.12,
-        0.9
-      ],
-      "tris": 1296,
-      "pivot_at": [
-        1.0471,
-        0.175,
-        -13.1883
       ]
     },
     {
@@ -767,19 +437,6 @@
         0.0024,
         0.0264
       ]
-    },
-    {
-      "id": "chair_broken",
-      "label": "Bentwood chair, broken",
-      "category": "dining",
-      "file": "chair_broken.gltf",
-      "thumb": "thumbs/chair_broken.png",
-      "size": [
-        0.428,
-        0.557,
-        0.427
-      ],
-      "tris": 508
     },
     {
       "id": "table_communal",
@@ -1024,42 +681,6 @@
         1.53
       ],
       "tris": 432,
-      "origin": [
-        -0.0,
-        0.93,
-        -0.685
-      ]
-    },
-    {
-      "id": "awning_damaged",
-      "label": "Awning, torn",
-      "category": "dining",
-      "file": "awning_damaged.gltf",
-      "thumb": "thumbs/awning_damaged.png",
-      "size": [
-        6.9,
-        1.05,
-        1.53
-      ],
-      "tris": 336,
-      "origin": [
-        -0.0,
-        0.93,
-        -0.685
-      ]
-    },
-    {
-      "id": "awning_ruined",
-      "label": "Awning, frame only",
-      "category": "dining",
-      "file": "awning_ruined.gltf",
-      "thumb": "thumbs/awning_ruined.png",
-      "size": [
-        6.9,
-        1.05,
-        1.53
-      ],
-      "tris": 120,
       "origin": [
         -0.0,
         0.93,
@@ -3028,94 +2649,6 @@
         0.067
       ],
       "tris": 80
-    },
-    {
-      "id": "debris_plaster",
-      "label": "Fallen plaster",
-      "category": "decay",
-      "file": "debris_plaster.gltf",
-      "thumb": "thumbs/debris_plaster.png",
-      "size": [
-        0.7,
-        0.064,
-        0.621
-      ],
-      "tris": 372
-    },
-    {
-      "id": "tin_plate",
-      "label": "Fallen tin plate",
-      "category": "decay",
-      "file": "tin_plate.gltf",
-      "thumb": "thumbs/tin_plate.png",
-      "size": [
-        0.61,
-        0.096,
-        0.621
-      ],
-      "tris": 24
-    },
-    {
-      "id": "glass_shards",
-      "label": "Glass shards",
-      "category": "decay",
-      "file": "glass_shards.gltf",
-      "thumb": "thumbs/glass_shards.png",
-      "size": [
-        1.11,
-        0.007,
-        0.756
-      ],
-      "tris": 52,
-      "origin": [
-        -0.0152,
-        -0.0,
-        -0.0261
-      ]
-    },
-    {
-      "id": "rubbish",
-      "label": "Rubbish",
-      "category": "decay",
-      "file": "rubbish.gltf",
-      "thumb": "thumbs/rubbish.png",
-      "size": [
-        0.763,
-        0.067,
-        0.672
-      ],
-      "tris": 236,
-      "origin": [
-        -0.0235,
-        0.0159,
-        -0.0093
-      ]
-    },
-    {
-      "id": "droppings",
-      "label": "Pigeon droppings",
-      "category": "decay",
-      "file": "droppings.gltf",
-      "thumb": "thumbs/droppings.png",
-      "size": [
-        0.604,
-        0.003,
-        0.315
-      ],
-      "tris": 600
-    },
-    {
-      "id": "nest",
-      "label": "Pigeon nest",
-      "category": "decay",
-      "file": "nest.gltf",
-      "thumb": "thumbs/nest.png",
-      "size": [
-        0.243,
-        0.074,
-        0.241
-      ],
-      "tris": 360
     }
   ]
 }
