@@ -9,6 +9,8 @@ import math
 
 from PIL import Image, ImageDraw, ImageFont
 
+from .graph import OUT
+
 STYLE = {   # service: colour (the runs kit's Traced hues, stepped for white), dash (px; None = solid), legend name
     "cold": ("#257de0", None, "cold water"), "hot": ("#d7301f", None, "hot water"),
     "vent": ("#00a888", (2, 5), "vent"), "drain": ("#9a5418", None, "drain"),
@@ -121,23 +123,33 @@ def draw(place, out, focus=(), max_w=1100, max_h=2300):
     # labels: mains, then fixtures, never over one another
     boxes = []
 
-    def label(x, y, text, f, fill):
-        w, h = d.textbbox((0, 0), text, font=f)[2:]
+    def label(x, y, text, f, fill, width=None):
+        lines = wrap(text, f, width) if width else [text]
+        lh = f.getbbox("Ag")[3] + SS
+        w, h = max(f.getlength(t) for t in lines), lh * len(lines)
+        x = min(max(x, w / 2 + 4 * SS), W * SS - w / 2 - 4 * SS)     # keep it on the image
+        y = min(max(y, head * SS + h / 2), (H - 30) * SS - h / 2)
         box = (x - w / 2, y - h / 2, x + w / 2, y + h / 2)
         if any(box[0] < b[2] and box[2] > b[0] and box[1] < b[3] and box[3] > b[1] for b in boxes):
             return
         boxes.append(box)
-        d.text((box[0], box[1]), text, font=f, fill=fill, stroke_width=2 * SS, stroke_fill=SURFACE)
+        for i, t in enumerate(lines):
+            d.text((box[0], box[1] + i * lh), t, font=f, fill=fill, stroke_width=2 * SS, stroke_fill=SURFACE)
 
     small, tiny = font(16), font(13)
-    for r in runs:
+    mains = [r for r in runs if r["kind"] == "main" and (not hot or g.node(r) in hot)]
+    for r in mains:     # where each service enters or leaves: a dot at the outer end, and its words
         n = g.node(r)
-        if r["kind"] != "main" or (hot and n not in hot):
-            continue
+        if n in g.outside:
+            end = r["path"][-1] if r["service"] in OUT else r["path"][0]
+            cx, cy = px(end[0], end[2])
+            k = 6 * SS
+            d.ellipse([cx - k, cy - k, cx + k, cy + k], fill=STYLE.get(r["service"], OTHER)[0], outline=SURFACE, width=SS)
+            label(cx, cy + 26 * SS, "outside: " + g.outside[n], tiny, TEXT, 200 * SS)
+    for r in mains:
         segs = [(math.hypot(b[0] - a[0], b[2] - a[2]), a, b) for a, b in zip(r["path"], r["path"][1:])]
         L, a, b = max(segs, key=lambda t: t[0]) if segs else (0, r["path"][0], r["path"][0])
-        label(*px((a[0] + b[0]) / 2, (a[2] + b[2]) / 2), r["id"] + ("  > " + g.outside[n] if n in g.outside else ""),
-              small, TEXT)
+        label(*px((a[0] + b[0]) / 2, (a[2] + b[2]) / 2), r["id"], small, TEXT)
     for r in fixtures:
         if not hot or r.id in hot or r.id in focus:
             f = feet[r.id]
