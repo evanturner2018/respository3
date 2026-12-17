@@ -226,6 +226,7 @@ def bay_builder(bay, state=None):
         # mortar: half beds and head joints, set back by the recess. Whole pieces in a row merge into one strip;
         # pieces next to a lost brick follow their fate (chipped on the wall, stuck to a brick, a crumb, gone)
         strips = {}
+        solid = {p["id"]: p for p in lay["bricks"] + lay["stones"]}
         for m in lay["mortar"]:
             f = fate.get(m["id"])
             if f is None:
@@ -233,8 +234,12 @@ def bay_builder(bay, state=None):
                     mortar_at(bm, m, m["x0"], m["x1"], m["z0"], m["z1"], W)
                 else:
                     strips.setdefault((m["z0"], m["z1"]), []).append((m["x0"], m["x1"]))
-            elif f[0] == "chipped":
-                crumble(bm, m, f[1], f[2], W)
+            elif f[0] == "chipped":  # still on the wall, but only where a standing brick backs it
+                if m["band"] == "head" or "ground" in m["touches"]:
+                    sup = [(-10 ** 9, 10 ** 9)]
+                else:
+                    sup = [(solid[i]["x0"], solid[i]["x1"]) for i in m["touches"] if i in kept and i in solid]
+                crumble(bm, m, sup, W)
         for (z0, z1), xs in strips.items():
             xs.sort()
             run = [list(xs[0])]
@@ -292,55 +297,67 @@ def chip(m, keep, from_left):
     return (x0, x0 + cut, z0, z1) if from_left else (x1 - cut, x1, z0, z1)
 
 
-def crumble(bm, m, keep, from_left, W, M=None, both=False):
-    """A broken mortar piece: solid where it held, then short uneven segments toward the break that lose
-    depth and thickness, and some drop out, so the broken edge is ragged rather than a straight cut.
-    Seeded by the piece's id. both=True breaks both ends (a piece that came away with a brick)."""
-    rng = random.Random(zlib.crc32((m["id"] + ("/b" if both else "")).encode()))
-    ax = 2 if m["band"] == "head" else 0          # the piece's long axis: z for head joints, x for beds
-    x0, x1, z0, z1 = chip(m, keep, from_left)
-    lo, hi = list(mortar_box(x0, x1, z0, z1, W)[0]), list(mortar_box(x0, x1, z0, z1, W)[1])
-    a, b = lo[ax], hi[ax]
-    length = b - a
-    ragged = min(length, max(0.02, length * rng.uniform(0.3, 0.6)))
-    # the break is at b if the piece was kept from its low end (left / bottom), else at a
-    brk_hi = from_left
-    edges = [a + ragged if brk_hi else a, b if brk_hi else b - ragged]
-    solid = (a, edges[0]) if brk_hi else (edges[1], b)
-    if both:  # broken at both ends: ragged on each side of a solid middle
-        solid = (a + ragged / 2, b - ragged / 2)
-    if solid[1] - solid[0] > 0.004:
-        s_lo, s_hi = lo[:], hi[:]
-        s_lo[ax], s_hi[ax] = solid
-        flat_box(bm, s_lo, s_hi, "mortar", M=M)
-    spans = []
-    if both or brk_hi:
-        spans.append((solid[1], b, +1))
-    if both or not brk_hi:
-        spans.append((a, solid[0], -1))
-    thin = 1 if ax == 0 else 0                      # the axis across the joint (z for beds, x for heads)
-    for s0, s1, d in spans:
-        x = s0 if d > 0 else s1
-        end = s1 if d > 0 else s0
-        while (end - x) * d > 0.001:
-            seg = min(abs(end - x), rng.uniform(0.006, 0.02))
-            t = (abs(x - (s0 if d > 0 else s1)) + seg / 2) / max(1e-6, s1 - s0)   # 0 at the solid, 1 at the break
-            nxt = x + seg * d
-            if rng.random() > 0.55 * t:                                    # some bits are gone
-                g_lo, g_hi = lo[:], hi[:]
-                g_lo[ax], g_hi[ax] = min(x, nxt), max(x, nxt)
-                g_lo[1] += rng.uniform(0, 0.06) * t                         # eaten back from the face
-                g_hi[1] -= rng.uniform(0, 0.04) * t
-                th = (hi[2 if thin else 0] - lo[2 if thin else 0])
-                k = 2 if thin else 0
-                shrink = rng.uniform(0, 0.45) * t * th
+CELL = (0.022, 0.034)  # mortar breaks on a jittered grid of cells about this size (m), along the joint and through it
+BORDER = 0.045         # how far in from an exposed edge the mortar crumbles; deeper than that it stays solid
+
+
+def crumble(bm, m, supports, W, M=None, tag=""):
+    """A broken mortar piece as chunky cells instead of needles. Only the length still backed by a brick
+    (`supports`, mm ranges along the joint) stays. Within BORDER of an exposed edge (where the backing ends,
+    and the front face) the joint is cut on a jittered grid, along its length and through its depth, and
+    each cell is kept or lost by a seeded roll that grows likelier toward the edge; kept cells shrink a little.
+    The rest is one solid box. Seeded by the piece's id, so it breaks the same way every time."""
+    rng = random.Random(zlib.crc32((m["id"] + tag).encode()))
+    ax = 2 if m["band"] == "head" else 0          # along the joint: z for head joints, x for beds
+    k = 0 if ax == 2 else 2                        # across the joint (its thickness)
+    lo0, hi0 = mortar_box(m["x0"], m["x1"], m["z0"], m["z1"], W)
+    y_front, y_back = lo0[1], hi0[1]
+    lo_l, hi_l = (m["z0"], m["z1"]) if ax == 2 else (m["x0"], m["x1"])
+    for s0, s1 in sorted(supports):
+        a_mm, b_mm = max(lo_l, s0), min(hi_l, s1)
+        if b_mm - a_mm < 4:
+            continue
+        a = (a_mm - (0 if ax == 2 else W / 2)) * MM
+        b = (b_mm - (0 if ax == 2 else W / 2)) * MM
+        open_a, open_b = a_mm > lo_l or tag != "", b_mm < hi_l or tag != ""   # edges where the backing ends
+        # solid core: in from the open ends and back from the face
+        ca, cb = a + (BORDER if open_a else 0), b - (BORDER if open_b else 0)
+        cy = y_front + BORDER * 0.5
+        if cb - ca > 0.004:
+            lo, hi = list(lo0), list(hi0)
+            lo[ax], hi[ax], lo[1] = ca, cb, cy
+            flat_box(bm, lo, hi, "mortar", M=M)
+        # grid cells over the border band: along the joint at the open ends, and the front strip
+        xs = [a]
+        while xs[-1] < b - 0.003:
+            xs.append(min(b, xs[-1] + rng.uniform(*CELL)))
+        ys = [y_front]
+        while ys[-1] < y_back - 0.003:
+            ys.append(min(y_back, ys[-1] + rng.uniform(*CELL)))
+        for x0, x1 in zip(xs, xs[1:]):
+            for y0, y1 in zip(ys, ys[1:]):
+                in_core = x0 >= ca - 1e-6 and x1 <= cb + 1e-6 and y0 >= cy - 1e-6
+                if in_core and cb - ca > 0.004:
+                    continue
+                d_end = min(x0 - a if open_a else 1, b - x1 if open_b else 1)
+                d = min(d_end, (y0 - y_front) * 2)          # distance to the nearest exposed edge
+                t = max(0.0, 1 - d / BORDER)                 # 1 at the edge, 0 deep inside
+                if rng.random() < 0.15 + 0.6 * t:
+                    continue
+                lo, hi = list(lo0), list(hi0)
+                lo[ax], hi[ax], lo[1], hi[1] = x0, x1, y0, y1
+                th = hi[k] - lo[k]
+                cut = rng.uniform(0, 0.4) * t * th
                 if rng.random() < 0.5:
-                    g_lo[k] += shrink
+                    lo[k] += cut
                 else:
-                    g_hi[k] -= shrink
-                if g_hi[1] - g_lo[1] > 0.005:
-                    flat_box(bm, g_lo, g_hi, "mortar", M=M)
-            x = nxt
+                    hi[k] -= cut
+                shave = rng.uniform(0, 0.3) * t * (x1 - x0)
+                if rng.random() < 0.5:
+                    lo[ax] += shave
+                else:
+                    hi[ax] -= shave
+                flat_box(bm, lo, hi, "mortar", M=M)
 
 
 def chunk(bm, dims, m, M, rng):
@@ -423,7 +440,8 @@ def rubble(bm, pieces, stuck, crumbs, W, seed):
         else:
             bevelled(bm, (-L / 2, -D / 2, -H / 2), (L / 2, D / 2, H / 2), it["mat"], BEV, M=M)
         for m, keep in it["stuck"]:  # mortar that came away with this brick, in its place on the brick's faces
-            crumble(bm, m, keep, rng.random() < 0.5, W, M=M @ Matrix.Translation(-it["centre"]), both=True)
+            sup = [(-10 ** 9, 10 ** 9)] if m["band"] == "head" else [(p["x0"], p["x1"])]
+            crumble(bm, m, sup, W, M=M @ Matrix.Translation(-it["centre"]), tag="/stuck")
         for i, k in cells:
             hf[i][k] = max(hf[i][k], base + hz * 1.8)
 

@@ -65,7 +65,8 @@ phone   download .glb → arrange in Nomad → export .glb → hand back to Clau
   module in running bond, so a 4 x 3 m bay is 16 bricks by 40 courses and bays tile side by side and stack.
   `python3 tools/masonry_layout.py` proves it (no gaps or overlaps, noise inside half a joint). Mortar is parts too.
   Damaged and Ruined are seeded: missing, loose and fallen bricks, a broken top, anything cut off from the ground falls,
-  and mortar next to a lost brick stays chipped on the wall with a ragged edge, comes away stuck to a fallen brick, or
+  and mortar next to a lost brick breaks on a grid of small cells (along the joint and through its depth), keeping only
+  what a standing brick still backs; it stays chipped on the wall, comes away stuck to a fallen brick, or
   falls as irregular crumbs.
   Pivot is the wall's bottom centre, so the rubble sticks out in front. Looks: *Dry* and *Rain-soaked*.
 - **Looks** (☰ → Look): the alley comes as *Grimy*, *Rain-slick neon* or *Chrome & glass*. A look restyles every

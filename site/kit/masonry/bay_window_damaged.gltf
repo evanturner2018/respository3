@@ -373,11 +373,11 @@
 			"max":[
 				1.9963023662567139,
 				2.996384382247925,
-				1.105619192123413
+				0.8861064314842224
 			],
 			"min":[
-				-1.9579583406448364,
-				0,
+				-1.8710970878601074,
+				-2.151690159379882e-09,
 				-0.0018328198930248618
 			],
 			"type":"VEC3"
@@ -407,11 +407,11 @@
 			"max":[
 				2.002210855484009,
 				2.9957733154296875,
-				0.9718599915504456
+				0.49658408761024475
 			],
 			"min":[
 				-2.002509117126465,
-				0.003714322578161955,
+				0,
 				-0.0019848772790282965
 			],
 			"type":"VEC3"
@@ -441,7 +441,7 @@
 			"max":[
 				2,
 				2.9958865642547607,
-				1.3161944150924683
+				1.0982048511505127
 			],
 			"min":[
 				-2.0026535987854004,
@@ -469,10 +469,10 @@
 			"max":[
 				1.9958391189575195,
 				2.996088743209839,
-				1.259852647781372
+				1.535916805267334
 			],
 			"min":[
-				-1.8752326965332031,
+				-1.8734335899353027,
 				-2.151690159379882e-09,
 				-0.001949210767634213
 			],
@@ -499,11 +499,11 @@
 		{
 			"bufferView":15,
 			"componentType":5126,
-			"count":44764,
+			"count":72820,
 			"max":[
 				2,
 				3,
-				1.4525583982467651
+				1.5446853637695312
 			],
 			"min":[
 				-2,
@@ -515,19 +515,19 @@
 		{
 			"bufferView":16,
 			"componentType":5126,
-			"count":44764,
+			"count":72820,
 			"type":"VEC3"
 		},
 		{
 			"bufferView":17,
 			"componentType":5126,
-			"count":44764,
+			"count":72820,
 			"type":"VEC2"
 		},
 		{
 			"bufferView":18,
-			"componentType":5123,
-			"count":65496,
+			"componentType":5125,
+			"count":107580,
 			"type":"SCALAR"
 		},
 		{
@@ -692,74 +692,74 @@
 		},
 		{
 			"buffer":0,
-			"byteLength":537168,
+			"byteLength":873840,
 			"byteOffset":530904,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":537168,
-			"byteOffset":1068072,
+			"byteLength":873840,
+			"byteOffset":1404744,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":358112,
-			"byteOffset":1605240,
+			"byteLength":582560,
+			"byteOffset":2278584,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":130992,
-			"byteOffset":1963352,
+			"byteLength":430320,
+			"byteOffset":2861144,
 			"target":34963
 		},
 		{
 			"buffer":0,
 			"byteLength":2304,
-			"byteOffset":2094344,
+			"byteOffset":3291464,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":2304,
-			"byteOffset":2096648,
+			"byteOffset":3293768,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":1536,
-			"byteOffset":2098952,
+			"byteOffset":3296072,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":576,
-			"byteOffset":2100488,
+			"byteOffset":3297608,
 			"target":34963
 		},
 		{
 			"buffer":0,
 			"byteLength":576,
-			"byteOffset":2101064,
+			"byteOffset":3298184,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":576,
-			"byteOffset":2101640,
+			"byteOffset":3298760,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":384,
-			"byteOffset":2102216,
+			"byteOffset":3299336,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":528,
-			"byteOffset":2102600,
+			"byteOffset":3299720,
 			"target":34963
 		}
 	],
@@ -771,7 +771,7 @@
 	],
 	"buffers":[
 		{
-			"byteLength":2103128,
+			"byteLength":3300248,
 			"uri":"bay_window_damaged.bin"
 		}
 	]
