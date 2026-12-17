@@ -20,7 +20,7 @@ Each layer reads only what the layers before it made.
 
 | Layer | File | Does |
 |---|---|---|
-| 1 rules | `rows.py` | places rows of parts: fixed, at, line, attach, on, scatter |
+| 1 rules | `rows.py` | places rows of parts: fixed, at, line, run, attach, on, scatter |
 | 2 routing | `services.py` | mains, and one branch per fixture port |
 | 3 needs graph | `graph.py` | what feeds what, back to the outside; audits ports and chains |
 | 4 checks | `checks.py` | code rules (clear, apart, within, run_length), clashes, tees |
@@ -55,6 +55,7 @@ one each), or for attach and on rows the record it's attached to. `part` is a na
 | `fixed` | `[part, ...]` modelled in the place's frame, set at their `pivot_at` |
 | `at` | `[[x, y, z, yaw, tilt], ...]` spots (y is the floor; mount is added) |
 | `line` | `{from, to, pitch or count, skip, yaw, jitter}` |
+| `run` | `{from, to, yaw, parts: [part, ...]}` laid end to end, each centred on its kit width; the widths must fill the run (walls of masonry bays) |
 | `attach` | `{to: row, offsets: [[x, y, z, yaw]], jitter, slide}` in each parent's frame |
 | `on` | `{of: row, surface, yaw, turn, prefer: back/front/left/right, depth, margin, min}` packed on a surface |
 | `scatter` | `{region: [x0, z0, x1, z1], y, tilt: [...]}` |

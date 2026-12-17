@@ -443,7 +443,8 @@ async def t_memory(page):
 
 
 async def t_masonry(page):
-    """The brick-up kit: every part loads, bays are 4 x 3 m, and the layout check passed when it was built."""
+    """The brick-up kit: every part loads, a wall bay is 4 x 3 m and a storey bay 4 x 4.5 m, and the layout check
+    passed for every bay when it was built."""
     kit = __import__("json").loads((SITE / "kit" / "masonry" / "kit.json").read_text())
     assert all(len(c["check"]) == 6 for c in kit["composites"].values()), "layout check facts"
     await page.click("#menuBtn")
@@ -454,6 +455,9 @@ async def t_masonry(page):
     await page.evaluate(f"{ED}.select({ED}.objects.find(o => o.userData.part === 'bay_plain'))")
     b = await world_bounds(page)
     assert close([b["max"][0] - b["min"][0], b["max"][1] - b["min"][1]], [4, 3]), b
+    await page.evaluate(f"{ED}.select({ED}.objects.find(o => o.userData.part === 'storey_4000'))")
+    b = await world_bounds(page)
+    assert close([b["max"][0] - b["min"][0], b["max"][1] - b["min"][1]], [4, 4.5]), b
     assert not page.errors, page.errors
 
 
@@ -502,7 +506,7 @@ async def t_scenes(page):
     glow = await page.evaluate(f"""(() => {{ let g = -1; {ED}.root.traverse(o => {{ for (const m of [o.material].flat())
       if (m?.name?.startsWith('cafe_runs_')) g = Math.max(g, m.emissiveIntensity); }}); return g; }})()""")
     assert glow == 0, f"services kit should open in its Plain look, emissiveIntensity {glow}"
-    assert (await page.evaluate(f"{MAT}('cafe_brick')"))[2] == 1, "the shell opens solid"
+    assert (await page.evaluate(f"{MAT}('masonry_mortar')"))[2] == 1, "the brick walls open solid"
     i = next(i for i, o in enumerate(scene["objects"]) if o.get("why") and not o.get("l"))
     await page.evaluate(f"{ED}.select({ED}.objects[{i}])")
     assert await page.is_visible("#selWhy")
@@ -521,7 +525,8 @@ async def t_scenes(page):
     await wait_for(page, f"{ED}.objects.length === {n}", 180000)
     assert (await page.evaluate(f"{ED}.serialize().looks")) == view["looks"]
     assert (await page.evaluate(f"{MAT}('cafe_runs_cold_copper')"))[:2] == ["141414", 1], "runs traced"
-    assert (await page.evaluate(f"{MAT}('cafe_brick')"))[2] == 0.12, "shell see-through"
+    assert (await page.evaluate(f"{MAT}('masonry_mortar')"))[2] == 0.06, "brick see-through"
+    assert (await page.evaluate(f"{MAT}('cafe_rubble')"))[2] == 0.12, "shell see-through"
     await undo(page)
     await wait_for(page, f"{ED}.objects.length === 1")
     assert await page.evaluate(f"{ED}.serialize().looks") is None, "Undo puts the looks back too"

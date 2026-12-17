@@ -38,9 +38,6 @@
         "cafe_rubble": {
           "opacity": 0.12
         },
-        "cafe_brick": {
-          "opacity": 0.12
-        },
         "cafe_subway": {
           "opacity": 0.12
         },
@@ -81,9 +78,6 @@
           "opacity": 0.12
         },
         "cafe_rubble": {
-          "opacity": 0.12
-        },
-        "cafe_brick": {
           "opacity": 0.12
         },
         "cafe_subway": {
@@ -128,6 +122,7 @@
       "looks": {
         "cafe": "xray",
         "street": "xray",
+        "masonry": "xray",
         "cafe_runs": "traced"
       }
     },
@@ -176,15 +171,15 @@
       "file": "walls.gltf",
       "thumb": "thumbs/walls.png",
       "size": [
-        8.37,
-        4.42,
-        21.67
+        7.84,
+        3.96,
+        21.5
       ],
-      "tris": 804,
+      "tris": 588,
       "pivot_at": [
-        3.765,
-        0.0,
-        -10.835
+        3.7,
+        0.165,
+        -10.75
       ]
     },
     {
@@ -194,15 +189,15 @@
       "file": "walls_damaged.gltf",
       "thumb": "thumbs/walls_damaged.png",
       "size": [
-        8.37,
-        4.42,
-        21.67
+        7.84,
+        3.96,
+        21.5
       ],
-      "tris": 804,
+      "tris": 588,
       "pivot_at": [
-        3.765,
-        0.0,
-        -10.835
+        3.7,
+        0.165,
+        -10.75
       ]
     },
     {
@@ -212,15 +207,15 @@
       "file": "walls_ruined.gltf",
       "thumb": "thumbs/walls_ruined.png",
       "size": [
-        8.37,
-        4.42,
-        21.67
+        7.84,
+        3.96,
+        21.5
       ],
-      "tris": 804,
+      "tris": 588,
       "pivot_at": [
-        3.765,
-        0.0,
-        -10.835
+        3.7,
+        0.165,
+        -10.75
       ]
     },
     {
@@ -230,13 +225,13 @@
       "file": "storefront.gltf",
       "thumb": "thumbs/storefront.png",
       "size": [
-        8.531,
-        4.42,
+        8.441,
+        4.3,
         1.96
       ],
-      "tris": 972,
+      "tris": 960,
       "pivot_at": [
-        3.7645,
+        3.7195,
         0.0,
         -0.62
       ]
@@ -248,13 +243,13 @@
       "file": "storefront_ruined.gltf",
       "thumb": "thumbs/storefront_ruined.png",
       "size": [
-        8.531,
-        4.42,
+        8.441,
+        4.3,
         1.96
       ],
-      "tris": 756,
+      "tris": 744,
       "pivot_at": [
-        3.7645,
+        3.7195,
         0.0,
         -0.62
       ]
@@ -321,13 +316,13 @@
       "thumb": "thumbs/side_glass.png",
       "size": [
         0.01,
-        2.225,
-        7.26
+        2.165,
+        7.36
       ],
       "tris": 72,
       "pivot_at": [
         -0.16,
-        1.095,
+        1.13,
         -5.5
       ]
     },
@@ -339,14 +334,14 @@
       "thumb": "thumbs/side_glass_broken.png",
       "size": [
         0.01,
-        2.225,
-        7.362
+        2.165,
+        7.46
       ],
       "tris": 54,
       "pivot_at": [
         -0.16,
-        1.095,
-        -5.4489
+        1.13,
+        -5.45
       ]
     },
     {
@@ -357,14 +352,14 @@
       "thumb": "thumbs/side_glass_gone.png",
       "size": [
         0.0,
-        2.225,
-        7.085
+        2.165,
+        7.145
       ],
       "tris": 22,
       "pivot_at": [
         -0.16,
-        1.095,
-        -5.3221
+        1.13,
+        -5.3138
       ]
     },
     {
@@ -483,7 +478,7 @@
       "thumb": "thumbs/cellar.png",
       "size": [
         9.82,
-        2.765,
+        2.713,
         22.24
       ],
       "tris": 676,

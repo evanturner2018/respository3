@@ -54,6 +54,7 @@ LOOKS = [
     {"id": "wet", "label": "Rain-soaked", "materials": {
         "masonry_brick_*": {"roughness": 0.3, "envMapIntensity": 1.6},
         "masonry_mortar": {"roughness": 0.45}, "masonry_stone": {"roughness": 0.25, "envMapIntensity": 1.6}}},
+    {"id": "xray", "label": "X-ray", "materials": {"masonry_*": {"opacity": 0.06}}},   # bricks stack several faces deep
 ]
 
 
@@ -206,7 +207,6 @@ def bay_builder(bay, state=None):
     lay = ml.layout(SPEC, bay)
     W = bay["width_mm"]
     off = SPEC["bond"]["offset_mm"]
-    h = SPEC["mortar"]["joint_mm"] // 2
 
     def build(bm):
         if state is None:
@@ -465,16 +465,14 @@ def composite_entry(bay, lay, state, facts):
 
 
 if __name__ == "__main__":
-    bays = {b["id"]: b for b in SPEC["bays"]}
     parts, composites = [("brick", "Brick", "parts", p_brick, {"bevel": 0})], {}
-    for pid, label, bay_id, state in (("bay_plain", "Wall bay", "bay_plain", None),
-                                      ("bay_window", "Window bay", "bay_window", None),
-                                      ("bay_window_damaged", "Window bay, damaged", "bay_window", "damaged"),
-                                      ("bay_window_ruined", "Window bay, ruined", "bay_window", "ruined")):
-        fn, lay = bay_builder(bays[bay_id], state)
-        facts = ml.check(SPEC, lay)
-        composites[pid] = composite_entry(bays[bay_id], lay, state, facts)
-        parts.append((pid, label, "walls", fn, {"bevel": 0}))
+    for bay in SPEC["bays"]:                     # one part per bay, and one per state it lists
+        for state in [None] + bay.get("states", []):
+            pid = bay["id"] + (f"_{state}" if state else "")
+            fn, lay = bay_builder(bay, state)
+            facts = ml.check(SPEC, lay)
+            composites[pid] = composite_entry(bay, lay, state, facts)
+            parts.append((pid, bay["label"] + (f", {state}" if state else ""), "walls", fn, {"bevel": 0}))
     for f in composites["bay_window"]["check"]:
         print("check:", f)
     bv = BL * BD * BH * 1e-9

@@ -5,7 +5,8 @@ Writes site/kit/street/: <part>.gltf + .bin per part, the shared tiling textures
 
 The street corner in front of the café (tools/build_cafe_kit.py): sidewalks, the corner with its ramps, the avenue
 and the side street, a water-service dig in the avenue's parking lane, street furniture, a work zone and the
-neighbours' ground floors. Spec: project file clutter/Street kit spec.md.
+neighbours' shopfronts. Spec: project file clutter/Street kit spec.md. The neighbours' brick fronts are the masonry
+kit's front bays; the shopfront parts here fit and dress their openings, read from the same bays.
 
 Ground parts (sidewalks, corner, roads, trench, hose) are modelled in the café's frame and carry pivot_at, the
 spot they sit at. Frame: x east along the avenue (x = 0 is the café's side wall inner face, -0.33 its outer face),
@@ -15,10 +16,13 @@ westbound, the side street one-way southbound. Props have their pivot at the bot
 Looks: Lit (as built), Power off (every street light and signal dark), X-ray (paving, curb and soil at 0.12
 opacity, so the buried mains and services show), and X-ray with the power off.
 """
+import json
 import math
+import os
 import random
 import tempfile
 
+import masonry_layout as ml
 import textures as tx
 from kitlib import B, Bc, Cx, Cy, Cz, Lathe, Lump, Matrix, R, Ring, Tube, V, Vector, box, cyl, flat, glyphs, mat, run, rz
 
@@ -56,8 +60,6 @@ MATERIALS = {
     "soil":           mat((1, 1, 1), rough=1.0, tile=1.5, **tx.make_soil(TEX, "soil")),
     "mud":            mat((1, 1, 1), rough=1.0, tile=1.5, **flat(tx.make_soil(TEX, "mud", seed=205, wet=1.0))),
     "domes":          mat((1, 1, 1), rough=1.0, tile=0.1, **tx.make_domes(TEX)),
-    "brick":          mat((1, 1, 1), rough=1.0, tile=0.4064, **tx.make_brick_wall(TEX, "brick", tint=(0.42, 0.22, 0.15))),
-    "brick_b":        mat((1, 1, 1), rough=1.0, tile=0.4064, **flat(tx.make_brick_wall(TEX, "brick_b", seed=93, tint=(0.52, 0.36, 0.24)))),
     "rust":           mat((1, 1, 1), metal=0.6, rough=1.0, tile=0.8, **tx.make_rust(TEX)),
     "diamond":        mat((1, 1, 1), metal=0.85, rough=1.0, tile=0.12, **tx.make_diamond_plate(TEX)),
     "steel":          mat((1, 1, 1), metal=0.85, rough=1.0, tile=0.8, **flat(tx.make_metal(TEX, "steel"))),
@@ -866,74 +868,69 @@ def p_trash_pump(bm):
     Cy(bm, 0.05, 0.03, (-0.22, 0.2, 0.12), "black", segs=10)                 # recoil start
 
 
-# --------------------------------------------------------------------------- neighbours (front face at z = +0.1)
-FAC_H, FAC_BACK, FAC_FRONT = 4.42, -0.3, 0.1
+# --------------------------------------------------------------------------- neighbours' shopfronts
+# A neighbour's ground floor is a front bay of the masonry kit (tools/data/masonry.json), laid by the place data.
+# These parts fit and dress that bay, read from the same data: each opening by its use (a roll-down gate in a shop
+# opening, a door and its steps, glass and mullions in a window), then a sign band, cornice and granite base on the
+# face. Frame: the bay's (pivot at its x centre, y 0, wall centre z 0), so a shopfront placed on its bay fits it.
+MASONRY = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "masonry.json")))
+FRONTS = {b["id"]: b for b in MASONRY["bays"]}
+FACE = ml.wall_mm(MASONRY) / 2000       # the bay's brick face (its wall is centred on z = 0)
 
 
-def facade(bm, w, layout, seed, brick="brick"):
-    """A cheap ground floor: brick piers, openings (gate, door, window), sign band with glyphs, cornice, brick
-    to the cut. layout: list of (kind, x0, x1); kinds: gate, door, window."""
+def facade(bm, bay_id, seed):
     rng = random.Random(seed)
-    head = 3.05
+    bay = FRONTS[bay_id]
+    w = bay["width_mm"] / 1000
     sign = (3.15, 3.65)
-    # brick around the openings
-    holes = [(x0, x1, 0.0, head) for _, x0, x1 in layout]
-    xs = sorted({-w / 2, w / 2, *[h[0] for h in holes], *[h[1] for h in holes]})
-    for a, b in zip(xs, xs[1:]):
-        if not any(h[0] <= a and h[1] >= b for h in holes):
-            B(bm, (a, b), (0, sign[0]), (FAC_BACK, FAC_FRONT), brick)
-        else:
-            B(bm, (a, b), (head, sign[0]), (FAC_BACK, FAC_FRONT), brick)
-    B(bm, (-w / 2, w / 2), (sign[1] + 0.2, FAC_H), (FAC_BACK, FAC_FRONT), brick)
-    # sign band and cornice
-    B(bm, (-w / 2, w / 2), sign, (FAC_BACK, FAC_FRONT + 0.06), rng.choice(("green", "red", "black", "plastic_blue")))
-    n = int((w - 1.2) / (0.1 * 3.4))
-    glyphs(bm, min(n, 12), (-min(n, 12) * 0.15, sign[0] + 0.12, FAC_FRONT + 0.065), 0.05, "sign_white", seed,
-           depth=0.006)
-    B(bm, (-w / 2, w / 2), (sign[1], sign[1] + 0.2), (FAC_BACK, FAC_FRONT + 0.16), "steel")
-    B(bm, (-w / 2, w / 2), (sign[1] + 0.12, sign[1] + 0.2), (FAC_BACK, FAC_FRONT + 0.22), "steel")
-    B(bm, (-w / 2, w / 2), (0.0, 0.18), (FAC_BACK, FAC_FRONT + 0.03), "curb")              # granite base course
-    for kind, x0, x1 in layout:
-        if kind == "gate":                                                   # closed roll-down gate + its box
-            B(bm, (x0, x1), (0.0, head - 0.3), (FAC_FRONT - 0.05, FAC_FRONT - 0.03), "gate")
-            B(bm, (x0, x1), (head - 0.3, head), (FAC_FRONT - 0.18, FAC_FRONT), "steel")
+    B(bm, (-w / 2, w / 2), sign, (FACE, FACE + 0.06), rng.choice(("green", "red", "black", "plastic_blue")))
+    n = min(12, int((w - 1.2) / (0.1 * 3.4)))
+    glyphs(bm, n, (-n * 0.15, sign[0] + 0.12, FACE + 0.065), 0.05, "sign_white", seed, depth=0.006)
+    B(bm, (-w / 2, w / 2), (sign[1], sign[1] + 0.2), (FACE, FACE + 0.16), "steel")                # cornice
+    B(bm, (-w / 2, w / 2), (sign[1] + 0.12, sign[1] + 0.2), (FACE, FACE + 0.22), "steel")
+    B(bm, (-w / 2, w / 2), (0.0, 0.18), (FACE, FACE + 0.03), "curb")                              # granite base
+    for o in bay["openings"]:
+        x0, x1 = o["x_mm"] / 1000 - w / 2, (o["x_mm"] + o["w_mm"]) / 1000 - w / 2
+        y0, head = o["z_mm"] / 1000, (o["z_mm"] + o["h_mm"]) / 1000
+        if o["use"] == "shop":                                       # closed roll-down gate and its box
+            B(bm, (x0, x1), (0.0, 0.18), (-FACE + 0.02, FACE), "curb")                            # threshold
+            B(bm, (x0, x1), (0.18, head - 0.3), (FACE - 0.05, FACE - 0.03), "gate")
+            B(bm, (x0, x1), (head - 0.3, head), (FACE - 0.18, FACE), "steel")
             for xx in (x0, x1 - 0.06):
-                B(bm, (xx, xx + 0.06), (0.0, head - 0.3), (FAC_FRONT - 0.06, FAC_FRONT), "steel")
-            B(bm, (x0 + 0.05, x1 - 0.05), (0.0, 0.06), (FAC_FRONT - 0.06, FAC_FRONT - 0.02), "steel")  # bottom bar
-            Bc(bm, (0.08, 0.06, 0.04), ((x0 + x1) / 2, 0.15, FAC_FRONT - 0.01), "castiron")           # padlock
-        elif kind == "door":                                                 # residential door in a frame
-            B(bm, (x0, x1), (0.0, head), (FAC_BACK + 0.05, FAC_BACK + 0.1), "timber")
-            B(bm, (x0 + 0.05, x1 - 0.05), (0.05, 2.3), (FAC_BACK + 0.1, FAC_BACK + 0.15), "green")
-            B(bm, (x0 + 0.05, x1 - 0.05), (2.35, head - 0.05), (FAC_BACK + 0.1, FAC_BACK + 0.11), "glass")
-            B(bm, (x0 + 0.05, x1 - 0.05), (2.3, 2.35), (FAC_BACK + 0.1, FAC_BACK + 0.15), "timber")
-            Cz(bm, 0.02, 0.05, (x1 - 0.15, 1.05, FAC_BACK + 0.17), "galv", segs=8)
-            for i, y in enumerate((0.0, 0.17)):                              # two steps up from the walk
-                B(bm, (x0 - 0.05, x1 + 0.05), (y, y + 0.17), (FAC_BACK + 0.1, FAC_FRONT + 0.3 - i * 0.3), "curb")
-            for xx in (x1 - 0.12,):                                          # buzzer panel
-                B(bm, (xx - 0.05 + 0.2, xx + 0.05 + 0.2), (1.2, 1.45), (FAC_FRONT, FAC_FRONT + 0.01), "galv")
-        elif kind == "window":
-            B(bm, (x0, x1), (0.8, head), (FAC_BACK + 0.1, FAC_BACK + 0.12), "glass")
-            B(bm, (x0, x1), (0.0, 0.8), (FAC_BACK + 0.1, FAC_BACK + 0.2), brick)
-            B(bm, (x0, x1), (0.8, 0.85), (FAC_BACK + 0.1, FAC_FRONT + 0.03), "curb")
+                B(bm, (xx, xx + 0.06), (0.18, head - 0.3), (FACE - 0.06, FACE), "steel")
+            B(bm, (x0 + 0.05, x1 - 0.05), (0.18, 0.24), (FACE - 0.06, FACE - 0.02), "steel")     # bottom bar
+            Bc(bm, (0.08, 0.06, 0.04), ((x0 + x1) / 2, 0.33, FACE - 0.01), "castiron")            # padlock
+        elif o["use"] == "door":                                     # residential door in a frame, two steps up
+            B(bm, (x0, x1), (y0, head), (-FACE + 0.05, -FACE + 0.1), "timber")
+            B(bm, (x0 + 0.05, x1 - 0.05), (0.39, 2.3), (-FACE + 0.1, -FACE + 0.15), "green")
+            B(bm, (x0 + 0.05, x1 - 0.05), (2.35, head - 0.05), (-FACE + 0.1, -FACE + 0.11), "glass")
+            B(bm, (x0 + 0.05, x1 - 0.05), (2.3, 2.35), (-FACE + 0.1, -FACE + 0.15), "timber")
+            Cz(bm, 0.02, 0.05, (x1 - 0.15, 1.25, -FACE + 0.17), "galv", segs=8)
+            for i, y in enumerate((0.0, 0.17)):
+                B(bm, (x0, x1), (y, y + 0.17), (-FACE + 0.1, FACE + 0.3 - i * 0.3), "curb")
+            B(bm, (x1 + 0.08, x1 + 0.18), (1.2, 1.45), (FACE, FACE + 0.01), "galv")              # buzzer panel
+        elif o["use"] == "window":                                   # plate glass in a steel frame
+            B(bm, (x0, x1), (y0, head), (-FACE + 0.1, -FACE + 0.12), "glass")
+            for yy in (y0, 2.4, head - 0.05):
+                B(bm, (x0, x1), (yy, yy + 0.05), (-FACE + 0.1, -FACE + 0.16), "steel")
             for xx in (x0, (x0 + x1) / 2 - 0.03, x1 - 0.06):
-                B(bm, (xx, xx + 0.06), (0.85, head), (FAC_BACK + 0.1, FAC_BACK + 0.16), "steel")
-            B(bm, (x0, x1), (2.4, 2.46), (FAC_BACK + 0.1, FAC_BACK + 0.16), "steel")
+                B(bm, (xx, xx + 0.06), (y0, head), (-FACE + 0.1, -FACE + 0.16), "steel")
 
 
 def p_facade_a(bm):
-    facade(bm, 7.6, [("gate", -3.2, 3.2)], 101)
+    facade(bm, "front_shop", 101)
 
 
 def p_facade_b(bm):
-    facade(bm, 7.6, [("gate", -3.3, 1.7), ("door", 2.3, 3.3)], 103, brick="brick_b")
+    facade(bm, "front_shop_door", 103)
 
 
 def p_facade_c(bm):
-    facade(bm, 7.6, [("door", -3.3, -2.3), ("window", -1.8, 0.6), ("gate", 1.0, 3.3)], 107)
+    facade(bm, "front_mixed", 107)
 
 
 def p_facade_side(bm):
-    facade(bm, 6.0, [("window", -2.5, -0.3), ("door", 0.3, 1.3), ("window", 1.8, 2.6)], 109, brick="brick_b")
+    facade(bm, "front_house", 109)
 
 
 # =========================================================================== parts
@@ -981,15 +978,14 @@ PARTS = [
     ("pipe_stock", "Pipe stock", "work", p_pipe_stock, {}),
     ("job_box", "Job box", "work", p_job_box, {}),
     ("trash_pump", "Trash pump", "work", p_trash_pump, {}),
-    ("facade_a", "Neighbour A", "neighbours", p_facade_a, {}),
-    ("facade_b", "Neighbour B", "neighbours", p_facade_b, {}),
-    ("facade_c", "Neighbour C", "neighbours", p_facade_c, {}),
-    ("facade_side", "Neighbour, side street", "neighbours", p_facade_side, {}),
+    ("facade_a", "Shopfront for a shop front bay", "neighbours", p_facade_a, {}),
+    ("facade_b", "Shopfront for a shop and door bay", "neighbours", p_facade_b, {}),
+    ("facade_c", "Shopfront for a door, window and shop bay", "neighbours", p_facade_c, {}),
+    ("facade_side", "Front for a house front bay", "neighbours", p_facade_side, {}),
 ]
 
 # Flush parts (catch basin, covers, cellar doors) are modelled with their top at y = 0, and that is their pivot,
-# so they place at the surface they sit in. Facades keep their own frame: pivot at x centre, y 0, z 0, with the
-# front face at z = +0.1, so placing one at z = 0 puts its front on the building line.
+# so they place at the surface they sit in. Shopfronts keep their masonry bay's frame, so they sit on their bay.
 FLUSH = {"catch_basin", "manhole_cover", "valve_box", "cellar_doors", "cellar_doors_rust"}
 FACADES = {"facade_a", "facade_b", "facade_c", "facade_side"}
 BOXY = {"muni_meter", "job_box",
@@ -1016,6 +1012,6 @@ if __name__ == "__main__":
                "notes": {"flush": "catch_basin, manhole_cover, valve_box and cellar_doors have their pivot at their "
                                   "top surface: place them at the surface they sit in (y 0 in the gutter, 0.15 in "
                                   "the walk)",
-                         "facades": "pivot at x centre, y 0, z 0 with the front face at z +0.1 and the back at -0.3: "
-                                    "place at z 0, yaw 0 on the avenue; the base runs from the road level y 0 "
-                                    "behind the sidewalk"}})
+                         "facades": "shopfronts for the masonry kit's front bays (facade_a on front_shop, facade_b "
+                                    "on front_shop_door, facade_c on front_mixed, facade_side on front_house): "
+                                    "pivot at the bay's, so place one where its bay is, turned the same"}})
