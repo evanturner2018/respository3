@@ -29,6 +29,18 @@
       "label": "Street corner",
       "note": "Caf\u00e9 corner \u00b7 sidewalks, roads, work zone",
       "manifest": "street/kit.json"
+    },
+    {
+      "id": "cafe",
+      "label": "Caf\u00e9 corner",
+      "note": "Caf\u00e9, toilets, kitchen, cellar \u00b7 3 states",
+      "manifest": "cafe/kit.json"
+    },
+    {
+      "id": "cafe_runs",
+      "label": "Caf\u00e9 services",
+      "note": "Every pipe, drain and circuit \u00b7 Traced look",
+      "manifest": "cafe_runs/kit.json"
     }
   ]
 }

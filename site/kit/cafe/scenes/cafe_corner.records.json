@@ -91,7 +91,7 @@
   "clear zone heater_access (30 x 30 in service space in front of the water heater): clear",
   "clear zone boiler_front (the boiler's burner side kept clear for service): clear",
   "clear zone sidewalk_clear (the 8 ft clear path NYC keeps past a sidewalk caf\u00e9): clear",
-  "apart water_sewer: nothing to compare",
+  "apart water_sewer (water service and building sewer at least 5 ft apart (pc6 603.2)): closest 2.38 m between cafe_corner/water_service and cafe_corner/house_sewer, needs 1.52 m",
   "apart cafe_hydrant (a sidewalk caf\u00e9 8 ft from a hydrant): closest 6.15 m between cafe_corner/tables_out/00/chairs_out00 and cafe_corner/hydrant/00, needs 2.44 m",
   "apart newsrack_hydrant (newsracks 15 ft from a hydrant): closest 27.35 m between cafe_corner/newsracks/00 and cafe_corner/hydrant/00, needs 4.57 m",
   "apart newsrack_bike (newsracks 8 ft from a bike rack): closest 8.32 m between cafe_corner/newsracks/00 and cafe_corner/bike_rack/00, needs 2.44 m",
@@ -138,7 +138,8 @@
   "run cafe_corner/hand_sink_boh/00/hot_boh_sink (hot water within 20 ft of pipe from the heater (pc6 607.2)): 5.00 m of pipe, limit 6.1 m",
   "run cafe_corner/hand_sink_bar/00/temp_bar_sink (within 20 ft of pipe from its heater): 0.35 m of pipe, limit 6.1 m",
   "run cafe_corner/lav_a/00/temp_lav_a (within 20 ft of pipe from its heater): 0.48 m of pipe, limit 6.1 m",
-  "run cafe_corner/lav_b/00/temp_lav_b (within 20 ft of pipe from its heater): 0.73 m of pipe, limit 6.1 m",
+  "run cafe_corner/lav_b/00/temp_lav_b (within 20 ft of pipe from its heater): 0.53 m of pipe, limit 6.1 m",
+  "no pipe passes through another (80 runs)",
   "every one of 59 branches tees off its own main and ends at its fixture's port"
  ],
  "records": [
@@ -3240,11 +3241,11 @@
    "part": "pou_heater",
    "row": "pou_lav_b",
    "serves": "cafe_corner/lav_b/00",
-   "why": "The same for toilet B.",
+   "why": "The same for toilet B, on the hot side of its lavatory.",
    "p": [
     7.475,
     0.165,
-    -13.05
+    -14.2
    ],
    "q": [
     0.0,
@@ -3510,7 +3511,7 @@
    "p": [
     7.42,
     0.165,
-    -14.4
+    -13.05
    ],
    "q": [
     0.0,
@@ -7158,9 +7159,9 @@
    "serves": "place",
    "why": "The building's one water service: tapped off the main under the avenue, through the curb valve and the front wall to the house valve, meter and backflow preventer.",
    "p": [
-    0,
-    0,
-    0
+    6.6,
+    -1.7707,
+    3.125
    ],
    "q": [
     0,
@@ -7180,9 +7181,9 @@
    "serves": "water_service",
    "why": "The building's cold main along the cellar ceiling, from the backflow preventer to the riser in the toilet chase.",
    "p": [
-    0,
-    0,
-    0
+    5.9753,
+    -1.7731,
+    -7.375
    ],
    "q": [
     0,
@@ -7202,9 +7203,9 @@
    "serves": "cold_main",
    "why": "Cold water to the flats: their bathrooms stack over the caf\u00e9's toilet chase, so the riser shares it with the soil stack.",
    "p": [
-    0,
-    0,
-    0
+    5.3483,
+    -0.2695,
+    -13.0
    ],
    "q": [
     0,
@@ -7224,9 +7225,9 @@
    "serves": "cold_main",
    "why": "The caf\u00e9's own cold main, teed off the building main with its own valve, running under the bar, the toilets and the kitchen.",
    "p": [
-    0,
-    0,
-    0
+    6.6783,
+    -0.4272,
+    -11.625
    ],
    "q": [
     0,
@@ -7239,6 +7240,28 @@
    "material": "copper"
   },
   {
+   "id": "cafe_corner/cafe_cold_west",
+   "kit": "cafe_runs",
+   "part": "run_cafe_cold_west",
+   "row": "cafe_cold_west",
+   "serves": "cafe_cold",
+   "why": "West along the rear wall under the girder to the prep sink.",
+   "p": [
+    4.8056,
+    -0.4624,
+    -20.85
+   ],
+   "q": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "service": "cold",
+   "size_in": 0.75,
+   "material": "copper"
+  },
+  {
    "id": "cafe_corner/hot_kitchen",
    "kit": "cafe_runs",
    "part": "run_hot_kitchen",
@@ -7246,9 +7269,9 @@
    "serves": "cafe_corner/water_heater/00",
    "why": "Hot water from the heater west under the pot and prep sinks.",
    "p": [
-    0,
-    0,
-    0
+    4.5476,
+    -0.99,
+    -20.4075
    ],
    "q": [
     0,
@@ -7268,9 +7291,9 @@
    "serves": "hot_kitchen",
    "why": "And east under the mop basin and the kitchen hand sink.",
    "p": [
-    0,
-    0,
-    0
+    6.5364,
+    -0.5624,
+    -20.5
    ],
    "q": [
     0,
@@ -7290,9 +7313,9 @@
    "serves": "cafe_corner/pou_bar/00",
    "why": "The bar hand sink's point-of-use heater outlet.",
    "p": [
-    0,
-    0,
-    0
+    7.62,
+    0.685,
+    -9.6561
    ],
    "q": [
     0,
@@ -7312,9 +7335,9 @@
    "serves": "cafe_corner/pou_lav_a/00",
    "why": "Toilet A's point-of-use heater outlet.",
    "p": [
-    0,
-    0,
-    0
+    3.06,
+    0.685,
+    -13.0939
    ],
    "q": [
     0,
@@ -7334,9 +7357,9 @@
    "serves": "cafe_corner/pou_lav_b/00",
    "why": "Toilet B's point-of-use heater outlet.",
    "p": [
-    0,
-    0,
-    0
+    7.62,
+    0.685,
+    -14.1561
    ],
    "q": [
     0,
@@ -7356,9 +7379,9 @@
    "serves": "place",
    "why": "The building's 4 in soil stack in the toilet chase: the flats' toilets above and the caf\u00e9's toilets and lavatories all drain into it, and it vents through the roof.",
    "p": [
-    0,
-    0,
-    0
+    5.33,
+    -2.65,
+    -15.1
    ],
    "q": [
     0,
@@ -7378,9 +7401,9 @@
    "serves": "place",
    "why": "The house drain under the cellar slab, from the base of the stack to the front wall, jogging west so it leaves 8 ft from the water service.",
    "p": [
-    0,
-    0,
-    0
+    4.713,
+    -2.7255,
+    -7.55
    ],
    "q": [
     0,
@@ -7400,9 +7423,9 @@
    "serves": "building_drain",
    "why": "From the house trap inside the front wall, under the sidewalk to the combined sewer on the avenue's centreline.",
    "p": [
-    0,
-    0,
-    0
+    4.1,
+    -3.2812,
+    5.7019
    ],
    "q": [
     0,
@@ -7422,9 +7445,9 @@
    "serves": "building_drain",
    "why": "The fresh-air inlet: tees off the house drain just upstream of the house trap and rises in the front wall to the grille in the bulkhead.",
    "p": [
-    0,
-    0,
-    0
+    4.1,
+    -2.65,
+    -0.475
    ],
    "q": [
     0,
@@ -7444,9 +7467,9 @@
    "serves": "cafe_corner/interceptor/00",
    "why": "The kitchen's drain: from the grease interceptor down under the slab to the base of the stack, collecting the kitchen floor sink, the mop basin and the kitchen hand sink.",
    "p": [
-    0,
-    0,
-    0
+    5.15,
+    -2.7036,
+    -17.9059
    ],
    "q": [
     0,
@@ -7466,9 +7489,9 @@
    "serves": "place",
    "why": "Gas from the avenue main through the front wall at the side-street end, away from the water service and the sewer.",
    "p": [
-    0,
-    0,
-    0
+    0.7,
+    -1.3221,
+    3.7987
    ],
    "q": [
     0,
@@ -7488,9 +7511,9 @@
    "serves": "cafe_corner/gas_meter/00",
    "why": "Black-iron gas pipe along the cellar ceiling from the meter to the boiler's burner.",
    "p": [
-    0,
-    0,
-    0
+    1.7084,
+    -2.1,
+    -4.7481
    ],
    "q": [
     0,
@@ -7510,9 +7533,9 @@
    "serves": "cafe_corner/boiler/00",
    "why": "One-pipe steam main from the boiler header along the side wall under the caf\u00e9's radiators.",
    "p": [
-    0,
-    0,
-    0
+    1.2586,
+    -0.4901,
+    -5.4228
    ],
    "q": [
     0,
@@ -7532,9 +7555,9 @@
    "serves": "steam_main",
    "why": "The riser to the flats' radiators: an exposed pipe climbing the caf\u00e9's side wall, as in most pre-war storefronts.",
    "p": [
-    0,
-    0,
-    0
+    0.2104,
+    -0.4327,
+    -10.005
    ],
    "q": [
     0,
@@ -7554,9 +7577,9 @@
    "serves": "place",
    "why": "The utility's service cable from the street into the cellar.",
    "p": [
-    0,
-    0,
-    0
+    1.9,
+    -1.2455,
+    3.0
    ],
    "q": [
     0,
@@ -7576,9 +7599,9 @@
    "serves": "cafe_corner/elec_service/00",
    "why": "The caf\u00e9's feeder in conduit along the cellar ceiling, up into the panel.",
    "p": [
-    0,
-    0,
-    0
+    2.6,
+    -0.5242,
+    -7.85
    ],
    "q": [
     0,
@@ -7598,9 +7621,9 @@
    "serves": "cafe_corner/espresso_machine/00",
    "why": "Up through the counter under the machine, ending in a stop (the dual check and filter aren't modelled).",
    "p": [
-    0,
-    0,
-    0
+    5.6899,
+    -0.4089,
+    -6.4
    ],
    "q": [
     0,
@@ -7621,9 +7644,9 @@
    "serves": "cafe_corner/dipper_well/00",
    "why": "The dipper well's own supply and stop.",
    "p": [
-    0,
-    0,
-    0
+    5.9262,
+    -0.4071,
+    -7.05
    ],
    "q": [
     0,
@@ -7644,9 +7667,9 @@
    "serves": "cafe_corner/ice_maker/00",
    "why": "The ice maker's own supply and stop.",
    "p": [
-    0,
-    0,
-    0
+    5.7071,
+    -0.4071,
+    -7.38
    ],
    "q": [
     0,
@@ -7667,9 +7690,9 @@
    "serves": "cafe_corner/batch_brewer/00",
    "why": "Up the party wall behind the back bar to the brewer.",
    "p": [
-    0,
-    0,
-    0
+    6.795,
+    -0.4071,
+    -3.8
    ],
    "q": [
     0,
@@ -7690,9 +7713,9 @@
    "serves": "cafe_corner/hand_sink_bar/00",
    "why": "Cold to the bar hand sink.",
    "p": [
-    0,
-    0,
-    0
+    6.8356,
+    -0.4089,
+    -9.17
    ],
    "q": [
     0,
@@ -7713,9 +7736,9 @@
    "serves": "cafe_corner/pou_bar/00",
    "why": "Cold into its heater.",
    "p": [
-    0,
-    0,
-    0
+    6.8356,
+    -0.4089,
+    -9.7761
    ],
    "q": [
     0,
@@ -7736,9 +7759,9 @@
    "serves": "cafe_corner/lav_a/00",
    "why": "Each lavatory's cold rises through the floor under it (below the girder to cross the cellar).",
    "p": [
-    0,
-    0,
-    0
+    4.5403,
+    -0.5089,
+    -13.68
    ],
    "q": [
     0,
@@ -7759,9 +7782,9 @@
    "serves": "cafe_corner/lav_b/00",
    "why": "Each lavatory's cold rises through the floor under it (below the girder to cross the cellar).",
    "p": [
-    0,
-    0,
-    0
+    6.818,
+    -0.5089,
+    -13.52
    ],
    "q": [
     0,
@@ -7782,9 +7805,9 @@
    "serves": "cafe_corner/pou_lav_a/00",
    "why": "Cold into each lavatory's heater.",
    "p": [
-    0,
-    0,
-    0
+    4.5268,
+    -0.4589,
+    -12.9739
    ],
    "q": [
     0,
@@ -7805,9 +7828,9 @@
    "serves": "cafe_corner/pou_lav_b/00",
    "why": "Cold into each lavatory's heater.",
    "p": [
-    0,
-    0,
-    0
+    6.8316,
+    -0.4589,
+    -14.2761
    ],
    "q": [
     0,
@@ -7828,9 +7851,9 @@
    "serves": "cafe_corner/wcs/00",
    "why": "Each toilet's own supply and stop, up the chase face: the toilet's water pipe doesn't share with the lavatory, but both come off the same main.",
    "p": [
-    0,
-    0,
-    0
+    5.5827,
+    -0.4089,
+    -14.9325
    ],
    "q": [
     0,
@@ -7851,9 +7874,9 @@
    "serves": "cafe_corner/wcs/01",
    "why": "Each toilet's own supply and stop, up the chase face: the toilet's water pipe doesn't share with the lavatory, but both come off the same main.",
    "p": [
-    0,
-    0,
-    0
+    5.733,
+    -0.4089,
+    -14.6275
    ],
    "q": [
     0,
@@ -7874,9 +7897,9 @@
    "serves": "cafe_corner/hand_sink_boh/00",
    "why": "Cold to the kitchen hand sink.",
    "p": [
-    0,
-    0,
-    0
+    6.8356,
+    -0.4089,
+    -19.12
    ],
    "q": [
     0,
@@ -7897,9 +7920,9 @@
    "serves": "cafe_corner/sink_3comp/00",
    "why": "Up the rear wall to the pot sink's faucet.",
    "p": [
-    0,
-    0,
-    0
+    5.94,
+    -0.4124,
+    -21.101
    ],
    "q": [
     0,
@@ -7920,9 +7943,9 @@
    "serves": "cafe_corner/prep_sink/00",
    "why": "Up the rear wall to the prep sink.",
    "p": [
-    0,
-    0,
-    0
+    3.7884,
+    -0.4589,
+    -21.1033
    ],
    "q": [
     0,
@@ -7933,7 +7956,7 @@
    "service": "cold",
    "size_in": 0.5,
    "material": "copper",
-   "main": "cafe_cold"
+   "main": "cafe_cold_west"
   },
   {
    "id": "cafe_corner/mop_sink/00/cold_mop",
@@ -7943,9 +7966,9 @@
    "serves": "cafe_corner/mop_sink/00",
    "why": "To the mop basin's faucet (with a vacuum breaker, pc6 608.15.4.2).",
    "p": [
-    0,
-    0,
-    0
+    7.3584,
+    -0.4089,
+    -21.1033
    ],
    "q": [
     0,
@@ -7966,9 +7989,9 @@
    "serves": "cafe_corner/water_heater/00",
    "why": "Into the heater, through its shutoff (pc6 606.1(7)).",
    "p": [
-    0,
-    0,
-    0
+    5.7115,
+    -0.99,
+    -20.315
    ],
    "q": [
     0,
@@ -7989,9 +8012,9 @@
    "serves": "cafe_corner/sink_3comp/00",
    "why": "Hot to the pot sink.",
    "p": [
-    0,
-    0,
-    0
+    5.6185,
+    -0.5624,
+    -20.9316
    ],
    "q": [
     0,
@@ -8012,9 +8035,9 @@
    "serves": "cafe_corner/prep_sink/00",
    "why": "Hot to the prep sink.",
    "p": [
-    0,
-    0,
-    0
+    3.6284,
+    -0.5589,
+    -20.9283
    ],
    "q": [
     0,
@@ -8035,9 +8058,9 @@
    "serves": "cafe_corner/mop_sink/00",
    "why": "Hot to the mop basin.",
    "p": [
-    0,
-    0,
-    0
+    7.1584,
+    -0.5589,
+    -20.9283
    ],
    "q": [
     0,
@@ -8058,9 +8081,9 @@
    "serves": "cafe_corner/hand_sink_boh/00",
    "why": "Tempered to the kitchen hand sink.",
    "p": [
-    0,
-    0,
-    0
+    7.5316,
+    -0.5589,
+    -19.8817
    ],
    "q": [
     0,
@@ -8081,9 +8104,9 @@
    "serves": "cafe_corner/hand_sink_bar/00",
    "why": "From its heater to the bar hand sink.",
    "p": [
-    0,
-    0,
-    0
+    7.638,
+    0.652,
+    -9.4847
    ],
    "q": [
     0,
@@ -8104,9 +8127,9 @@
    "serves": "cafe_corner/lav_a/00",
    "why": "From its heater to lavatory A.",
    "p": [
-    0,
-    0,
-    0
+    3.0819,
+    0.6999,
+    -13.303
    ],
    "q": [
     0,
@@ -8127,9 +8150,9 @@
    "serves": "cafe_corner/lav_b/00",
    "why": "From its heater to lavatory B.",
    "p": [
-    0,
-    0,
-    0
+    7.5981,
+    0.6999,
+    -13.922
    ],
    "q": [
     0,
@@ -8150,9 +8173,9 @@
    "serves": "cafe_corner/wcs/00",
    "why": "Each toilet's own 3 in branch through the floor to the stack.",
    "p": [
-    0,
-    0,
-    0
+    5.0755,
+    -0.0836,
+    -14.9471
    ],
    "q": [
     0,
@@ -8173,9 +8196,9 @@
    "serves": "cafe_corner/wcs/01",
    "why": "Each toilet's own 3 in branch through the floor to the stack.",
    "p": [
-    0,
-    0,
-    0
+    5.5845,
+    -0.0836,
+    -14.9446
    ],
    "q": [
     0,
@@ -8194,11 +8217,11 @@
    "part": "run_lav_a_00_waste_lav_a",
    "row": "waste_lav_a",
    "serves": "cafe_corner/lav_a/00",
-   "why": "Lavatory A's trap arm into the wall, down below the girder and across to the stack: its own pipe, joining the toilet's only at the stack.",
+   "why": "Lavatory A's trap arm into the wall, down below the girder, across under it and back along the chase to the stack: its own pipe, joining the toilet's only at the stack.",
    "p": [
-    0,
-    0,
-    0
+    4.2085,
+    -0.5892,
+    -14.3354
    ],
    "q": [
     0,
@@ -8219,9 +8242,9 @@
    "serves": "cafe_corner/lav_b/00",
    "why": "Lavatory B's waste between the joists to the stack.",
    "p": [
-    0,
-    0,
-    0
+    6.4614,
+    -0.0792,
+    -14.3354
    ],
    "q": [
     0,
@@ -8242,9 +8265,9 @@
    "serves": "cafe_corner/hand_sink_bar/00",
    "why": "The bar hand sink drains directly (hand sinks need no air gap), between the joists and down to the house drain.",
    "p": [
-    0,
-    0,
-    0
+    6.475,
+    -2.65,
+    -9.25
    ],
    "q": [
     0,
@@ -8265,9 +8288,9 @@
    "serves": "cafe_corner/floor_sink_bar/00",
    "why": "The bar floor sink's trap drops through the cellar to the house drain.",
    "p": [
-    0,
-    0,
-    0
+    5.5668,
+    -2.7036,
+    -6.95
    ],
    "q": [
     0,
@@ -8288,9 +8311,9 @@
    "serves": "cafe_corner/espresso_machine/00",
    "why": "The machine's drip tray drain ends over the floor sink with an air gap.",
    "p": [
-    0,
-    0,
-    0
+    5.5821,
+    0.2026,
+    -6.7195
    ],
    "q": [
     0,
@@ -8311,9 +8334,9 @@
    "serves": "cafe_corner/dipper_well/00",
    "why": "The dipper well's overflow, over the same floor sink.",
    "p": [
-    0,
-    0,
-    0
+    5.8585,
+    0.2026,
+    -6.975
    ],
    "q": [
     0,
@@ -8334,9 +8357,9 @@
    "serves": "cafe_corner/ice_maker/00",
    "why": "Ice-maker melt water, over the same floor sink.",
    "p": [
-    0,
-    0,
-    0
+    5.5887,
+    0.2026,
+    -7.2055
    ],
    "q": [
     0,
@@ -8357,9 +8380,9 @@
    "serves": "cafe_corner/sink_3comp/00",
    "why": "The pot sink's three bowls into the grease interceptor.",
    "p": [
-    0,
-    0,
-    0
+    4.8704,
+    0.4823,
+    -21.1586
    ],
    "q": [
     0,
@@ -8380,9 +8403,9 @@
    "serves": "cafe_corner/prep_sink/00",
    "why": "The prep sink drains through an air gap into the floor sink beside it.",
    "p": [
-    0,
-    0,
-    0
+    3.9847,
+    0.1919,
+    -20.855
    ],
    "q": [
     0,
@@ -8403,9 +8426,9 @@
    "serves": "cafe_corner/floor_sink_kitchen/00",
    "why": "The kitchen floor sink's trap to the kitchen drain.",
    "p": [
-    0,
-    0,
-    0
+    4.6408,
+    -0.3536,
+    -20.6982
    ],
    "q": [
     0,
@@ -8426,9 +8449,9 @@
    "serves": "cafe_corner/mop_sink/00",
    "why": "The mop basin's 3 in trap to the kitchen drain.",
    "p": [
-    0,
-    0,
-    0
+    6.105,
+    -0.3536,
+    -20.8465
    ],
    "q": [
     0,
@@ -8449,9 +8472,9 @@
    "serves": "cafe_corner/hand_sink_boh/00",
    "why": "The kitchen hand sink, directly.",
    "p": [
-    0,
-    0,
-    0
+    6.295,
+    -2.65,
+    -19.2
    ],
    "q": [
     0,
@@ -8472,9 +8495,9 @@
    "serves": "cafe_corner/sump/00",
    "why": "The sump pump lifts over the backflow preventer and drops into the house drain.",
    "p": [
-    0,
-    0,
-    0
+    6.0336,
+    -2.65,
+    -1.3653
    ],
    "q": [
     0,
@@ -8495,9 +8518,9 @@
    "serves": "cafe_corner/radiators/00",
    "why": "Each radiator's one pipe up through the floor from the steam main; condensate runs back down the same pipe.",
    "p": [
-    0,
-    0,
-    0
+    0.1972,
+    -0.4221,
+    -1.9833
    ],
    "q": [
     0,
@@ -8518,9 +8541,9 @@
    "serves": "cafe_corner/radiators/01",
    "why": "Each radiator's one pipe up through the floor from the steam main; condensate runs back down the same pipe.",
    "p": [
-    0,
-    0,
-    0
+    0.1972,
+    -0.4221,
+    -4.9833
    ],
    "q": [
     0,
@@ -8541,9 +8564,9 @@
    "serves": "cafe_corner/radiators/02",
    "why": "Each radiator's one pipe up through the floor from the steam main; condensate runs back down the same pipe.",
    "p": [
-    0,
-    0,
-    0
+    0.1972,
+    -0.4221,
+    -7.9833
    ],
    "q": [
     0,
@@ -8564,9 +8587,9 @@
    "serves": "cafe_corner/rc_pos/00",
    "why": "Every outlet on its own circuit from the panel: down into the cellar, along the ceiling in conduit, up through the floor to the box.",
    "p": [
-    0,
-    0,
-    0
+    4.98,
+    -0.66,
+    -9.43
    ],
    "q": [
     0,
@@ -8587,9 +8610,9 @@
    "serves": "cafe_corner/rc_pastry/00",
    "why": "Every outlet on its own circuit from the panel: down into the cellar, along the ceiling in conduit, up through the floor to the box.",
    "p": [
-    0,
-    0,
-    0
+    4.98,
+    -0.66,
+    -9.88
    ],
    "q": [
     0,
@@ -8610,9 +8633,9 @@
    "serves": "cafe_corner/rc_grind/00",
    "why": "Every outlet on its own circuit from the panel: down into the cellar, along the ceiling in conduit, up through the floor to the box.",
    "p": [
-    0,
-    0,
-    0
+    4.98,
+    -0.66,
+    -10.43
    ],
    "q": [
     0,
@@ -8633,9 +8656,9 @@
    "serves": "cafe_corner/rc_espresso/00",
    "why": "Every outlet on its own circuit from the panel: down into the cellar, along the ceiling in conduit, up through the floor to the box.",
    "p": [
-    0,
-    0,
-    0
+    4.98,
+    -0.66,
+    -10.705
    ],
    "q": [
     0,
@@ -8656,9 +8679,9 @@
    "serves": "cafe_corner/rc_ice/00",
    "why": "Every outlet on its own circuit from the panel: down into the cellar, along the ceiling in conduit, up through the floor to the box.",
    "p": [
-    0,
-    0,
-    0
+    4.98,
+    -0.66,
+    -11.655
    ],
    "q": [
     0,
@@ -8679,9 +8702,9 @@
    "serves": "cafe_corner/rc_fridge/00",
    "why": "Every outlet on its own circuit from the panel: down into the cellar, along the ceiling in conduit, up through the floor to the box.",
    "p": [
-    0,
-    0,
-    0
+    6.11,
+    -0.66,
+    -10.705
    ],
    "q": [
     0,
@@ -8702,9 +8725,9 @@
    "serves": "cafe_corner/rc_brewer/00",
    "why": "Every outlet on its own circuit from the panel: down into the cellar, along the ceiling in conduit, up through the floor to the box.",
    "p": [
-    0,
-    0,
-    0
+    6.11,
+    -0.66,
+    -9.43
    ],
    "q": [
     0,
@@ -8725,9 +8748,9 @@
    "serves": "cafe_corner/rc_reach/00",
    "why": "Every outlet on its own circuit from the panel: down into the cellar, along the ceiling in conduit, up through the floor to the box.",
    "p": [
-    0,
-    0,
-    0
+    5.775,
+    -0.66,
+    -15.36
    ],
    "q": [
     0,
@@ -8748,9 +8771,9 @@
    "serves": "cafe_corner/rc_oven/00",
    "why": "Every outlet on its own circuit from the panel: down into the cellar, along the ceiling in conduit, up through the floor to the box.",
    "p": [
-    0,
-    0,
-    0
+    6.11,
+    -0.66,
+    -16.105
    ],
    "q": [
     0,
@@ -8771,9 +8794,9 @@
    "serves": "cafe_corner/rc_dining/00",
    "why": "Every outlet on its own circuit from the panel: down into the cellar, along the ceiling in conduit, up through the floor to the box.",
    "p": [
-    0,
-    0,
-    0
+    2.3,
+    -0.66,
+    -9.83
    ],
    "q": [
     0,
@@ -8794,9 +8817,9 @@
    "serves": "cafe_corner/rc_dining/01",
    "why": "Every outlet on its own circuit from the panel: down into the cellar, along the ceiling in conduit, up through the floor to the box.",
    "p": [
-    0,
-    0,
-    0
+    2.3,
+    -0.66,
+    -11.58
    ],
    "q": [
     0,
@@ -8817,9 +8840,9 @@
    "serves": "cafe_corner/rc_sump/00",
    "why": "Every outlet on its own circuit from the panel: down into the cellar, along the ceiling in conduit, up through the floor to the box.",
    "p": [
-    0,
-    0,
-    0
+    6.11,
+    -1.293,
+    -8.355
    ],
    "q": [
     0,
@@ -8840,9 +8863,9 @@
    "serves": "cafe_corner/water_heater/00",
    "why": "Hardwired loads on their own circuits: the water heater, the three point-of-use heaters and the window bar's outlet strip.",
    "p": [
-    0,
-    0,
-    0
+    5.082,
+    -1.37,
+    -17.6875
    ],
    "q": [
     0,
@@ -8863,9 +8886,9 @@
    "serves": "cafe_corner/pou_bar/00",
    "why": "Hardwired loads on their own circuits: the water heater, the three point-of-use heaters and the window bar's outlet strip.",
    "p": [
-    0,
-    0,
-    0
+    6.035,
+    -0.66,
+    -12.453
    ],
    "q": [
     0,
@@ -8886,9 +8909,9 @@
    "serves": "cafe_corner/pou_lav_a/00",
    "why": "Hardwired loads on their own circuits: the water heater, the three point-of-use heaters and the window bar's outlet strip.",
    "p": [
-    0,
-    0,
-    0
+    3.905,
+    -0.66,
+    -14.2819
    ],
    "q": [
     0,
@@ -8909,9 +8932,9 @@
    "serves": "cafe_corner/pou_lav_b/00",
    "why": "Hardwired loads on their own circuits: the water heater, the three point-of-use heaters and the window bar's outlet strip.",
    "p": [
-    0,
-    0,
-    0
+    6.035,
+    -0.66,
+    -14.703
    ],
    "q": [
     0,
@@ -8932,9 +8955,9 @@
    "serves": "cafe_corner/window_bar/00",
    "why": "Hardwired loads on their own circuits: the water heater, the three point-of-use heaters and the window bar's outlet strip.",
    "p": [
-    0,
-    0,
-    0
+    4.05,
+    -0.66,
+    -7.6799
    ],
    "q": [
     0,
@@ -9789,397 +9812,177 @@
     {
      "id": "cafe_corner/water_service",
      "gone": true,
-     "events": []
+     "events": [
+      "copper_scrapped"
+     ]
     },
     {
      "id": "cafe_corner/cold_main",
      "gone": true,
-     "events": []
+     "events": [
+      "copper_scrapped"
+     ]
     },
     {
      "id": "cafe_corner/cold_riser",
      "gone": true,
-     "events": []
+     "events": [
+      "copper_scrapped"
+     ]
     },
     {
      "id": "cafe_corner/cafe_cold",
      "gone": true,
-     "events": []
+     "events": [
+      "copper_scrapped"
+     ]
     },
     {
      "id": "cafe_corner/hot_kitchen",
      "gone": true,
-     "events": []
+     "events": [
+      "copper_scrapped"
+     ]
     },
     {
      "id": "cafe_corner/hot_east",
      "gone": true,
-     "events": []
+     "events": [
+      "copper_scrapped"
+     ]
     },
     {
      "id": "cafe_corner/bar_tempered",
      "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/lav_a_tempered",
-     "gone": true,
-     "events": []
+     "events": [
+      "copper_scrapped"
+     ]
     },
     {
      "id": "cafe_corner/lav_b_tempered",
      "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/stack",
-     "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/building_drain",
-     "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/house_sewer",
-     "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/fai",
-     "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/kitchen_drain",
-     "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/gas_service",
-     "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/gas_house",
-     "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/steam_main",
-     "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/steam_riser",
-     "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/elec_utility",
-     "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/feeder",
-     "gone": true,
-     "events": []
+     "events": [
+      "copper_scrapped"
+     ]
     },
     {
      "id": "cafe_corner/espresso_machine/00/cold_espresso",
      "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/dipper_well/00/cold_dipper",
-     "gone": true,
-     "events": []
+     "events": [
+      "copper_scrapped"
+     ]
     },
     {
      "id": "cafe_corner/ice_maker/00/cold_ice",
      "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/batch_brewer/00/cold_brewer",
-     "gone": true,
-     "events": []
+     "events": [
+      "copper_scrapped"
+     ]
     },
     {
      "id": "cafe_corner/hand_sink_bar/00/cold_bar_sink",
      "gone": true,
-     "events": []
+     "events": [
+      "copper_scrapped"
+     ]
     },
     {
      "id": "cafe_corner/pou_bar/00/cold_pou_bar",
      "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/lav_a/00/cold_lav",
-     "gone": true,
-     "events": []
+     "events": [
+      "copper_scrapped"
+     ]
     },
     {
      "id": "cafe_corner/lav_b/00/cold_lav",
      "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/pou_lav_a/00/cold_pou_lav",
-     "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/pou_lav_b/00/cold_pou_lav",
-     "gone": true,
-     "events": []
+     "events": [
+      "copper_scrapped"
+     ]
     },
     {
      "id": "cafe_corner/wcs/00/cold_wc",
      "gone": true,
-     "events": []
+     "events": [
+      "copper_scrapped"
+     ]
     },
     {
      "id": "cafe_corner/wcs/01/cold_wc",
      "gone": true,
-     "events": []
+     "events": [
+      "copper_scrapped"
+     ]
     },
     {
      "id": "cafe_corner/hand_sink_boh/00/cold_boh_sink",
      "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/sink_3comp/00/cold_3comp",
-     "gone": true,
-     "events": []
+     "events": [
+      "copper_scrapped"
+     ]
     },
     {
      "id": "cafe_corner/prep_sink/00/cold_prep",
      "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/mop_sink/00/cold_mop",
-     "gone": true,
-     "events": []
+     "events": [
+      "copper_scrapped"
+     ]
     },
     {
      "id": "cafe_corner/water_heater/00/cold_heater",
      "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/sink_3comp/00/hot_3comp",
-     "gone": true,
-     "events": []
+     "events": [
+      "copper_scrapped"
+     ]
     },
     {
      "id": "cafe_corner/prep_sink/00/hot_prep",
      "gone": true,
-     "events": []
+     "events": [
+      "copper_scrapped"
+     ]
     },
     {
      "id": "cafe_corner/mop_sink/00/hot_mop",
      "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/hand_sink_boh/00/hot_boh_sink",
-     "gone": true,
-     "events": []
+     "events": [
+      "copper_scrapped"
+     ]
     },
     {
      "id": "cafe_corner/hand_sink_bar/00/temp_bar_sink",
      "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/lav_a/00/temp_lav_a",
-     "gone": true,
-     "events": []
+     "events": [
+      "copper_scrapped"
+     ]
     },
     {
      "id": "cafe_corner/lav_b/00/temp_lav_b",
      "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/wcs/00/waste_wc",
-     "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/wcs/01/waste_wc",
-     "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/lav_a/00/waste_lav_a",
-     "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/lav_b/00/waste_lav_b",
-     "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/hand_sink_bar/00/waste_bar_sink",
-     "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/floor_sink_bar/00/waste_fs_bar",
-     "gone": true,
-     "events": []
+     "events": [
+      "copper_scrapped"
+     ]
     },
     {
      "id": "cafe_corner/espresso_machine/00/indirect_espresso",
      "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/dipper_well/00/indirect_dipper",
-     "gone": true,
-     "events": []
+     "events": [
+      "copper_scrapped"
+     ]
     },
     {
      "id": "cafe_corner/ice_maker/00/indirect_ice",
      "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/sink_3comp/00/waste_3comp",
-     "gone": true,
-     "events": []
+     "events": [
+      "copper_scrapped"
+     ]
     },
     {
      "id": "cafe_corner/prep_sink/00/indirect_prep",
      "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/floor_sink_kitchen/00/waste_fs_kitchen",
-     "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/mop_sink/00/waste_mop",
-     "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/hand_sink_boh/00/waste_boh_sink",
-     "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/sump/00/pumped_sump",
-     "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/radiators/00/steam_rad",
-     "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/radiators/01/steam_rad",
-     "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/radiators/02/steam_rad",
-     "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/rc_pos/00/circuit",
-     "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/rc_pastry/00/circuit",
-     "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/rc_grind/00/circuit",
-     "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/rc_espresso/00/circuit",
-     "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/rc_ice/00/circuit",
-     "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/rc_fridge/00/circuit",
-     "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/rc_brewer/00/circuit",
-     "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/rc_reach/00/circuit",
-     "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/rc_oven/00/circuit",
-     "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/rc_dining/00/circuit",
-     "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/rc_dining/01/circuit",
-     "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/rc_sump/00/circuit",
-     "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/water_heater/00/power_hardwired",
-     "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/pou_bar/00/power_hardwired",
-     "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/pou_lav_a/00/power_hardwired",
-     "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/pou_lav_b/00/power_hardwired",
-     "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/window_bar/00/power_hardwired",
-     "gone": true,
-     "events": []
+     "events": [
+      "copper_scrapped"
+     ]
     },
     {
      "id": "cafe_corner/cellar_water",
@@ -12125,397 +11928,177 @@
     {
      "id": "cafe_corner/water_service",
      "gone": true,
-     "events": []
+     "events": [
+      "copper_scrapped"
+     ]
     },
     {
      "id": "cafe_corner/cold_main",
      "gone": true,
-     "events": []
+     "events": [
+      "copper_scrapped"
+     ]
     },
     {
      "id": "cafe_corner/cold_riser",
      "gone": true,
-     "events": []
+     "events": [
+      "copper_scrapped"
+     ]
     },
     {
      "id": "cafe_corner/cafe_cold",
      "gone": true,
-     "events": []
+     "events": [
+      "copper_scrapped"
+     ]
     },
     {
      "id": "cafe_corner/hot_kitchen",
      "gone": true,
-     "events": []
+     "events": [
+      "copper_scrapped"
+     ]
     },
     {
      "id": "cafe_corner/hot_east",
      "gone": true,
-     "events": []
+     "events": [
+      "copper_scrapped"
+     ]
     },
     {
      "id": "cafe_corner/bar_tempered",
      "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/lav_a_tempered",
-     "gone": true,
-     "events": []
+     "events": [
+      "copper_scrapped"
+     ]
     },
     {
      "id": "cafe_corner/lav_b_tempered",
      "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/stack",
-     "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/building_drain",
-     "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/house_sewer",
-     "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/fai",
-     "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/kitchen_drain",
-     "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/gas_service",
-     "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/gas_house",
-     "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/steam_main",
-     "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/steam_riser",
-     "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/elec_utility",
-     "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/feeder",
-     "gone": true,
-     "events": []
+     "events": [
+      "copper_scrapped"
+     ]
     },
     {
      "id": "cafe_corner/espresso_machine/00/cold_espresso",
      "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/dipper_well/00/cold_dipper",
-     "gone": true,
-     "events": []
+     "events": [
+      "copper_scrapped"
+     ]
     },
     {
      "id": "cafe_corner/ice_maker/00/cold_ice",
      "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/batch_brewer/00/cold_brewer",
-     "gone": true,
-     "events": []
+     "events": [
+      "copper_scrapped"
+     ]
     },
     {
      "id": "cafe_corner/hand_sink_bar/00/cold_bar_sink",
      "gone": true,
-     "events": []
+     "events": [
+      "copper_scrapped"
+     ]
     },
     {
      "id": "cafe_corner/pou_bar/00/cold_pou_bar",
      "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/lav_a/00/cold_lav",
-     "gone": true,
-     "events": []
+     "events": [
+      "copper_scrapped"
+     ]
     },
     {
      "id": "cafe_corner/lav_b/00/cold_lav",
      "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/pou_lav_a/00/cold_pou_lav",
-     "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/pou_lav_b/00/cold_pou_lav",
-     "gone": true,
-     "events": []
+     "events": [
+      "copper_scrapped"
+     ]
     },
     {
      "id": "cafe_corner/wcs/00/cold_wc",
      "gone": true,
-     "events": []
+     "events": [
+      "copper_scrapped"
+     ]
     },
     {
      "id": "cafe_corner/wcs/01/cold_wc",
      "gone": true,
-     "events": []
+     "events": [
+      "copper_scrapped"
+     ]
     },
     {
      "id": "cafe_corner/hand_sink_boh/00/cold_boh_sink",
      "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/sink_3comp/00/cold_3comp",
-     "gone": true,
-     "events": []
+     "events": [
+      "copper_scrapped"
+     ]
     },
     {
      "id": "cafe_corner/prep_sink/00/cold_prep",
      "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/mop_sink/00/cold_mop",
-     "gone": true,
-     "events": []
+     "events": [
+      "copper_scrapped"
+     ]
     },
     {
      "id": "cafe_corner/water_heater/00/cold_heater",
      "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/sink_3comp/00/hot_3comp",
-     "gone": true,
-     "events": []
+     "events": [
+      "copper_scrapped"
+     ]
     },
     {
      "id": "cafe_corner/prep_sink/00/hot_prep",
      "gone": true,
-     "events": []
+     "events": [
+      "copper_scrapped"
+     ]
     },
     {
      "id": "cafe_corner/mop_sink/00/hot_mop",
      "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/hand_sink_boh/00/hot_boh_sink",
-     "gone": true,
-     "events": []
+     "events": [
+      "copper_scrapped"
+     ]
     },
     {
      "id": "cafe_corner/hand_sink_bar/00/temp_bar_sink",
      "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/lav_a/00/temp_lav_a",
-     "gone": true,
-     "events": []
+     "events": [
+      "copper_scrapped"
+     ]
     },
     {
      "id": "cafe_corner/lav_b/00/temp_lav_b",
      "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/wcs/00/waste_wc",
-     "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/wcs/01/waste_wc",
-     "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/lav_a/00/waste_lav_a",
-     "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/lav_b/00/waste_lav_b",
-     "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/hand_sink_bar/00/waste_bar_sink",
-     "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/floor_sink_bar/00/waste_fs_bar",
-     "gone": true,
-     "events": []
+     "events": [
+      "copper_scrapped"
+     ]
     },
     {
      "id": "cafe_corner/espresso_machine/00/indirect_espresso",
      "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/dipper_well/00/indirect_dipper",
-     "gone": true,
-     "events": []
+     "events": [
+      "copper_scrapped"
+     ]
     },
     {
      "id": "cafe_corner/ice_maker/00/indirect_ice",
      "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/sink_3comp/00/waste_3comp",
-     "gone": true,
-     "events": []
+     "events": [
+      "copper_scrapped"
+     ]
     },
     {
      "id": "cafe_corner/prep_sink/00/indirect_prep",
      "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/floor_sink_kitchen/00/waste_fs_kitchen",
-     "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/mop_sink/00/waste_mop",
-     "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/hand_sink_boh/00/waste_boh_sink",
-     "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/sump/00/pumped_sump",
-     "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/radiators/00/steam_rad",
-     "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/radiators/01/steam_rad",
-     "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/radiators/02/steam_rad",
-     "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/rc_pos/00/circuit",
-     "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/rc_pastry/00/circuit",
-     "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/rc_grind/00/circuit",
-     "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/rc_espresso/00/circuit",
-     "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/rc_ice/00/circuit",
-     "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/rc_fridge/00/circuit",
-     "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/rc_brewer/00/circuit",
-     "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/rc_reach/00/circuit",
-     "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/rc_oven/00/circuit",
-     "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/rc_dining/00/circuit",
-     "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/rc_dining/01/circuit",
-     "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/rc_sump/00/circuit",
-     "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/water_heater/00/power_hardwired",
-     "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/pou_bar/00/power_hardwired",
-     "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/pou_lav_a/00/power_hardwired",
-     "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/pou_lav_b/00/power_hardwired",
-     "gone": true,
-     "events": []
-    },
-    {
-     "id": "cafe_corner/window_bar/00/power_hardwired",
-     "gone": true,
-     "events": []
+     "events": [
+      "copper_scrapped"
+     ]
     },
     {
      "id": "cafe_corner/cellar_water",
@@ -14650,7 +14233,7 @@
    "state": "damaged",
    "why": "And cut out much of the exposed copper.",
    "source": "",
-   "hit": 0
+   "hit": 25
   },
   {
    "id": "food_gone",

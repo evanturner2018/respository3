@@ -69,6 +69,42 @@ def r4(v):
     return [round(x, 4) for x in v]
 
 
+def od_m(run):
+    """A pipe's outside diameter in metres from its nominal size: copper tube is 1/8 in over, EMT and PVC more,
+    iron pipe about 0.3-0.4 in over."""
+    n, m = run["size_in"], ("emt" if run["service"] == "power" else run.get("material", "copper"))
+    return (n + {"copper": 0.125, "pvc": 0.4, "emt": 0.2}.get(m, 0.3 if n < 4 else 0.4)) * 0.0254
+
+
+def seg_dist(p1, q1, p2, q2):
+    """Shortest distance between segments p1-q1 and p2-q2."""
+    d1 = [q1[i] - p1[i] for i in range(3)]
+    d2 = [q2[i] - p2[i] for i in range(3)]
+    r = [p1[i] - p2[i] for i in range(3)]
+    dot = lambda u, v: u[0] * v[0] + u[1] * v[1] + u[2] * v[2]
+    a, e, f = dot(d1, d1), dot(d2, d2), dot(d2, r)
+    if a < 1e-12 and e < 1e-12:
+        return math.dist(p1, p2)
+    if a < 1e-12:
+        s, t = 0.0, max(0.0, min(1.0, f / e))
+    else:
+        c = dot(d1, r)
+        if e < 1e-12:
+            s, t = max(0.0, min(1.0, -c / a)), 0.0
+        else:
+            b = dot(d1, d2)
+            den = a * e - b * b
+            s = max(0.0, min(1.0, (b * f - c * e) / den)) if den > 1e-12 else 0.0
+            t = (b * s + f) / e
+            if t < 0:
+                s, t = max(0.0, min(1.0, -c / a)), 0.0
+            elif t > 1:
+                s, t = max(0.0, min(1.0, (b - c) / a)), 1.0
+    c1 = [p1[i] + d1[i] * s for i in range(3)]
+    c2 = [p2[i] + d2[i] * t for i in range(3)]
+    return math.dist(c1, c2)
+
+
 # --------------------------------------------------------------------------- records
 class Rec:
     def __init__(self, rid, kit, part, p, q, row, serves=None, s=1.0, why="", locked=False):
@@ -411,6 +447,7 @@ class Place:
         for r in self.runs:
             r["part"] = "run_" + r["id"].replace(self.pid + "/", "").replace("/", "_").replace(".", "_")
             r["path"] = [r4(p) for p in r["path"]]
+            r["od_m"] = round(od_m(r), 4)
 
     # ---- checks
     def check(self):
@@ -460,6 +497,26 @@ class Place:
                         at, m = m["path"][0], mains.get(m.get("from"))
                 ok = L <= k["max"]
                 (notes if ok else self.fail).append(f"run {run['id']} ({k['why']}): {L:.2f} m of pipe, limit {k['max']} m")
+        # pipes that pass through each other (runs joined by a tee, and circuits bundled from one panel, are fine)
+        drawn = [r for r in self.runs if r["kind"] != "receptor" and r.get("draw") is not False]
+        related = lambda a, b: (a.get("main") == b["id"] or b.get("main") == a["id"] or a.get("from") == b["id"] or
+                                b.get("from") == a["id"] or a.get("to") == b["id"] or b.get("to") == a["id"] or
+                                (a.get("main") and a.get("main") == b.get("main") and a["service"] in ("power", "drain")))
+        def joins(a, b):   # a run whose end sits on another run is joined to it (a tee, a stack base)
+            reach = (a["od_m"] + b["od_m"]) / 2
+            return any(min(seg_dist(e, e, u, v) for u, v in zip(b["path"], b["path"][1:])) < reach
+                       for e in (a["path"][0], a["path"][-1]))
+
+        clashes = []
+        for i, a in enumerate(drawn):
+            for b in drawn[i + 1:]:
+                if related(a, b) or joins(a, b) or joins(b, a):
+                    continue
+                gap = min(seg_dist(p, q, u, v) for p, q in zip(a["path"], a["path"][1:]) for u, v in zip(b["path"], b["path"][1:]))
+                if gap < (a["od_m"] + b["od_m"]) / 2 - 0.002:
+                    clashes.append(f"{a['id'].replace(self.pid + '/', '')} x {b['id'].replace(self.pid + '/', '')}")
+        (self.fail if clashes else notes).append(f"no pipe passes through another ({len(drawn)} runs)" +
+                                                 (f": {len(clashes)} clash: " + "; ".join(clashes) if clashes else ""))
         # every branch starts on its main and ends at its fixture's port
         bad = []
         for run in self.runs:
