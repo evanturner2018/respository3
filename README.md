@@ -23,10 +23,12 @@ phone   download .glb → arrange in Nomad → export .glb → hand back to Clau
 | `site/kit/street/` | Street corner kit for the café corner: ground in the café's frame, street furniture, work zone |
 | `site/kit/masonry/` | Brick-up kit: a brick and 4 m wall bays built brick by brick from data, with Damaged and Ruined states |
 | `site/kit/terrain/` | Ground tiles (hillside, river bank, cliff with scree), 32 m square, from ImmSim's ground generator; solid and diggable (one `.vol` per tile) |
+| `site/kit/nature/` | Trees, ivy and ground plants grown from species data: bark segments and modelled leaves, with dead and dried-out states, and a gallery scene |
 | `site/vendor/three/` | three.js r170, vendored so the site has no CDN dependency |
 | `tools/build_scifi_kit.py`, `tools/build_alley_kit.py` | Regenerate the kits (`pip install bpy`, then run them) |
 | `tools/build_masonry_kit.py`, `tools/masonry_layout.py`, `tools/data/masonry.json` | The masonry kit: data, brick layout and the check that it tiles exactly |
 | `tools/build_terrain_kit.py`, `tools/generate_ground.py`, `tools/data/terrain.json` | The terrain kit: ground intent per tile, the game's offline ground generator (needs `fastscapelib==0.3.0`, scipy), and the bake of its ground layers |
+| `tools/build_nature_kit.py`, `tools/nature_layout.py`, `tools/data/nature.json` | The nature kit: species and part data, the growth layout and its checks, and the mesh build (needs numpy) |
 | `tools/kitlib.py`, `tools/textures.py` | Shared kit-building code and seamless procedural textures |
 | `.github/workflows/pages.yml` | Deploys `site/` to GitHub Pages |
 | `tests/` | Phone-size browser tests (`e2e.py`) and a builder for Fab-style import fixtures |
@@ -83,6 +85,15 @@ phone   download .glb → arrange in Nomad → export .glb → hand back to Clau
   topsoil, clay subsoil and weathered rock over limestone, shale and sandstone beds, with a subway tube under the cliff.
   Holes cut through the beds, rubble falls into them, and holes and tunnels are shaded darker the more shut in they are.
   Looks: *Dry* and *After rain*.
+- **Nature** (trees and plants): 19 parts grown from `tools/data/nature.json`: London plane (15 and 45 years, and
+  standing dead), tree-of-heaven (1, 6 and 25 years), silver maple (40 years) and a log fallen from one, staghorn sumac,
+  ostrich fern, crack weeds, meadow grass, cattails, cushion moss, leaf litter, Boston ivy for the two masonry bays, and a
+  fiddle-leaf fig in its pot (healthy and dried out). Each plant is a composite like the brick walls: bark segments
+  along branches that all reach the ground through their parents, thinning toward the tips, and modelled leaves set by
+  the species' rule, sized to published heights, spreads and trunk widths for its age. `python3 tools/nature_layout.py`
+  checks it. Each ivy part is built in its bay's frame: place it on the masonry bay at the same position and turn.
+  There are no shadows in the viewer, so leaves and twigs are shaded by how open they are to the sky.
+  ☰ → Scenes → *Nature gallery* lays everything out. Looks: *Summer*, *Autumn* and *Bare (branches only)*.
 - **Street corner** (for the café corner place): sidewalks, the corner with its ramps, the avenue and side street,
   a water-service dig (as dug, flooded, silted up) with its pump hoses, street furniture, a work zone, neighbour
   ground floors, and 30-year versions of the paving and the tree. Ground parts are modelled in the café's frame and

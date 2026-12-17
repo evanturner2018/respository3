@@ -41,6 +41,12 @@
       "label": "Caf\u00e9 services",
       "note": "Every pipe, drain and circuit \u00b7 Plain and Traced looks",
       "manifest": "cafe_runs/kit.json"
+    },
+    {
+      "id": "nature",
+      "label": "Nature",
+      "note": "Trees, ivy, ground plants \u00b7 grown from species data \u00b7 3 looks",
+      "manifest": "nature/kit.json"
     }
   ]
 }

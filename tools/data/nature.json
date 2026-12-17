@@ -1,0 +1,227 @@
+{
+  "about": "The nature kit's plants as composites (DESIGN.md §9 Composite parts, recipe plus deltas): a plant is bark segments along branch paths and leaves placed on them, laid out by one branching rule (tools/nature_layout.py) whose numbers come from its species, the way a masonry bay is a brick plus a bond. Read by tools/build_nature_kit.py. Lengths are metres unless named _mm; angles degrees; z up, the plant's foot at the origin. A species gives height, spread and trunk diameter at breast height by age (from the sources), a crown envelope, its trunk, its branch levels (limbs, branches, twigs), its leaves and fruit; stages give a young plant's own numbers (deltas on the rule). A part is a species at an age and seed, optionally in a state (dead, fallen) or with its own deltas. The viewer shows at most leaves.max leaves of a plant, drawn at leaves.scale of their real size: an LOD of the real count, which the kit entry reports. Every number is a starting value to tune by eye in the viewer.",
+  "tolerance": 0.15,
+  "materials": {
+    "Material.Wood": {"density_kg_m3": 850, "break_energy_j": 400, "about": "green (living) hardwood, starting value"},
+    "Material.DeadWood": {"density_kg_m3": 550, "break_energy_j": 150, "about": "seasoned standing deadwood, starting value"},
+    "Material.Leaf": {"areal_kg_m2": 0.12, "about": "fresh broadleaf mass per area, starting value"}
+  },
+  "leaves": {
+    "plane": {"kind": "palmate", "length_mm": 150, "width_mm": 180, "petiole_mm": 45, "lobes": [[-55, 0.82], [0, 1.0], [55, 0.82]], "sinus": 0.32, "base_deg": 118, "base_len": 0.3, "droop": 0.12, "about": "3-5 lobed, 6-7 in (15-18 cm) wide, drawn with its 3 main lobes"},
+    "silver_maple": {"kind": "palmate", "length_mm": 120, "width_mm": 115, "petiole_mm": 60, "lobes": [[-95, 0.45], [-48, 0.8], [0, 1.0], [48, 0.8], [95, 0.45]], "sinus": 0.62, "base_deg": 150, "base_len": 0.1, "droop": 0.16, "about": "deeply 5-lobed"},
+    "ailanthus": {"kind": "pinnate", "length_mm": 620, "petiole_mm": 100, "pairs": [6, 10], "terminal": true, "rachis_mm": [6, 2], "arch": 0.14, "angle_deg": 72, "sizes": [[0, 0.7], [0.3, 1.0], [0.8, 0.95], [1, 0.75]], "leaflet": {"length_mm": 100, "width_mm": 40, "rows": [[0, 0], [0.3, 1.0], [1, 0]], "flat": true}, "about": "pinnately compound, 30-90 cm (to 1 m on sprouts), 10-27 leaflets 4-15 cm"},
+    "ailanthus_leaflet": {"kind": "profile", "length_mm": 100, "width_mm": 36, "rows": [[0, 0.3], [0.3, 1.0], [0.7, 0.7], [1, 0]], "cup": 0.05, "droop": 0.05, "about": "one leaflet, fallen on its own (litter)"},
+    "sumac": {"kind": "pinnate", "length_mm": 450, "petiole_mm": 60, "pairs": [6, 11], "terminal": true, "rachis_mm": [5, 2], "arch": 0.2, "angle_deg": 80, "sizes": [[0, 0.65], [0.25, 0.95], [0.75, 1.0], [1, 0.8]], "leaflet": {"length_mm": 95, "width_mm": 26, "rows": [[0, 0], [0.25, 1.0], [1, 0]], "flat": true}, "about": "pinnately compound, 20-40 cm, 11-31 coarsely toothed leaflets"},
+    "boston_ivy": {"kind": "palmate", "length_mm": 115, "width_mm": 130, "petiole_mm": 0, "lobes": [[-48, 0.75], [0, 1.0], [48, 0.75]], "sinus": 0.3, "base_deg": 125, "base_len": 0.28, "droop": 0.05, "about": "3-lobed, 4-8 in (10-20 cm) wide; its stalk is drawn from the stem"},
+    "fern_frond": {"kind": "pinnate", "length_mm": 900, "petiole_mm": 90, "pairs": [22, 28], "terminal": true, "rachis_mm": [7, 2], "arch": 0.22, "angle_deg": 80, "sizes": [[0, 0.12], [0.25, 0.45], [0.65, 1.0], [0.88, 0.75], [1, 0.3]], "leaflet": {"length_mm": 120, "width_mm": 24, "rows": [[0, 0.55], [0.15, 1.0], [0.3, 0.7], [0.45, 0.92], [0.6, 0.62], [0.78, 0.72], [1, 0]], "flat": true}, "about": "ostrich fern: widest above the middle, tapering gradually to the base; pinnae lobed nearly to the midrib"},
+    "grass": {"kind": "blade", "length_mm": 480, "width_mm": 7, "rows": [[0, 1.0], [0.45, 0.9], [0.8, 0.55], [1, 0]], "arch_deg": 75, "twist_deg": 25},
+    "crabgrass": {"kind": "blade", "length_mm": 140, "width_mm": 6, "rows": [[0, 1.0], [0.6, 0.8], [1, 0]], "arch_deg": 55, "twist_deg": 15},
+    "cattail": {"kind": "blade", "length_mm": 1500, "width_mm": 18, "rows": [[0, 1.0], [0.3, 1.0], [0.65, 0.85], [0.88, 0.55], [1, 0]], "arch_deg": 40, "twist_deg": 70, "about": "strap leaves 1-2.5 cm wide, to 2 m"},
+    "dandelion": {"kind": "profile", "length_mm": 190, "width_mm": 48, "rows": [[0, 0.12], [0.2, 0.42], [0.27, 0.2], [0.43, 0.68], [0.51, 0.32], [0.68, 0.85], [0.76, 0.5], [0.9, 0.72], [1, 0]], "cup": 0.04, "droop": -0.06, "about": "runcinate: lobes pointing back toward the crown"},
+    "plantain": {"kind": "profile", "length_mm": 100, "width_mm": 70, "petiole_mm": 40, "rows": [[0, 0.35], [0.2, 0.85], [0.5, 1.0], [0.8, 0.72], [1, 0]], "cup": 0.1, "droop": -0.04, "about": "broadleaf plantain: ovate, parallel-veined"},
+    "fig": {"kind": "profile", "length_mm": 330, "width_mm": 210, "petiole_mm": 40, "rows": [[0, 0.32], [0.12, 0.72], [0.3, 0.66], [0.5, 0.8], [0.72, 1.0], [0.9, 0.84], [0.97, 0.42], [1, 0]], "cup": 0.08, "droop": 0.04, "about": "fiddle-leaf fig: violin-shaped (panduriform), 25-45 cm"}
+  },
+  "species": {
+    "london_plane": {
+      "label": "London plane", "latin": "Platanus × acerifolia", "form": "tree", "bark": "bark_plane",
+      "about": "New York's commonest street tree. A straight trunk with flaking camouflage bark, a broad crown of big spreading limbs. A street tree's crown is raised (clear_m) to clear the sidewalk.",
+      "height_m": [[0, 2.5], [15, 9.5], [45, 20.0]],
+      "spread_m": [[0, 1.2], [15, 6.5], [45, 15.0]],
+      "dbh_m": [[0, 0.06], [15, 0.25], [45, 0.62]],
+      "rule": {
+        "crown": {"base": 0.3, "widest": 0.45, "foot": 0.55, "top": 0.2, "lobes": 0.1, "fill": 0.92},
+        "trunk": {"leader": 0.8, "lean_deg": 2.5, "up_deg_m": 2, "wobble_deg_m": 3, "seg_m": 0.5, "taper": 0.12},
+        "levels": [
+          {"per_m": 1.5, "angle_deg": [72, 45], "angle_var": 8, "phyllotaxis": "spiral", "length": "reach", "reach": [0.8, 1.0], "up_deg_m": 2.5, "wobble_deg_m": 6, "seg_m": 0.4, "min_m": 0.5},
+          {"per_m": 2.2, "start": 0.15, "angle_deg": [55, 40], "angle_var": 12, "length": "reach", "reach": [0.45, 0.9], "up_deg_m": 3, "wobble_deg_m": 14, "seg_m": 0.3, "inward": -0.3, "down": -0.5, "min_m": 0.25, "slack": 1.02},
+          {"per_m": 2.2, "start": 0.2, "angle_deg": [55, 45], "angle_var": 14, "length_m": [0.3, 0.65], "wobble_deg_m": 30, "seg_m": 0.2, "inward": -0.6, "down": -0.7, "min_m": 0.12, "slack": 1.08}
+        ],
+        "leaves": {"shape": "plane", "mat": "leaf_plane", "on": [3], "per_m": 9, "start": 0.1, "tip": 2, "petioles": false, "simple": true, "petiole_deg": 55, "droop": 0.25, "face_up": 1.0, "face_out": 0.5, "max": 2600, "scale": 1.3},
+        "twig_r_m": 0.003,
+        "fruit": {"kind": "plane_balls", "on": [3], "chance": 0.05}
+      },
+      "sources": ["https://mortonarb.org/plant-and-protect/trees-and-plants/london-planetree/"]
+    },
+    "ailanthus": {
+      "label": "Tree-of-heaven", "latin": "Ailanthus altissima", "form": "tree", "bark": "bark_ailanthus",
+      "about": "The first tree into an abandoned city: up through cracks and rotted floors, 1-2 m in its first year. A sapling is one stem and leaves; it grows few, stout branches with huge compound leaves bunched at their tips; smooth grey bark with pale diamond fissures.",
+      "height_m": [[0, 0.2], [1, 1.5], [6, 6.5], [25, 15.0]],
+      "spread_m": [[1, 1.4], [6, 3.6], [25, 9.5]],
+      "dbh_m": [[1, 0.018], [6, 0.10], [25, 0.32]],
+      "rule": {
+        "crown": {"base": 0.25, "widest": 0.55, "foot": 0.4, "top": 0.25, "lobes": 0.16, "fill": 0.88},
+        "trunk": {"leader": 0.32, "forks": [2, 3], "fork_deg": 26, "fork_up_deg_m": 5, "lean_deg": 4, "up_deg_m": 2, "wobble_deg_m": 4, "seg_m": 0.4, "taper": 0.1},
+        "levels": [
+          {"per_m": 0.9, "start": 0.15, "angle_deg": [62, 42], "angle_var": 9, "length": "reach", "reach": [0.8, 1.0], "up_deg_m": 4, "wobble_deg_m": 8, "seg_m": 0.35, "inward": -0.3, "min_m": 0.6},
+          {"per_m": 1.3, "start": 0.3, "angle_deg": [50, 38], "angle_var": 10, "length": "reach", "reach": [0.5, 0.95], "up_deg_m": 6, "wobble_deg_m": 12, "seg_m": 0.25, "inward": -0.2, "down": -0.3, "min_m": 0.3, "slack": 1.04}
+        ],
+        "leaves": {"shape": "ailanthus", "mat": "leaf_ailanthus", "on": [1, 2], "per_m": 3.0, "outer_m": 1.5, "start": 0.4, "tip": [5, 7], "tip_deg": 58, "petiole_deg": 60, "droop": 0.3, "face_up": 1.0, "face_out": 0.3, "max": 330, "scale": 1.35},
+        "twig_r_m": 0.006,
+        "fruit": {"kind": "samaras", "on": [2], "chance": 0.35}
+      },
+      "stages": [
+        {"until": 2, "depth": 0, "crown": {"base": 0.25, "widest": 0.6, "foot": 0.5, "lobes": 0.05, "fill": 1.0},
+         "trunk": {"leader": 0.62, "forks": null, "wobble_deg_m": 7, "up_deg_m": 4, "seg_m": 0.2},
+         "leaves": {"on": [0], "per_m": 8, "start": 0.3, "tip": [3, 4], "tip_deg": 35, "petiole_deg": 50, "droop": 0.15, "scale": 1.25},
+         "twig_r_m": 0.004, "fruit": null},
+        {"until": 10, "depth": 1, "crown": {"base": 0.4, "widest": 0.6, "foot": 0.4, "lobes": 0.12},
+         "trunk": {"leader": 0.8, "forks": null},
+         "levels": [{"per_m": 1.6, "start": 0.0, "angle_deg": [55, 38], "angle_var": 8, "length": "reach", "reach": [0.8, 1.0], "up_deg_m": 8, "wobble_deg_m": 10, "seg_m": 0.25, "min_m": 0.4}],
+         "leaves": {"on": [0, 1], "per_m": 3.0, "outer_m": 1.6, "start": 0.3, "tip": [6, 8], "scale": 1.15},
+         "fruit": null}
+      ],
+      "sources": ["https://www.nwcb.wa.gov/images/weeds/Ailanthus-altissima.pdf", "Kowarik & Säumel 2007, Biological flora of Central Europe: Ailanthus altissima", "Del Tredici, Wild Urban Plants of the Northeast"]
+    },
+    "silver_maple": {
+      "label": "Silver maple", "latin": "Acer saccharinum", "form": "tree", "bark": "bark_maple",
+      "about": "Stream banks, flood plains and lake edges; an old city tree too. A short bole that divides into a few big ascending limbs (a vase), branch tips that droop, deeply cut leaves, opposite buds; shaggy grey bark.",
+      "height_m": [[0, 1.0], [10, 9.0], [40, 21.0]],
+      "spread_m": [[10, 6.0], [40, 15.0]],
+      "dbh_m": [[10, 0.2], [40, 0.55]],
+      "rule": {
+        "crown": {"base": 0.25, "widest": 0.62, "foot": 0.3, "top": 0.3, "lobes": 0.12, "fill": 0.9},
+        "trunk": {"leader": 0.22, "forks": [3, 4], "fork_deg": 25, "fork_up_deg_m": 2.5, "lean_deg": 4, "up_deg_m": 1, "wobble_deg_m": 3, "seg_m": 0.5, "taper": 0.15},
+        "levels": [
+          {"per_m": 1.1, "start": 0.15, "angle_deg": [58, 40], "angle_var": 9, "phyllotaxis": "spiral", "length": "reach", "reach": [0.8, 1.0], "up_deg_m": 1.0, "wobble_deg_m": 6, "seg_m": 0.4, "inward": -0.4, "min_m": 0.6},
+          {"per_m": 1.4, "start": 0.2, "angle_deg": [55, 45], "angle_var": 10, "phyllotaxis": "opposite", "length": "reach", "reach": [0.4, 0.85], "up_deg_m": -4, "wobble_deg_m": 12, "seg_m": 0.3, "inward": -0.3, "down": -0.75, "min_m": 0.3, "slack": 1.03},
+          {"per_m": 1.0, "start": 0.25, "angle_deg": [52, 45], "angle_var": 12, "phyllotaxis": "opposite", "length_m": [0.3, 0.65], "up_deg_m": -12, "wobble_deg_m": 22, "seg_m": 0.2, "inward": -0.5, "down": -0.85, "min_m": 0.12, "slack": 1.08}
+        ],
+        "leaves": {"shape": "silver_maple", "mat": "leaf_maple", "phyllotaxis": "opposite", "on": [3], "per_m": 5.5, "start": 0.1, "petioles": false, "simple": true, "tip": 2, "petiole_deg": 55, "droop": 0.35, "face_up": 1.0, "face_out": 0.45, "max": 2600, "scale": 1.35},
+        "twig_r_m": 0.0025
+      },
+      "sources": ["https://research.fs.usda.gov/silvics/silver-maple"]
+    },
+    "staghorn_sumac": {
+      "label": "Staghorn sumac", "latin": "Rhus typhina", "form": "tree", "bark": "bark_sumac",
+      "about": "A clonal thicket of vacant lots and rail cuts: a few stout, velvety, forked stems, compound leaves bunched at the tips, upright cones of red fruit.",
+      "height_m": [[8, 3.6]],
+      "spread_m": [[8, 3.4]],
+      "dbh_m": [[8, 0.06]],
+      "rule": {
+        "crown": {"base": 0.4, "widest": 0.72, "foot": 0.3, "top": 0.55, "flat": 4.0, "lobes": 0.15, "fill": 0.92},
+        "trunk": {"stems": 6, "clump_m": 1.0, "leader": 0.7, "forks": [2, 3], "fork_deg": 34, "fork_up_deg_m": 5, "lean_deg": 4, "up_deg_m": 2, "wobble_deg_m": 7, "seg_m": 0.25, "taper": 0.1},
+        "levels": [],
+        "leaves": {"shape": "sumac", "mat": "leaf_sumac", "on": [0], "per_m": 2.5, "outer_m": 0.45, "start": 0.6, "tip": [5, 8], "tip_deg": 60, "petiole_deg": 62, "droop": 0.25, "face_up": 1.0, "face_out": 0.3, "max": 300, "scale": 1.0},
+        "twig_r_m": 0.008,
+        "fruit": {"kind": "sumac_cone", "on": [0], "chance": 0.6}
+      },
+      "sources": ["https://www.fs.usda.gov/wildflowers/plant-of-the-week/rhus_typhina.shtml"]
+    },
+    "fiddle_leaf_fig": {
+      "label": "Fiddle-leaf fig", "latin": "Ficus lyrata", "form": "tree", "bark": "bark_fig",
+      "about": "A café's potted fig by the window for the light: one stem, big leathery violin-shaped leaves (blades 20-38 cm, dull, not glossy) spiralling up it.",
+      "height_m": [[4, 1.1]],
+      "spread_m": [[4, 0.72]],
+      "dbh_m": [[4, 0.026]],
+      "rule": {
+        "depth": 0,
+        "crown": {"base": 0.32, "widest": 0.55, "foot": 0.5, "top": 0.35, "lobes": 0.06, "fill": 1.0},
+        "trunk": {"leader": 0.82, "lean_deg": 3, "up_deg_m": 4, "wobble_deg_m": 9, "seg_m": 0.12, "taper": 0.3},
+        "levels": [],
+        "leaves": {"shape": "fig", "mat": "leaf_fig", "on": [0], "per_m": 17, "start": 0.38, "tip": [2, 3], "tip_deg": 28, "petiole_deg": 64, "droop": 0.06, "face_up": 0.6, "face_out": 0.7, "scale": 1.0, "size_var": [0.75, 1.05]},
+        "twig_r_m": 0.006
+      },
+      "sources": ["https://plants.ces.ncsu.edu/plants/all/ficus-lyrata/"]
+    },
+    "ostrich_fern": {
+      "label": "Ostrich fern", "latin": "Matteuccia struthiopteris", "form": "rosette",
+      "about": "A shuttlecock of fronds from one crown, each widest above the middle and tapering to its base, in damp shade.",
+      "groups": [{"leaf": "fern_frond", "mat": "leaf_fern", "count": [8, 11], "tilt_deg": [16, 44], "size": [0.72, 1.08], "spread_m": 0.03, "face_var": 8}],
+      "sources": ["https://minnesotawildflowers.info/fern/ostrich-fern"]
+    },
+    "crack_weeds": {
+      "label": "Crack weeds", "latin": "Taraxacum officinale, Plantago major, Digitaria",
+      "form": "rosette",
+      "about": "What comes up first in a crack in the pavement: a dandelion in flower and seed, broadleaf plantain with its spikes, and crabgrass, strung along the crack.",
+      "groups": [
+        {"at": [0.0, 0.0], "leaf": "dandelion", "mat": "leaf_weed", "count": [9, 13], "tilt_deg": [58, 80], "size": [0.65, 1.05], "spread_m": 0.01,
+         "stalks": {"kind": "dandelion", "count": [2, 3], "height_m": [0.12, 0.28], "r_mm": [2.0, 1.5], "mat": "stalk", "lean_deg": [5, 28], "segs": 4}},
+        {"at": [0.03, 0.02], "leaf": "dandelion", "mat": "leaf_weed", "count": [0, 0], "tilt_deg": [60, 80],
+         "stalks": {"kind": "puff", "count": [1, 1], "height_m": [0.3, 0.36], "r_mm": [2.0, 1.5], "mat": "stalk", "lean_deg": [4, 10], "segs": 4}},
+        {"at": [0.25, 0.04], "leaf": "plantain", "mat": "leaf_weed", "count": [6, 8], "tilt_deg": [48, 72], "size": [0.75, 1.1], "spread_m": 0.01,
+         "stalks": {"kind": "spike", "count": [2, 3], "height_m": [0.12, 0.24], "r_mm": [1.6, 1.2], "mat": "stalk", "lean_deg": [3, 15], "segs": 3}},
+        {"at": [-0.22, -0.03], "leaf": "crabgrass", "mat": "grass", "count": [16, 22], "tilt_deg": [30, 80], "size": [0.7, 1.15], "spread_m": 0.03}
+      ],
+      "sources": ["Del Tredici, Wild Urban Plants of the Northeast"]
+    },
+    "meadow_grass": {
+      "label": "Meadow grass", "latin": "Dactylis glomerata", "form": "rosette",
+      "about": "A clump of orchardgrass, the old-field grass of vacant lots: arching blades and a few seed heads.",
+      "groups": [{"leaf": "grass", "mat": "grass", "count": [40, 52], "tilt_deg": [4, 38], "size": [0.65, 1.15], "spread_m": 0.045,
+                  "stalks": {"kind": "panicle", "count": [4, 6], "height_m": [0.62, 0.9], "r_mm": [1.4, 1.0], "mat": "grass_stalk", "lean_deg": [2, 14], "segs": 5}}],
+      "sources": ["Bazzaz 1968, old-field succession"]
+    },
+    "cattail": {
+      "label": "Broadleaf cattail", "latin": "Typha latifolia", "form": "rosette",
+      "about": "Shoots of tall strap leaves (10-23 mm wide) at the water's edge, and stems carrying the brown female spike with the thinner male spike right above it, no gap between them.",
+      "groups": [
+        {"at": [0.0, 0.0], "leaf": "cattail", "mat": "leaf_cattail", "count": [7, 9], "tilt_deg": [2, 18], "size": [0.8, 1.1], "spread_m": 0.02,
+         "stalks": {"kind": "cattail", "count": [1, 1], "height_m": [1.6, 1.9], "r_mm": [5.0, 3.5], "mat": "cattail_stem", "lean_deg": [0, 5], "segs": 6}},
+        {"at": [0.24, 0.1], "leaf": "cattail", "mat": "leaf_cattail", "count": [6, 8], "tilt_deg": [3, 20], "size": [0.7, 1.0], "spread_m": 0.02,
+         "stalks": {"kind": "cattail", "count": [1, 1], "height_m": [1.4, 1.7], "r_mm": [5.0, 3.5], "mat": "cattail_stem", "lean_deg": [0, 6], "segs": 6}},
+        {"at": [-0.18, 0.16], "leaf": "cattail", "mat": "leaf_cattail", "count": [6, 8], "tilt_deg": [3, 22], "size": [0.65, 0.95], "spread_m": 0.02},
+        {"at": [0.05, -0.22], "leaf": "cattail", "mat": "leaf_cattail", "count": [5, 7], "tilt_deg": [4, 22], "size": [0.6, 0.9], "spread_m": 0.02}
+      ],
+      "sources": ["https://www.minnesotawildflowers.info/aquatic/broad-leaf-cat-tail"]
+    }
+  },
+  "states": {
+    "dead_tree": {"about": "Standing dead: leaves and twigs long gone, half the branches fallen, the top snapped and some limbs broken; bark gone to bare grey wood.",
+                  "drop": {"3": 1.0, "2": 0.55}, "break_top": [0.6, 0.78], "break": 0.3, "bark": "wood_dead", "tips": "broken"},
+    "dead_potted": {"about": "A potted plant left without water: most leaves dropped and lie dry around the pot, the rest hang brown.",
+                    "keep_leaves": 3, "leaf_mat": "leaf_dry", "droop_deg": 55,
+                    "litter": {"count": 12, "size_m": [1.3, 1.1], "leaves": [["fig", 1]], "scale": 0.9, "curl": [0.2, 0.45], "pile": 0.6, "avoid_m": 0.23}}
+  },
+  "ivy": {
+    "about": "Boston ivy (Parthenocissus tricuspidata) climbing a masonry bay by space colonisation over its face: stems on adhesive pads flat to the brick, leaves out on their stalks. Built in the bay's own frame, so the part sits on the bay at the same position and turn.",
+    "points_per_m2": 110, "seg_m": 0.06, "influence_m": 0.4, "kill_m": 0.07, "iterations": 200, "up": 0.3, "thin_top": 0.45, "reach": 0.98,
+    "margin_m": 0.04, "stem_gap_m": 0.012, "r_tip_m": 0.002, "r_base_m": 0.016,
+    "leaves": {"shape": "boston_ivy", "mat": "leaf_ivy", "step_m": 0.065, "skip": 0.08, "base_scale": 1.35, "top_scale": 0.85, "stand_m": [0.03, 0.11]},
+    "sources": ["https://dendro.cnre.vt.edu/dendrology/syllabus/factsheet.cfm?ID=301", "Runions, Lane & Prusinkiewicz 2007, Modeling trees with a space colonization algorithm"]
+  },
+  "moss": {
+    "about": "Cushion moss (Bryum, Ceratodon) on damp paving or a wall's foot: domes of shoots, some with spore capsules on red stalks.",
+    "patch_m": 0.6, "cushions": [8, 12], "radius_m": [0.05, 0.13], "height_of_radius": [0.3, 0.55], "fruiting": 0.45, "capsules": [4, 9], "seta_m": [0.012, 0.024]
+  },
+  "parts": [
+    {"id": "plane_15", "label": "London plane, 15 years", "category": "trees", "species": "london_plane", "age": 15, "seed": 11, "clear_m": 2.5, "rule": {"levels": [{}, {"per_m": 3.2}, {"per_m": 4.5}], "leaves": {"per_m": 20, "max": 2800, "scale": 1.8}}, "replaces": "street/street_tree",
+     "why": "A street tree 15 years after planting, its crown raised 2.5 m to clear the sidewalk."},
+    {"id": "plane_45", "label": "London plane, 45 years", "category": "trees", "species": "london_plane", "age": 45, "seed": 12, "clear_m": 2.8, "rule": {"levels": [{}, {}, {"per_m": 1.3}], "leaves": {"per_m": 22, "max": 4000, "scale": 2.4}}, "replaces": "street/street_tree_grown",
+     "why": "The street tree 30 years on, never pruned again."},
+    {"id": "plane_45_dead", "label": "London plane, dead", "category": "trees", "species": "london_plane", "age": 45, "seed": 12, "clear_m": 2.8, "rule": {"levels": [{}, {}, {"per_m": 1.3}], "leaves": {"per_m": 22, "max": 4000, "scale": 2.4}}, "state": "dead_tree",
+     "why": "The same tree standing dead: twigs gone, top snapped, bark flaked off."},
+    {"id": "ailanthus_1", "label": "Tree-of-heaven, 1 year", "category": "trees", "species": "ailanthus", "age": 1, "seed": 21, "replaces": "cafe/sapling",
+     "why": "A first-year tree-of-heaven: one stem and its big compound leaves, up through a crack."},
+    {"id": "ailanthus_6", "label": "Tree-of-heaven, 6 years", "category": "trees", "species": "ailanthus", "age": 6, "seed": 22, "replaces": "cafe/ailanthus",
+     "why": "Six years on: a few stout branches with the leaves bunched at their tips."},
+    {"id": "ailanthus_25", "label": "Tree-of-heaven, 25 years", "category": "trees", "species": "ailanthus", "age": 25, "seed": 23,
+     "why": "A grown tree-of-heaven over a vacant lot, with its seed clusters."},
+    {"id": "silver_maple_40", "label": "Silver maple, 40 years", "category": "trees", "species": "silver_maple", "age": 40, "seed": 31, "rule": {"levels": [{}, {}, {"per_m": 0.65}], "leaves": {"per_m": 14, "max": 3400, "scale": 2.4}},
+     "why": "A river-bank silver maple: a short trunk dividing into big ascending limbs."},
+    {"id": "log", "label": "Fallen silver maple", "category": "trees", "form": "log", "from": "silver_maple_40", "length_m": 9.0, "snap_m": 0.5, "stub_m": [0.3, 1.1], "seed": 32,
+     "why": "The silver maple's trunk where it fell, its limbs broken to stubs."},
+    {"id": "sumac", "label": "Staghorn sumac", "category": "shrubs", "species": "staghorn_sumac", "age": 8, "seed": 41,
+     "why": "A sumac thicket's stems, compound leaves at the tips and red fruit cones."},
+    {"id": "fern", "label": "Ostrich fern", "category": "ground", "species": "ostrich_fern", "seed": 51, "replaces": "cafe/fern",
+     "why": "A fern in damp shade, its fronds in a shuttlecock."},
+    {"id": "weeds", "label": "Crack weeds", "category": "ground", "species": "crack_weeds", "seed": 52, "replaces": "cafe/weeds",
+     "why": "Dandelion, plantain and crabgrass along a crack in the paving."},
+    {"id": "grass", "label": "Meadow grass", "category": "ground", "species": "meadow_grass", "seed": 53,
+     "why": "A clump of orchardgrass with its seed heads."},
+    {"id": "cattail", "label": "Cattail", "category": "ground", "species": "cattail", "seed": 54,
+     "why": "Cattail shoots and flower spikes at the water's edge."},
+    {"id": "moss", "label": "Cushion moss", "category": "ground", "form": "moss", "seed": 55, "replaces": "cafe/moss",
+     "why": "Moss cushions where water lies, some with spore capsules."},
+    {"id": "litter", "label": "Leaf litter", "category": "ground", "form": "litter", "seed": 56, "replaces": "cafe/leaves",
+     "litter": {"count": 170, "size_m": [1.1, 0.75], "leaves": [["plane", 3], ["silver_maple", 2], ["ailanthus_leaflet", 3]], "scale": 1.0, "curl": [0.15, 0.4], "pile": 1.3},
+     "why": "Fallen leaves of the trees above, dried and drifted."},
+    {"id": "ivy_bay", "label": "Boston ivy on a wall bay", "category": "walls", "form": "ivy", "bay": "bay_plain", "roots_x": [-1.6, -0.5, 0.6, 1.5], "seed": 61, "fits": "masonry/bay_plain",
+     "why": "Boston ivy up a 4 x 3 m brick bay; place it on masonry/bay_plain at the same position and turn."},
+    {"id": "ivy_bay_window", "label": "Boston ivy on a window bay", "category": "walls", "form": "ivy", "bay": "bay_window", "roots_x": [-1.6, -0.9, 0.9, 1.6], "seed": 62, "fits": "masonry/bay_window",
+     "why": "Boston ivy round a window bay, clear of the opening; place it on masonry/bay_window at the same position and turn."},
+    {"id": "fig", "label": "Fiddle-leaf fig in a pot", "category": "indoor", "species": "fiddle_leaf_fig", "age": 4, "seed": 71, "pot": {"profile": [[0.13, 0.0], [0.18, 0.34], [0.19, 0.36]], "soil_m": 0.32, "wall_m": 0.015}, "replaces": "cafe/plant_floor",
+     "why": "The café's fig by the window, for the light."},
+    {"id": "fig_dead", "label": "Fiddle-leaf fig, dead", "category": "indoor", "species": "fiddle_leaf_fig", "age": 4, "seed": 71, "state": "dead_potted", "pot": {"profile": [[0.13, 0.0], [0.18, 0.34], [0.19, 0.36]], "soil_m": 0.32, "wall_m": 0.015}, "replaces": "cafe/plant_dead",
+     "why": "The same fig after the café closed: leaves dropped round the pot."}
+  ]
+}

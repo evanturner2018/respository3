@@ -476,6 +476,52 @@ async def t_terrain(page):
     assert not page.errors, page.errors
 
 
+async def t_nature(page):
+    """The nature kit: plants load at their built size with their sun-and-shade tints, every layout check passed
+    when it was built, Bare hides the leaves and keeps the wood, and the gallery stands each ivy on its masonry bay."""
+    import json
+    kit = json.loads((SITE / "kit" / "nature" / "kit.json").read_text())
+    scene = json.loads((SITE / "kit" / "nature" / kit["scenes"][0]["file"]).read_text())
+    comp = kit["composites"]
+    assert set(comp) == {p["id"] for p in kit["parts"]}, "a composite entry for every plant"
+    assert all(any("within 15%" in f for f in c["check"]) for c in comp.values() if "height_m" in c and "state" not in c), \
+        "a living tree is the size of its species at its age"
+    await page.click("#menuBtn")
+    await page.click("#kitList .kit:has(.name:text-is('Nature'))")
+    await page.click("#menuBtn")
+    assert await page.evaluate("[...document.querySelectorAll('#lookSeg button')].map(b => b.textContent)") == \
+        [look["label"] for look in kit["looks"]]
+    await page.mouse.click(375, 300)  # close the drawer
+    for part in ["plane_15", "fern", "ivy_bay", "fig"]:  # a tree, a ground plant, the ivy and a potted plant
+        await add(page, part)
+        b = await world_bounds(page)
+        size = next(p["size"] for p in kit["parts"] if p["id"] == part)
+        assert close([b["max"][i] - b["min"][i] for i in range(3)], size, 0.02), (part, b, size)
+    tints = await page.evaluate(f"""(() => {{ let n = 0; const bad = []; {ED}.root.traverse(o => {{ if (!o.isMesh) return; n++;
+      if (!o.geometry.attributes.color || ![o.material].flat().every(m => m.vertexColors)) bad.push(o.name); }});
+      return [n, bad]; }})()""")
+    assert tints[0] >= 4 and not tints[1], f"meshes without their tints: {tints}"
+    opacity = f"""(name => {{ let v = null; {ED}.root.traverse(o => {{ for (const m of [o.material].flat())
+      if (m?.name === name) v = m.opacity; }}); return v; }})"""
+    await page.click("#menuBtn")
+    await page.click("#lookSeg button:text-is('Bare (branches only)')")
+    await page.mouse.click(375, 300)
+    assert await page.evaluate(f"{opacity}('nature_leaf_plane')") == 0, "Bare hides the leaves"
+    assert await page.evaluate(f"{opacity}('nature_bark_plane')") == 1, "and keeps the bark"
+    await undo(page)
+    assert await page.evaluate(f"{opacity}('nature_leaf_plane')") == 1
+    await page.click("#menuBtn")
+    await page.click(f"#sceneList .scene:has(span:text-is('{kit['scenes'][0]['label']}'))")
+    await wait_for(page, f"{ED}.objects.length === {len(scene['objects'])}", 240000)
+    keep = lambda o: (o["kit"], o["part"], o.get("id"), o.get("why"))
+    s = await state(page)
+    assert [keep(o) for o in s] == [keep(o) for o in scene["objects"]]
+    at = {(o["kit"], o["part"]): (o["p"], o["q"]) for o in s}
+    for bay, ivy in (("bay_plain", "ivy_bay"), ("bay_window", "ivy_bay_window")):
+        assert at[("masonry", bay)] == at[("nature", ivy)], f"{ivy} sits on {bay}"
+    assert not page.errors, page.errors
+
+
 async def t_scenes(page):
     """A kit's ready-made scenes: one tap loads a generated place with its record ids and reasons, the services
     kit opens in its first look (no glow), and Undo brings back the scene that was there."""
@@ -578,7 +624,7 @@ async def t_dig(page):
 SCENARIOS = {"editor": t_editor, "tabs": t_tabs, "center": t_center, "handles": t_handles,
              "crop": t_crop, "lock": t_lock, "panels": t_panels, "import": t_import, "memory": t_memory,
              "race": t_race, "looks": t_looks, "masonry": t_masonry,
-             "terrain": t_terrain, "scenes": t_scenes, "dig": t_dig}
+             "terrain": t_terrain, "nature": t_nature, "scenes": t_scenes, "dig": t_dig}
 
 
 async def main(names):

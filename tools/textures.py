@@ -465,3 +465,88 @@ def make_gate(out, name="gate", seed=231):
     grime = noise(seed, 2.2, stretch=(1.0, 0.3))
     color = lerp((0.50, 0.51, 0.52), (0.22, 0.22, 0.21), smooth_step(grime, 0.45, 0.9) * 0.7) * (0.85 + 0.2 * rib[..., None])
     return _write(out, name, color, 0.5 + 0.2 * smooth_step(grime, 0.5, 0.9), rib, 2.0)
+
+
+# --------------------------------------------------------------------------- bark (tools/build_nature_kit.py)
+def _cells(seed, n, size=SIZE, warp=0.0, stretch=(1.0, 1.0)):
+    """Tiling Voronoi on the torus: for each pixel, the index of its nearest of n seeded points, the distance to it
+    and to the second nearest (cell edges are where they meet). warp bends the edges with tiling noise; stretch
+    (x, y) < 1 elongates the cells along that axis."""
+    rng = np.random.default_rng(seed)
+    pts = rng.random((n, 2))
+    u, v = _grid(size)
+    if warp:
+        u = u + warp * (noise(seed + 1, 2.4, size=size) - 0.5)
+        v = v + warp * (noise(seed + 2, 2.4, size=size) - 0.5)
+    d1 = np.full(u.shape, 9.0)
+    d2 = np.full(u.shape, 9.0)
+    idx = np.zeros(u.shape, int)
+    for i, (px, py) in enumerate(pts):
+        dx = (np.mod(u - px + 0.5, 1.0) - 0.5) * stretch[0]
+        dy = (np.mod(v - py + 0.5, 1.0) - 0.5) * stretch[1]
+        d = np.sqrt(dx * dx + dy * dy)
+        closer = d < d1
+        d2 = np.where(closer, d1, np.minimum(d2, d))
+        idx = np.where(closer, i, idx)
+        d1 = np.where(closer, d, d1)
+    return idx, d1, d2
+
+
+def make_bark(out, kind, name=None, seed=241):
+    """Bark of a tree species, tiling, the branch's length along the texture's y (v) and its girth along x (u).
+    plane: London plane, flaking away in patches of cream, olive and grey-brown (camouflage).
+    ailanthus: tree-of-heaven, smooth grey with pale, shallow diamond fissures.
+    maple: silver maple, grey, in long narrow plates that curl away at their ends.
+    sumac: staghorn sumac, smooth grey-brown with horizontal lenticels.
+    dead: a dead tree's wood, bark gone, weathered silver-grey, checked along the grain."""
+    name = name or f"bark_{kind}"
+    grain = noise(seed, 0.8, stretch=(0.25, 1.0))
+    blotch = noise(seed + 1, 2.6)
+    if kind == "plane":
+        idx, d1, d2 = _cells(seed + 3, 34, warp=0.08, stretch=(1.0, 0.75))
+        rng = np.random.default_rng(seed + 4)
+        pal = np.array([(0.62, 0.60, 0.48), (0.73, 0.70, 0.55), (0.50, 0.50, 0.38), (0.42, 0.40, 0.31),
+                        (0.56, 0.53, 0.42), (0.80, 0.77, 0.62), (0.47, 0.45, 0.36)])
+        cell = pal[rng.integers(0, len(pal), 34)][idx]
+        level = rng.random(34)[idx]                          # each flake sits at its own depth
+        edge = 1 - smooth_step(d2 - d1, 0.0, 0.012)          # the lip where a flake has come away
+        color = cell * (0.88 + 0.2 * grain[..., None]) * (0.9 + 0.15 * blotch[..., None])
+        color = lerp(color, (0.30, 0.28, 0.22), edge * 0.55)
+        height = level * 0.6 + grain * 0.25 - edge * 0.3
+        rough = 0.75 + 0.15 * grain - 0.1 * level
+        return _write(out, name, color, rough, height, 2.0)
+    if kind == "ailanthus":
+        net = noise(seed + 5, 3.6, stretch=(0.3, 1.0))
+        lines = 1 - smooth_step(np.abs(np.sin(net * 6 * math.pi)), 0.05, 0.3)   # pale shallow fissures in a loose net
+        color = lerp((0.43, 0.42, 0.39), (0.36, 0.35, 0.33), blotch) * (0.92 + 0.12 * grain[..., None])
+        color = lerp(color, (0.70, 0.66, 0.57), lines * 0.75)
+        height = 0.6 - lines * 0.45 + grain * 0.15
+        return _write(out, name, color, 0.7 + 0.15 * lines, height, 1.6)
+    if kind == "maple":
+        idx, d1, d2 = _cells(seed + 6, 26, warp=0.05, stretch=(1.0, 0.22))   # plates long along the branch
+        rng = np.random.default_rng(seed + 7)
+        level = rng.random(26)[idx]
+        furrow = 1 - smooth_step(d2 - d1, 0.0, 0.03)
+        lift = smooth_step(d1, 0.05, 0.16) * level           # plate ends curl away from the trunk
+        color = lerp((0.47, 0.46, 0.44), (0.36, 0.35, 0.34), blotch * 0.7 + level * 0.3) * (0.9 + 0.15 * grain[..., None])
+        color = lerp(color, (0.16, 0.15, 0.14), furrow * 0.8)
+        color = lerp(color, (0.58, 0.56, 0.52), lift * 0.35)
+        height = 0.7 - furrow * 0.6 + lift * 0.3 + grain * 0.1
+        return _write(out, name, color, 0.85 - 0.1 * lift, height, 2.6)
+    if kind == "sumac":
+        dots = noise(seed + 8, 2.0, stretch=(1.0, 0.12))     # lenticels: short pale dashes across the stem
+        lo, hi = np.percentile(dots, [96.5, 98.5])
+        lent = smooth_step(dots, lo, hi)
+        color = lerp((0.36, 0.30, 0.25), (0.29, 0.25, 0.21), blotch) * (0.92 + 0.12 * grain[..., None])
+        color = lerp(color, (0.62, 0.55, 0.44), lent * 0.8)
+        return _write(out, name, color, 0.6 + 0.2 * grain, 0.5 + lent * 0.3 + grain * 0.2, 1.2)
+    if kind == "dead":
+        checks = noise(seed + 9, 3.4, stretch=(0.08, 1.0))
+        crack = 1 - smooth_step(np.abs(np.sin(checks * 4 * math.pi)), 0.0, 0.14)
+        bark = smooth_step(noise(seed + 10, 2.4), 0.68, 0.74)  # a few patches of bark still on
+        color = lerp((0.58, 0.56, 0.52), (0.45, 0.43, 0.40), blotch) * (0.85 + 0.25 * grain[..., None])
+        color = lerp(color, (0.16, 0.14, 0.12), crack * 0.85)
+        color = lerp(color, (0.27, 0.23, 0.19), bark * 0.9)
+        height = 0.6 + grain * 0.3 - crack * 0.5 + bark * 0.2
+        return _write(out, name, color, 0.9 - 0.05 * grain, height, 2.2)
+    raise ValueError(kind)
