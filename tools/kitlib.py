@@ -192,6 +192,9 @@ def build_part(pid, builder, mats, bevel=0.008, uv="smart", recenter=False):
     bpy.context.scene.collection.objects.link(ob)
     for p in me.polygons:
         p.use_smooth = True
+    if "cn" in me.attributes:  # per-vertex normals a builder set (layer "cn"): crisp faces, softly shaded bevels
+        me.normals_split_custom_set_from_vertices([tuple(d.vector) for d in me.attributes["cn"].data])
+        me.attributes.remove(me.attributes["cn"])
     if bevel:
         mod = ob.modifiers.new("bevel", "BEVEL")
         mod.width = bevel
@@ -208,7 +211,9 @@ def build_part(pid, builder, mats, bevel=0.008, uv="smart", recenter=False):
         bpy.data.meshes.remove(me)
 
     # UVs: "smart" unwraps islands; "cube" projects at a fixed 1 texture tile per 2 m so tiling textures
-    # have the same density on every part (and in Unreal).
+    # have the same density on every part (and in Unreal); "own" keeps the UVs the builder wrote.
+    if uv == "own":
+        return ob
     bpy.context.view_layer.objects.active = ob
     for o in bpy.context.scene.objects:
         o.select_set(o is ob)

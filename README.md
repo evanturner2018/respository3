@@ -60,10 +60,12 @@ phone   download .glb → arrange in Nomad → export .glb → hand back to Clau
   boxes, burn barrel, power cells, vending machine, noodle stall, awning, dishes, antennas, kiosk.
   Cables and bulb strings hang from their top, so raise them with Move → Up.
 - **Masonry** (brick up): a brick, a plain wall bay, a window bay (stone sill and lintel), and the window bay
-  Damaged and Ruined. Every brick is modelled (about 20 triangles) and laid by `tools/data/masonry.json`: a 250 x 125 x 75 mm
+  Damaged and Ruined. Every brick is modelled (44 triangles, every edge bevelled), textured as porous clay in sandy
+  mortar, and laid with a little seeded noise like a bricklayer's hand, all from `tools/data/masonry.json`: a 250 x 125 x 75 mm
   module in running bond, so a 4 x 3 m bay is 16 bricks by 40 courses and bays tile side by side and stack.
-  `python3 tools/masonry_layout.py` proves it (no gaps or overlaps). Damaged and Ruined are seeded: missing, loose and
-  fallen bricks, a broken top, and anything left unconnected to the ground falls into a rubble pile in front.
+  `python3 tools/masonry_layout.py` proves it (no gaps or overlaps, noise inside half a joint). Mortar is parts too.
+  Damaged and Ruined are seeded: missing, loose and fallen bricks, a broken top, anything cut off from the ground falls,
+  and mortar next to a lost brick stays chipped on the wall, comes away stuck to a fallen brick, or falls as crumbs.
   Pivot is the wall's bottom centre, so the rubble sticks out in front. Looks: *Dry* and *Rain-soaked*.
 - **Looks** (☰ → Look): the alley comes as *Grimy*, *Rain-slick neon* or *Chrome & glass*. A look restyles every
   part of the kit at once, is saved with the scene (and undoable), and is what the export carries.

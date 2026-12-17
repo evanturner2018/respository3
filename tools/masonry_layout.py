@@ -83,14 +83,41 @@ def layout(spec, bay):
                                    z0=zc + h, z1=zc + C - h))
             slot += 1
             s += L
-        # mortar in this course: half beds below and above the bricks, head joints between them
+        # mortar in this course, as parts too: head joints between the bricks, and half beds below and
+        # above them cut at the head joints' centres, so each piece belongs to one brick's bed
         free = _minus([(0, W)], cuts)
-        for x0, x1 in free:
-            mortar.append(dict(course=c, x0=x0, x1=x1, z0=zc, z1=zc + h))
-            mortar.append(dict(course=c, x0=x0, x1=x1, z0=zc + C - h, z1=zc + C))
-        for x0, x1 in _minus(free, row):
-            mortar.append(dict(course=c, x0=x0, x1=x1, z0=zc + h, z1=zc + C - h))
+        heads = _minus(free, row)
+        # cut only at joints with a brick on both sides, so no bed piece is left touching nothing
+        ends = {q for _, q in row}
+        starts = {p for p, _ in row}
+        cuts_at = sorted({(a + b) // 2 for a, b in heads if a in ends and b in starts})
+        k = 0
+        for z0, z1 in ((zc, zc + h), (zc + C - h, zc + C)):
+            for x0, x1 in free:
+                xs = [x0] + [x for x in cuts_at if x0 < x < x1] + [x1]
+                for a, b in zip(xs, xs[1:]):
+                    mortar.append(dict(id=f"{bay['id']}/c{c:02d}m{k:02d}", course=c, x0=a, x1=b, z0=z0, z1=z1,
+                                       band="bottom" if z0 == zc else "top"))
+                    k += 1
+        for x0, x1 in heads:
+            mortar.append(dict(id=f"{bay['id']}/c{c:02d}m{k:02d}", course=c, x0=x0, x1=x1, z0=zc + h, z1=zc + C - h,
+                               band="head"))
+            k += 1
     stones = [dict(v, id=f"{bay['id']}/{v['kind']}{i}") for i, v in enumerate(vs) if v["kind"] != "opening"]
+    # what each mortar piece touches: the bricks or stones it is bedded between ("ground" under course 0)
+    solids = [(b["id"], b["course"], b["course"] + 1, b["x0"], b["x1"]) for b in bricks] + \
+             [(t["id"], t["z0"] // C, t["z1"] // C, t["x0"], t["x1"]) for t in stones]
+    for m in mortar:
+        c = m["course"]
+        if m["band"] == "head":
+            near = [i for i, c0, c1, a, b in solids if c0 <= c < c1 and (abs(a - m["x1"]) <= 2 * h or abs(b - m["x0"]) <= 2 * h)]
+        else:
+            other = c - 1 if m["band"] == "bottom" else c + 1
+            near = [i for i, c0, c1, a, b in solids if (c0 <= c < c1 or c0 <= other < c1) and min(b, m["x1"]) > max(a, m["x0"])]
+            if m["band"] == "bottom" and c == 0:
+                near.append("ground")
+        assert near, f"mortar {m['id']} touches nothing"
+        m["touches"] = near
     return dict(bay=bay, bricks=bricks, mortar=mortar, stones=stones, voids=vs, courses=courses)
 
 
@@ -133,6 +160,12 @@ def check(spec, lay):
         left = row[0][0] == 0 and (row[0][1] - row[0][0]) or 0
         right = row[-1][1] == W and (row[-1][1] - row[-1][0]) or 0
         assert left + right in (0, bl), f"course {c}: edge halves {left} + {right} do not make a brick"
+    lay_ = spec["bond"].get("laying")
+    if lay_:  # the bricklayer's noise must stay inside half a joint, so neighbours never touch
+        import math
+        reach = lay_["offset_mm"] + math.hypot(bl, spec["brick"]["size_mm"][2]) / 2 * math.sin(math.radians(lay_["tilt_deg"]))
+        assert reach < h, f"laying noise reaches {reach:.2f} mm, more than half a joint ({h} mm)"
+        facts.append(f"laying noise moves a brick at most {reach:.1f} mm, inside the {h} mm half joint")
     assert total == W * H, f"pieces cover {total} mm², bay is {W * H}"
     facts.append(f"each of the {lay['courses']} courses is covered once, end to end, by bricks, mortar and voids "
                  f"(total {total / 1e6:.2f} m² = the bay)")
@@ -170,9 +203,11 @@ def _supported(pieces, C, joint):
 
 
 def damage(spec, lay, state):
-    """Applies a state from tools/data/masonry.json `states`. Returns (kept, loose, fallen, col_top):
+    """Applies a state from tools/data/masonry.json `states`. Returns (kept, loose, fallen, col_top, mortar):
     kept = ids still in place, loose = {id: (out_mm, turn_deg)} for bricks pushed out of the face,
-    fallen = pieces that came down (bricks and stones), col_top = courses still standing per 125 mm column."""
+    fallen = pieces that came down (bricks and stones), col_top = courses still standing per 125 mm column,
+    mortar = {id: fate} for pieces next to a lost brick: ("chipped", keep fraction, from left), ("stuck", brick id,
+    fraction), ("crumb", fraction) or ("gone",). Pieces not listed stay whole."""
     L, C, h = module(spec)
     bay = lay["bay"]
     W = bay["width_mm"]
@@ -214,12 +249,31 @@ def damage(spec, lay, state):
         if p["id"] in kept and p["kind"] == "brick" and rng.random() < state["loose"] * (1 + state["edge_bias"] * near_edge(p)):
             a, b = state["loose_out_mm"]
             loose[p["id"]] = (rng.uniform(a, b), rng.uniform(-1, 1) * state["loose_turn_deg"])
+    # mortar: a piece whose bricks all stand stays as it is; next to a lost brick it may stay on the wall
+    # (chipped), come away stuck to a fallen brick, or fall alone as a crumb
+    M = state.get("mortar", {"stay": 0.5, "stuck": 0.3})
+    fell = {p["id"] for p in fallen}
+    mortar = {}
+    for m in lay["mortar"]:
+        lost = [i for i in m["touches"] if i != "ground" and i not in kept]
+        if not lost:
+            continue
+        held = len(lost) < len(m["touches"])
+        r = rng.random()
+        if held and r < M["stay"]:
+            mortar[m["id"]] = ("chipped", rng.uniform(0.35, 0.9), rng.random() < 0.5)
+        elif r < (M["stay"] if held else 0) + M["stuck"] + (0 if held else 0.3) and any(i in fell for i in lost):
+            mortar[m["id"]] = ("stuck", rng.choice([i for i in lost if i in fell]), rng.uniform(0.25, 0.7))
+        elif rng.random() < state["fallen_keep"] * 0.6:
+            mortar[m["id"]] = ("crumb", rng.uniform(0.15, 0.5))
+        else:
+            mortar[m["id"]] = ("gone",)
     col_top = [0] * ncol
     for p in pieces:
         if p["id"] in kept:
             for j in cols(p):
                 col_top[j] = max(col_top[j], -(-p["z1"] // C))
-    return kept, loose, fallen, col_top
+    return kept, loose, fallen, col_top, mortar
 
 
 if __name__ == "__main__":

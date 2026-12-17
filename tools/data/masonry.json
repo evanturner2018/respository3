@@ -1,7 +1,7 @@
 {
   "about": "Composite parts, first step (DESIGN.md §9 Composite parts, recipe plus deltas): a material table, one brick kit entry, and wall bays that are that brick plus a layout rule. All sizes are integer millimetres. Read by tools/build_masonry_kit.py; tools/masonry_layout.py lays the bricks out and proves the layout tiles exactly. x runs along the wall from the bay's left edge, z up from its foot; the front face is the brick face. Material numbers are starting values to tune.",
   "materials": {
-    "Material.Brick": {
+    "Material.Masonry": {
       "density_kg_m3": 1900,
       "break_energy_j": 60,
       "conductivity_s_m": 0.0001,
@@ -29,10 +29,10 @@
       115,
       65
     ],
-    "chamfer_mm": 4,
+    "material": "Material.Masonry",
     "tags": [
       "Is.Brick",
-      "Material.Brick",
+      "Material.Masonry",
       "Property.Breakable",
       "Property.Movable"
     ],
@@ -41,16 +41,31 @@
       "Wet": 0.0,
       "Temp_c": 15
     },
-    "material": "Material.Brick"
+    "bevel_mm": 4,
+    "texture": {
+      "kind": "porous clay",
+      "tile_m": 0.5
+    }
   },
   "mortar": {
     "joint_mm": 10,
-    "recess_mm": 8
+    "recess_mm": 8,
+    "texture": {
+      "kind": "sandy lime",
+      "tile_m": 0.5
+    }
   },
   "backing_mm": 115,
   "bond": {
     "kind": "running",
-    "offset_mm": 125
+    "offset_mm": 125,
+    "laying": {
+      "about": "a bricklayer's hand: per-brick offsets seeded from the brick id; must stay inside half a joint",
+      "offset_mm": 1.2,
+      "proud_mm": 1.5,
+      "tilt_deg": 0.35,
+      "turn_deg": 0.3
+    }
   },
   "bays": [
     {
@@ -96,7 +111,11 @@
       ],
       "loose_turn_deg": 4,
       "fallen_keep": 0.6,
-      "edge_bias": 3.0
+      "edge_bias": 3.0,
+      "mortar": {
+        "stay": 0.5,
+        "stuck": 0.25
+      }
     },
     "ruined": {
       "seed": 11,
@@ -113,7 +132,11 @@
       ],
       "loose_turn_deg": 7,
       "fallen_keep": 0.35,
-      "edge_bias": 3.0
+      "edge_bias": 3.0,
+      "mortar": {
+        "stay": 0.45,
+        "stuck": 0.2
+      }
     }
   }
 }

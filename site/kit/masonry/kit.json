@@ -31,7 +31,7 @@
   ],
   "model": "recipe + deltas (DESIGN.md \u00a79 Composite parts); data in tools/data/masonry.json",
   "materials_table": {
-    "Material.Brick": {
+    "Material.Masonry": {
       "density_kg_m3": 1900,
       "break_energy_j": 60,
       "conductivity_s_m": 0.0001,
@@ -59,10 +59,10 @@
       115,
       65
     ],
-    "chamfer_mm": 4,
+    "material": "Material.Masonry",
     "tags": [
       "Is.Brick",
-      "Material.Brick",
+      "Material.Masonry",
       "Property.Breakable",
       "Property.Movable"
     ],
@@ -71,7 +71,11 @@
       "Wet": 0.0,
       "Temp_c": 15
     },
-    "material": "Material.Brick",
+    "bevel_mm": 4,
+    "texture": {
+      "kind": "porous clay",
+      "tile_m": 0.5
+    },
     "mass_kg": 3.41
   },
   "composites": {
@@ -88,6 +92,7 @@
       "check": [
         "4000 mm = 16 modules of 250 mm, 3000 mm = 40 courses of 75 mm (even, so bays stack)",
         "every opening, sill and lintel edge is on the half-brick grid and on a course line",
+        "laying noise moves a brick at most 2.0 mm, inside the 5 mm half joint",
         "each of the 40 courses is covered once, end to end, by bricks, mortar and voids (total 12.00 m\u00b2 = the bay)",
         "brick pieces are whole (240 mm) or halves (120 mm at a bay edge, 115 mm at a jamb); the halves at the two bay edges add up to one brick, so bays tile side by side"
       ]
@@ -122,6 +127,7 @@
       "check": [
         "4000 mm = 16 modules of 250 mm, 3000 mm = 40 courses of 75 mm (even, so bays stack)",
         "every opening, sill and lintel edge is on the half-brick grid and on a course line",
+        "laying noise moves a brick at most 2.0 mm, inside the 5 mm half joint",
         "each of the 40 courses is covered once, end to end, by bricks, mortar and voids (total 12.00 m\u00b2 = the bay)",
         "brick pieces are whole (240 mm) or halves (120 mm at a bay edge, 115 mm at a jamb); the halves at the two bay edges add up to one brick, so bays tile side by side"
       ]
@@ -156,6 +162,7 @@
       "check": [
         "4000 mm = 16 modules of 250 mm, 3000 mm = 40 courses of 75 mm (even, so bays stack)",
         "every opening, sill and lintel edge is on the half-brick grid and on a course line",
+        "laying noise moves a brick at most 2.0 mm, inside the 5 mm half joint",
         "each of the 40 courses is covered once, end to end, by bricks, mortar and voids (total 12.00 m\u00b2 = the bay)",
         "brick pieces are whole (240 mm) or halves (120 mm at a bay edge, 115 mm at a jamb); the halves at the two bay edges add up to one brick, so bays tile side by side"
       ],
@@ -164,7 +171,13 @@
       "delta": {
         "gone": 54,
         "loose": 59,
-        "fallen_shown": 32
+        "fallen_shown": 32,
+        "mortar": {
+          "chipped": 187,
+          "stuck": 53,
+          "crumb": 55,
+          "gone": 86
+        }
       }
     },
     "bay_window_ruined": {
@@ -197,6 +210,7 @@
       "check": [
         "4000 mm = 16 modules of 250 mm, 3000 mm = 40 courses of 75 mm (even, so bays stack)",
         "every opening, sill and lintel edge is on the half-brick grid and on a course line",
+        "laying noise moves a brick at most 2.0 mm, inside the 5 mm half joint",
         "each of the 40 courses is covered once, end to end, by bricks, mortar and voids (total 12.00 m\u00b2 = the bay)",
         "brick pieces are whole (240 mm) or halves (120 mm at a bay edge, 115 mm at a jamb); the halves at the two bay edges add up to one brick, so bays tile side by side"
       ],
@@ -205,7 +219,13 @@
       "delta": {
         "gone": 248,
         "loose": 61,
-        "fallen_shown": 86
+        "fallen_shown": 86,
+        "mortar": {
+          "chipped": 261,
+          "stuck": 180,
+          "crumb": 137,
+          "gone": 496
+        }
       }
     }
   },
@@ -214,66 +234,66 @@
       "id": "brick",
       "label": "Brick",
       "category": "parts",
-      "file": "brick.glb",
+      "file": "brick.gltf",
       "thumb": "thumbs/brick.png",
       "size": [
         0.24,
         0.065,
         0.115
       ],
-      "tris": 20
+      "tris": 44
     },
     {
       "id": "bay_plain",
       "label": "Wall bay",
       "category": "walls",
-      "file": "bay_plain.glb",
+      "file": "bay_plain.gltf",
       "thumb": "thumbs/bay_plain.png",
       "size": [
         4.0,
         3.0,
-        0.23
+        0.232
       ],
-      "tris": 17972
+      "tris": 36452
     },
     {
       "id": "bay_window",
       "label": "Window bay",
       "category": "walls",
-      "file": "bay_window.glb",
+      "file": "bay_window.gltf",
       "thumb": "thumbs/bay_window.png",
       "size": [
         4.0,
         3.0,
         0.26
       ],
-      "tris": 16384
+      "tris": 32544
     },
     {
       "id": "bay_window_damaged",
       "label": "Window bay, damaged",
       "category": "walls",
-      "file": "bay_window_damaged.glb",
+      "file": "bay_window_damaged.gltf",
       "thumb": "thumbs/bay_window_damaged.png",
       "size": [
         4.005,
-        3.0,
-        1.274
+        3.01,
+        1.592
       ],
-      "tris": 16012
+      "tris": 36470
     },
     {
       "id": "bay_window_ruined",
       "label": "Window bay, ruined",
       "category": "walls",
-      "file": "bay_window_ruined.glb",
+      "file": "bay_window_ruined.gltf",
       "thumb": "thumbs/bay_window_ruined.png",
       "size": [
-        4.012,
-        2.55,
-        1.647
+        4.092,
+        2.565,
+        1.776
       ],
-      "tris": 12094
+      "tris": 33720
     }
   ]
 }

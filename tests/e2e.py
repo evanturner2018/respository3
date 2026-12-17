@@ -445,7 +445,7 @@ async def t_memory(page):
 async def t_masonry(page):
     """The brick-up kit: every part loads, bays are 4 x 3 m, and the layout check passed when it was built."""
     kit = __import__("json").loads((SITE / "kit" / "masonry" / "kit.json").read_text())
-    assert all(len(c["check"]) == 4 for c in kit["composites"].values()), "layout check facts"
+    assert all(len(c["check"]) == 5 for c in kit["composites"].values()), "layout check facts"
     await page.click("#menuBtn")
     await page.click("#kitList li:nth-child(3) .kit")  # Masonry
     for part in [p["id"] for p in kit["parts"]]:

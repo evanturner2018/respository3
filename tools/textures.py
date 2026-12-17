@@ -107,3 +107,36 @@ def make_metal(out, name="metal", seed=31):
     color = lerp((0.30, 0.31, 0.33), (0.10, 0.10, 0.10), smooth_step(grime, 0.55, 0.9) * 0.7) * (0.92 + 0.16 * brushed[..., None])
     rough = 0.32 + 0.25 * smooth_step(grime, 0.5, 0.9) + 0.08 * brushed
     return _write(out, name, color, rough, brushed * 0.3, 0.8)
+
+
+def make_brick(out, name, tints, seed=41):
+    """Porous fired clay, one tile per 0.5 m (about 1 mm a pixel): firing blotches, sand specks and pits.
+    One roughness and normal map shared by every tint; returns one material dict per tint."""
+    blotch = noise(seed, 2.8)
+    grain = noise(seed + 1, 0.5)
+    pits = smooth_step(1 - noise(seed + 2, 0.2), 0.86, 0.95)      # small dark pores
+    sand = smooth_step(noise(seed + 3, 0.3), 0.88, 0.97)          # pale sand and grog specks
+    height = grain * 0.5 + blotch * 0.2 - pits * 0.9
+    rough = np.clip(0.82 + 0.1 * pits - 0.06 * blotch + 0.05 * (grain - 0.5), 0, 1)
+    base = os.path.join(out, name)
+    shared = dict(rough_tex=save(base + "_roughness.jpg", np.stack([rough] * 3, -1)),
+                  normal_tex=save(base + "_normal.jpg", normal_from_height(height, 3.0), quality=92))
+    mats = []
+    for i, tint in enumerate(tints):
+        b2 = noise(seed + 10 + i, 2.6)
+        color = np.asarray(tint) * (0.82 + 0.3 * b2[..., None]) * (0.9 + 0.2 * grain[..., None])
+        color = lerp(color, (0.12, 0.06, 0.04), pits * 0.7)
+        color = lerp(color, (0.78, 0.66, 0.52), sand * 0.6)
+        mats.append(dict(base_tex=save(f"{base}_{'abcdefgh'[i]}_basecolor.jpg", color), **shared))
+    return mats
+
+
+def make_mortar(out, name="mortar", tint=(0.52, 0.50, 0.46), seed=51):
+    """Sandy lime mortar: grains of sand in a pale binder, a little grime."""
+    grain = noise(seed, 0.3)
+    sand = smooth_step(grain, 0.6, 0.8)
+    blotch = noise(seed + 1, 2.4)
+    color = np.asarray(tint) * (0.8 + 0.25 * grain[..., None]) * (0.85 + 0.2 * blotch[..., None])
+    color = lerp(color, (0.48, 0.42, 0.34), sand * 0.5)
+    rough = np.clip(0.93 + 0.05 * (grain - 0.5), 0, 1)
+    return _write(out, name, color, rough, grain, 2.6)
