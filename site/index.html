@@ -78,6 +78,7 @@
       <button role="tab" data-tab="handles">Handles</button>
       <button role="tab" data-tab="crop">Crop</button>
       <button role="tab" data-tab="snap">Snap</button>
+      <button role="tab" data-tab="dig" id="digTab" hidden>Dig</button>
     </div>
 
     <div class="panel handles" data-panel="handles">
@@ -185,6 +186,21 @@
       </div>
       <span class="lbl"></span>
       <button class="btn" data-act="snapToGrid">Snap this part to the grid</button>
+    </div>
+
+    <div class="panel" data-panel="dig">
+      <div class="snap-grid">
+        <span class="lbl">Hole width</span>
+        <div class="seg" data-setting="digSize">
+          <button data-val="1">1 m</button><button data-val="2">2 m</button>
+          <button data-val="4">4 m</button><button data-val="8">8 m</button>
+        </div>
+        <span class="lbl">Saved</span>
+        <div class="dig-row"><span class="readout" id="digInfo"></span>
+          <button class="btn" id="digResetBtn" data-act="digReset">Reset ground</button></div>
+      </div>
+      <p class="handles-hint">Tap the ground to dig a hole that wide, and tap inside it to go deeper. Drag to look
+        around. Only the 8 m chunks you change are saved, with the scene and in the .glb.</p>
     </div>
   </div>
   <nav id="tray" aria-label="Parts"></nav>

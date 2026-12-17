@@ -20,6 +20,12 @@ in mobile Safari and keep changes small and reliable. Prototype stage: prefer si
   grass, rock, scree, plus gravel and moss) are baked from its masks into one texture per tile (`terrain_<tile>`); stones,
   boulders, outcrops and driftwood are placed by the same masks, each sitting on the ground under it; rock faces get ledges in the
   mesh. The bands in `layers` approximate M_Ground's; final ground looks are judged in Unreal.
+  Tiles are solid and diggable too (ImmSim's chunked ground): `solid` in terrain.json (25 cm cells, 8 m chunks of
+  32 cells, cover depths, rock beds and ledges) and its `materials` table (density and swell, with sources) build one
+  volume per tile, `<tile>.vol` = zlib(int8 signed distances in 1/128 m, then uint8 materials: 0 air, else 1 + the row
+  in kit.json `solid.materials`), x fastest, then y, then z (three.js axes, metres, origin `[-16, 0, -16]`).
+  The block's sides and top are air and its bottom layer solid. A site's `records` (the cliff's subway `tube`) are
+  cut in after the beds. kitlib's per-part `manifest` option puts `volume` in the part's kit.json entry.
   Café (`cafe`, `cafe_runs`): a generated place. `tools/place.py tools/data/cafe_corner.json` places every object
   from rows that say what it serves and why, routes each fixture's own supply, drain and circuit off shared mains, traces
   every service to where it enters or leaves, runs the checks (clearances, code distances, no pipe through another) and
@@ -42,6 +48,8 @@ in mobile Safari and keep changes small and reliable. Prototype stage: prefer si
   Locked parts carry `l: 1` (not pickable in the viewport; still exported). A layout may carry `looks: {kitId: lookId}`.
   Generated parts may carry `id` (their record id, shown in the objects list) and `why` (the reason they're there, shown
   under the selected part's name); both round-trip. Duplicates drop them.
+  Dug solid ground carries `v`: `{"x<cx>y<cy>z<cz>": base64(deflate(the chunk's distances, then its materials))}`,
+  only chunks that differ from the tile as built. A chunk owns its 32 samples per axis; the last one also the block's last.
   The editor autosaves it in localStorage. Exported `.glb` scenes carry it in the root node's extras as `kitbashScene`,
   so a returned export can be rebuilt or edited exactly.
 
@@ -56,6 +64,8 @@ in mobile Safari and keep changes small and reliable. Prototype stage: prefer si
     `importer.js` picked files (Fab .zip, .glb/.gltf/.fbx/.obj) to normalised parts (metres, bottom-centre pivot,
     PBR, textures capped at 2048 px, LOD0 only). Imported kits never leave the device; their ids start `local_`.
   - `crop.js` geometry clipping + the crop box tool; `exporter.js` scene .glb + share sheet.
+  - `ground.js` solid ground: meshes a part's volume per chunk (surface nets), digs, saves changed chunks as `v`,
+    drops loose rubble into holes, and shades how open each spot is to the sky in vertex colours (no shadows here).
   - `ui/` DOM only: `library.js` (kits, looks, scenes, tray, import), `sidebar.js` (drawer, objects list), `inspector.js`
     (selection tabs; buttons are data-driven via `data-act`), `toolbar.js` (top bar, export sheet).
   Pointer handler order matters: TransformControls (touch handles) and CropTool, then the Editor, then OrbitControls.

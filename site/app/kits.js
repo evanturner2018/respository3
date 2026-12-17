@@ -80,6 +80,18 @@ function shareMaterials(root, kit) {
   return root;
 }
 
+/** A kit's shared material by name: the one in use, else make()'s, registered so the kit's looks restyle it too. */
+export function sharedMaterial(kitId, name, make) {
+  const key = kitId + "/" + name;
+  if (!materialsByName.has(key)) {
+    const m = make();
+    materialsByName.set(key, m);
+    const kit = manifests.get(kitId);
+    if (kit) styleMaterial(kit, m);
+  }
+  return materialsByName.get(key);
+}
+
 // ---------------------------------------------------------------- looks (style presets from kit.json "looks")
 // A look overrides a few PBR values (and optionally the base colour, as "#rrggbb") on the kit's shared materials,
 // matched by name ("prefix_*" matches any ending). The first look is the default, applied on load.

@@ -43,6 +43,96 @@
   ],
   "source": "tools/data/terrain.json through tools/generate_ground.py (DESIGN.md section 11)",
   "tile_m": 32,
+  "solid": {
+    "about": "Diggable solid ground: each part's volume file is zlib of int8 signed distances (positive = solid, in steps of unit metres) then material bytes (0 = air, else 1 + the row in materials), on samples `cell` metres apart in three.js model axes, x fastest, then y, then z; chunks of `chunk` cells. See tools/data/terrain.json.",
+    "cell": 0.25,
+    "chunk": 32,
+    "unit": 0.0078125,
+    "repeat_m": 2.0,
+    "materials": [
+      {
+        "id": "topsoil",
+        "label": "Topsoil",
+        "name": "terrain_topsoil",
+        "map": "textures/solid_topsoil_basecolor.jpg",
+        "normalMap": "textures/solid_topsoil_normal.jpg",
+        "roughness": 0.95,
+        "cover": true
+      },
+      {
+        "id": "clay",
+        "label": "Clay subsoil",
+        "name": "terrain_clay",
+        "map": "textures/solid_clay_basecolor.jpg",
+        "normalMap": "textures/solid_clay_normal.jpg",
+        "roughness": 0.9,
+        "cover": true
+      },
+      {
+        "id": "weathered",
+        "label": "Weathered rock and gravel",
+        "name": "terrain_weathered",
+        "map": "textures/solid_weathered_basecolor.jpg",
+        "normalMap": "textures/solid_weathered_normal.jpg",
+        "roughness": 0.9,
+        "cover": true
+      },
+      {
+        "id": "scree",
+        "label": "Scree",
+        "name": "terrain_scree",
+        "map": "textures/solid_scree_basecolor.jpg",
+        "normalMap": "textures/solid_scree_normal.jpg",
+        "roughness": 0.85,
+        "cover": true
+      },
+      {
+        "id": "silt",
+        "label": "River silt",
+        "name": "terrain_silt",
+        "map": "textures/solid_silt_basecolor.jpg",
+        "normalMap": "textures/solid_silt_normal.jpg",
+        "roughness": 0.75,
+        "cover": true
+      },
+      {
+        "id": "limestone",
+        "label": "Limestone",
+        "name": "terrain_limestone",
+        "map": "textures/solid_limestone_basecolor.jpg",
+        "normalMap": "textures/solid_limestone_normal.jpg",
+        "roughness": 0.8,
+        "cover": false
+      },
+      {
+        "id": "shale",
+        "label": "Shale",
+        "name": "terrain_shale",
+        "map": "textures/solid_shale_basecolor.jpg",
+        "normalMap": "textures/solid_shale_normal.jpg",
+        "roughness": 0.75,
+        "cover": false
+      },
+      {
+        "id": "sandstone",
+        "label": "Sandstone",
+        "name": "terrain_sandstone",
+        "map": "textures/solid_sandstone_basecolor.jpg",
+        "normalMap": "textures/solid_sandstone_normal.jpg",
+        "roughness": 0.85,
+        "cover": false
+      },
+      {
+        "id": "concrete",
+        "label": "Concrete",
+        "name": "terrain_concrete",
+        "map": "textures/solid_concrete_basecolor.jpg",
+        "normalMap": "textures/solid_concrete_normal.jpg",
+        "roughness": 0.85,
+        "cover": false
+      }
+    ]
+  },
   "tiles": {
     "hillside": {
       "layers_pct": {
@@ -59,7 +149,16 @@
       "max_slope_deg": 45.7,
       "water_level_m": null,
       "stones": 98,
-      "logs": 0
+      "logs": 0,
+      "solid_pct": {
+        "topsoil": 2.4,
+        "clay": 12.5,
+        "weathered": 14.9,
+        "silt": 0.5,
+        "limestone": 40.7,
+        "shale": 15.3,
+        "sandstone": 13.6
+      }
     },
     "riverbank": {
       "layers_pct": {
@@ -76,7 +175,17 @@
       "max_slope_deg": 54.8,
       "water_level_m": -0.6,
       "stones": 135,
-      "logs": 3
+      "logs": 3,
+      "solid_pct": {
+        "topsoil": 1.5,
+        "clay": 9.6,
+        "weathered": 12.8,
+        "scree": 0.0,
+        "silt": 2.3,
+        "limestone": 42.9,
+        "shale": 15.5,
+        "sandstone": 15.4
+      }
     },
     "cliff": {
       "layers_pct": {
@@ -93,7 +202,18 @@
       "max_slope_deg": 78.2,
       "water_level_m": null,
       "stones": 541,
-      "logs": 0
+      "logs": 0,
+      "solid_pct": {
+        "topsoil": 1.7,
+        "clay": 8.8,
+        "weathered": 11.0,
+        "scree": 0.7,
+        "silt": 0.3,
+        "limestone": 44.5,
+        "shale": 15.8,
+        "sandstone": 15.0,
+        "concrete": 2.2
+      }
     }
   },
   "parts": [
@@ -105,10 +225,34 @@
       "thumb": "thumbs/hillside.png",
       "size": [
         32.0,
-        8.968,
+        18.104,
         32.0
       ],
-      "tris": 36862
+      "tris": 36862,
+      "volume": {
+        "file": "hillside.vol",
+        "dims": [
+          129,
+          97,
+          129
+        ],
+        "origin": [
+          -16.0,
+          0,
+          -16.0
+        ],
+        "top": "terrain_hillside",
+        "replaces": [
+          "terrain_hillside",
+          "terrain_strata"
+        ],
+        "loose": [
+          "terrain_stone_grey",
+          "terrain_stone_buff",
+          "terrain_stone_dark",
+          "terrain_wood"
+        ]
+      }
     },
     {
       "id": "riverbank",
@@ -118,10 +262,34 @@
       "thumb": "thumbs/riverbank.png",
       "size": [
         32.0,
-        8.226,
+        17.276,
         32.0
       ],
-      "tris": 38036
+      "tris": 38036,
+      "volume": {
+        "file": "riverbank.vol",
+        "dims": [
+          129,
+          97,
+          129
+        ],
+        "origin": [
+          -16.0,
+          0,
+          -16.0
+        ],
+        "top": "terrain_riverbank",
+        "replaces": [
+          "terrain_riverbank",
+          "terrain_strata"
+        ],
+        "loose": [
+          "terrain_stone_grey",
+          "terrain_stone_buff",
+          "terrain_stone_dark",
+          "terrain_wood"
+        ]
+      }
     },
     {
       "id": "cliff",
@@ -131,10 +299,34 @@
       "thumb": "thumbs/cliff.png",
       "size": [
         32.0,
-        12.592,
+        21.808,
         32.0
       ],
-      "tris": 45902
+      "tris": 45902,
+      "volume": {
+        "file": "cliff.vol",
+        "dims": [
+          129,
+          97,
+          129
+        ],
+        "origin": [
+          -16.0,
+          0,
+          -16.0
+        ],
+        "top": "terrain_cliff",
+        "replaces": [
+          "terrain_cliff",
+          "terrain_strata"
+        ],
+        "loose": [
+          "terrain_stone_grey",
+          "terrain_stone_buff",
+          "terrain_stone_dark",
+          "terrain_wood"
+        ]
+      }
     }
   ]
 }
