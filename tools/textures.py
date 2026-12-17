@@ -349,3 +349,119 @@ def make_chalk(out, name="chalkboard", seed=161):
     grain = noise(seed + 1, 0.5)
     color = lerp((0.06, 0.07, 0.07), (0.22, 0.23, 0.22), smooth_step(smear, 0.5, 0.95) * 0.6) * (0.9 + 0.2 * grain[..., None])
     return _write(out, name, color, 0.85 + 0.1 * grain, grain * 0.2, 0.6)
+
+
+# --------------------------------------------------------------------------- street (tools/build_street_kit.py)
+def make_flag(out, name="flag", seed=171, ruin=0.0):
+    """One 5 x 5 ft broom-finished sidewalk flag with its scored joint at the tile edge (map at tile=1.524).
+    ruin adds hairline cracks with grime and moss in them, and darker weathering."""
+    u, v = _grid()
+    e = np.minimum(np.minimum(u, 1 - u), np.minimum(v, 1 - v)) * 1524   # mm to the joint
+    joint = 1 - smooth_step(e, 3.0, 7.0)
+    grain = noise(seed, 0.4)
+    broom = noise(seed + 1, 0.8, stretch=(1.0, 0.05))
+    blotch = noise(seed + 2, 2.8)
+    gum = smooth_step(noise(seed + 3, 0.15), 0.93, 0.95)
+    color = lerp((0.60, 0.59, 0.56), (0.38, 0.37, 0.35), smooth_step(blotch, 0.4, 0.9) * (0.5 + 0.4 * ruin))
+    color = color * (0.9 + 0.14 * grain[..., None] + 0.05 * broom[..., None])
+    color = lerp(color, (0.17, 0.17, 0.18), gum * 0.8 * (1 - ruin))
+    height = grain * 0.5 + broom * 0.3 - joint
+    if ruin:
+        crack = 1 - smooth_step(np.abs(noise(seed + 4, 2.0) - 0.5), 0.0, 0.006 + 0.004 * ruin)
+        crack = np.maximum(crack, 1 - smooth_step(np.abs(noise(seed + 5, 1.9) - 0.5), 0.0, 0.004))
+        color = lerp(color, (0.10, 0.10, 0.08), crack * 0.9)
+        moss = smooth_step(noise(seed + 6, 2.2), 0.45, 0.7) * np.maximum(joint, crack)
+        color = lerp(color, (0.16, 0.24, 0.07), moss * ruin * 0.85)
+        color = lerp(color, (0.22, 0.20, 0.16), smooth_step(noise(seed + 7, 2.6), 0.5, 0.9) * 0.45 * ruin)
+        height = height - crack * 0.6
+    color = lerp(color, (0.20, 0.19, 0.18), joint * 0.85)
+    rough = 0.9 - 0.1 * gum + 0.05 * joint
+    return _write(out, name, color, rough, height, 1.8)
+
+
+def make_asphalt_ruined(out, name="asphalt_ruined", seed=181):
+    """Asphalt after 30 years: alligator cracking with weeds and moss coming up through it, faded and grey."""
+    u, v = _grid()
+    grain = noise(seed, 0.3)
+    agg = smooth_step(grain, 0.55, 0.7)
+    pts = np.random.default_rng(seed).uniform(0, 1, (70, 2))
+    d1 = np.full(u.shape, 9.0)
+    d2 = np.full(u.shape, 9.0)
+    for px, py in pts:
+        for ox in (-1, 0, 1):
+            for oy in (-1, 0, 1):
+                d = np.sqrt((u - px - ox) ** 2 + (v - py - oy) ** 2)
+                d2 = np.minimum(d2, np.maximum(d1, d))
+                d1 = np.minimum(d1, d)
+    alligator = (1 - smooth_step(d2 - d1, 0.0, 0.006)) * smooth_step(noise(seed + 1, 2.6), 0.4, 0.6)
+    long_ = 1 - smooth_step(np.abs(noise(seed + 2, 2.0) - 0.5), 0.0, 0.01)
+    crack = np.maximum(alligator, long_)
+    green = smooth_step(noise(seed + 3, 1.6), 0.35, 0.6) * crack
+    color = lerp((0.30, 0.30, 0.29), (0.45, 0.44, 0.41), agg * 0.6)
+    color = lerp(color, (0.17, 0.17, 0.16), smooth_step(noise(seed + 4, 2.6), 0.5, 0.9) * 0.5)
+    color = lerp(color, (0.05, 0.05, 0.04), crack * 0.85)
+    color = lerp(color, (0.17, 0.28, 0.06), green)
+    rough = 0.95 - 0.1 * crack
+    return _write(out, name, color, rough, agg * 0.5 - crack * 0.7, 2.4)
+
+
+def make_granite(out, name="granite", seed=191):
+    """Grey speckled granite (curbs)."""
+    a, b = noise(seed, 0.2), noise(seed + 1, 0.5)
+    fleck = smooth_step(a, 0.62, 0.66)
+    color = lerp((0.52, 0.52, 0.53), (0.68, 0.67, 0.66), b)
+    color = lerp(color, (0.12, 0.12, 0.13), fleck * 0.8)
+    color = lerp(color, (0.22, 0.21, 0.19), smooth_step(noise(seed + 2, 2.6), 0.55, 0.9) * 0.5)
+    return _write(out, name, color, 0.75 - 0.15 * fleck, b * 0.4 + fleck * 0.2, 1.0)
+
+
+def make_soil(out, name="soil", seed=201, wet=0.0):
+    """Dug soil with stones; wet darkens it toward mud."""
+    a, b, c = noise(seed, 0.5), noise(seed + 1, 2.2), noise(seed + 2, 0.25)
+    stones = smooth_step(c, 0.72, 0.78)
+    color = lerp((0.30, 0.22, 0.15), (0.17, 0.12, 0.08), b)
+    color = color * (0.85 + 0.3 * a[..., None])
+    color = lerp(color, (0.45, 0.42, 0.38), stones * 0.8)
+    color = color * (1 - 0.45 * wet)
+    rough = np.clip(0.95 - 0.55 * wet * smooth_step(b, 0.4, 0.7), 0.2, 1)
+    return _write(out, name, color, rough, a * 0.5 + stones * 0.5, 2.6)
+
+
+def make_diamond_plate(out, name="diamond", seed=211):
+    """Steel diamond plate (cellar doors, road plates): raised lugs in a herringbone, 4 x 4 per tile (tile 0.12)."""
+    u, v = _grid()
+    lugs = np.zeros_like(u)
+    for k, ang in ((0, 0.785), (1, -0.785)):
+        cu = np.mod(u * 4 + k * 0.5, 1.0) - 0.5
+        cv = np.mod(v * 4 + k * 0.5, 1.0) - 0.5
+        if k:
+            cu, cv = np.mod(u * 4 + 0.5, 1.0) - 0.5, np.mod(v * 4, 1.0) - 0.5
+        else:
+            cu, cv = np.mod(u * 4, 1.0) - 0.5, np.mod(v * 4 + 0.5, 1.0) - 0.5
+        ru = cu * np.cos(ang) + cv * np.sin(ang)
+        rv = -cu * np.sin(ang) + cv * np.cos(ang)
+        lugs = np.maximum(lugs, 1 - smooth_step((ru / 0.32) ** 2 + (rv / 0.07) ** 2, 0.6, 1.0))
+    grime = noise(seed, 2.4)
+    color = lerp((0.40, 0.41, 0.42), (0.16, 0.16, 0.16), smooth_step(grime, 0.45, 0.9) * 0.7)
+    color = lerp(color, (0.55, 0.56, 0.57), lugs * 0.4)
+    rough = 0.55 - 0.2 * lugs + 0.2 * smooth_step(grime, 0.5, 0.9)
+    return _write(out, name, color, rough, lugs, 3.0)
+
+
+def make_domes(out, name="domes", seed=221):
+    """Detectable-warning truncated domes, dark red, on a 2 x 2 grid per tile (tile 0.1: domes at 50 mm)."""
+    u, v = _grid()
+    d = np.sqrt((np.mod(u * 2, 1.0) - 0.5) ** 2 + (np.mod(v * 2, 1.0) - 0.5) ** 2)
+    dome = 1 - smooth_step(d, 0.22, 0.3)
+    color = lerp((0.38, 0.08, 0.05), (0.50, 0.12, 0.07), dome)
+    color = lerp(color, (0.12, 0.08, 0.06), smooth_step(noise(seed, 2.4), 0.55, 0.9) * 0.4)
+    return _write(out, name, color, 0.6 * np.ones_like(u), dome, 4.0)
+
+
+def make_gate(out, name="gate", seed=231):
+    """A roll-down shutter: horizontal corrugations (8 per tile, tile 0.6), galvanized, tagged with grime."""
+    u, v = _grid()
+    rib = 0.5 + 0.5 * np.cos(v * 8 * 2 * math.pi)
+    grime = noise(seed, 2.2, stretch=(1.0, 0.3))
+    color = lerp((0.50, 0.51, 0.52), (0.22, 0.22, 0.21), smooth_step(grime, 0.45, 0.9) * 0.7) * (0.85 + 0.2 * rib[..., None])
+    return _write(out, name, color, 0.5 + 0.2 * smooth_step(grime, 0.5, 0.9), rib, 2.0)

@@ -20,6 +20,7 @@ phone   download .glb → arrange in Nomad → export .glb → hand back to Clau
 | `site/kit/index.json` | List of kits shown in the sidebar |
 | `site/kit/scifi/` | Sci-fi sample kit: one `.glb` per part, `thumbs/`, `kit.json` manifest |
 | `site/kit/alley/` | Used-future alley kit: 40 parts, shared grime `textures/`, three looks |
+| `site/kit/street/` | Street corner kit for the café corner: ground in the café's frame, street furniture, work zone |
 | `site/kit/masonry/` | Brick-up kit: a brick and 4 m wall bays built brick by brick from data, with Damaged and Ruined states |
 | `site/kit/terrain/` | Ground tiles (hillside, river bank, cliff with scree), 32 m square, from ImmSim's ground generator |
 | `site/vendor/three/` | three.js r170, vendored so the site has no CDN dependency |
@@ -73,6 +74,10 @@ phone   download .glb → arrange in Nomad → export .glb → hand back to Clau
   what a standing brick still backs; it stays chipped on the wall, comes away stuck to a fallen brick, or
   falls as irregular crumbs.
   Back-face bricks fall behind the wall, front-face ones in front. Pivot is the wall's bottom centre. Looks: *Dry* and *Rain-soaked*.
+- **Street corner** (for the café corner place): sidewalks, the corner with its ramps, the avenue and side street,
+  a water-service dig (as dug, flooded, silted up) with its pump hoses, street furniture, a work zone, neighbour
+  ground floors, and 30-year versions of the paving and the tree. Ground parts are modelled in the café's frame and
+  carry `pivot_at`; flush parts (grates, covers, cellar doors) pivot at their top. Looks: *Lit*, *Power off*, *X-ray*.
 - **Looks** (☰ → Look): the alley comes as *Grimy*, *Rain-slick neon* or *Chrome & glass*. A look restyles every
   part of the kit at once, is saved with the scene (and undoable), and is what the export carries.
 - **Lighting** (☰ → Day / Night): night is dark with neon-coloured reflections, for judging the neon looks.

@@ -23,6 +23,12 @@
       "label": "Terrain",
       "note": "Ground tiles \u00b7 from the ImmSim generator",
       "manifest": "terrain/kit.json"
+    },
+    {
+      "id": "street",
+      "label": "Street corner",
+      "note": "Caf\u00e9 corner \u00b7 sidewalks, roads, work zone",
+      "manifest": "street/kit.json"
     }
   ]
 }

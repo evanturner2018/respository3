@@ -1,0 +1,767 @@
+{
+  "kit": "street",
+  "label": "Street corner",
+  "units": "metres",
+  "grid": 0.5,
+  "pivot": "bottom-centre",
+  "front": "+Z (three.js) / -Y (Blender)",
+  "looks": [
+    {
+      "id": "lit",
+      "label": "Lit"
+    },
+    {
+      "id": "dark",
+      "label": "Power off",
+      "materials": {
+        "street_glow_*": {
+          "emissiveIntensity": 0
+        }
+      }
+    },
+    {
+      "id": "xray",
+      "label": "X-ray",
+      "materials": {
+        "street_sidewalk": {
+          "opacity": 0.12
+        },
+        "street_sidewalk_ruined": {
+          "opacity": 0.12
+        },
+        "street_asphalt": {
+          "opacity": 0.12
+        },
+        "street_asphalt_ruined": {
+          "opacity": 0.12
+        },
+        "street_curb": {
+          "opacity": 0.12
+        },
+        "street_soil": {
+          "opacity": 0.12
+        },
+        "street_mud": {
+          "opacity": 0.12
+        },
+        "street_domes": {
+          "opacity": 0.12
+        }
+      }
+    },
+    {
+      "id": "xray_dark",
+      "label": "X-ray, power off",
+      "materials": {
+        "street_sidewalk": {
+          "opacity": 0.12
+        },
+        "street_sidewalk_ruined": {
+          "opacity": 0.12
+        },
+        "street_asphalt": {
+          "opacity": 0.12
+        },
+        "street_asphalt_ruined": {
+          "opacity": 0.12
+        },
+        "street_curb": {
+          "opacity": 0.12
+        },
+        "street_soil": {
+          "opacity": 0.12
+        },
+        "street_mud": {
+          "opacity": 0.12
+        },
+        "street_domes": {
+          "opacity": 0.12
+        },
+        "street_glow_*": {
+          "emissiveIntensity": 0
+        }
+      }
+    }
+  ],
+  "place": {
+    "frame": "the caf\u00e9's: x east along the avenue from the caf\u00e9's side wall inner face, y up from the road, z south (building line z = 0.1, curb face z = 5.59)",
+    "sidewalk": 0.15,
+    "curb_avenue": 5.59,
+    "curb_side": -4.9,
+    "traffic": "avenue one-way westbound, side street one-way southbound"
+  },
+  "notes": {
+    "flush": "catch_basin, manhole_cover, valve_box and cellar_doors have their pivot at their top surface: place them at the surface they sit in (y 0 in the gutter, 0.15 in the walk)",
+    "facades": "pivot at x centre, y 0, z 0 with the front face at z +0.1 and the back at -0.3: place at z 0, yaw 0 on the avenue; the base runs from the road level y 0 behind the sidewalk"
+  },
+  "parts": [
+    {
+      "id": "avenue_sidewalk",
+      "label": "Avenue sidewalk",
+      "category": "ground",
+      "file": "avenue_sidewalk.gltf",
+      "thumb": "thumbs/avenue_sidewalk.png",
+      "size": [
+        46.33,
+        0.45,
+        5.79
+      ],
+      "tris": 240,
+      "pivot_at": [
+        22.835,
+        -0.3,
+        2.995
+      ]
+    },
+    {
+      "id": "avenue_sidewalk_ruined",
+      "label": "Avenue sidewalk, 30 years",
+      "category": "ground",
+      "file": "avenue_sidewalk_ruined.gltf",
+      "thumb": "thumbs/avenue_sidewalk_ruined.png",
+      "size": [
+        46.33,
+        0.727,
+        5.79
+      ],
+      "tris": 648,
+      "pivot_at": [
+        22.835,
+        -0.3,
+        2.995
+      ]
+    },
+    {
+      "id": "side_sidewalk",
+      "label": "Side street sidewalk",
+      "category": "ground",
+      "file": "side_sidewalk.gltf",
+      "thumb": "thumbs/side_sidewalk.png",
+      "size": [
+        4.87,
+        0.45,
+        28.1
+      ],
+      "tris": 72,
+      "pivot_at": [
+        -2.765,
+        -0.3,
+        -13.95
+      ]
+    },
+    {
+      "id": "side_sidewalk_ruined",
+      "label": "Side street sidewalk, 30 years",
+      "category": "ground",
+      "file": "side_sidewalk_ruined.gltf",
+      "thumb": "thumbs/side_sidewalk_ruined.png",
+      "size": [
+        4.87,
+        0.579,
+        28.1
+      ],
+      "tris": 144,
+      "pivot_at": [
+        -2.765,
+        -0.3,
+        -13.95
+      ]
+    },
+    {
+      "id": "corner",
+      "label": "Corner and ramps",
+      "category": "ground",
+      "file": "corner.gltf",
+      "thumb": "thumbs/corner.png",
+      "size": [
+        4.87,
+        0.45,
+        5.79
+      ],
+      "tris": 4892,
+      "pivot_at": [
+        -2.765,
+        -0.3,
+        2.995
+      ]
+    },
+    {
+      "id": "corner_ruined",
+      "label": "Corner and ramps, 30 years",
+      "category": "ground",
+      "file": "corner_ruined.gltf",
+      "thumb": "thumbs/corner_ruined.png",
+      "size": [
+        4.87,
+        0.45,
+        5.79
+      ],
+      "tris": 4892,
+      "pivot_at": [
+        -2.765,
+        -0.3,
+        2.995
+      ]
+    },
+    {
+      "id": "road_avenue",
+      "label": "Avenue",
+      "category": "ground",
+      "file": "road_avenue.gltf",
+      "thumb": "thumbs/road_avenue.png",
+      "size": [
+        60.0,
+        0.45,
+        11.76
+      ],
+      "tris": 252,
+      "pivot_at": [
+        16.0,
+        -0.3,
+        11.47
+      ]
+    },
+    {
+      "id": "road_avenue_ruined",
+      "label": "Avenue, 30 years",
+      "category": "ground",
+      "file": "road_avenue_ruined.gltf",
+      "thumb": "thumbs/road_avenue_ruined.png",
+      "size": [
+        60.0,
+        0.45,
+        11.76
+      ],
+      "tris": 252,
+      "pivot_at": [
+        16.0,
+        -0.3,
+        11.47
+      ]
+    },
+    {
+      "id": "road_side",
+      "label": "Side street",
+      "category": "ground",
+      "file": "road_side.gltf",
+      "thumb": "thumbs/road_side.png",
+      "size": [
+        9.1,
+        0.254,
+        33.59
+      ],
+      "tris": 132,
+      "pivot_at": [
+        -9.45,
+        -0.25,
+        -11.205
+      ]
+    },
+    {
+      "id": "trench",
+      "label": "Service dig",
+      "category": "work",
+      "file": "trench.gltf",
+      "thumb": "thumbs/trench.png",
+      "size": [
+        1.4,
+        2.0,
+        1.95
+      ],
+      "tris": 564,
+      "pivot_at": [
+        6.65,
+        -2.05,
+        6.675
+      ]
+    },
+    {
+      "id": "trench_damaged",
+      "label": "Service dig, flooded",
+      "category": "work",
+      "file": "trench_damaged.gltf",
+      "thumb": "thumbs/trench_damaged.png",
+      "size": [
+        1.4,
+        2.0,
+        1.95
+      ],
+      "tris": 516,
+      "pivot_at": [
+        6.65,
+        -2.05,
+        6.675
+      ]
+    },
+    {
+      "id": "trench_ruined",
+      "label": "Service dig, silted up",
+      "category": "work",
+      "file": "trench_ruined.gltf",
+      "thumb": "thumbs/trench_ruined.png",
+      "size": [
+        1.4,
+        2.1,
+        1.95
+      ],
+      "tris": 496,
+      "pivot_at": [
+        6.65,
+        -2.05,
+        6.675
+      ]
+    },
+    {
+      "id": "pump_hose",
+      "label": "Pump hoses",
+      "category": "work",
+      "file": "pump_hose.gltf",
+      "thumb": "thumbs/pump_hose.png",
+      "size": [
+        7.955,
+        2.188,
+        2.142
+      ],
+      "tris": 428,
+      "pivot_at": [
+        4.5273,
+        -1.8806,
+        6.686
+      ]
+    },
+    {
+      "id": "street_tree",
+      "label": "Street tree",
+      "category": "street",
+      "file": "street_tree.gltf",
+      "thumb": "thumbs/street_tree.png",
+      "size": [
+        2.809,
+        5.96,
+        2.996
+      ],
+      "tris": 4792
+    },
+    {
+      "id": "street_tree_grown",
+      "label": "Street tree, 30 years",
+      "category": "street",
+      "file": "street_tree_grown.gltf",
+      "thumb": "thumbs/street_tree_grown.png",
+      "size": [
+        7.876,
+        10.748,
+        7.619
+      ],
+      "tris": 5540
+    },
+    {
+      "id": "tree_pit",
+      "label": "Tree pit and guard",
+      "category": "street",
+      "file": "tree_pit.gltf",
+      "thumb": "thumbs/tree_pit.png",
+      "size": [
+        3.081,
+        0.47,
+        1.556
+      ],
+      "tris": 832
+    },
+    {
+      "id": "hydrant",
+      "label": "Hydrant",
+      "category": "street",
+      "file": "hydrant.gltf",
+      "thumb": "thumbs/hydrant.png",
+      "size": [
+        0.5,
+        0.82,
+        0.465
+      ],
+      "tris": 882
+    },
+    {
+      "id": "lamp_pole",
+      "label": "Street light",
+      "category": "street",
+      "file": "lamp_pole.gltf",
+      "thumb": "thumbs/lamp_pole.png",
+      "size": [
+        0.377,
+        9.343,
+        3.086
+      ],
+      "tris": 360
+    },
+    {
+      "id": "signal_pole",
+      "label": "Signal pole",
+      "category": "street",
+      "file": "signal_pole.gltf",
+      "thumb": "thumbs/signal_pole.png",
+      "size": [
+        1.61,
+        6.72,
+        7.202
+      ],
+      "tris": 1962
+    },
+    {
+      "id": "sign_pole",
+      "label": "Parking sign",
+      "category": "street",
+      "file": "sign_pole.gltf",
+      "thumb": "thumbs/sign_pole.png",
+      "size": [
+        0.35,
+        3.0,
+        0.056
+      ],
+      "tris": 1260
+    },
+    {
+      "id": "sign_pole_hydrant",
+      "label": "No standing sign",
+      "category": "street",
+      "file": "sign_pole_hydrant.gltf",
+      "thumb": "thumbs/sign_pole_hydrant.png",
+      "size": [
+        0.418,
+        3.0,
+        0.056
+      ],
+      "tris": 1032
+    },
+    {
+      "id": "muni_meter",
+      "label": "Parking meter",
+      "category": "street",
+      "file": "muni_meter.gltf",
+      "thumb": "thumbs/muni_meter.png",
+      "size": [
+        0.34,
+        1.641,
+        0.28
+      ],
+      "tris": 1140
+    },
+    {
+      "id": "litter_basket",
+      "label": "Litter basket",
+      "category": "street",
+      "file": "litter_basket.gltf",
+      "thumb": "thumbs/litter_basket.png",
+      "size": [
+        0.602,
+        0.88,
+        0.599
+      ],
+      "tris": 1472
+    },
+    {
+      "id": "letter_box",
+      "label": "Letter box",
+      "category": "street",
+      "file": "letter_box.gltf",
+      "thumb": "thumbs/letter_box.png",
+      "size": [
+        0.5,
+        1.22,
+        0.477
+      ],
+      "tris": 378
+    },
+    {
+      "id": "newsracks",
+      "label": "Newsracks",
+      "category": "street",
+      "file": "newsracks.gltf",
+      "thumb": "thumbs/newsracks.png",
+      "size": [
+        1.26,
+        1.15,
+        0.44
+      ],
+      "tris": 636
+    },
+    {
+      "id": "bike_rack",
+      "label": "Bike rack",
+      "category": "street",
+      "file": "bike_rack.gltf",
+      "thumb": "thumbs/bike_rack.png",
+      "size": [
+        0.714,
+        0.93,
+        0.12
+      ],
+      "tris": 328
+    },
+    {
+      "id": "catch_basin",
+      "label": "Catch basin",
+      "category": "street",
+      "file": "catch_basin.gltf",
+      "thumb": "thumbs/catch_basin.png",
+      "size": [
+        0.9,
+        0.55,
+        0.63
+      ],
+      "tris": 276,
+      "flush": true
+    },
+    {
+      "id": "manhole_cover",
+      "label": "Manhole cover",
+      "category": "street",
+      "file": "manhole_cover.gltf",
+      "thumb": "thumbs/manhole_cover.png",
+      "size": [
+        0.83,
+        0.039,
+        0.83
+      ],
+      "tris": 976,
+      "flush": true
+    },
+    {
+      "id": "valve_box",
+      "label": "Valve box",
+      "category": "street",
+      "file": "valve_box.gltf",
+      "thumb": "thumbs/valve_box.png",
+      "size": [
+        0.2,
+        0.034,
+        0.2
+      ],
+      "tris": 132,
+      "flush": true
+    },
+    {
+      "id": "cellar_doors",
+      "label": "Cellar doors",
+      "category": "street",
+      "file": "cellar_doors.gltf",
+      "thumb": "thumbs/cellar_doors.png",
+      "size": [
+        1.2,
+        0.113,
+        1.4
+      ],
+      "tris": 1704,
+      "flush": true
+    },
+    {
+      "id": "cellar_doors_rust",
+      "label": "Cellar doors, rusted",
+      "category": "street",
+      "file": "cellar_doors_rust.gltf",
+      "thumb": "thumbs/cellar_doors_rust.png",
+      "size": [
+        1.2,
+        0.113,
+        1.4
+      ],
+      "tris": 1704,
+      "flush": true
+    },
+    {
+      "id": "cone",
+      "label": "Cone",
+      "category": "work",
+      "file": "cone.gltf",
+      "thumb": "thumbs/cone.png",
+      "size": [
+        0.38,
+        0.71,
+        0.38
+      ],
+      "tris": 186
+    },
+    {
+      "id": "drum",
+      "label": "Drum",
+      "category": "work",
+      "file": "drum.gltf",
+      "thumb": "thumbs/drum.png",
+      "size": [
+        0.72,
+        0.95,
+        0.72
+      ],
+      "tris": 410
+    },
+    {
+      "id": "barricade",
+      "label": "Barricade",
+      "category": "work",
+      "file": "barricade.gltf",
+      "thumb": "thumbs/barricade.png",
+      "size": [
+        2.4,
+        1.506,
+        0.8
+      ],
+      "tris": 756
+    },
+    {
+      "id": "sign_stand",
+      "label": "Sign stand",
+      "category": "work",
+      "file": "sign_stand.gltf",
+      "thumb": "thumbs/sign_stand.png",
+      "size": [
+        1.293,
+        1.896,
+        1.18
+      ],
+      "tris": 280
+    },
+    {
+      "id": "road_plate",
+      "label": "Road plate",
+      "category": "work",
+      "file": "road_plate.gltf",
+      "thumb": "thumbs/road_plate.png",
+      "size": [
+        1.52,
+        0.027,
+        3.05
+      ],
+      "tris": 340
+    },
+    {
+      "id": "road_plate_rust",
+      "label": "Road plate, rusted",
+      "category": "work",
+      "file": "road_plate_rust.gltf",
+      "thumb": "thumbs/road_plate_rust.png",
+      "size": [
+        1.52,
+        0.027,
+        3.05
+      ],
+      "tris": 340
+    },
+    {
+      "id": "spoil_pile",
+      "label": "Spoil pile",
+      "category": "work",
+      "file": "spoil_pile.gltf",
+      "thumb": "thumbs/spoil_pile.png",
+      "size": [
+        2.254,
+        1.575,
+        1.82
+      ],
+      "tris": 452
+    },
+    {
+      "id": "trench_ladder",
+      "label": "Ladder",
+      "category": "work",
+      "file": "trench_ladder.gltf",
+      "thumb": "thumbs/trench_ladder.png",
+      "size": [
+        0.5,
+        3.6,
+        0.12
+      ],
+      "tris": 356
+    },
+    {
+      "id": "pipe_stock",
+      "label": "Pipe stock",
+      "category": "work",
+      "file": "pipe_stock.gltf",
+      "thumb": "thumbs/pipe_stock.png",
+      "size": [
+        0.7,
+        0.34,
+        4.01
+      ],
+      "tris": 264
+    },
+    {
+      "id": "job_box",
+      "label": "Job box",
+      "category": "work",
+      "file": "job_box.gltf",
+      "thumb": "thumbs/job_box.png",
+      "size": [
+        1.24,
+        0.77,
+        0.65
+      ],
+      "tris": 1080
+    },
+    {
+      "id": "trash_pump",
+      "label": "Trash pump",
+      "category": "work",
+      "file": "trash_pump.gltf",
+      "thumb": "thumbs/trash_pump.png",
+      "size": [
+        0.614,
+        0.492,
+        0.472
+      ],
+      "tris": 396
+    },
+    {
+      "id": "facade_a",
+      "label": "Neighbour A",
+      "category": "neighbours",
+      "file": "facade_a.gltf",
+      "thumb": "thumbs/facade_a.png",
+      "size": [
+        7.6,
+        4.42,
+        0.62
+      ],
+      "tris": 780
+    },
+    {
+      "id": "facade_b",
+      "label": "Neighbour B",
+      "category": "neighbours",
+      "file": "facade_b.gltf",
+      "thumb": "thumbs/facade_b.png",
+      "size": [
+        7.6,
+        4.42,
+        0.7
+      ],
+      "tris": 904
+    },
+    {
+      "id": "facade_c",
+      "label": "Neighbour C",
+      "category": "neighbours",
+      "file": "facade_c.gltf",
+      "thumb": "thumbs/facade_c.png",
+      "size": [
+        7.6,
+        4.42,
+        0.7
+      ],
+      "tris": 1036
+    },
+    {
+      "id": "facade_side",
+      "label": "Neighbour, side street",
+      "category": "neighbours",
+      "file": "facade_side.gltf",
+      "thumb": "thumbs/facade_side.png",
+      "size": [
+        6.0,
+        4.42,
+        0.7
+      ],
+      "tris": 1024
+    }
+  ]
+}
