@@ -1,9 +1,8 @@
 {
- "about": "Terrain kit tiles: ground intent in the ImmSim generator's own format (tools/generate_ground.py, DESIGN.md section 11), centimetres, one site per tile. 'layers' are the M_Ground bands the kit bakes (metres, degrees); they approximate M_Ground's thresholds for review on the phone, and final looks are judged in Unreal.",
+ "about": "Terrain kit tiles: ground intent in the ImmSim generator's own format (tools/generate_ground.py, DESIGN.md section 11), centimetres, one site per tile. 'layers' are the M_Ground bands the kit bakes (metres, degrees); they approximate M_Ground's thresholds for review on the phone, and final looks are judged in Unreal. 'solid' and 'materials' make each tile solid, diggable ground (DESIGN.md section 11, solid ground); a site's 'records' (tunnels, in the intent's centimetres, heights above its datum) carve it.",
  "tile": {
   "size_m": 32,
-  "texture_px": 2048,
-  "base_depth_m": 1.0
+  "texture_px": 2048
  },
  "layers": {
   "sediment_below_m": -0.15,
@@ -17,6 +16,158 @@
   "scree_max_deg": 42,
   "blend_sharpness": 0.18
  },
+ "solid": {
+  "about": "Each tile as a block of 25 cm samples in 8 m chunks: bedrock in beds by absolute height (rock faces stand out by ledges_m: hard beds as ledges, shale recessed), then cover by depth below the surface (thinning to nothing between thin_deg), with scree and river silt where the layers put them. Thicknesses and beds in metres.",
+  "cell_m": 0.25,
+  "chunk": 32,
+  "below_m": 10,
+  "cover_m": {
+   "topsoil": 0.3,
+   "clay": 1.8,
+   "weathered": 3.5
+  },
+  "wobble": 0.35,
+  "thin_deg": [
+   38,
+   58
+  ],
+  "scree_m": 0.8,
+  "silt_m": 1.0,
+  "first_bed": "limestone",
+  "beds": {
+   "limestone": {
+    "thick_m": [
+     0.9,
+     2.2
+    ],
+    "next": {
+     "shale": 0.7,
+     "sandstone": 0.3
+    }
+   },
+   "shale": {
+    "thick_m": [
+     0.3,
+     0.9
+    ],
+    "next": {
+     "limestone": 0.75,
+     "sandstone": 0.25
+    }
+   },
+   "sandstone": {
+    "thick_m": [
+     0.6,
+     1.4
+    ],
+    "next": {
+     "shale": 0.6,
+     "limestone": 0.4
+    }
+   }
+  },
+  "bed_seed": 5,
+  "dip": [
+   0.05,
+   -0.025
+  ],
+  "undulation_m": 0.35,
+  "ledges_m": {
+   "limestone": 0.25,
+   "sandstone": 0.2,
+   "shale": -0.2
+  }
+ },
+ "materials_about": "The ground rows of the material table. Density in place and swell (bulking when dug) from the Engineering Toolbox bulking table (engineeringtoolbox.com/soil-rock-bulking-factor-d_1557.html; weathered rock uses its gravel rows); concrete's density is ImmSim's Materials.csv. null: no source yet. The viewer uses only the id and label.",
+ "materials": [
+  {
+   "id": "topsoil",
+   "label": "Topsoil",
+   "density_kg_m3": [
+    1200,
+    1600
+   ],
+   "swell": [
+    0.2,
+    0.3
+   ]
+  },
+  {
+   "id": "clay",
+   "label": "Clay subsoil",
+   "density_kg_m3": [
+    1800,
+    2600
+   ],
+   "swell": [
+    0.2,
+    0.4
+   ]
+  },
+  {
+   "id": "weathered",
+   "label": "Weathered rock and gravel",
+   "density_kg_m3": [
+    1800,
+    2000
+   ],
+   "swell": [
+    0.2,
+    0.3
+   ]
+  },
+  {
+   "id": "scree",
+   "label": "Scree",
+   "density_kg_m3": null,
+   "swell": null
+  },
+  {
+   "id": "silt",
+   "label": "River silt",
+   "density_kg_m3": null,
+   "swell": null
+  },
+  {
+   "id": "limestone",
+   "label": "Limestone",
+   "density_kg_m3": [
+    2700,
+    2800
+   ],
+   "swell": [
+    0.75,
+    0.8
+   ]
+  },
+  {
+   "id": "shale",
+   "label": "Shale",
+   "density_kg_m3": null,
+   "swell": null
+  },
+  {
+   "id": "sandstone",
+   "label": "Sandstone",
+   "density_kg_m3": [
+    2100,
+    2400
+   ],
+   "swell": [
+    0.75,
+    0.8
+   ]
+  },
+  {
+   "id": "concrete",
+   "label": "Concrete",
+   "density_kg_m3": [
+    2400,
+    2400
+   ],
+   "swell": null
+  }
+ ],
  "ground_defaults": {
   "cell": 25,
   "vertices": 129,
@@ -191,7 +342,27 @@
       "rugged": 80
      }
     ]
-   }
+   },
+   "records": [
+    {
+     "id": "subway",
+     "kind": "tube",
+     "a": [
+      -1700,
+      -800,
+      -625
+     ],
+     "b": [
+      1700,
+      -800,
+      -625
+     ],
+     "bore": 550,
+     "lining": 30,
+     "bed": 75,
+     "material": "concrete"
+    }
+   ]
   }
  ]
 }

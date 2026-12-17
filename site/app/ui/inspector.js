@@ -1,4 +1,4 @@
-// The selection panel: Move / Rotate / Scale / Handles / Crop / Snap tabs, Lock and Done.
+// The selection panel: Move / Rotate / Scale / Handles / Crop / Snap tabs (plus Dig on solid ground), Lock and Done.
 // Buttons declare what they do in data attributes (data-act, data-axis, data-dir …), so adding a control
 // is one line of HTML plus, if it's new, one entry in `actions`.
 import * as THREE from "three";
@@ -10,9 +10,10 @@ const AXES = ["x", "y", "z"];
 export function initInspector(app) {
   const { editor, crop, settings } = app;
 
-  // ---- settings (Snap tab, handle mode, current tab) — saved on the device
+  // ---- settings (Snap tab, handle mode, current tab, hole width) — saved on the device
   function applySettings() {
     editor.snap = settings.snap;
+    editor.digRadius = settings.digSize / 2;
     editor.setGizmoSnaps(settings);
     editor.setGizmoMode(settings.gizmo);
     for (const seg of document.querySelectorAll(".seg[data-setting]")) {
@@ -20,8 +21,16 @@ export function initInspector(app) {
     }
     for (const b of document.querySelectorAll("[data-gizmo]")) b.setAttribute("aria-pressed", String(b.dataset.gizmo === settings.gizmo));
     for (const el of document.querySelectorAll(".rotStepVal")) el.textContent = settings.rotStep + "°";
-    for (const t of document.querySelectorAll("[data-tab]")) t.setAttribute("aria-selected", String(t.dataset.tab === settings.tab));
-    for (const p of document.querySelectorAll("[data-panel]")) p.hidden = p.dataset.panel !== settings.tab;
+    syncTabs();
+  }
+  /** Shows the current tab. Only solid ground has a Dig tab; while it's open, taps on the ground dig. */
+  function syncTabs() {
+    const solid = editor.isSolid(editor.selected);
+    const tab = settings.tab === "dig" && !solid ? "move" : settings.tab;
+    $("digTab").hidden = !solid;
+    for (const t of document.querySelectorAll("[data-tab]")) t.setAttribute("aria-selected", String(t.dataset.tab === tab));
+    for (const p of document.querySelectorAll("[data-panel]")) p.hidden = p.dataset.panel !== tab;
+    if (editor.digMode !== (tab === "dig")) { editor.digMode = tab === "dig"; editor.refreshGizmo(); }
   }
   function setSetting(key, value) {
     settings[key] = value;
@@ -67,6 +76,7 @@ export function initInspector(app) {
       toast("Cropped. The cut is in the exported .glb too.");
     },
     cropRemove: () => editor.removeCrop(),
+    digReset: () => editor.resetDigs(),
   };
 
   $("inspector").addEventListener("click", (ev) => {
@@ -107,6 +117,13 @@ export function initInspector(app) {
     $("selInfo").textContent = `${cm(p.x)}, ${cm(p.y)}, ${cm(p.z)} cm · turn ${deg(euler.y)}° tilt ${deg(euler.x)}°/${deg(euler.z)}°`;
     $("lockBtn").textContent = obj.userData.locked ? "🔓 Unlock" : "🔒 Lock";
     for (const a of AXES) $("scale" + a.toUpperCase()).textContent = fmt(obj.scale[a]);
+    syncTabs();
+    if (editor.isSolid(obj)) {
+      const d = editor.digStats(obj);
+      $("digInfo").textContent = d.chunks ? `${d.chunks} of ${d.total} chunks, ${Math.max(1, Math.round(d.bytes / 1024))} KB`
+        : "Nothing dug yet";
+      $("digResetBtn").disabled = !d.chunks;
+    }
   }
 
   applySettings();

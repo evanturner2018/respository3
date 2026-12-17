@@ -21,7 +21,7 @@ phone   download .glb → arrange in Nomad → export .glb → hand back to Clau
 | `site/kit/scifi/` | Sci-fi sample kit: one `.glb` per part, `thumbs/`, `kit.json` manifest |
 | `site/kit/alley/` | Used-future alley kit: 40 parts, shared grime `textures/`, three looks |
 | `site/kit/masonry/` | Brick-up kit: a brick and 4 m wall bays built brick by brick from data, with Damaged and Ruined states |
-| `site/kit/terrain/` | Ground tiles (hillside, river bank, cliff with scree), 32 m square, from ImmSim's ground generator |
+| `site/kit/terrain/` | Ground tiles (hillside, river bank, cliff with scree), 32 m square, from ImmSim's ground generator; solid and diggable (one `.vol` per tile) |
 | `site/vendor/three/` | three.js r170, vendored so the site has no CDN dependency |
 | `tools/build_scifi_kit.py`, `tools/build_alley_kit.py` | Regenerate the kits (`pip install bpy`, then run them) |
 | `tools/build_masonry_kit.py`, `tools/masonry_layout.py`, `tools/data/masonry.json` | The masonry kit: data, brick layout and the check that it tiles exactly |
@@ -45,6 +45,9 @@ phone   download .glb → arrange in Nomad → export .glb → hand back to Clau
     the pivot moves to the bottom centre of the piece, and cropped parts snap by their edges so they tile.
     **Uncrop** restores the original. Cut openings are left open (no cap faces).
   - **Snap:** move grid (0.5 / 0.25 / 0.1 m / off), turn step (90 / 45 / 15 / 5°), scale step. Remembered on the device.
+  - **Dig** (terrain tiles only): tap the ground to dig a hole 1, 2, 4 or 8 m wide, and tap inside it to go deeper.
+    Dragging still orbits. Only the 8 m chunks you change are saved, with the scene and in the export.
+    **Reset ground** puts the tile back as built. Needs iOS 16.4 or later.
 - **▾ / ▴** in the top bar hides or shows the tray and tools for a full-screen view (handles still work).
 - **🔒 Lock** (next to Done) turns a part into background: viewport taps go straight through it.
 - **☰ → Objects** lists every part with its size (tiny ones in yellow). Tap a name to select it and zoom to it;
@@ -73,6 +76,12 @@ phone   download .glb → arrange in Nomad → export .glb → hand back to Clau
   what a standing brick still backs; it stays chipped on the wall, comes away stuck to a fallen brick, or
   falls as irregular crumbs.
   Back-face bricks fall behind the wall, front-face ones in front. Pivot is the wall's bottom centre. Looks: *Dry* and *Rain-soaked*.
+- **Terrain**: three 32 m ground tiles from ImmSim's ground generator: hillside with gullies, river bank, and cliff
+  with scree. The game's ground layers are baked into one texture per tile, and stones, boulders and driftwood are
+  placed by the same masks. Each tile is solid ground, built from `tools/data/terrain.json` in 25 cm cells:
+  topsoil, clay subsoil and weathered rock over limestone, shale and sandstone beds, with a subway tube under the cliff.
+  Holes cut through the beds, rubble falls into them, and holes and tunnels are shaded darker the more shut in they are.
+  Looks: *Dry* and *After rain*.
 - **Looks** (☰ → Look): the alley comes as *Grimy*, *Rain-slick neon* or *Chrome & glass*. A look restyles every
   part of the kit at once, is saved with the scene (and undoable), and is what the export carries.
 - **Lighting** (☰ → Day / Night): night is dark with neon-coloured reflections, for judging the neon looks.

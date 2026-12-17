@@ -16,6 +16,7 @@ import os
 import random
 import sys
 import tempfile
+import zlib
 
 import numpy as np
 from PIL import Image
@@ -23,7 +24,7 @@ from scipy import ndimage
 
 import generate_ground as gen
 import textures as tx
-from kitlib import Matrix, Vector, mat, path_tube, run, _M
+from kitlib import ROOT, Matrix, Vector, mat, path_tube, run, _M
 import bmesh  # after kitlib, which imports bpy first
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -443,12 +444,145 @@ def driftwood(bm, st):
     path_tube(bm, [p, p + Vector((np.cos(a) * L, np.sin(a) * L, st["r"] * 0.3))], st["r"] * 0.45, "wood", segs=6)
 
 
+# --------------------------------------------------------------------------- solid ground (diggable)
+SOLID = DATA["solid"]
+MAT = {m["id"]: i + 1 for i, m in enumerate(DATA["materials"])}   # material byte per row; 0 is air
+UNIT = 1 / 128   # metres per step of the int8 distance, so it spans +-0.99 m around the surface
+COVER = {*SOLID["cover_m"], "scree", "silt"}   # ground that shows the tile's baked texture until it's dug
+
+
+def solid_floor(t):
+    """The block's bottom: below_m under the tile's lowest ground, on the 25 cm grid (absolute height, m)."""
+    c = SOLID["cell_m"]
+    return float(np.floor((t["h"].min() - SOLID["below_m"]) / c) * c)
+
+
+def bed_sequence():
+    """Bedrock as beds drawn in sequence from SOLID['beds']: each bed's top (m, in bed-plane height) and rock."""
+    rng = np.random.default_rng(SOLID["bed_seed"])
+    rock, z, tops, rocks = SOLID["first_bed"], -60.0, [], []
+    while z < 60:
+        z += rng.uniform(*SOLID["beds"][rock]["thick_m"])
+        tops.append(z)
+        rocks.append(MAT[rock])
+        nxt = SOLID["beds"][rock]["next"]
+        rock = str(rng.choice(list(nxt), p=list(nxt.values())))
+    return np.array(tops), np.array(rocks, np.uint8)
+
+
+def solid(t, W, F):
+    """The tile as solid ground on 25 cm samples, in three.js model axes (x; y up from the floor; z = -Blender y),
+    arrays [z, y, x]: d, a signed distance to the surface (positive = solid; int8 in steps of UNIT, clamped), and
+    m, a material byte (0 = air, else 1 + its row in DATA['materials']). Bedrock lies in beds by absolute height,
+    and on rock faces the hard beds stand out as ledges while shale recedes. The surface is the generator's height
+    plus those ledges; cover lies by depth below it (thinning out on steep ground), with scree and river silt
+    where the layers put them. Then the site's records (tunnels) carve and line it. The outermost samples are air, so the block's sides stand
+    exactly on the tile's edges. Returns (d, m)."""
+    h, c, n = t["h"], SOLID["cell_m"], t["h"].shape[0]
+    assert abs(t["meta"]["cell"] / 100 - c) < 1e-9, "samples sit on the heightmap's vertices"
+    floor, ch, seed, ss = solid_floor(t), SOLID["chunk"], t["site"]["ground"]["seed"], tx.smooth_step
+    ny = int(np.ceil((h.max() + 1.0 - floor) / c / ch)) * ch + 1   # whole chunks, at least 1 m of air on top
+    z = floor + np.arange(ny) * c                                   # absolute height of each layer
+    H = np.flipud(h)                                                # [z, x]
+    gz, gx = np.gradient(H, c)
+    depth = (H[:, None, :] - z[None, :, None]) / np.sqrt(1 + gx ** 2 + gz ** 2)[:, None, :]
+    Xn, Yn = np.arange(n) * c, (n - 1 - np.arange(n)) * c          # the mesh's noise coordinates (j, i) * cell
+    Xm, Ym = np.meshgrid(Xn, Yn)
+    nw = gen.Noise(seed + 600)
+    tops, rocks = bed_sequence()   # bedrock: beds by absolute height, dipping a little and rolling gently
+    plane = z[None, :, None] - (SOLID["dip"][0] * (Xm - 16) + SOLID["dip"][1] * (Ym - 16)
+                                - SOLID["undulation_m"] * nw.fbm(Xm / 10, Ym / 10, 2))[:, None, :]
+    m = rocks[np.clip(np.searchsorted(tops, plane), 0, len(tops) - 1)]
+    # rock faces weather by bed: hard beds stand out as ledges, shale recedes, plus some knobbly relief
+    rockw = np.flipud(ndimage.gaussian_filter(W["rock"], 0.7))
+    iz, ix = np.nonzero(rockw > 0.01)
+    if len(iz):
+        X, Y, Z = Xn[ix][:, None], Yn[iz][:, None], z[None, :]
+        push = np.zeros((len(iz), len(z)))
+        for rock, out_m in SOLID["ledges_m"].items():
+            push = np.where(m[iz, :, ix] == MAT[rock], out_m, push)
+        push += 0.15 * gen.Noise(seed + 300).ridged(X / 1.5, Y / 1.5 + Z / 1.5, 3)
+        depth[iz, :, ix] += push * rockw[iz, ix][:, None]
+    d = depth
+    # cover by depth below the surface the player sees, thinning out on steep ground
+    thin = 1 - ss(np.flipud(F["slope"]), *SOLID["thin_deg"])
+    for k, (key, t_m) in reversed(list(enumerate(SOLID["cover_m"].items()))):   # deepest first
+        wob = 1 + SOLID["wobble"] * np.clip(nw.fbm(Xm / 6 + 7 * k, Ym / 6 + 3 * k, 2), -1, 1)
+        m = np.where(d < (t_m * thin * wob)[:, None, :], MAT[key], m)
+    for key, w in (("silt", W["sediment"] + W["mud"]), ("scree", W["scree"])):
+        lo, hi = (0.3, 0.7) if key == "silt" else (0.25, 0.6)
+        m = np.where(d < (SOLID[key + "_m"] * ss(np.flipud(w), lo, hi))[:, None, :], MAT[key], m)
+    # records: a tube carves its bore, then puts its lining and track bed back in
+    X3, Y3, Z3 = (Xm - 16)[:, None, :], (Ym - 16)[:, None, :], z[None, :, None]   # Blender metres
+    for r in t["site"].get("records", []):
+        assert r["kind"] == "tube", r
+        a, b = np.array(r["a"]) / 100, np.array(r["b"]) / 100
+        L = np.linalg.norm(b - a)
+        ax = (b - a) / L
+        P = (X3 - a[0], Y3 - a[1], Z3 - a[2])
+        s = P[0] * ax[0] + P[1] * ax[1] + P[2] * ax[2]
+        rho = np.sqrt(sum((P[k] - s * ax[k]) ** 2 for k in range(3)))
+        r_out, r_in = r["bore"] / 200, r["bore"] / 200 - r["lining"] / 100
+        ring = np.minimum(rho - r_in, r_out - rho)
+        slab = np.minimum(a[2] + s * ax[2] - r_in + r["bed"] / 100 - Z3, r_in + 0.02 - rho)
+        struct = np.maximum(ring, slab)
+        on = (s >= 0) & (s <= L)
+        d = np.where(on, np.maximum(np.minimum(d, rho - r_out), struct), d)
+        m = np.where(on & (struct > -c / 2) & (rho < r_out + c), MAT[r["material"]], m)
+    q = np.clip(np.round(d / UNIT), -127, 127)
+    q = np.where(d > 0, np.maximum(q, 1), np.minimum(q, 0)).astype(np.int8)   # the sign is what's solid
+    for edge in (np.s_[0], np.s_[-1], np.s_[:, -1], np.s_[:, :, 0], np.s_[:, :, -1]):   # sides and top: air
+        q[edge] = np.minimum(q[edge], 0)
+    return q, np.where(q > 0, m, 0).astype(np.uint8)
+
+
+def solid_textures(out):
+    """A tiling 2 m texture (base colour and normal, 256 px) per material row, written to the kit's textures/."""
+    n, ss, P = tx.noise, tx.smooth_step, 256
+    N = lambda seed, beta, stretch=(1.0, 1.0): n(seed, beta, stretch, size=P)
+    grain, blot, lam, fine = N(501, 0.5), N(502, 2.4), N(503, 1.6, (1.0, 0.08)), N(504, 1.0, (1.0, 0.15))
+    clast = ss(N(505, 1.1), 0.56, 0.68)                     # stones in a finer matrix
+    clast_col = tx.lerp((0.30, 0.28, 0.26), (0.64, 0.60, 0.53), N(506, 1.4))
+    joints = ss(1 - N(507, 1.3, (0.12, 1.0)), 0.86, 0.93)   # near-vertical cracks in rock
+    g = (0.88 + 0.24 * grain)[..., None]
+    T = {
+        "topsoil": (tx.lerp((0.21, 0.155, 0.105), (0.115, 0.085, 0.06), blot) * g, grain * 0.7 + blot * 0.3, 0.95),
+        "clay": (tx.lerp(tx.lerp(tx.lerp((0.50, 0.37, 0.26), (0.41, 0.30, 0.21), blot), (0.47, 0.45, 0.40),
+                                 ss(N(508, 2.0), 0.6, 0.8) * 0.45), (0.58, 0.36, 0.18), ss(N(509, 1.5), 0.66, 0.8) * 0.35)
+                 * (0.94 + 0.12 * grain)[..., None], blot * 0.6 + grain * 0.4, 0.9),
+        "weathered": (tx.lerp(tx.lerp((0.53, 0.46, 0.36), (0.44, 0.38, 0.29), blot) * g, clast_col, clast * 0.9),
+                      0.3 * grain + 0.7 * clast, 0.9),
+        "scree": (tx.lerp((0.20, 0.19, 0.17), clast_col * 1.05, ss(N(510, 0.9), 0.4, 0.55)) * g,
+                  ss(N(510, 0.9), 0.4, 0.55) * 0.8 + grain * 0.2, 0.85),
+        "silt": (tx.lerp((0.39, 0.35, 0.28), (0.26, 0.235, 0.19), fine) * (0.95 + 0.1 * grain)[..., None],
+                 fine * 0.7 + grain * 0.3, 0.75),
+        "limestone": (tx.lerp(np.float32([0.43, 0.41, 0.37]) * (0.86 + 0.1 * lam + 0.06 * grain)[..., None],
+                              (0.20, 0.19, 0.17), joints * 0.8), lam * 0.5 + grain * 0.2 - joints * 0.5 + 0.3, 0.8),
+        "shale": (np.float32([0.25, 0.235, 0.225]) * (0.8 + 0.2 * fine + 0.08 * grain)[..., None],
+                  fine * 0.8 + grain * 0.2, 0.75),
+        "sandstone": (tx.lerp((0.55, 0.46, 0.33), (0.46, 0.37, 0.26), ss(N(511, 1.8, (1.0, 0.3)), 0.4, 0.7) * 0.5)
+                      * (0.9 + 0.08 * lam + 0.08 * grain)[..., None], lam * 0.4 + grain * 0.6, 0.85),
+        "concrete": (np.float32([0.42, 0.42, 0.41]) * (0.92 + 0.05 * grain + 0.06 * blot)[..., None],
+                     grain * 0.5 + blot * 0.2, 0.85),
+    }
+    os.makedirs(os.path.join(out, "textures"), exist_ok=True)
+    rows = []
+    for row in DATA["materials"]:
+        color, height, rough = T[row["id"]]
+        base, nrm = f"textures/solid_{row['id']}_basecolor.jpg", f"textures/solid_{row['id']}_normal.jpg"
+        tx.save(os.path.join(out, base), color, quality=85)
+        tx.save(os.path.join(out, nrm), tx.normal_from_height(height, 1.2), quality=85)
+        rows.append({"id": row["id"], "label": row["label"], "name": f"terrain_{row['id']}", "map": base,
+                     "normalMap": nrm, "roughness": rough, "cover": row["id"] in COVER})
+    return rows
+
+
 # --------------------------------------------------------------------------- mesh
 def tile_builder(slug, t, W, pieces):
     h, cell = t["h"], t["meta"]["cell"] / 100
     n = h.shape[0]
     size = cell * (n - 1)
-    floor = h.min() - TILE["base_depth_m"]
+    floor = solid_floor(t)   # the skirt reaches the solid block's floor, so the pivot is its bottom
     seed = t["site"]["ground"]["seed"]
 
     # rock faces get ledges: the face is pushed out and back along its horizontal normal by level bedding
@@ -526,18 +660,30 @@ LOOKS = [
 def main():
     tiles = run_generator()
     maps = layer_maps()
+    out = os.path.join(ROOT, "site", "kit", "terrain")
     materials, parts, about = {}, [], {}
     for slug, t in tiles.items():
         W, F = layer_weights(t)
         pieces = scatter(t, W, F)
         materials[slug] = mat((1, 1, 1), rough=1.0, **bake(slug, t, W, F, maps, pieces))
-        parts.append((slug, t["site"]["label"], "ground", tile_builder(slug, t, W, pieces), {"bevel": 0, "uv": "own"}))
+        d, m = solid(t, W, F)
+        os.makedirs(out, exist_ok=True)
+        with open(os.path.join(out, slug + ".vol"), "wb") as f:   # zlib: the int8 distances, then the materials
+            f.write(zlib.compress(d.tobytes() + m.tobytes(), 9))
+        volume = {"file": slug + ".vol", "dims": [d.shape[2], d.shape[1], d.shape[0]],
+                  "origin": [-TILE["size_m"] / 2, 0, -TILE["size_m"] / 2], "top": f"terrain_{slug}",
+                  "replaces": [f"terrain_{slug}", "terrain_strata"],   # the glTF's ground, which the volume stands in for
+                  "loose": [f"terrain_{k}" for k in (*STONES, "wood")]}   # rubble that falls when its ground is dug
+        parts.append((slug, t["site"]["label"], "ground", tile_builder(slug, t, W, pieces),
+                      {"bevel": 0, "uv": "own", "manifest": {"volume": volume}}))
         slope = F["slope"]
         about[slug] = {"layers_pct": {k: round(float(W[k].mean()) * 100, 1) for k in ORDER},
                        "relief_m": round(float(t["h"].max() - t["h"].min()), 2),
                        "max_slope_deg": round(float(slope.max()), 1),
                        "water_level_m": t["water"][0] if t["water"] else None,
-                       "stones": sum(p["kind"] == "stone" for p in pieces), "logs": sum(p["kind"] == "log" for p in pieces)}
+                       "stones": sum(p["kind"] == "stone" for p in pieces), "logs": sum(p["kind"] == "log" for p in pieces),
+                       "solid_pct": {k: round(float((m == i).sum()) / max(int((m > 0).sum()), 1) * 100, 1)
+                                     for k, i in MAT.items() if (m == i).any()}}
     beds, grain = tx.noise(81, 2.0, stretch=(1.0, 0.05)), tx.noise(82, 0.5)   # subsoil in level beds
     strata = tx._write(TEX, "strata", tx.lerp((0.33, 0.25, 0.17), (0.16, 0.12, 0.09), beds) * (0.85 + 0.3 * grain[..., None]),
                        0.92 + 0.0 * grain, beds * 0.5 + grain * 0.5, 2.0)
@@ -553,8 +699,14 @@ def main():
                      0.85 + 0.1 * fib, fib, 2.5)
     materials["wood"] = mat((1, 1, 1), rough=1.0, **wood)
     materials["water"] = mat((0.02, 0.045, 0.04), rough=0.04, alpha=0.7)
+    solid_info = {"about": "Diggable solid ground: each part's volume file is zlib of int8 signed distances "
+                           "(positive = solid, in steps of unit metres) then material bytes (0 = air, else 1 + the "
+                           "row in materials), on samples `cell` metres apart in three.js model axes, x fastest, then "
+                           "y, then z; chunks of `chunk` cells. See tools/data/terrain.json.",
+                  "cell": SOLID["cell_m"], "chunk": SOLID["chunk"], "unit": UNIT, "repeat_m": REPEAT_M,
+                  "materials": solid_textures(out)}
     extra = {"looks": LOOKS, "source": "tools/data/terrain.json through tools/generate_ground.py (DESIGN.md section 11)",
-             "tile_m": TILE["size_m"], "tiles": about}
+             "tile_m": TILE["size_m"], "solid": solid_info, "tiles": about}
     run("terrain", "Terrain (ground tiles)", materials, parts, extra=extra, fmt="gltf", recenter=True)
     for slug, a in about.items():
         print(slug, a)
