@@ -127,14 +127,14 @@
 		{
 			"bufferView":0,
 			"componentType":5126,
-			"count":144,
+			"count":154,
 			"max":[
-				1.9788000583648682,
+				1.6740000247955322,
 				0.45000001788139343,
 				14.050000190734863
 			],
 			"min":[
-				-1.9788000583648682,
+				-1.6740000247955322,
 				0.20000001788139343,
 				-14.050000190734863
 			],
@@ -143,19 +143,19 @@
 		{
 			"bufferView":1,
 			"componentType":5126,
-			"count":144,
+			"count":154,
 			"type":"VEC3"
 		},
 		{
 			"bufferView":2,
 			"componentType":5126,
-			"count":144,
+			"count":154,
 			"type":"VEC2"
 		},
 		{
 			"bufferView":3,
 			"componentType":5123,
-			"count":324,
+			"count":360,
 			"type":"SCALAR"
 		},
 		{
@@ -163,12 +163,12 @@
 			"componentType":5126,
 			"count":24,
 			"max":[
-				-1.5288000106811523,
+				-1.2239999771118164,
 				0.44999998807907104,
 				14.050000190734863
 			],
 			"min":[
-				-1.678800106048584,
+				-1.374000072479248,
 				0,
 				-14.050000190734863
 			],
@@ -196,50 +196,50 @@
 	"bufferViews":[
 		{
 			"buffer":0,
-			"byteLength":1728,
+			"byteLength":1848,
 			"byteOffset":0,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":1728,
-			"byteOffset":1728,
+			"byteLength":1848,
+			"byteOffset":1848,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":1152,
-			"byteOffset":3456,
+			"byteLength":1232,
+			"byteOffset":3696,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":648,
-			"byteOffset":4608,
+			"byteLength":720,
+			"byteOffset":4928,
 			"target":34963
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":5256,
+			"byteOffset":5648,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":5544,
+			"byteOffset":5936,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":192,
-			"byteOffset":5832,
+			"byteOffset":6224,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":72,
-			"byteOffset":6024,
+			"byteOffset":6416,
 			"target":34963
 		}
 	],
@@ -251,7 +251,7 @@
 	],
 	"buffers":[
 		{
-			"byteLength":6096,
+			"byteLength":6488,
 			"uri":"side_sidewalk.bin"
 		}
 	]

@@ -21,9 +21,10 @@ in mobile Safari and keep changes small and reliable. Prototype stage: prefer si
   kit's parts dress them (the street kit's shopfronts read their bay's openings from masonry.json).
   Street: ground parts (sidewalks, corner, roads, trench, hose) in the café's frame (`place_frame`, see build_cafe_kit.py);
   real-size tiling textures (`tile=`: sidewalk flag 1.524 m, asphalt 3 m); `street_glow_*` go dark with Power off.
-  The plan is in feet (14 ft walks, 28 ft avenue, 26 ft side street). Both roads are crowned: `road_y(x, z)` is the
-  road's height over its gutters, `slab(..., lift=road_y, cuts=...)` follows it, `paint()` drapes markings on it, and
-  café rows on the road are placed at it. `BASINS` (catch basins) cut their grates' holes in the gutters and roads.
+  The plan is in feet (a 12 ft walk on the 28 ft avenue, a 10 ft walk on the 26 ft side street).
+  Both roads are crowned: `road_y(x, z)` is the road's height over its gutters, `slab(..., lift=road_y, cuts=...)`
+  follows it, `paint()` drapes markings on it, and café rows on the road are placed at it. `BASINS` (catch basins) cut
+  their grates' holes in the gutters and roads.
   Its facades are shopfronts for the masonry front bays, in the bay's frame (pivot at the bay's), placed on their bay.
   Terrain: tiles from ImmSim's own ground generator (`tools/generate_ground.py`, a copy of the game repo's; keep them in step)
   run on `tools/data/terrain.json` (the generator's intent format, centimetres). M_Ground's layers (sediment, mud, soil,
