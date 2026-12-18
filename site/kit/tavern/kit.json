@@ -1,0 +1,634 @@
+{
+  "kit": "tavern",
+  "label": "Tavern",
+  "units": "metres",
+  "grid": 0.5,
+  "pivot": "bottom-centre",
+  "front": "+Z (three.js) / -Y (Blender)",
+  "looks": [
+    {
+      "id": "as_built",
+      "label": "As built",
+      "materials": {}
+    },
+    {
+      "id": "xray",
+      "label": "X-ray",
+      "materials": {
+        "tavern_boards": {
+          "opacity": 0.12
+        },
+        "tavern_brick": {
+          "opacity": 0.12
+        },
+        "tavern_brick_b": {
+          "opacity": 0.12
+        },
+        "tavern_mortar": {
+          "opacity": 0.12
+        },
+        "tavern_concrete": {
+          "opacity": 0.12
+        },
+        "tavern_plaster": {
+          "opacity": 0.12
+        },
+        "tavern_rubble": {
+          "opacity": 0.12
+        },
+        "tavern_joist": {
+          "opacity": 0.12
+        },
+        "tavern_roof_tin": {
+          "opacity": 0.12
+        },
+        "tavern_tar": {
+          "opacity": 0.12
+        },
+        "tavern_tin": {
+          "opacity": 0.12
+        },
+        "tavern_limestone": {
+          "opacity": 0.12
+        },
+        "tavern_porch": {
+          "opacity": 0.12
+        },
+        "tavern_mosaic": {
+          "opacity": 0.12
+        }
+      }
+    }
+  ],
+  "frames": {
+    "building": "origin at the street corner's outer corner on the walk; x along the front, z out of the front (the building runs to -z), y up; place at the building's corner",
+    "opening": "origin at the opening's bottom middle on the wall's centre line, +z out of the wall; place at the opening",
+    "size": [
+      7.744,
+      11.25,
+      21.244
+    ]
+  },
+  "parts": [
+    {
+      "id": "corner_column",
+      "label": "Corner column",
+      "category": "corner",
+      "file": "corner_column.gltf",
+      "thumb": "thumbs/corner_column.png",
+      "size": [
+        0.36,
+        3.15,
+        0.36
+      ],
+      "tris": 276,
+      "origin": [
+        -0.19,
+        -0.0,
+        0.19
+      ]
+    },
+    {
+      "id": "corner_entry",
+      "label": "Corner entry",
+      "category": "corner",
+      "file": "corner_entry.gltf",
+      "thumb": "thumbs/corner_entry.png",
+      "size": [
+        1.63,
+        3.15,
+        1.63
+      ],
+      "tris": 528,
+      "origin": [
+        -0.835,
+        -0.0,
+        0.835
+      ]
+    },
+    {
+      "id": "saloon_front",
+      "label": "Saloon storefront",
+      "category": "corner",
+      "file": "saloon_front.gltf",
+      "thumb": "thumbs/saloon_front.png",
+      "size": [
+        4.775,
+        3.15,
+        1.599
+      ],
+      "tris": 420,
+      "origin": [
+        -2.4875,
+        -0.0,
+        0.9445
+      ]
+    },
+    {
+      "id": "storefront_cornice",
+      "label": "Storefront cornice",
+      "category": "corner",
+      "file": "storefront_cornice.gltf",
+      "thumb": "thumbs/storefront_cornice.png",
+      "size": [
+        5.275,
+        0.36,
+        2.144
+      ],
+      "tris": 48,
+      "origin": [
+        -2.4175,
+        -3.15,
+        0.852
+      ]
+    },
+    {
+      "id": "turret",
+      "label": "Corner turret",
+      "category": "corner",
+      "file": "turret.gltf",
+      "thumb": "thumbs/turret.png",
+      "size": [
+        3.16,
+        11.77,
+        3.16
+      ],
+      "tris": 3068,
+      "origin": [
+        -0.4,
+        -3.5,
+        0.4
+      ]
+    },
+    {
+      "id": "window_flat",
+      "label": "Flat's window, 1-over-1",
+      "category": "openings",
+      "file": "window_flat.gltf",
+      "thumb": "thumbs/window_flat.png",
+      "size": [
+        1.04,
+        1.725,
+        0.14
+      ],
+      "tris": 168,
+      "origin": [
+        -0.0,
+        -0.0,
+        0.018
+      ]
+    },
+    {
+      "id": "window_flat_open",
+      "label": "Flat's window, left open",
+      "category": "openings",
+      "file": "window_flat_open.gltf",
+      "thumb": "thumbs/window_flat_open.png",
+      "size": [
+        1.04,
+        1.725,
+        0.14
+      ],
+      "tris": 168,
+      "origin": [
+        -0.0,
+        -0.0,
+        0.018
+      ]
+    },
+    {
+      "id": "window_saloon",
+      "label": "Saloon window",
+      "category": "openings",
+      "file": "window_saloon.gltf",
+      "thumb": "thumbs/window_saloon.png",
+      "size": [
+        1.5,
+        2.325,
+        0.15
+      ],
+      "tris": 220,
+      "origin": [
+        -0.0,
+        -0.0,
+        0.053
+      ]
+    },
+    {
+      "id": "window_kitchen",
+      "label": "Kitchen window, 2-over-2",
+      "category": "openings",
+      "file": "window_kitchen.gltf",
+      "thumb": "thumbs/window_kitchen.png",
+      "size": [
+        1.04,
+        1.725,
+        0.14
+      ],
+      "tris": 192,
+      "origin": [
+        -0.0,
+        -0.0,
+        0.018
+      ]
+    },
+    {
+      "id": "door_flats",
+      "label": "Flats' street door",
+      "category": "openings",
+      "file": "door_flats.gltf",
+      "thumb": "thumbs/door_flats.png",
+      "size": [
+        1.0,
+        3.0,
+        0.173
+      ],
+      "tris": 432,
+      "origin": [
+        -0.0,
+        -0.0,
+        0.0315
+      ]
+    },
+    {
+      "id": "door_back",
+      "label": "Back door",
+      "category": "openings",
+      "file": "door_back.gltf",
+      "thumb": "thumbs/door_back.png",
+      "size": [
+        1.0,
+        2.4,
+        0.173
+      ],
+      "tris": 300,
+      "origin": [
+        -0.0,
+        -0.0,
+        0.0315
+      ]
+    },
+    {
+      "id": "door_porch",
+      "label": "Porch door",
+      "category": "openings",
+      "file": "door_porch.gltf",
+      "thumb": "thumbs/door_porch.png",
+      "size": [
+        1.0,
+        2.325,
+        0.173
+      ],
+      "tris": 216,
+      "origin": [
+        -0.0,
+        -0.0,
+        0.0315
+      ]
+    },
+    {
+      "id": "cornice_front",
+      "label": "Front cornice",
+      "category": "trim",
+      "file": "cornice_front.gltf",
+      "thumb": "thumbs/cornice_front.png",
+      "size": [
+        6.092,
+        0.6,
+        0.39
+      ],
+      "tris": 208,
+      "origin": [
+        -4.7178,
+        -9.95,
+        -0.195
+      ]
+    },
+    {
+      "id": "cornice_side",
+      "label": "Side cornice",
+      "category": "trim",
+      "file": "cornice_side.gltf",
+      "thumb": "thumbs/cornice_side.png",
+      "size": [
+        0.39,
+        0.6,
+        19.592
+      ],
+      "tris": 508,
+      "origin": [
+        0.195,
+        -9.95,
+        11.4678
+      ]
+    },
+    {
+      "id": "gable",
+      "label": "False gable and emblem",
+      "category": "trim",
+      "file": "gable.gltf",
+      "thumb": "thumbs/gable.png",
+      "size": [
+        4.3,
+        1.43,
+        0.369
+      ],
+      "tris": 6408,
+      "origin": [
+        -4.8,
+        -11.25,
+        0.0995
+      ]
+    },
+    {
+      "id": "floor_ground",
+      "label": "Saloon floor",
+      "category": "frame",
+      "file": "floor_ground.gltf",
+      "thumb": "thumbs/floor_ground.png",
+      "size": [
+        7.306,
+        0.257,
+        20.756
+      ],
+      "tris": 1368,
+      "origin": [
+        -3.897,
+        0.257,
+        10.622
+      ]
+    },
+    {
+      "id": "floor_2",
+      "label": "Floor 2",
+      "category": "frame",
+      "file": "floor_2.gltf",
+      "thumb": "thumbs/floor_2.png",
+      "size": [
+        7.306,
+        0.257,
+        20.806
+      ],
+      "tris": 1272,
+      "origin": [
+        -3.897,
+        -4.243,
+        10.597
+      ]
+    },
+    {
+      "id": "floor_3",
+      "label": "Floor 3",
+      "category": "frame",
+      "file": "floor_3.gltf",
+      "thumb": "thumbs/floor_3.png",
+      "size": [
+        7.306,
+        0.257,
+        20.756
+      ],
+      "tris": 1380,
+      "origin": [
+        -3.897,
+        -7.243,
+        10.622
+      ]
+    },
+    {
+      "id": "roof",
+      "label": "Roof",
+      "category": "frame",
+      "file": "roof.gltf",
+      "thumb": "thumbs/roof.png",
+      "size": [
+        7.256,
+        1.937,
+        20.756
+      ],
+      "tris": 4572,
+      "origin": [
+        -3.872,
+        -10.243,
+        10.622
+      ]
+    },
+    {
+      "id": "cellar",
+      "label": "Cellar",
+      "category": "frame",
+      "file": "cellar.gltf",
+      "thumb": "thumbs/cellar.png",
+      "size": [
+        7.744,
+        2.44,
+        21.244
+      ],
+      "tris": 240,
+      "origin": [
+        -3.872,
+        2.7,
+        10.622
+      ]
+    },
+    {
+      "id": "vault",
+      "label": "Sidewalk vault",
+      "category": "frame",
+      "file": "vault.gltf",
+      "thumb": "thumbs/vault.png",
+      "size": [
+        1.58,
+        2.644,
+        1.9
+      ],
+      "tris": 216,
+      "origin": [
+        0.76,
+        2.7,
+        2.3
+      ]
+    },
+    {
+      "id": "stair_flats",
+      "label": "Flats' stair",
+      "category": "frame",
+      "file": "stair_flats.gltf",
+      "thumb": "thumbs/stair_flats.png",
+      "size": [
+        2.0,
+        8.721,
+        12.038
+      ],
+      "tris": 4036,
+      "origin": [
+        -6.44,
+        0.2408,
+        6.2632
+      ]
+    },
+    {
+      "id": "stair_cellar",
+      "label": "Cellar stair",
+      "category": "frame",
+      "file": "stair_cellar.gltf",
+      "thumb": "thumbs/stair_cellar.png",
+      "size": [
+        1.15,
+        3.819,
+        3.61
+      ],
+      "tris": 560,
+      "origin": [
+        -6.96,
+        2.8393,
+        9.58
+      ]
+    },
+    {
+      "id": "porch",
+      "label": "Back porch",
+      "category": "frame",
+      "file": "porch.gltf",
+      "thumb": "thumbs/porch.png",
+      "size": [
+        7.744,
+        11.12,
+        2.6
+      ],
+      "tris": 5668,
+      "origin": [
+        -3.972,
+        0.3399,
+        22.544
+      ]
+    },
+    {
+      "id": "partitions_ground",
+      "label": "Ground floor partitions",
+      "category": "frame",
+      "file": "partitions_ground.gltf",
+      "thumb": "thumbs/partitions_ground.png",
+      "size": [
+        7.256,
+        4.24,
+        8.492
+      ],
+      "tris": 84,
+      "origin": [
+        -3.872,
+        -0.0,
+        11.426
+      ]
+    },
+    {
+      "id": "partitions_2",
+      "label": "Floor 2 flat's partitions",
+      "category": "frame",
+      "file": "partitions_2.gltf",
+      "thumb": "thumbs/partitions_2.png",
+      "size": [
+        7.256,
+        2.74,
+        16.016
+      ],
+      "tris": 384,
+      "origin": [
+        -3.872,
+        -4.5,
+        8.252
+      ]
+    },
+    {
+      "id": "partitions_3",
+      "label": "Floor 3 flat's partitions",
+      "category": "frame",
+      "file": "partitions_3.gltf",
+      "thumb": "thumbs/partitions_3.png",
+      "size": [
+        7.256,
+        2.74,
+        10.832
+      ],
+      "tris": 396,
+      "origin": [
+        -3.872,
+        -7.5,
+        10.844
+      ]
+    },
+    {
+      "id": "bar",
+      "label": "Bar",
+      "category": "saloon",
+      "file": "bar.gltf",
+      "thumb": "thumbs/bar.png",
+      "size": [
+        1.195,
+        1.08,
+        5.28
+      ],
+      "tris": 316,
+      "origin": [
+        -3.5525,
+        -0.0,
+        4.6
+      ],
+      "ports": {
+        "cold": [
+          0.4475,
+          0.3,
+          -1.4
+        ],
+        "drain": [
+          0.5275,
+          0.2,
+          -1.75
+        ]
+      }
+    },
+    {
+      "id": "back_bar",
+      "label": "Back bar",
+      "category": "saloon",
+      "file": "back_bar.gltf",
+      "thumb": "thumbs/back_bar.png",
+      "size": [
+        0.5,
+        2.95,
+        5.0
+      ],
+      "tris": 3204,
+      "origin": [
+        -5.19,
+        -0.0,
+        4.6
+      ]
+    },
+    {
+      "id": "keg_rack",
+      "label": "Keg rack",
+      "category": "saloon",
+      "file": "keg_rack.gltf",
+      "thumb": "thumbs/keg_rack.png",
+      "size": [
+        0.9,
+        1.273,
+        3.0
+      ],
+      "tris": 2104
+    }
+  ],
+  "vary": {
+    "tavern_frame": "blend",
+    "tavern_glass": "blend",
+    "tavern_iron": "blend",
+    "tavern_tin": "blend",
+    "tavern_roof_tin": "blend",
+    "tavern_porch": "blend",
+    "tavern_limestone": "blend",
+    "tavern_tar": "blend",
+    "tavern_concrete": "blend",
+    "tavern_plaster": "blend",
+    "tavern_mortar": "blend"
+  }
+}

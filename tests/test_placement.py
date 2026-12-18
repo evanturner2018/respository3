@@ -6,6 +6,7 @@ Most tests build tests/placement/demo_place.json, a complete small place, agains
 root, after one edit each. The last checks that the café corner still builds to the scenes committed for it.
 """
 import json
+import math
 import os
 import shutil
 import sys
@@ -200,6 +201,39 @@ def test_attach_part_can_follow_the_parents_part():
     assert not place.fail, place.fail
 
 
+def test_paving_lays_a_walk_flag_by_flag():
+    def edit(pit_x=None):
+        def e(d):
+            rows = d["layers"][0]["rows"]
+            if pit_x is not None:
+                rows.append({"id": "pits", "part": "pit", "at": [[pit_x, 0.0, 2.5, 0]], "serves": "street",
+                             "why": "a tree pit at the curb"})
+            rows.append({"id": "walk", "part": "flag", "serves": "pedestrians", "why": "a test walk",
+                         "paving": {"from": [0.0, 0.15, 0.0], "to": [20.0, 0.15, 0.0], "out": [0, 1], "width": 3.2,
+                                    "ends": [6.0], "holes_of": ["pits"] if pit_x is not None else [],
+                                    "curb": {"part": "curb", "from": 0.0, "to": 20.0}}})
+        return e
+    place = demo(edit())
+    recs = place.by_row["walk"]
+    flags = [r for r in recs if r.part == "flag"]
+    stones = [r for r in recs if r.part == "curb"]
+    # frontages of 6 m (four 1.5 m flags) and 14 m (nine of 1.56 m), two rows across the 3.2 m: 26 flags
+    assert len(flags) == 26 and flags[0].id == "demo_room/walk/f0-0", [r.id for r in flags][:3]
+    area = sum(r.s[0] * 1.524 * r.s[2] * 1.524 for r in flags)
+    assert abs(area - 20.0 * 3.2) < 1e-3, area                      # the flags cover the walk exactly
+    assert all(abs(r.p[1] - (0.15 - 0.102)) < 1e-9 for r in flags)  # tops at the walk
+    # a 20 m curb: five 12 ft stones and a closer in the middle, each a joint short of its length
+    assert [r.id.split("/")[-1] for r in stones] == [f"k{n}" for n in range(6)], [r.id for r in stones]
+    assert sorted(round(r.s[0] * 3.658 + 0.006, 3) for r in stones)[0] == 1.712, [r.s for r in stones]
+    assert all(abs(r.p[2] - (3.2 + 0.076)) < 1e-9 for r in stones), [r.p for r in stones]
+    assert not [f for f in place.fail if "walk" in f], place.fail
+    cut = demo(edit(pit_x=3.0))                   # the pit's 3.048 x 1.219 m opening, off the flags
+    flags = [r for r in cut.by_row["walk"] if r.part == "flag"]
+    area = sum(r.s[0] * 1.524 * r.s[2] * 1.524 for r in flags)
+    assert abs(area - (20.0 * 3.2 - 3.048 * 1.219)) < 1e-3, area
+    assert any(r.id.endswith("a") for r in flags)                 # cut flags carry a letter per piece
+
+
 def test_apart_can_measure_from_the_parts_origins():
     def edit(centres, origin=None):
         def e(d):
@@ -216,6 +250,17 @@ def test_apart_can_measure_from_the_parts_origins():
                for n in mids.notes), mids.notes
     pole = demo(edit(True, origin=[1.0, 0, 0]))   # measured from the fridge's origin, 1 m toward the sink
     assert any("closest 1.31 m between" in f for f in pole.fail), pole.fail
+
+
+def test_place_by_origin_keeps_its_height():
+    """A part modelled from a point that isn't its bottom (a turret from its building's corner on the ground) sits
+    with that point at the row's spot: its pivot rises by how far its bottom is above the point."""
+    def e(d):
+        d["parts"].setdefault("fridge", {}).update(place_by="origin", origin=[0.2, -3.5, 0.0])
+    plain, lifted = demo(), demo(e)
+    a, b = plain.by_row["fridge"][0], lifted.by_row["fridge"][0]
+    assert abs(b.p[1] - a.p[1] - 3.5) < 1e-9, (a.p, b.p)
+    assert abs(math.dist([a.p[0], a.p[2]], [b.p[0], b.p[2]]) - 0.2) < 1e-9, (a.p, b.p)
 
 
 def test_separate_keeps_water_off_the_sewer():

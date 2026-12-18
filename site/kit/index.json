@@ -49,16 +49,46 @@
       "manifest": "nature/kit.json"
     },
     {
-      "id": "block",
-      "label": "City block",
-      "note": "Whole block \u00b7 ground, yards, upper floors \u00b7 4 looks",
-      "manifest": "block/kit.json"
+      "id": "intersection",
+      "label": "Intersection",
+      "note": "Four corners, five building types \u00b7 streets, alleys, lots",
+      "manifest": "intersection/kit.json"
     },
     {
-      "id": "block_runs",
-      "label": "City block services",
-      "note": "Every main and service under the block's streets \u00b7 Plain and Traced looks",
-      "manifest": "block_runs/kit.json"
+      "id": "intersection_runs",
+      "label": "Intersection services",
+      "note": "Every pipe, drain and circuit of the five buildings \u00b7 Plain and Traced looks",
+      "manifest": "intersection_runs/kit.json"
+    },
+    {
+      "id": "tavern",
+      "label": "Tavern",
+      "note": "Corner tied house \u00b7 turret, storefront, sash, floors, stairs, bar",
+      "manifest": "tavern/kit.json"
+    },
+    {
+      "id": "rowhouse",
+      "label": "Rowhouse",
+      "note": "Italianate brownstone \u00b7 stoop, areaway, hoods, shutters, hall stair",
+      "manifest": "rowhouse/kit.json"
+    },
+    {
+      "id": "loft",
+      "label": "Cast-iron loft",
+      "note": "SoHo store and loft \u00b7 iron front, shutters, platform, fire escape, tank",
+      "manifest": "loft/kit.json"
+    },
+    {
+      "id": "quonset",
+      "label": "Quonset garage",
+      "note": "Postwar repair garage \u00b7 ribs, corrugated bays, false front, pit, lift",
+      "manifest": "quonset/kit.json"
+    },
+    {
+      "id": "salvage",
+      "label": "Salvage yard",
+      "note": "Fence bays, rolling gate, watchman's hut \u00b7 radiators, tubs, doors, brick",
+      "manifest": "salvage/kit.json"
     }
   ]
 }

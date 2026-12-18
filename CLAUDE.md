@@ -37,7 +37,9 @@ in mobile Safari and keep changes small and reliable. Prototype stage: prefer si
   cast ramp each side. The street kit builds them (`lay_walk`, `lay_curb`, `flag`, `curb_stone`, `band`): each flag is
   its own piece whose top's UVs span its own cell, so the flag texture's joint frames it; paved parts use `uv: "own"`
   and call `paving_uvs()` last. kit.json `composites` lists each paved part's children, ids and checks; the flag and
-  the curb stone are parts too. Other places lay their walks with the same calls (the city block does).
+  the curb stone are parts too. A place can also lay its walks flag by flag, each flag its own record: a `paving` row
+  (tools/placement/README.md) with the street kit's `curb_stone` and `flag` to `flag_d` (one flag, each with its own
+  cell of the flag texture, mixed so neighbours differ).
   Terrain: tiles from ImmSim's own ground generator (`tools/generate_ground.py`, a copy of the game repo's; keep them in step)
   run on `tools/data/terrain.json` (the generator's intent format, centimetres). M_Ground's layers (sediment, mud, soil,
   grass, rock, scree, plus gravel and moss) are baked from its masks into one texture per tile (`terrain_<tile>`); stones,
@@ -73,16 +75,23 @@ in mobile Safari and keep changes small and reliable. Prototype stage: prefer si
   never the scene files. Its brick walls and the neighbours' fronts are masonry bays laid by the data; the café kit
   only lines them (plaster, tile) and fits their windows. Its plants and street trees are nature parts (a parts
   entry with `"kit": "nature"`, placed by their root with `place_by: "origin"`).
-  City block (`block`, `block_runs`): a second generated place, `tools/data/city_block.json`, laid out the same way:
-  25 lots round a 90 x 60 m block, the mains under its four streets and every building's own services. Its streets
-  are the café corner's, turned onto each corner (`tools/build_block_kit.py` imports the street kit's builders and
-  asserts the widths match; its `road_y` crowns all four roads as the street kit's does, checked on every build);
-  every building is masonry bays from the ground storey to its parapets: each lot's front bay carries its `storeys`,
-  attach rows with `up` stack the floors above, the backs and the parapets on it, and runs lay the side and party walls
-  where they show (a run's `up` repeats it storey over storey). The street kit's shopfronts fill the fronts' openings,
-  the block kit's `fill_<bay>` parts the windows and back doors, and its `roof_` and `floor_` slabs are each lot's roof
-  deck and ground floor. The data's `site` (building lines, widths, yards, fences), its tree pit rows and its catch basin
-  rows drive the kit (holes in the walks, gutters and roads), so rebuild the kit after moving a pit or a basin.
+  Intersection (`intersection`, `intersection_runs`, and the building kits `tavern`, `rowhouse`, `loft`, `quonset`,
+  `salvage`): a second generated place, one dense four-way crossing on the café corner's streets (its walks, curbs and
+  crowned roads turned onto each corner; `tools/build_intersection_kit.py` imports the street kit's builders and
+  asserts the widths match). Five building types, each its own structure, plan, entry, roof and services: a corner
+  tavern and an Italianate stoop rowhouse share the north-east corner, a cast-iron store and loft is north-west, a
+  Quonset repair garage south-east, and a salvage yard with its watchman's hut south-west.
+  `tools/intersection_data.py` writes `tools/data/intersection.json` from each building's own frame (change the
+  script, never the JSON; it reads masonry.json and the kits' kit.json, so rebuild a kit before rerunning it), then
+  `tools/place.py` lays it out as for the café. A building kit is everything about its building that isn't brick,
+  piece by piece in the building's frame (`pivot_at`, placed with `place_by: "origin"`): front pieces, floors, stairs,
+  partitions, windows, doors, roof and its own fixtures; its brick walls are masonry bays laid by the data (bays made
+  for a building are named for it, `tav_front`). `tools/buildlib.py` holds the pieces the building kits share (sash
+  windows, doors, stairs, rails, decks, columns, cornices, corrugated sheet, partitions with doorways, brick and
+  ashlar laid piece by piece). Furniture and fixtures come from the café, rowhouse, salvage and alley kits. The data's
+  parts are keyed by part name, so a new part's name must not repeat another kit's (the salvage kit's radiators are
+  `salvage_radiator`). Every flag and curb stone is its own record of the paving layer, which comes last so it is cut
+  round everything placed before it.
 - A kit.json may carry `looks`: style presets the viewer applies to the kit's shared materials
   (`{id, label, materials: {"<name or prefix*>": {roughness, metalness, emissiveIntensity, opacity, envMapIntensity,
   color: "#rrggbb"}}}`). The first look is the default, applied on load (usually the kit as built, `materials: {}`).

@@ -1,5 +1,5 @@
 {
-  "about": "Paving composites (DESIGN.md §9 Composite parts, recipe plus deltas): a concrete sidewalk flag and a granite curb stone, and the rules that lay walks and corners from them. Lengths are metres (the sources give feet and inches). Read by tools/build_street_kit.py and tools/build_block_kit.py; tools/paving_layout.py lays the pieces out and checks them. Material numbers are starting values to tune.",
+  "about": "Paving composites (DESIGN.md §9 Composite parts, recipe plus deltas): a concrete sidewalk flag and a granite curb stone, and the rules that lay walks and corners from them. Lengths are metres (the sources give feet and inches). Read by tools/build_street_kit.py, tools/build_intersection_kit.py and the placement layers' paving rows; tools/paving_layout.py lays the pieces out and checks them. Material numbers are starting values to tune.",
   "materials": {
     "Material.Concrete": {"density_kg_m3": 2400, "break_energy_j": 900, "conductivity_s_m": 0.001, "sleep_linear_cm_s": 1.0, "sleep_angular_deg_s": 2.0},
     "Material.Granite": {"density_kg_m3": 2700, "break_energy_j": 2500, "conductivity_s_m": 0.0001, "sleep_linear_cm_s": 1.0, "sleep_angular_deg_s": 2.0}
@@ -34,7 +34,6 @@
     "joint_m": 0.006,
     "straight_m": [1.2192, 3.6576],
     "curved_m": [0.9144, 2.4384],
-    "longest_share": 0.8,
     "material": "Material.Granite",
     "tags": ["Is.Curb", "Material.Granite", "Property.Breakable"],
     "state": {"Health": 1.0, "Wet": 0.0},

@@ -127,7 +127,6 @@
         0.9144,
         2.4384
       ],
-      "longest_share": 0.8,
       "material": "Material.Granite",
       "tags": [
         "Is.Curb",
@@ -461,6 +460,42 @@
         0.4084,
         -0.0,
         -3.401
+      ]
+    },
+    {
+      "id": "signal_pole_side",
+      "label": "Signal pole, side street",
+      "category": "street",
+      "file": "signal_pole_side.gltf",
+      "thumb": "thumbs/signal_pole_side.png",
+      "size": [
+        1.583,
+        6.31,
+        5.164
+      ],
+      "tris": 2830,
+      "origin": [
+        0.4084,
+        -0.0,
+        -2.3721
+      ]
+    },
+    {
+      "id": "ped_post",
+      "label": "Ped signal post",
+      "category": "street",
+      "file": "ped_post.gltf",
+      "thumb": "thumbs/ped_post.png",
+      "size": [
+        0.61,
+        3.15,
+        0.61
+      ],
+      "tris": 308,
+      "origin": [
+        -0.095,
+        -0.0,
+        -0.095
       ]
     },
     {
@@ -798,6 +833,45 @@
       "category": "paving",
       "file": "flag.gltf",
       "thumb": "thumbs/flag.png",
+      "size": [
+        1.524,
+        0.102,
+        1.524
+      ],
+      "tris": 20
+    },
+    {
+      "id": "flag_b",
+      "label": "Sidewalk flag, 5 x 5 ft (b)",
+      "category": "paving",
+      "file": "flag_b.gltf",
+      "thumb": "thumbs/flag_b.png",
+      "size": [
+        1.524,
+        0.102,
+        1.524
+      ],
+      "tris": 20
+    },
+    {
+      "id": "flag_c",
+      "label": "Sidewalk flag, 5 x 5 ft (c)",
+      "category": "paving",
+      "file": "flag_c.gltf",
+      "thumb": "thumbs/flag_c.png",
+      "size": [
+        1.524,
+        0.102,
+        1.524
+      ],
+      "tris": 20
+    },
+    {
+      "id": "flag_d",
+      "label": "Sidewalk flag, 5 x 5 ft (d)",
+      "category": "paving",
+      "file": "flag_d.gltf",
+      "thumb": "thumbs/flag_d.png",
       "size": [
         1.524,
         0.102,

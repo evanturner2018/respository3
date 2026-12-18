@@ -43,7 +43,8 @@ age or destruction for now (DESIGN.md §8): what happens to a place over time is
 `place_by: "origin"`, `structure` (clear zones ignore it). The kit's `kit.json` gives each part `size` and, written by
 `tools/kitlib.py`, its function data: `ports` (`{name: [x, y, z]}`, where a service connects), `surfaces`
 (`{name: [x0, x1, z0, z1, y]}`, where things stand), `mount` (height above the floor), `pivot_at`, `origin`, `flush`
-(covers and grates set into the surface: clear zones ignore them, since they are walked over).
+(covers and grates set into the surface: clear zones ignore them, since they are walked over), `hole` (the plan size,
+along its own x and z, of the opening it needs in a walk that `paving` rows lay round it).
 
 **layers**: `[{id, rows: [...]}]`. A row places one kind of thing for one function. Every row has `id`, `why`, and
 `serves`: a need (`"customers"`), a record of another row (`{"row": id, "n": 0}`, or `{"row": id, "each": true}` for
@@ -62,6 +63,7 @@ of bay; parents whose part isn't listed get nothing). Options:
 | `attach` | `{to: row, offsets: [[x, y, z, yaw]], jitter, slide, up}` in each parent's frame. `up: {step, each}` repeats the offsets on a parent that has `storeys`: `each: "floor"` on every floor above its ground storey, each `step` higher; `each: "roof"` once, on the roof over its top floor |
 | `on` | `{of: row, surface, yaw, turn, prefer: back/front/left/right, depth, margin, min}` packed on a surface |
 | `scatter` | `{region: [x0, z0, x1, z1], y, tilt: [...]}` |
+| `paving` | `{from, to, out: [x, z], width, ends, holes, holes_of, curb: {part, from, to}}`: a walk laid flag by flag by `tools/paving_layout.py`'s rules (`tools/data/paving.json`), from `from` to `to` along the building line and `width` out from it toward `out`, up to the curb's back. Each building's frontage (`ends`: metres along the walk) is divided into flags near 5 ft; the flags are cut round `holes` (`[u0, u1, v0, v1]`, metres along the walk and out from it) and round the openings the records of the rows in `holes_of` need (their part's `hole` size, else their box). Each flag is a record of the row's part, scaled to its piece and turned at random where its shape allows; `curb` lays the curb's stones beyond the walk, `from` and `to` metres along it (or `runs: [[from, to], ...]` where driveways break it), each scaled to its length less a joint. Ids `<row>/f<row>-<col>[a-h]` and `<row>/k<n>` (`k<run>-<n>` after the first run) |
 
 Ids are positional (`<place>/<row>/<nn>`, or `<parent id>/<row><nn>` under a parent) and each row draws from its own
 seeded stream, so editing one row never moves or renames another.

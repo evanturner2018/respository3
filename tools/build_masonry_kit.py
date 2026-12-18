@@ -475,7 +475,13 @@ if __name__ == "__main__":
             fn, lay = bay_builder(bay, state)
             facts = ml.check(SPEC, lay)
             composites[pid] = composite_entry(bay, lay, state, facts)
-            parts.append((pid, bay["label"] + (f", {state}" if state else ""), "walls", fn, {"bevel": 0}))
+            opts = {"bevel": 0}
+            if not state and any(o["x_mm"] <= 0 or o["x_mm"] + o["w_mm"] >= bay["width_mm"] for o in bay["openings"]):
+                # an opening at an edge (a corner left open) leaves the bricks short of the bay: its size is still the
+                # bay's, so runs lay it end to end with its neighbours
+                proud = max([0] + [o[k]["proud_mm"] for o in bay["openings"] for k in ("sill", "lintel") if k in o])
+                opts["manifest"] = {"size": [bay["width_mm"] / 1000, bay["height_mm"] / 1000, round((T_MM + proud) / 1000, 3)]}
+            parts.append((pid, bay["label"] + (f", {state}" if state else ""), "walls", fn, opts))
     for f in composites["bay_window"]["check"]:
         print("check:", f)
     bv = BL * BD * BH * 1e-9

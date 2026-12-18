@@ -1,0 +1,553 @@
+{
+  "kit": "salvage",
+  "label": "Salvage yard",
+  "units": "metres",
+  "grid": 0.5,
+  "pivot": "bottom-centre",
+  "front": "+Z (three.js) / -Y (Blender)",
+  "looks": [
+    {
+      "id": "as_built",
+      "label": "As built",
+      "materials": {}
+    },
+    {
+      "id": "xray",
+      "label": "X-ray",
+      "materials": {
+        "salvage_siding": {
+          "opacity": 0.12
+        },
+        "salvage_tarpaper": {
+          "opacity": 0.12
+        }
+      }
+    }
+  ],
+  "frames": {
+    "bay": "origin at the bay's (or the gate's opening's) bottom middle on the posts' line, x along the fence, +z toward the street; place it at that spot",
+    "hut": "origin at the hut's front right-hand corner outside its boards, on the ground; x along the front, z out of it (the hut runs to -z), y up",
+    "opening": "origin at the opening's bottom middle on the wall's outer face, +z out",
+    "pitch": 2.4,
+    "gate": [
+      4.8,
+      2.6
+    ],
+    "hut_size": [
+      2.4384,
+      1.8288,
+      0.3
+    ]
+  },
+  "parts": [
+    {
+      "id": "fence_post",
+      "label": "Fence post",
+      "category": "fence",
+      "file": "fence_post.gltf",
+      "thumb": "thumbs/fence_post.png",
+      "size": [
+        0.24,
+        2.65,
+        0.24
+      ],
+      "tris": 156
+    },
+    {
+      "id": "fence_bay",
+      "label": "Fence bay, corrugated",
+      "category": "fence",
+      "file": "fence_bay.gltf",
+      "thumb": "thumbs/fence_bay.png",
+      "size": [
+        2.4,
+        2.44,
+        0.054
+      ],
+      "tris": 180,
+      "origin": [
+        -0.0,
+        -0.05,
+        -0.057
+      ]
+    },
+    {
+      "id": "gate_post",
+      "label": "Gate post",
+      "category": "fence",
+      "file": "gate_post.gltf",
+      "thumb": "thumbs/gate_post.png",
+      "size": [
+        0.36,
+        2.79,
+        0.36
+      ],
+      "tris": 180
+    },
+    {
+      "id": "gate_rolling",
+      "label": "Rolling gate",
+      "category": "fence",
+      "file": "gate_rolling.gltf",
+      "thumb": "thumbs/gate_rolling.png",
+      "size": [
+        10.0,
+        2.45,
+        0.173
+      ],
+      "tris": 676,
+      "origin": [
+        -2.5,
+        -0.0,
+        0.1365
+      ]
+    },
+    {
+      "id": "hut_floor",
+      "label": "Hut skids and floor",
+      "category": "hut",
+      "file": "hut_floor.gltf",
+      "thumb": "thumbs/hut_floor.png",
+      "size": [
+        2.558,
+        0.3,
+        2.129
+      ],
+      "tris": 276,
+      "origin": [
+        -1.2192,
+        -0.0,
+        0.7644
+      ]
+    },
+    {
+      "id": "hut_walls",
+      "label": "Hut walls",
+      "category": "hut",
+      "file": "hut_walls.gltf",
+      "thumb": "thumbs/hut_walls.png",
+      "size": [
+        2.478,
+        2.36,
+        1.869
+      ],
+      "tris": 1692,
+      "origin": [
+        -1.2192,
+        -0.14,
+        0.9144
+      ]
+    },
+    {
+      "id": "hut_roof",
+      "label": "Hut roof",
+      "category": "hut",
+      "file": "hut_roof.gltf",
+      "thumb": "thumbs/hut_roof.png",
+      "size": [
+        2.758,
+        0.564,
+        2.423
+      ],
+      "tris": 240,
+      "origin": [
+        -1.2192,
+        -2.109,
+        0.8894
+      ]
+    },
+    {
+      "id": "hut_door",
+      "label": "Hut door",
+      "category": "hut",
+      "file": "hut_door.gltf",
+      "thumb": "thumbs/hut_door.png",
+      "size": [
+        0.96,
+        2.115,
+        0.435
+      ],
+      "tris": 244,
+      "origin": [
+        -0.0,
+        0.01,
+        -0.1094
+      ]
+    },
+    {
+      "id": "hut_window",
+      "label": "Hut window",
+      "category": "hut",
+      "file": "hut_window.gltf",
+      "thumb": "thumbs/hut_window.png",
+      "size": [
+        0.9,
+        0.9,
+        0.178
+      ],
+      "tris": 180,
+      "origin": [
+        -0.0,
+        0.035,
+        0.019
+      ]
+    },
+    {
+      "id": "hut_shutter",
+      "label": "Hut shutter, propped open",
+      "category": "hut",
+      "file": "hut_shutter.gltf",
+      "thumb": "thumbs/hut_shutter.png",
+      "size": [
+        0.856,
+        0.908,
+        0.798
+      ],
+      "tris": 112,
+      "origin": [
+        -0.0,
+        0.0382,
+        -0.4271
+      ]
+    },
+    {
+      "id": "hut_shutter_shut",
+      "label": "Hut shutter, shut",
+      "category": "hut",
+      "file": "hut_shutter_shut.gltf",
+      "thumb": "thumbs/hut_shutter_shut.png",
+      "size": [
+        0.882,
+        0.89,
+        0.052
+      ],
+      "tris": 108,
+      "origin": [
+        -0.013,
+        0.04,
+        -0.052
+      ]
+    },
+    {
+      "id": "hut_stove",
+      "label": "Hut stove and pipe",
+      "category": "hut",
+      "file": "hut_stove.gltf",
+      "thumb": "thumbs/hut_stove.png",
+      "size": [
+        1.187,
+        2.866,
+        1.001
+      ],
+      "tris": 560,
+      "origin": [
+        -0.7265,
+        -0.3,
+        1.2204
+      ]
+    },
+    {
+      "id": "hut_meter",
+      "label": "Hut meter and light",
+      "category": "hut",
+      "file": "hut_meter.gltf",
+      "thumb": "thumbs/hut_meter.png",
+      "size": [
+        0.963,
+        2.503,
+        0.781
+      ],
+      "tris": 418,
+      "origin": [
+        -0.6015,
+        0.05,
+        0.1907
+      ],
+      "ports": {
+        "power": [
+          -0.3515,
+          -0.55,
+          0.2507
+        ]
+      }
+    },
+    {
+      "id": "hut_desk",
+      "label": "Hut desk",
+      "category": "hut",
+      "file": "hut_desk.gltf",
+      "thumb": "thumbs/hut_desk.png",
+      "size": [
+        0.9,
+        0.49,
+        0.45
+      ],
+      "tris": 88,
+      "origin": [
+        -0.85,
+        -0.66,
+        0.333
+      ]
+    },
+    {
+      "id": "chair",
+      "label": "Kitchen chair",
+      "category": "hut",
+      "file": "chair.gltf",
+      "thumb": "thumbs/chair.png",
+      "size": [
+        0.42,
+        0.92,
+        0.42
+      ],
+      "tris": 148
+    },
+    {
+      "id": "scale",
+      "label": "Platform scale",
+      "category": "yard",
+      "file": "scale.gltf",
+      "thumb": "thumbs/scale.png",
+      "size": [
+        1.094,
+        1.22,
+        0.69
+      ],
+      "tris": 256,
+      "origin": [
+        0.0769,
+        -0.0,
+        0.025
+      ]
+    },
+    {
+      "id": "hand_truck",
+      "label": "Hand truck",
+      "category": "yard",
+      "file": "hand_truck.gltf",
+      "thumb": "thumbs/hand_truck.png",
+      "size": [
+        0.555,
+        1.214,
+        0.46
+      ],
+      "tris": 364,
+      "origin": [
+        -0.0,
+        -0.0,
+        0.06
+      ]
+    },
+    {
+      "id": "salvage_radiator",
+      "label": "Radiator, 2-column",
+      "category": "salvage",
+      "file": "salvage_radiator.gltf",
+      "thumb": "thumbs/salvage_radiator.png",
+      "size": [
+        0.673,
+        0.64,
+        0.142
+      ],
+      "tris": 692,
+      "origin": [
+        0.021,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "salvage_radiator_tall",
+      "label": "Radiator, 3-column",
+      "category": "salvage",
+      "file": "salvage_radiator_tall.gltf",
+      "thumb": "thumbs/salvage_radiator_tall.png",
+      "size": [
+        0.483,
+        0.97,
+        0.192
+      ],
+      "tris": 640,
+      "origin": [
+        0.021,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "bathtub",
+      "label": "Clawfoot bathtub",
+      "category": "salvage",
+      "file": "bathtub.gltf",
+      "thumb": "thumbs/bathtub.png",
+      "size": [
+        1.53,
+        0.61,
+        0.77
+      ],
+      "tris": 924
+    },
+    {
+      "id": "salvage_door",
+      "label": "Door, four panels",
+      "category": "salvage",
+      "file": "salvage_door.gltf",
+      "thumb": "thumbs/salvage_door.png",
+      "size": [
+        0.81,
+        2.03,
+        0.16
+      ],
+      "tris": 252
+    },
+    {
+      "id": "salvage_door_glazed",
+      "label": "Door, half glass",
+      "category": "salvage",
+      "file": "salvage_door_glazed.gltf",
+      "thumb": "thumbs/salvage_door_glazed.png",
+      "size": [
+        0.81,
+        2.03,
+        0.16
+      ],
+      "tris": 168
+    },
+    {
+      "id": "salvage_sash",
+      "label": "Window sash",
+      "category": "salvage",
+      "file": "salvage_sash.gltf",
+      "thumb": "thumbs/salvage_sash.png",
+      "size": [
+        0.84,
+        0.78,
+        0.044
+      ],
+      "tris": 72
+    },
+    {
+      "id": "brick_pallet",
+      "label": "Pallet of brick",
+      "category": "salvage",
+      "file": "brick_pallet.gltf",
+      "thumb": "thumbs/brick_pallet.png",
+      "size": [
+        1.0,
+        0.812,
+        1.2
+      ],
+      "tris": 3144
+    },
+    {
+      "id": "pallet",
+      "label": "Pallet",
+      "category": "salvage",
+      "file": "pallet.gltf",
+      "thumb": "thumbs/pallet.png",
+      "size": [
+        1.0,
+        0.13,
+        1.2
+      ],
+      "tris": 156
+    },
+    {
+      "id": "lumber_stack",
+      "label": "Lumber on stickers",
+      "category": "salvage",
+      "file": "lumber_stack.gltf",
+      "thumb": "thumbs/lumber_stack.png",
+      "size": [
+        4.0,
+        0.46,
+        1.1
+      ],
+      "tris": 336
+    },
+    {
+      "id": "iron_column",
+      "label": "Cast-iron column",
+      "category": "salvage",
+      "file": "iron_column.gltf",
+      "thumb": "thumbs/iron_column.png",
+      "size": [
+        3.63,
+        0.48,
+        0.5
+      ],
+      "tris": 300
+    },
+    {
+      "id": "drum",
+      "label": "Steel drum",
+      "category": "salvage",
+      "file": "drum.gltf",
+      "thumb": "thumbs/drum.png",
+      "size": [
+        0.583,
+        0.892,
+        0.592
+      ],
+      "tris": 396
+    },
+    {
+      "id": "tire",
+      "label": "Truck tire",
+      "category": "salvage",
+      "file": "tire.gltf",
+      "thumb": "thumbs/tire.png",
+      "size": [
+        0.94,
+        0.22,
+        0.911
+      ],
+      "tris": 288
+    },
+    {
+      "id": "door_rack",
+      "label": "Door rack",
+      "category": "salvage",
+      "file": "door_rack.gltf",
+      "thumb": "thumbs/door_rack.png",
+      "size": [
+        2.4,
+        1.91,
+        1.307
+      ],
+      "tris": 108
+    },
+    {
+      "id": "scrap_hopper",
+      "label": "Scrap hopper",
+      "category": "salvage",
+      "file": "scrap_hopper.gltf",
+      "thumb": "thumbs/scrap_hopper.png",
+      "size": [
+        1.3,
+        1.072,
+        1.2
+      ],
+      "tris": 348,
+      "origin": [
+        -0.0,
+        -0.0,
+        -0.15
+      ]
+    }
+  ],
+  "vary": {
+    "salvage_fence": "blend",
+    "salvage_galv": "blend",
+    "salvage_concrete": "blend",
+    "salvage_siding": "blend",
+    "salvage_trim": "blend",
+    "salvage_glass": "blend",
+    "salvage_tub": "blend",
+    "salvage_door": "blend",
+    "salvage_brick": "blend",
+    "salvage_drum": "blend",
+    "salvage_hopper": "blend",
+    "salvage_red": "blend"
+  }
+}
