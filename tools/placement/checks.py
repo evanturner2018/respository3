@@ -2,7 +2,8 @@
 place.fail (the build exits non-zero), a kept one to the notes that records.json carries.
 
 From the data's "checks":
-  clear       keep-clear zones (rect [x0, z0, x1, z1], optional y [y0, y1], allow: rows that may be there)
+  clear       keep-clear zones (rect [x0, z0, x1, z1], optional y [y0, y1], allow: rows that may be there); flush
+              parts (covers, grates: meta "flush") never block one
   apart       two sets of rows at least `min` apart in plan (hydrant and café tables)
   within      each record of rows `a` at most `max` from the nearest of rows `b` (port_a / port_b to measure from ports)
   run_length  a branch's pipe at most `max` long ("from_source": counting the mains back to their source)
@@ -40,8 +41,8 @@ def clear(place, z, live, notes):
     allow = set(z.get("allow", []))
     hits = []
     for r in live:
-        if r.row in allow or r.locked or place.meta(r.part).get("structure"):
-            continue
+        if r.row in allow or r.locked or place.meta(r.part).get("structure") or place.meta(r.part).get("flush"):
+            continue                                  # a flush cover is walked over, so it blocks nothing
         lo, hi = place.aabb(r)
         if lo[0] < x1 and hi[0] > x0 and lo[2] < z1 and hi[2] > z0 and lo[1] < y1 and hi[1] > y0:
             hits.append(r.id)

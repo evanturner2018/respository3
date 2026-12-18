@@ -28,16 +28,19 @@ _TILE = {}  # slot index -> metres per texture repeat (materials made with tile=
 
 # --------------------------------------------------------------------------- materials
 def mat(color, metal=0.0, rough=0.5, emit=None, strength=0.0, alpha=1.0, base_tex=None, rough_tex=None, normal_tex=None,
-        cull=False, tile=None, vcol=False):
+        cull=False, tile=None, vcol=False, vary=None):
     """A material spec. Textures are image paths (tiling, mapped by the part's UVs).
     cull=True makes it one-sided (backface culling, glTF doubleSided false): a ceiling built from down-facing faces
     then hides itself from above, so a cutaway room shows its inside.
     tile: metres per texture repeat for uv="cube" parts (a 1 in hex mosaic and a 2 m plaster texture on one part
     each get their real size); without it the part's cube size is used.
     vcol=True multiplies the base colour by the mesh's colour attribute VCOL (glTF COLOR_0), so one material can
-    carry per-vertex tints (a leaf in the sun or deep in the crown). Every mesh using it must have that attribute."""
+    carry per-vertex tints (a leaf in the sun or deep in the crown). Every mesh using it must have that attribute.
+    vary ("blend" or "turn"): how the viewer breaks up the texture's repeats, set by textures.py's @tiling makers
+    and written to kit.json "vary"."""
     return dict(color=color, metal=metal, rough=rough, emit=emit, strength=strength, alpha=alpha,
-                base_tex=base_tex, rough_tex=rough_tex, normal_tex=normal_tex, cull=cull, tile=tile, vcol=vcol)
+                base_tex=base_tex, rough_tex=rough_tex, normal_tex=normal_tex, cull=cull, tile=tile, vcol=vcol,
+                vary=vary)
 
 
 VCOL = "Col"  # the colour attribute vcol materials read
@@ -130,6 +133,18 @@ def box(bm, size, center, m, rot=None):
     bmesh.ops.translate(bm, vec=Vector(center), verts=vs)
     _tag(vs, m)
     return vs
+
+
+def weld(bm, verts):
+    """Joins boxes laid side by side (a wall or slab cut into blocks) into one closed mesh: the faces two boxes
+    share are removed and the corners merged, so no seam, crack or flicker shows where they meet. Lay the boxes on
+    one grid (every block cut at every cut line), so no box's corner falls along another's edge."""
+    faces = {f for v in verts for f in v.link_faces}
+    at = {}
+    for f in faces:  # faces two blocks share sit at the same centre
+        at.setdefault(tuple(round(c, 5) for c in f.calc_center_median()), []).append(f)
+    bmesh.ops.delete(bm, geom=[f for fs in at.values() if len(fs) > 1 for f in fs], context="FACES_ONLY")
+    bmesh.ops.remove_doubles(bm, verts=[v for v in verts if v.is_valid], dist=1e-5)
 
 
 def cyl(bm, r, depth, center, m, axis="Z", segs=24, r2=None):
@@ -608,6 +623,9 @@ def run(kit_id, label, materials, parts, extra=None, bevel=0.008, uv="smart", fm
 
     manifest = {"kit": kit_id, "label": label, "units": "metres", "grid": 0.5,
                 "pivot": "bottom-centre", "front": "+Z (three.js) / -Y (Blender)", **(extra or {}), "parts": []}
+    vary = {f"{kit_id}_{k}": s["vary"] for k, s in materials.items() if s.get("vary")}
+    if vary:  # materials whose repeats the viewer breaks up: "<kit>_<name>": "blend" or "turn"
+        manifest["vary"] = vary
     for spec in parts:
         pid, plabel, cat, fn = spec[:4]
         opts = spec[4] if len(spec) > 4 else {}

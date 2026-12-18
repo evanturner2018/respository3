@@ -2,6 +2,7 @@
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { listLocalKits, getLocalKit } from "./localkits.js";
 import { disposeTree } from "./dispose.js";
+import { vary } from "./vary.js";
 
 const KIT_ROOT = "kit/";
 const loader = new GLTFLoader();
@@ -72,6 +73,7 @@ function shareMaterials(root, kit) {
       if (!materialsByName.has(key)) {
         materialsByName.set(key, m);
         styleMaterial(kit, m);
+        vary(m, kit.vary?.[m.name]); // break up a tiling texture's repeats (see vary.js)
       }
       return materialsByName.get(key);
     };

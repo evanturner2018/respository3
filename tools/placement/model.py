@@ -3,7 +3,7 @@ placed so far. One record per placed thing (DESIGN.md §5, §9): an id from the 
 transform, what it serves and why.
 
 A part's function data comes from two places, merged here: kit.json (written by the kit builder: ports, surfaces,
-mount, pivot_at, size, origin) and the place data's "parts" entry (material, tags, mass; anything the kit can't know).
+mount, pivot_at, size, origin, flush) and the place data's "parts" entry (material, tags, mass; anything the kit can't know).
 """
 import json
 import math
@@ -12,7 +12,7 @@ import os
 from .geom import add, qrot
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-KIT_KEYS = ("ports", "surfaces", "mount", "pivot_at", "size", "origin")
+KIT_KEYS = ("ports", "surfaces", "mount", "pivot_at", "size", "origin", "flush")
 
 
 class Rec:

@@ -21,6 +21,9 @@ in mobile Safari and keep changes small and reliable. Prototype stage: prefer si
   kit's parts dress them (the street kit's shopfronts read their bay's openings from masonry.json).
   Street: ground parts (sidewalks, corner, roads, trench, hose) in the café's frame (`place_frame`, see build_cafe_kit.py);
   real-size tiling textures (`tile=`: sidewalk flag 1.524 m, asphalt 3 m); `street_glow_*` go dark with Power off.
+  The plan is in feet (14 ft walks, 28 ft avenue, 26 ft side street). Both roads are crowned: `road_y(x, z)` is the
+  road's height over its gutters, `slab(..., lift=road_y, cuts=...)` follows it, `paint()` drapes markings on it, and
+  café rows on the road are placed at it. `BASINS` (catch basins) cut their grates' holes in the gutters and roads.
   Its facades are shopfronts for the masonry front bays, in the bay's frame (pivot at the bay's), placed on their bay.
   Terrain: tiles from ImmSim's own ground generator (`tools/generate_ground.py`, a copy of the game repo's; keep them in step)
   run on `tools/data/terrain.json` (the generator's intent format, centimetres). M_Ground's layers (sediment, mud, soil,
@@ -62,6 +65,11 @@ in mobile Safari and keep changes small and reliable. Prototype stage: prefer si
   color: "#rrggbb"}}}`). The first look is the default, applied on load (usually the kit as built, `materials: {}`).
   Keep emission modest (about 1-2.5): the viewer has no bloom, so strong values clip to white. Glow colours should be
   saturated in linear terms: the filmic tone mapping washes pale ones out to white.
+- A kit.json may carry `vary` (`{"<kit>_<name>": "blend" | "turn"}`, written by kitlib from textures.py's `@tiling`
+  makers): materials whose tiling textures the viewer draws with their repeats broken up (`vary.js`). "blend" puts each
+  tile at its own random offset and blends the seams (grime, paint, asphalt); "turn" mirrors and tones each tile in place
+  (one cell of a pattern, like a sidewalk flag). Regular patterns (brick, tile, tin) carry neither. `@tiling` makers'
+  noise also has no features over a third of a tile, so no tile has one big blotch in the same spot as the next.
 - A kit.json may list `scenes` (`[{id, label, note, file, looks?}]`, files relative to the kit): ready-made layouts.
   Every kit's scenes are listed under Example scenes at the top of the drawer, whichever kit is selected; `looks`
   (`{kitId: lookId}`) overrides the file's, so one layout can be listed again as another view (the café's services
@@ -92,6 +100,7 @@ in mobile Safari and keep changes small and reliable. Prototype stage: prefer si
     `importer.js` picked files (Fab .zip, .glb/.gltf/.fbx/.obj) to normalised parts (metres, bottom-centre pivot,
     PBR, textures capped at 2048 px, LOD0 only). Imported kits never leave the device; their ids start `local_`.
   - `crop.js` geometry clipping + the crop box tool; `exporter.js` scene .glb + share sheet.
+  - `vary.js` breaks up tiling textures' repeats for the materials in kit.json `vary` (a shader patch; viewer only).
   - `ground.js` solid ground: meshes a part's volume per chunk (surface nets), digs, saves changed chunks as `v`,
     drops loose rubble into holes, and shades how open each spot is to the sky in vertex colours (no shadows here).
   - `ui/` DOM only: `library.js` (kits, looks, scenes, tray, import), `sidebar.js` (drawer, objects list), `inspector.js`
@@ -110,6 +119,8 @@ in mobile Safari and keep changes small and reliable. Prototype stage: prefer si
   (seamless procedural textures). Regenerate kits from the scripts rather than editing model files by hand.
   Sci-fi parts are self-contained `.glb`; the alley kit is `.gltf` + `.bin` per part with one shared `textures/` folder
   (`run(..., fmt="gltf")`), so textures are stored once. `recenter=True` puts each pivot at the bottom centre.
+  A wall or slab cut into boxes (round holes) is laid on one grid and joined with kitlib's `weld()`, so no seam lines
+  show where boxes meet; `run(..., crease=50)` shades unbevelled boxes flat.
 - Lighting (Day/Night in the sidebar) is a viewing aid only and isn't exported.
 - Before pushing viewer changes run `python3 tests/e2e.py` (phone-size browser tests; `tests/make_fixtures.py` once
   for the import fixtures). Add a scenario when you add a feature.

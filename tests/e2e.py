@@ -696,10 +696,36 @@ async def t_leaves(page):
     assert all("COLOR_0" in p["attributes"] for p in prims), "tints exported"
 
 
+async def t_vary(page):
+    """Tiling materials named in kit.json "vary" are drawn with their repeats broken up: the street's asphalt by
+    blended random offsets, its sidewalk flags by random mirrors and tones, and both shaders compile."""
+    logged = []
+    page.on("console", lambda m: logged.append(m.text) if m.type == "error" else None)
+    kit = __import__("json").loads((SITE / "kit" / "street" / "kit.json").read_text())
+    assert kit["vary"]["street_asphalt"] == "blend" and kit["vary"]["street_sidewalk"] == "turn", kit.get("vary")
+    await page.click("#menuBtn")
+    await page.click("#kitList .kit:has(.name:text-is('Street corner'))")
+    await page.mouse.click(375, 300)  # close the drawer
+    await add(page, "road_side")
+    await add(page, "side_sidewalk")
+    await page.evaluate(f"{ED}.select(null)")
+    await page.wait_for_timeout(500)
+    found = f"""(() => {{ const v = {{}}; {ED}.root.traverse(o => {{ for (const m of [o.material].flat())
+      if (m?.userData.vary) v[m.name] = m.userData.vary; }}); return v; }})()"""
+    seen = await page.evaluate(found)
+    assert seen["street_asphalt"] == "blend" and seen["street_sidewalk"] == "turn", seen
+    assert all(kit["vary"][name] == mode for name, mode in seen.items()), seen
+    keys = await page.evaluate("window.kitbash.renderer.info.programs.map(p => p.cacheKey).join(' ')")
+    assert "vary1" in keys and "vary2" in keys, "both vary shaders built"
+    bad = [t for t in logged if "Shader" in t or "WebGLProgram" in t]
+    assert not bad, bad
+
+
 SCENARIOS = {"editor": t_editor, "tabs": t_tabs, "center": t_center, "handles": t_handles,
              "crop": t_crop, "lock": t_lock, "panels": t_panels, "import": t_import, "memory": t_memory,
              "race": t_race, "looks": t_looks, "masonry": t_masonry,
-             "terrain": t_terrain, "scenes": t_scenes, "dig": t_dig, "nature": t_nature, "leaves": t_leaves}
+             "terrain": t_terrain, "scenes": t_scenes, "dig": t_dig, "nature": t_nature, "leaves": t_leaves,
+             "vary": t_vary}
 
 
 async def main(names):
