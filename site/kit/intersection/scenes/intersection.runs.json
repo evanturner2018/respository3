@@ -1,0 +1,3940 @@
+{
+ "place": "intersection",
+ "runs": [
+  {
+   "id": "av_water",
+   "service": "cold",
+   "size_in": 12,
+   "material": "cast_iron",
+   "axis": "x",
+   "outside": "the city's distribution grid, on along the avenue both ways",
+   "path": [
+    [
+     -32.0,
+     -1.5,
+     11.0728
+    ],
+    [
+     19.0,
+     -1.5,
+     11.0728
+    ]
+   ],
+   "why": "The avenue's 12 in water main, in the roadway's south half, 10 ft clear of the sewer, 5 ft down.",
+   "kind": "main",
+   "part": "run_av_water",
+   "od_m": 0.315
+  },
+  {
+   "id": "side_water_n",
+   "service": "cold",
+   "size_in": 8,
+   "material": "cast_iron",
+   "axis": "z",
+   "from": "av_water",
+   "path": [
+    [
+     -10.3884,
+     -1.5,
+     11.0728
+    ],
+    [
+     -10.3884,
+     -1.5,
+     11.0728
+    ],
+    [
+     -10.3884,
+     -1.5,
+     -35.2568
+    ]
+   ],
+   "why": "The side street's 8 in main north of the crossing, teed off the avenue's, 10 ft clear of the sewer.",
+   "kind": "main",
+   "part": "run_side_water_n",
+   "od_m": 0.2134
+  },
+  {
+   "id": "side_water_s",
+   "service": "cold",
+   "size_in": 8,
+   "material": "cast_iron",
+   "axis": "z",
+   "from": "av_water",
+   "path": [
+    [
+     -10.3884,
+     -1.5,
+     11.0728
+    ],
+    [
+     -10.3884,
+     -1.5,
+     11.0728
+    ],
+    [
+     -10.3884,
+     -1.5,
+     35.0
+    ]
+   ],
+   "why": "The side street's 8 in main south of the crossing, teed off the avenue's.",
+   "kind": "main",
+   "part": "run_side_water_s",
+   "od_m": 0.2134
+  },
+  {
+   "id": "av_gas",
+   "service": "gas",
+   "size_in": 8,
+   "material": "cast_iron",
+   "axis": "x",
+   "outside": "the gas utility's low-pressure grid, from the regulator station up the avenue",
+   "path": [
+    [
+     -32.0,
+     -1.1,
+     4.9576
+    ],
+    [
+     19.0,
+     -1.1,
+     4.9576
+    ]
+   ],
+   "why": "The avenue's low-pressure gas main, under the parking lane, 3.5 ft down.",
+   "kind": "main",
+   "part": "run_av_gas",
+   "od_m": 0.2134
+  },
+  {
+   "id": "side_gas_n",
+   "service": "gas",
+   "size_in": 6,
+   "material": "cast_iron",
+   "axis": "z",
+   "from": "av_gas",
+   "path": [
+    [
+     -4.578,
+     -1.1,
+     4.9576
+    ],
+    [
+     -4.578,
+     -1.1,
+     4.9576
+    ],
+    [
+     -4.578,
+     -1.1,
+     -35.2568
+    ]
+   ],
+   "why": "The side street's gas main north of the crossing, under its east parking lane.",
+   "kind": "main",
+   "part": "run_side_gas_n",
+   "od_m": 0.1626
+  },
+  {
+   "id": "side_gas_s",
+   "service": "gas",
+   "size_in": 6,
+   "material": "cast_iron",
+   "axis": "z",
+   "from": "av_gas",
+   "path": [
+    [
+     -4.578,
+     -1.1,
+     4.9576
+    ],
+    [
+     -4.578,
+     -1.1,
+     4.9576
+    ],
+    [
+     -4.578,
+     -1.1,
+     35.0
+    ]
+   ],
+   "why": "The side street's gas main south of the crossing.",
+   "kind": "main",
+   "part": "run_side_gas_s",
+   "od_m": 0.1626
+  },
+  {
+   "id": "av_power",
+   "service": "power",
+   "size_in": 4,
+   "material": "pvc",
+   "axis": "x",
+   "outside": "the utility's network feeders, from the substation",
+   "path": [
+    [
+     -32.0,
+     -0.75,
+     1.65
+    ],
+    [
+     19.0,
+     -0.75,
+     1.65
+    ]
+   ],
+   "why": "The avenue's duct bank of power cables, under the north walk 2 ft behind the tree pits.",
+   "kind": "main",
+   "part": "run_av_power",
+   "od_m": 0.1067
+  },
+  {
+   "id": "side_power_n",
+   "service": "power",
+   "size_in": 4,
+   "material": "pvc",
+   "axis": "z",
+   "from": "av_power",
+   "path": [
+    [
+     -1.378,
+     -0.75,
+     1.65
+    ],
+    [
+     -1.378,
+     -0.75,
+     1.65
+    ],
+    [
+     -1.378,
+     -0.75,
+     -35.2568
+    ]
+   ],
+   "why": "The side street's duct bank under its east walk, north from the avenue's.",
+   "kind": "main",
+   "part": "run_side_power_n",
+   "od_m": 0.1067
+  },
+  {
+   "id": "side_power_s",
+   "service": "power",
+   "size_in": 4,
+   "material": "pvc",
+   "axis": "z",
+   "from": "av_power",
+   "path": [
+    [
+     -1.378,
+     -0.75,
+     1.65
+    ],
+    [
+     -1.378,
+     -0.75,
+     1.65
+    ],
+    [
+     -1.378,
+     -0.75,
+     35.0
+    ]
+   ],
+   "why": "The side street's duct bank south from the avenue's, under the crosswalk and the east walk.",
+   "kind": "main",
+   "part": "run_side_power_s",
+   "od_m": 0.1067
+  },
+  {
+   "id": "av_sewer",
+   "service": "drain",
+   "size_in": 18,
+   "material": "vcp",
+   "axis": "x",
+   "outside": "the trunk sewer west of the crossing, to the treatment plant",
+   "path": [
+    [
+     19.0,
+     -3.5,
+     8.0248
+    ],
+    [
+     -32.0,
+     -3.5,
+     8.0248
+    ]
+   ],
+   "why": "The avenue's combined sewer down the middle of the roadway, falling west; the side street's sewers join it in the crossing's manhole.",
+   "kind": "main",
+   "part": "run_av_sewer",
+   "od_m": 0.4674
+  },
+  {
+   "id": "side_sewer_n",
+   "service": "drain",
+   "size_in": 12,
+   "material": "vcp",
+   "axis": "z",
+   "to": "av_sewer",
+   "straight": true,
+   "path": [
+    [
+     -7.3404,
+     -3.5,
+     -35.2568
+    ],
+    [
+     -7.3404,
+     -3.5,
+     7.4248
+    ],
+    [
+     -7.3404,
+     -3.5,
+     8.0248
+    ]
+   ],
+   "why": "The side street's sewer from the north, down the middle, into the crossing's manhole.",
+   "kind": "main",
+   "part": "run_side_sewer_n",
+   "od_m": 0.315
+  },
+  {
+   "id": "side_sewer_s",
+   "service": "drain",
+   "size_in": 12,
+   "material": "vcp",
+   "axis": "z",
+   "to": "av_sewer",
+   "straight": true,
+   "path": [
+    [
+     -7.3404,
+     -3.5,
+     35.0
+    ],
+    [
+     -7.3404,
+     -3.5,
+     8.6248
+    ],
+    [
+     -7.3404,
+     -3.5,
+     8.0248
+    ]
+   ],
+   "why": "The side street's sewer from the south, into the crossing's manhole.",
+   "kind": "main",
+   "part": "run_side_sewer_s",
+   "od_m": 0.315
+  },
+  {
+   "id": "lead_av_n",
+   "service": "drain",
+   "size_in": 12,
+   "material": "vcp",
+   "axis": "x",
+   "start": {
+    "row": "basins",
+    "n": 0,
+    "port": "outlet"
+   },
+   "end": {
+    "row": "manholes",
+    "n": 0,
+    "port": "inlet"
+   },
+   "path": [
+    [
+     0.91,
+     -1.0,
+     4.2726
+    ],
+    [
+     0.91,
+     -2.5,
+     4.2726
+    ],
+    [
+     0.91,
+     -2.5,
+     8.0248
+    ],
+    [
+     -7.3404,
+     -2.498,
+     8.0248
+    ]
+   ],
+   "why": "The catch basin's lead to the crossing's manhole, under the water and gas mains.",
+   "kind": "main",
+   "serves": "intersection/basins/00",
+   "part": "run_lead_av_n",
+   "od_m": 0.315
+  },
+  {
+   "id": "lead_av_s",
+   "service": "drain",
+   "size_in": 12,
+   "material": "vcp",
+   "axis": "x",
+   "start": {
+    "row": "basins",
+    "n": 1,
+    "port": "outlet"
+   },
+   "end": {
+    "row": "manholes",
+    "n": 0,
+    "port": "inlet"
+   },
+   "path": [
+    [
+     0.91,
+     -1.0,
+     11.777
+    ],
+    [
+     0.91,
+     -2.5,
+     11.777
+    ],
+    [
+     -7.3404,
+     -2.5,
+     11.777
+    ],
+    [
+     -7.3404,
+     -2.498,
+     8.0248
+    ]
+   ],
+   "why": "The catch basin's lead to the crossing's manhole, under the water and gas mains.",
+   "kind": "main",
+   "serves": "intersection/basins/01",
+   "part": "run_lead_av_s",
+   "od_m": 0.315
+  },
+  {
+   "id": "lead_side_e",
+   "service": "drain",
+   "size_in": 12,
+   "material": "vcp",
+   "axis": "x",
+   "start": {
+    "row": "basins",
+    "n": 2,
+    "port": "outlet"
+   },
+   "end": {
+    "row": "manholes",
+    "n": 0,
+    "port": "inlet"
+   },
+   "path": [
+    [
+     -3.893,
+     -1.0,
+     -1.5424
+    ],
+    [
+     -3.893,
+     -2.5,
+     -1.5424
+    ],
+    [
+     -7.3404,
+     -2.5,
+     -1.5424
+    ],
+    [
+     -7.3404,
+     -2.498,
+     8.0248
+    ]
+   ],
+   "why": "The catch basin's lead to the crossing's manhole, under the water and gas mains.",
+   "kind": "main",
+   "serves": "intersection/basins/02",
+   "part": "run_lead_side_e",
+   "od_m": 0.315
+  },
+  {
+   "id": "lead_side_w",
+   "service": "drain",
+   "size_in": 12,
+   "material": "vcp",
+   "axis": "x",
+   "start": {
+    "row": "basins",
+    "n": 3,
+    "port": "outlet"
+   },
+   "end": {
+    "row": "manholes",
+    "n": 0,
+    "port": "inlet"
+   },
+   "path": [
+    [
+     -10.7878,
+     -1.0,
+     -1.5424
+    ],
+    [
+     -10.7878,
+     -2.5,
+     -1.5424
+    ],
+    [
+     -10.7878,
+     -2.5,
+     8.0248
+    ],
+    [
+     -7.3404,
+     -2.498,
+     8.0248
+    ]
+   ],
+   "why": "The catch basin's lead to the crossing's manhole, under the water and gas mains.",
+   "kind": "main",
+   "serves": "intersection/basins/03",
+   "part": "run_lead_side_w",
+   "od_m": 0.315
+  },
+  {
+   "id": "tav_water",
+   "service": "cold",
+   "size_in": 1.5,
+   "material": "copper",
+   "axis": "x",
+   "from": "side_water_n",
+   "path": [
+    [
+     -10.3884,
+     -1.5,
+     -13.5
+    ],
+    [
+     -0.03,
+     -1.5,
+     -13.5
+    ],
+    [
+     1.67,
+     -1.5,
+     -13.5
+    ],
+    [
+     1.67,
+     -0.6,
+     -13.5
+    ],
+    [
+     7.02,
+     -0.6,
+     -13.5
+    ],
+    [
+     7.02,
+     -0.6,
+     -16.35
+    ]
+   ],
+   "why": "The tavern's water service from the side street's main, through the cellar wall at the main's depth, its shutoff and meter just inside, then up under the joists to the kitchens' corner.",
+   "kind": "main",
+   "part": "run_tav_water",
+   "od_m": 0.0413
+  },
+  {
+   "id": "tav_cold_riser",
+   "service": "cold",
+   "size_in": 1.0,
+   "material": "copper",
+   "axis": "y",
+   "from": "tav_water",
+   "path": [
+    [
+     7.02,
+     -0.6,
+     -16.35
+    ],
+    [
+     7.02,
+     -0.6,
+     -16.35
+    ],
+    [
+     7.02,
+     8.85,
+     -16.35
+    ]
+   ],
+   "why": "The cold riser beside the stack, up through the kitchens to floor 3.",
+   "kind": "main",
+   "part": "run_tav_cold_riser",
+   "od_m": 0.0286
+  },
+  {
+   "id": "tav_hot",
+   "service": "hot",
+   "size_in": 0.75,
+   "material": "copper",
+   "axis": "z",
+   "start": {
+    "row": "tavern_heater",
+    "port": "hot_out"
+   },
+   "path": [
+    [
+     6.485,
+     -0.89,
+     -18.416
+    ],
+    [
+     6.485,
+     -0.7,
+     -18.416
+    ],
+    [
+     6.485,
+     -0.7,
+     -16.5
+    ],
+    [
+     7.02,
+     -0.7,
+     -16.5
+    ]
+   ],
+   "why": "Hot water from the heater over to the risers' corner.",
+   "kind": "main",
+   "serves": "intersection/tavern_heater/00",
+   "part": "run_tav_hot",
+   "od_m": 0.0222
+  },
+  {
+   "id": "tav_hot_riser",
+   "service": "hot",
+   "size_in": 0.75,
+   "material": "copper",
+   "axis": "y",
+   "from": "tav_hot",
+   "path": [
+    [
+     7.02,
+     -0.7,
+     -16.5
+    ],
+    [
+     7.02,
+     -0.7,
+     -16.5
+    ],
+    [
+     7.02,
+     8.85,
+     -16.5
+    ]
+   ],
+   "why": "The hot riser beside the cold.",
+   "kind": "main",
+   "part": "run_tav_hot_riser",
+   "od_m": 0.0222
+  },
+  {
+   "id": "tav_stack",
+   "service": "drain",
+   "size_in": 4,
+   "material": "cast_iron",
+   "axis": "y",
+   "joins": "tav_drain",
+   "path": [
+    [
+     6.9,
+     -2.6,
+     -15.9
+    ],
+    [
+     6.9,
+     11.25,
+     -15.9
+    ]
+   ],
+   "why": "The soil stack in the kitchens' east corner, from under the cellar floor to its vent over the roof.",
+   "kind": "main",
+   "part": "run_tav_stack",
+   "od_m": 0.1118
+  },
+  {
+   "id": "tav_drain",
+   "service": "drain",
+   "size_in": 4,
+   "material": "cast_iron",
+   "axis": "x",
+   "to": "side_sewer_n",
+   "path": [
+    [
+     6.9,
+     -2.6,
+     -15.9
+    ],
+    [
+     -0.93,
+     -2.6,
+     -15.9
+    ],
+    [
+     -7.3404,
+     -2.6,
+     -15.9
+    ],
+    [
+     -7.3404,
+     -3.5,
+     -15.9
+    ]
+   ],
+   "why": "The building drain under the cellar floor, out through the side street wall to the sewer, 2.4 m from the water service.",
+   "kind": "main",
+   "part": "run_tav_drain",
+   "od_m": 0.1118
+  },
+  {
+   "id": "tav_gas",
+   "service": "gas",
+   "size_in": 1.25,
+   "material": "steel",
+   "axis": "x",
+   "end": {
+    "row": "tavern_gas_meter",
+    "port": "inlet"
+   },
+   "from": "side_gas_n",
+   "path": [
+    [
+     -4.578,
+     -1.1,
+     -14.8
+    ],
+    [
+     -0.03,
+     -1.1,
+     -14.8
+    ],
+    [
+     0.25,
+     -1.1,
+     -14.8
+    ],
+    [
+     0.25,
+     -2.01,
+     -14.8
+    ]
+   ],
+   "why": "The gas service from the side street's main through the cellar wall, down to its meter.",
+   "kind": "main",
+   "part": "run_tav_gas",
+   "od_m": 0.0394
+  },
+  {
+   "id": "tav_gas_house",
+   "service": "gas",
+   "size_in": 1.0,
+   "material": "steel",
+   "axis": "z",
+   "start": {
+    "row": "tavern_gas_meter",
+    "port": "outlet"
+   },
+   "path": [
+    [
+     0.25,
+     -2.01,
+     -15.0
+    ],
+    [
+     0.25,
+     -0.8,
+     -15.0
+    ],
+    [
+     0.25,
+     -0.8,
+     -18.8
+    ]
+   ],
+   "why": "The house line from the meter back along the wall to the boiler and the riser.",
+   "kind": "main",
+   "serves": "intersection/tavern_gas_meter/00",
+   "part": "run_tav_gas_house",
+   "od_m": 0.033
+  },
+  {
+   "id": "tav_gas_riser",
+   "service": "gas",
+   "size_in": 0.75,
+   "material": "steel",
+   "axis": "y",
+   "from": "tav_gas_house",
+   "path": [
+    [
+     0.25,
+     -0.8,
+     -18.8
+    ],
+    [
+     0.25,
+     -0.8,
+     -18.8
+    ],
+    [
+     0.25,
+     8.15,
+     -18.8
+    ]
+   ],
+   "why": "The gas riser up the kitchens' west wall to the flats' ranges.",
+   "kind": "main",
+   "part": "run_tav_gas_riser",
+   "od_m": 0.0267
+  },
+  {
+   "id": "tav_steam",
+   "service": "steam",
+   "size_in": 2.5,
+   "material": "steel",
+   "axis": "z",
+   "start": {
+    "row": "tavern_boiler",
+    "port": "steam"
+   },
+   "path": [
+    [
+     2.5872,
+     -0.39,
+     -19.61
+    ],
+    [
+     2.5872,
+     -0.2,
+     -19.61
+    ],
+    [
+     0.67,
+     -0.2,
+     -19.61
+    ],
+    [
+     0.67,
+     -0.2,
+     -3.9
+    ]
+   ],
+   "why": "The steam main from the boiler's header along under the saloon's side windows, pitched back to it.",
+   "kind": "main",
+   "serves": "intersection/tavern_boiler/00",
+   "part": "run_tav_steam",
+   "od_m": 0.0711
+  },
+  {
+   "id": "tav_steam_riser",
+   "service": "steam",
+   "size_in": 2.0,
+   "material": "steel",
+   "axis": "y",
+   "from": "tav_steam",
+   "path": [
+    [
+     0.67,
+     -0.2,
+     -9.2
+    ],
+    [
+     0.27,
+     -0.2,
+     -9.2
+    ],
+    [
+     0.27,
+     7.55,
+     -9.2
+    ]
+   ],
+   "why": "The steam riser up the pier between the side windows to the flats.",
+   "kind": "main",
+   "part": "run_tav_steam_riser",
+   "od_m": 0.0584
+  },
+  {
+   "id": "tav_power",
+   "service": "power",
+   "size_in": 2,
+   "material": "steel",
+   "axis": "x",
+   "end": {
+    "row": "tavern_service",
+    "port": "service"
+   },
+   "from": "side_power_n",
+   "path": [
+    [
+     -1.378,
+     -0.75,
+     -11.2
+    ],
+    [
+     -0.13,
+     -0.75,
+     -11.2
+    ],
+    [
+     -0.13,
+     -0.83,
+     -11.2
+    ],
+    [
+     0.12,
+     -0.83,
+     -11.2
+    ]
+   ],
+   "why": "The electric lateral from the side street's duct bank through the cellar wall to the service.",
+   "kind": "main",
+   "part": "run_tav_power",
+   "od_m": 0.0559
+  },
+  {
+   "id": "tav_feeder",
+   "service": "power",
+   "size_in": 1.5,
+   "material": "steel",
+   "axis": "z",
+   "start": {
+    "row": "tavern_service",
+    "port": "feeder"
+   },
+   "end": {
+    "row": "tavern_panel",
+    "port": "bus_bottom"
+   },
+   "path": [
+    [
+     0.22,
+     -0.25,
+     -11.75
+    ],
+    [
+     0.22,
+     -0.18,
+     -11.75
+    ],
+    [
+     0.22,
+     -0.18,
+     -12.65
+    ],
+    [
+     0.12,
+     -0.18,
+     -12.65
+    ],
+    [
+     0.12,
+     -1.3,
+     -12.65
+    ]
+   ],
+   "why": "The feeder from the service to the panel.",
+   "kind": "main",
+   "serves": "intersection/tavern_service/00",
+   "part": "run_tav_feeder",
+   "od_m": 0.0432
+  },
+  {
+   "id": "tav_bus",
+   "service": "power",
+   "size_in": 1,
+   "material": "copper",
+   "axis": "y",
+   "draw": false,
+   "start": {
+    "row": "tavern_panel",
+    "port": "bus_bottom"
+   },
+   "end": {
+    "row": "tavern_panel",
+    "port": "bus_top"
+   },
+   "path": [
+    [
+     0.12,
+     -1.3,
+     -12.65
+    ],
+    [
+     0.12,
+     -1.25,
+     -12.65
+    ],
+    [
+     0.12,
+     -0.5,
+     -12.65
+    ]
+   ],
+   "why": "The panel's bus.",
+   "kind": "main",
+   "serves": "intersection/tavern_panel/00",
+   "part": "run_tav_bus",
+   "od_m": 0.0305
+  },
+  {
+   "id": "row_water",
+   "service": "cold",
+   "size_in": 1.0,
+   "material": "copper",
+   "axis": "z",
+   "from": "av_water",
+   "path": [
+    [
+     12.014,
+     -1.5,
+     11.0728
+    ],
+    [
+     12.014,
+     -1.5,
+     -3.9
+    ],
+    [
+     12.014,
+     -1.5,
+     -4.65
+    ],
+    [
+     12.014,
+     -0.3,
+     -4.65
+    ],
+    [
+     12.014,
+     -0.3,
+     -5.45
+    ],
+    [
+     12.014,
+     -0.8,
+     -5.45
+    ],
+    [
+     12.014,
+     -0.8,
+     -15.5
+    ]
+   ],
+   "why": "The rowhouse's water service from the avenue's main under the areaway, up inside the front wall to its shutoff and meter, then under the garden floor's slab to the kitchen.",
+   "kind": "main",
+   "part": "run_row_water",
+   "od_m": 0.0286
+  },
+  {
+   "id": "row_cold_riser",
+   "service": "cold",
+   "size_in": 0.75,
+   "material": "copper",
+   "axis": "y",
+   "from": "row_water",
+   "path": [
+    [
+     12.014,
+     -0.8,
+     -15.5
+    ],
+    [
+     9.164,
+     -0.8,
+     -15.5
+    ],
+    [
+     9.164,
+     -0.8,
+     -16.0
+    ],
+    [
+     9.164,
+     7.3,
+     -16.0
+    ]
+   ],
+   "why": "A riser up the hall's back corner to the bathroom.",
+   "kind": "main",
+   "part": "run_row_cold_riser",
+   "od_m": 0.0222
+  },
+  {
+   "id": "row_hot",
+   "service": "hot",
+   "size_in": 0.75,
+   "material": "copper",
+   "axis": "z",
+   "start": {
+    "row": "rowhouse_heater",
+    "port": "hot_out"
+   },
+   "path": [
+    [
+     9.78,
+     0.96,
+     -10.825
+    ],
+    [
+     9.78,
+     1.15,
+     -10.825
+    ],
+    [
+     9.514,
+     1.15,
+     -10.825
+    ],
+    [
+     9.514,
+     -0.95,
+     -10.825
+    ],
+    [
+     9.514,
+     -0.95,
+     -15.8
+    ],
+    [
+     12.414,
+     -0.95,
+     -15.8
+    ]
+   ],
+   "why": "Hot water from the heater down under the slab to the sink.",
+   "kind": "main",
+   "serves": "intersection/rowhouse_heater/00",
+   "part": "run_row_hot",
+   "od_m": 0.0222
+  },
+  {
+   "id": "row_stack",
+   "service": "drain",
+   "size_in": 3,
+   "material": "cast_iron",
+   "axis": "y",
+   "joins": "row_drain",
+   "path": [
+    [
+     9.214,
+     -1.1,
+     -16.3
+    ],
+    [
+     9.214,
+     10.5,
+     -16.3
+    ]
+   ],
+   "why": "The soil stack up the hall's back corner, from under the slab to its vent over the roof.",
+   "kind": "main",
+   "part": "run_row_stack",
+   "od_m": 0.0838
+  },
+  {
+   "id": "row_drain",
+   "service": "drain",
+   "size_in": 4,
+   "material": "cast_iron",
+   "axis": "z",
+   "to": "av_sewer",
+   "first": "z",
+   "path": [
+    [
+     9.214,
+     -1.1,
+     -16.3
+    ],
+    [
+     9.214,
+     -1.1,
+     -3.9
+    ],
+    [
+     9.214,
+     -1.85,
+     -3.9
+    ],
+    [
+     9.214,
+     -1.85,
+     8.0248
+    ],
+    [
+     9.214,
+     -3.5,
+     8.0248
+    ]
+   ],
+   "why": "The house drain under the slab and out under the stoop to the avenue's sewer, below the gas main.",
+   "kind": "main",
+   "part": "run_row_drain",
+   "od_m": 0.1118
+  },
+  {
+   "id": "row_gas",
+   "service": "gas",
+   "size_in": 1.0,
+   "material": "steel",
+   "axis": "z",
+   "end": {
+    "row": "rowhouse_gas_meter",
+    "port": "inlet"
+   },
+   "from": "av_gas",
+   "path": [
+    [
+     12.864,
+     -1.1,
+     4.9576
+    ],
+    [
+     12.864,
+     -1.1,
+     -3.9
+    ],
+    [
+     12.864,
+     -1.1,
+     -4.5745
+    ],
+    [
+     12.864,
+     -0.16,
+     -4.5745
+    ]
+   ],
+   "why": "The gas service from the avenue's main up into its meter.",
+   "kind": "main",
+   "part": "run_row_gas",
+   "od_m": 0.033
+  },
+  {
+   "id": "row_gas_house",
+   "service": "gas",
+   "size_in": 0.75,
+   "material": "steel",
+   "axis": "z",
+   "start": {
+    "row": "rowhouse_gas_meter",
+    "port": "outlet"
+   },
+   "end": {
+    "row": "rowhouse_range",
+    "port": "gas"
+   },
+   "path": [
+    [
+     12.664,
+     -0.16,
+     -4.5745
+    ],
+    [
+     12.664,
+     -0.05,
+     -4.5745
+    ],
+    [
+     12.664,
+     -0.05,
+     -4.95
+    ],
+    [
+     12.664,
+     -1.25,
+     -4.95
+    ],
+    [
+     12.664,
+     -1.25,
+     -13.25
+    ],
+    [
+     12.759,
+     -1.25,
+     -13.25
+    ],
+    [
+     12.759,
+     -0.4,
+     -13.25
+    ]
+   ],
+   "why": "The house line from the meter under the slab to the range.",
+   "kind": "main",
+   "serves": "intersection/rowhouse_gas_meter/00",
+   "part": "run_row_gas_house",
+   "od_m": 0.0267
+  },
+  {
+   "id": "row_power",
+   "service": "power",
+   "size_in": 1.5,
+   "material": "steel",
+   "axis": "z",
+   "end": {
+    "row": "rowhouse_service",
+    "port": "service"
+   },
+   "from": "av_power",
+   "path": [
+    [
+     9.114,
+     -0.75,
+     1.65
+    ],
+    [
+     9.114,
+     -0.75,
+     -3.9
+    ],
+    [
+     9.114,
+     -0.75,
+     -4.5
+    ],
+    [
+     9.114,
+     1.02,
+     -4.5
+    ],
+    [
+     9.114,
+     1.02,
+     -5.47
+    ],
+    [
+     9.314,
+     1.02,
+     -5.47
+    ]
+   ],
+   "why": "The electric lateral from the avenue's duct bank under the stoop, up into the service.",
+   "kind": "main",
+   "part": "run_row_power",
+   "od_m": 0.0432
+  },
+  {
+   "id": "row_feeder",
+   "service": "power",
+   "size_in": 1.0,
+   "material": "steel",
+   "axis": "z",
+   "start": {
+    "row": "rowhouse_service",
+    "port": "feeder"
+   },
+   "end": {
+    "row": "rowhouse_panel",
+    "port": "bus_bottom"
+   },
+   "path": [
+    [
+     9.214,
+     1.6,
+     -4.92
+    ],
+    [
+     9.214,
+     1.85,
+     -4.92
+    ],
+    [
+     9.214,
+     1.85,
+     -7.1
+    ],
+    [
+     9.314,
+     1.85,
+     -7.1
+    ],
+    [
+     9.314,
+     0.55,
+     -7.1
+    ]
+   ],
+   "why": "The feeder over the dining room's door to the panel.",
+   "kind": "main",
+   "serves": "intersection/rowhouse_service/00",
+   "part": "run_row_feeder",
+   "od_m": 0.0305
+  },
+  {
+   "id": "row_bus",
+   "service": "power",
+   "size_in": 1,
+   "material": "copper",
+   "axis": "y",
+   "draw": false,
+   "start": {
+    "row": "rowhouse_panel",
+    "port": "bus_bottom"
+   },
+   "end": {
+    "row": "rowhouse_panel",
+    "port": "bus_top"
+   },
+   "path": [
+    [
+     9.314,
+     0.55,
+     -7.1
+    ],
+    [
+     9.314,
+     0.6,
+     -7.1
+    ],
+    [
+     9.314,
+     1.35,
+     -7.1
+    ]
+   ],
+   "why": "The panel's bus.",
+   "kind": "main",
+   "serves": "intersection/rowhouse_panel/00",
+   "part": "run_row_bus",
+   "od_m": 0.0305
+  },
+  {
+   "id": "loft_water",
+   "service": "cold",
+   "size_in": 2,
+   "material": "copper",
+   "axis": "z",
+   "end": {
+    "row": "loft_pump",
+    "port": "inlet"
+   },
+   "from": "av_water",
+   "path": [
+    [
+     -15.0948,
+     -1.5,
+     11.0728
+    ],
+    [
+     -15.0948,
+     -1.5,
+     0.4
+    ],
+    [
+     -15.0948,
+     -1.5,
+     -0.7
+    ],
+    [
+     -15.0948,
+     0.9,
+     -0.7
+    ],
+    [
+     -15.0948,
+     0.9,
+     -1.8
+    ],
+    [
+     -14.7948,
+     0.9,
+     -1.8
+    ],
+    [
+     -14.7948,
+     0.9,
+     -14.7
+    ],
+    [
+     -15.8948,
+     0.9,
+     -14.7
+    ],
+    [
+     -15.8948,
+     1.0,
+     -14.7
+    ],
+    [
+     -16.2748,
+     1.0,
+     -14.7
+    ]
+   ],
+   "why": "The loft's water service from the avenue's main, up through the slab to its shutoff and meter, then along the side wall to the house pump.",
+   "kind": "main",
+   "part": "run_loft_water",
+   "od_m": 0.054
+  },
+  {
+   "id": "loft_rise",
+   "service": "cold",
+   "size_in": 2,
+   "material": "steel",
+   "axis": "y",
+   "start": {
+    "row": "loft_pump",
+    "port": "outlet"
+   },
+   "end": {
+    "row": "loft_water_tank",
+    "port": "inlet"
+   },
+   "path": [
+    [
+     -16.4948,
+     1.3,
+     -14.7
+    ],
+    [
+     -16.4948,
+     13.35,
+     -14.7
+    ],
+    [
+     -16.8948,
+     13.35,
+     -14.7
+    ],
+    [
+     -16.8948,
+     13.35,
+     -14.3
+    ],
+    [
+     -16.8948,
+     13.65,
+     -14.3
+    ]
+   ],
+   "why": "The pump's discharge up through the floors to the tank on the roof.",
+   "kind": "main",
+   "serves": "intersection/loft_pump/00",
+   "part": "run_loft_rise",
+   "od_m": 0.0584
+  },
+  {
+   "id": "loft_down",
+   "service": "cold",
+   "size_in": 1.5,
+   "material": "steel",
+   "axis": "y",
+   "start": {
+    "row": "loft_water_tank",
+    "port": "outlet"
+   },
+   "path": [
+    [
+     -18.0948,
+     13.65,
+     -15.5
+    ],
+    [
+     -18.0948,
+     13.77,
+     -15.5
+    ],
+    [
+     -17.7948,
+     13.77,
+     -15.5
+    ],
+    [
+     -17.7948,
+     13.1,
+     -15.5
+    ],
+    [
+     -15.1948,
+     13.1,
+     -15.5
+    ],
+    [
+     -15.1948,
+     13.1,
+     -17.5
+    ],
+    [
+     -15.1948,
+     1.55,
+     -17.5
+    ]
+   ],
+   "why": "The tank's down-feed under the roof to the east wall's pier and down past every floor's sink.",
+   "kind": "main",
+   "serves": "intersection/loft_water_tank/00",
+   "part": "run_loft_down",
+   "od_m": 0.0457
+  },
+  {
+   "id": "loft_stack",
+   "service": "drain",
+   "size_in": 4,
+   "material": "cast_iron",
+   "axis": "y",
+   "joins": "loft_drain",
+   "path": [
+    [
+     -14.7948,
+     -2.05,
+     -17.35
+    ],
+    [
+     -14.7948,
+     14.25,
+     -17.35
+    ]
+   ],
+   "why": "The stack in the east wall's pier, its vent over the roof.",
+   "kind": "main",
+   "part": "run_loft_stack",
+   "od_m": 0.1118
+  },
+  {
+   "id": "loft_drain",
+   "service": "drain",
+   "size_in": 4,
+   "material": "cast_iron",
+   "axis": "x",
+   "to": "side_sewer_n",
+   "path": [
+    [
+     -14.7948,
+     -2.05,
+     -17.35
+    ],
+    [
+     -14.1448,
+     -2.05,
+     -17.35
+    ],
+    [
+     -7.3404,
+     -2.05,
+     -17.35
+    ],
+    [
+     -7.3404,
+     -3.5,
+     -17.35
+    ]
+   ],
+   "why": "The building drain out under the side street's walk to its sewer, under the water main.",
+   "kind": "main",
+   "part": "run_loft_drain",
+   "od_m": 0.1118
+  },
+  {
+   "id": "loft_power",
+   "service": "power",
+   "size_in": 2,
+   "material": "steel",
+   "axis": "z",
+   "end": {
+    "row": "loft_service",
+    "port": "service"
+   },
+   "from": "av_power",
+   "path": [
+    [
+     -21.4948,
+     -0.75,
+     1.65
+    ],
+    [
+     -21.4948,
+     -0.75,
+     0.4
+    ],
+    [
+     -21.4948,
+     -0.75,
+     -0.8
+    ],
+    [
+     -21.4948,
+     2.37,
+     -0.8
+    ],
+    [
+     -21.4948,
+     2.37,
+     -2.6
+    ],
+    [
+     -21.8508,
+     2.37,
+     -2.6
+    ]
+   ],
+   "why": "The electric lateral from the avenue's duct bank, up through the slab inside the front to the service.",
+   "kind": "main",
+   "part": "run_loft_power",
+   "od_m": 0.0559
+  },
+  {
+   "id": "loft_feeder",
+   "service": "power",
+   "size_in": 1.25,
+   "material": "steel",
+   "axis": "z",
+   "start": {
+    "row": "loft_service",
+    "port": "feeder"
+   },
+   "end": {
+    "row": "loft_panel",
+    "port": "bus_bottom"
+   },
+   "path": [
+    [
+     -21.7508,
+     2.95,
+     -3.15
+    ],
+    [
+     -21.7508,
+     3.15,
+     -3.15
+    ],
+    [
+     -21.7508,
+     3.15,
+     -4.2
+    ],
+    [
+     -21.8508,
+     3.15,
+     -4.2
+    ],
+    [
+     -21.8508,
+     1.9,
+     -4.2
+    ]
+   ],
+   "why": "The feeder to the panel.",
+   "kind": "main",
+   "serves": "intersection/loft_service/00",
+   "part": "run_loft_feeder",
+   "od_m": 0.0368
+  },
+  {
+   "id": "loft_bus",
+   "service": "power",
+   "size_in": 1,
+   "material": "copper",
+   "axis": "y",
+   "draw": false,
+   "start": {
+    "row": "loft_panel",
+    "port": "bus_bottom"
+   },
+   "end": {
+    "row": "loft_panel",
+    "port": "bus_top"
+   },
+   "path": [
+    [
+     -21.8508,
+     1.9,
+     -4.2
+    ],
+    [
+     -21.8508,
+     1.95,
+     -4.2
+    ],
+    [
+     -21.8508,
+     2.7,
+     -4.2
+    ]
+   ],
+   "why": "The panel's bus.",
+   "kind": "main",
+   "serves": "intersection/loft_panel/00",
+   "part": "run_loft_bus",
+   "od_m": 0.0305
+  },
+  {
+   "id": "q_power",
+   "service": "power",
+   "size_in": 2,
+   "material": "steel",
+   "axis": "x",
+   "end": {
+    "row": "quonset_service",
+    "port": "service"
+   },
+   "from": "side_power_s",
+   "path": [
+    [
+     -1.378,
+     -0.75,
+     19.9996
+    ],
+    [
+     -0.93,
+     -0.75,
+     19.9996
+    ],
+    [
+     -0.93,
+     -0.15,
+     19.9996
+    ],
+    [
+     2.32,
+     -0.15,
+     19.9996
+    ],
+    [
+     2.32,
+     1.77,
+     19.9996
+    ],
+    [
+     2.32,
+     1.77,
+     19.9496
+    ]
+   ],
+   "why": "The garage's lateral from the side street's duct bank under the walk and the slab, up into the service.",
+   "kind": "main",
+   "part": "run_q_power",
+   "od_m": 0.0559
+  },
+  {
+   "id": "q_feeder",
+   "service": "power",
+   "size_in": 1.25,
+   "material": "steel",
+   "axis": "x",
+   "start": {
+    "row": "quonset_service",
+    "port": "feeder"
+   },
+   "end": {
+    "row": "quonset_panel",
+    "port": "bus_bottom"
+   },
+   "path": [
+    [
+     2.87,
+     2.35,
+     20.0496
+    ],
+    [
+     2.87,
+     2.5,
+     20.0496
+    ],
+    [
+     1.67,
+     2.5,
+     20.0496
+    ],
+    [
+     1.67,
+     2.5,
+     19.9496
+    ],
+    [
+     1.67,
+     1.3,
+     19.9496
+    ]
+   ],
+   "why": "The feeder to the panel.",
+   "kind": "main",
+   "serves": "intersection/quonset_service/00",
+   "part": "run_q_feeder",
+   "od_m": 0.0368
+  },
+  {
+   "id": "q_bus",
+   "service": "power",
+   "size_in": 1,
+   "material": "copper",
+   "axis": "y",
+   "draw": false,
+   "start": {
+    "row": "quonset_panel",
+    "port": "bus_bottom"
+   },
+   "end": {
+    "row": "quonset_panel",
+    "port": "bus_top"
+   },
+   "path": [
+    [
+     1.67,
+     1.3,
+     19.9496
+    ],
+    [
+     1.67,
+     1.35,
+     19.9496
+    ],
+    [
+     1.67,
+     2.1,
+     19.9496
+    ]
+   ],
+   "why": "The panel's bus.",
+   "kind": "main",
+   "serves": "intersection/quonset_panel/00",
+   "part": "run_q_bus",
+   "od_m": 0.0305
+  },
+  {
+   "id": "intersection/hydrant_ne/00/hydrant_ne",
+   "kind": "branch",
+   "service": "cold",
+   "size_in": 6,
+   "material": "cast_iron",
+   "path": [
+    [
+     -10.3884,
+     -1.5,
+     -4.6
+    ],
+    [
+     -2.828,
+     -1.5,
+     -4.6
+    ]
+   ],
+   "main": "side_water_n",
+   "serves": "intersection/hydrant_ne/00",
+   "end": "valve",
+   "drain": false,
+   "why": "The hydrant's own 6 in branch off the nearest main, with its own valve, as DEP builds them.",
+   "source": "",
+   "row": "hydrant_ne",
+   "part": "run_hydrant_ne_00_hydrant_ne",
+   "od_m": 0.1626
+  },
+  {
+   "id": "intersection/hydrant_sw/00/hydrant_sw",
+   "kind": "branch",
+   "service": "cold",
+   "size_in": 6,
+   "material": "cast_iron",
+   "path": [
+    [
+     -10.3884,
+     -1.5,
+     20.6496
+    ],
+    [
+     -11.8528,
+     -1.5,
+     20.6496
+    ]
+   ],
+   "main": "side_water_s",
+   "serves": "intersection/hydrant_sw/00",
+   "end": "valve",
+   "drain": false,
+   "why": "The hydrant's own 6 in branch off the nearest main, with its own valve.",
+   "source": "",
+   "row": "hydrant_sw",
+   "part": "run_hydrant_sw_00_hydrant_sw",
+   "od_m": 0.1626
+  },
+  {
+   "id": "intersection/signal_ne/00/poles_av",
+   "kind": "branch",
+   "service": "power",
+   "size_in": 1,
+   "material": "pvc",
+   "path": [
+    [
+     -0.75,
+     -0.75,
+     1.65
+    ],
+    [
+     -0.75,
+     -0.75,
+     3.2676
+    ],
+    [
+     -0.75,
+     -0.45,
+     3.2676
+    ]
+   ],
+   "main": "av_power",
+   "serves": "intersection/signal_ne/00",
+   "end": "box",
+   "drain": false,
+   "why": "Each light's and signal's own circuit from the duct bank to the handhole in its base.",
+   "source": "",
+   "row": "poles_av",
+   "part": "run_signal_ne_00_poles_av",
+   "od_m": 0.0305
+  },
+  {
+   "id": "intersection/signal_nw/00/poles_av",
+   "kind": "branch",
+   "service": "power",
+   "size_in": 1,
+   "material": "pvc",
+   "path": [
+    [
+     -11.7928,
+     -0.75,
+     1.65
+    ],
+    [
+     -11.7928,
+     -0.75,
+     0.0
+    ],
+    [
+     -11.7928,
+     -0.45,
+     0.0
+    ]
+   ],
+   "main": "av_power",
+   "serves": "intersection/signal_nw/00",
+   "end": "box",
+   "drain": false,
+   "why": "Each light's and signal's own circuit from the duct bank to the handhole in its base.",
+   "source": "",
+   "row": "poles_av",
+   "part": "run_signal_nw_00_poles_av",
+   "od_m": 0.0305
+  },
+  {
+   "id": "intersection/lamp_ne/00/poles_av",
+   "kind": "branch",
+   "service": "power",
+   "size_in": 1,
+   "material": "pvc",
+   "path": [
+    [
+     -2.878,
+     -0.75,
+     1.65
+    ],
+    [
+     -2.878,
+     -0.75,
+     0.15
+    ],
+    [
+     -2.878,
+     -0.45,
+     0.15
+    ]
+   ],
+   "main": "av_power",
+   "serves": "intersection/lamp_ne/00",
+   "end": "box",
+   "drain": false,
+   "why": "Each light's and signal's own circuit from the duct bank to the handhole in its base.",
+   "source": "",
+   "row": "poles_av",
+   "part": "run_lamp_ne_00_poles_av",
+   "od_m": 0.0305
+  },
+  {
+   "id": "intersection/lamp_nw/00/poles_av",
+   "kind": "branch",
+   "service": "power",
+   "size_in": 1,
+   "material": "pvc",
+   "path": [
+    [
+     -18.0,
+     -0.75,
+     1.65
+    ],
+    [
+     -18.0,
+     -0.75,
+     3.2576
+    ],
+    [
+     -18.0,
+     -0.45,
+     3.2576
+    ]
+   ],
+   "main": "av_power",
+   "serves": "intersection/lamp_nw/00",
+   "end": "box",
+   "drain": false,
+   "why": "Each light's and signal's own circuit from the duct bank to the handhole in its base.",
+   "source": "",
+   "row": "poles_av",
+   "part": "run_lamp_nw_00_poles_av",
+   "od_m": 0.0305
+  },
+  {
+   "id": "intersection/lamp_north/00/poles_north",
+   "kind": "branch",
+   "service": "power",
+   "size_in": 1,
+   "material": "pvc",
+   "path": [
+    [
+     -1.378,
+     -0.75,
+     -28.3
+    ],
+    [
+     -11.8028,
+     -0.75,
+     -28.3
+    ],
+    [
+     -11.8028,
+     -0.45,
+     -28.3
+    ]
+   ],
+   "main": "side_power_n",
+   "serves": "intersection/lamp_north/00",
+   "end": "box",
+   "drain": false,
+   "why": "Each light's and signal's own circuit from the duct bank to the handhole in its base.",
+   "source": "",
+   "row": "poles_north",
+   "part": "run_lamp_north_00_poles_north",
+   "od_m": 0.0305
+  },
+  {
+   "id": "intersection/salvage_hut_meter/00/hut_power",
+   "kind": "branch",
+   "service": "power",
+   "size_in": 1,
+   "material": "pvc",
+   "path": [
+    [
+     -1.378,
+     -0.75,
+     31.0396
+    ],
+    [
+     -15.4508,
+     -0.75,
+     31.0396
+    ],
+    [
+     -15.4508,
+     -0.5,
+     31.0396
+    ]
+   ],
+   "main": "side_power_s",
+   "serves": "intersection/salvage_hut_meter/00",
+   "end": "box",
+   "drain": false,
+   "why": "The salvage hut's own service: a lateral from the side street's duct bank, under the street and the yard's planted strip, up into its meter.",
+   "source": "",
+   "row": "hut_power",
+   "part": "run_salvage_hut_meter_00_hut_power",
+   "od_m": 0.0305
+  },
+  {
+   "id": "intersection/ped_se/00/poles_south",
+   "kind": "branch",
+   "service": "power",
+   "size_in": 1,
+   "material": "pvc",
+   "path": [
+    [
+     -1.378,
+     -0.75,
+     12.782
+    ],
+    [
+     -0.75,
+     -0.75,
+     12.782
+    ],
+    [
+     -0.75,
+     -0.45,
+     12.782
+    ]
+   ],
+   "main": "side_power_s",
+   "serves": "intersection/ped_se/00",
+   "end": "box",
+   "drain": false,
+   "why": "Each light's and signal's own circuit from the duct bank to the handhole in its base.",
+   "source": "",
+   "row": "poles_south",
+   "part": "run_ped_se_00_poles_south",
+   "od_m": 0.0305
+  },
+  {
+   "id": "intersection/ped_sw/00/poles_south",
+   "kind": "branch",
+   "service": "power",
+   "size_in": 1,
+   "material": "pvc",
+   "path": [
+    [
+     -1.378,
+     -0.75,
+     12.782
+    ],
+    [
+     -13.9308,
+     -0.75,
+     12.782
+    ],
+    [
+     -13.9308,
+     -0.45,
+     12.782
+    ]
+   ],
+   "main": "side_power_s",
+   "serves": "intersection/ped_sw/00",
+   "end": "box",
+   "drain": false,
+   "why": "Each light's and signal's own circuit from the duct bank to the handhole in its base.",
+   "source": "",
+   "row": "poles_south",
+   "part": "run_ped_sw_00_poles_south",
+   "od_m": 0.0305
+  },
+  {
+   "id": "intersection/lamp_sw/00/poles_south",
+   "kind": "branch",
+   "service": "power",
+   "size_in": 1,
+   "material": "pvc",
+   "path": [
+    [
+     -1.378,
+     -0.75,
+     15.8996
+    ],
+    [
+     -11.8028,
+     -0.75,
+     15.8996
+    ],
+    [
+     -11.8028,
+     -0.45,
+     15.8996
+    ]
+   ],
+   "main": "side_power_s",
+   "serves": "intersection/lamp_sw/00",
+   "end": "box",
+   "drain": false,
+   "why": "Each light's and signal's own circuit from the duct bank to the handhole in its base.",
+   "source": "",
+   "row": "poles_south",
+   "part": "run_lamp_sw_00_poles_south",
+   "od_m": 0.0305
+  },
+  {
+   "id": "intersection/lamp_se/00/poles_south",
+   "kind": "branch",
+   "service": "power",
+   "size_in": 1,
+   "material": "pvc",
+   "path": [
+    [
+     -1.378,
+     -0.75,
+     12.792
+    ],
+    [
+     3.5,
+     -0.75,
+     12.792
+    ],
+    [
+     3.5,
+     -0.45,
+     12.792
+    ]
+   ],
+   "main": "side_power_s",
+   "serves": "intersection/lamp_se/00",
+   "end": "box",
+   "drain": false,
+   "why": "Each light's and signal's own circuit from the duct bank to the handhole in its base.",
+   "source": "",
+   "row": "poles_south",
+   "part": "run_lamp_se_00_poles_south",
+   "od_m": 0.0305
+  },
+  {
+   "id": "intersection/tavern_bar/00/tav_cold_bar",
+   "kind": "branch",
+   "service": "cold",
+   "size_in": 0.5,
+   "material": "copper",
+   "path": [
+    [
+     3.67,
+     -0.6,
+     -13.5
+    ],
+    [
+     3.67,
+     -0.6,
+     -5.9
+    ],
+    [
+     3.67,
+     0.45,
+     -5.9
+    ]
+   ],
+   "main": "tav_water",
+   "serves": "intersection/tavern_bar/00",
+   "end": "stop",
+   "drain": false,
+   "why": "The bar's sink: cold water only, glasses rinsed cold as saloons did.",
+   "source": "",
+   "row": "tav_cold_bar",
+   "part": "run_tavern_bar_00_tav_cold_bar",
+   "od_m": 0.0159
+  },
+  {
+   "id": "intersection/tavern_heater/00/tav_cold_heater",
+   "kind": "branch",
+   "service": "cold",
+   "size_in": 0.75,
+   "material": "copper",
+   "path": [
+    [
+     7.02,
+     -0.6,
+     -16.35
+    ],
+    [
+     6.485,
+     -0.6,
+     -16.35
+    ],
+    [
+     6.485,
+     -0.6,
+     -18.656
+    ],
+    [
+     6.485,
+     -0.89,
+     -18.656
+    ]
+   ],
+   "main": "tav_water",
+   "serves": "intersection/tavern_heater/00",
+   "end": "valve",
+   "drain": false,
+   "why": "The heater's cold feed, run beside its hot outlet.",
+   "source": "",
+   "row": "tav_cold_heater",
+   "part": "run_tavern_heater_00_tav_cold_heater",
+   "od_m": 0.0222
+  },
+  {
+   "id": "intersection/tavern_prep_sink/00/tav_cold_prep",
+   "kind": "branch",
+   "service": "cold",
+   "size_in": 0.5,
+   "material": "copper",
+   "path": [
+    [
+     7.02,
+     0.9,
+     -16.35
+    ],
+    [
+     7.12,
+     0.9,
+     -16.35
+    ],
+    [
+     7.12,
+     0.9,
+     -17.38
+    ],
+    [
+     7.12,
+     1.2,
+     -17.38
+    ]
+   ],
+   "main": "tav_cold_riser",
+   "serves": "intersection/tavern_prep_sink/00",
+   "end": "stop",
+   "drain": false,
+   "why": "The kitchen sink's cold, off the riser under it.",
+   "source": "",
+   "row": "tav_cold_prep",
+   "part": "run_tavern_prep_sink_00_tav_cold_prep",
+   "od_m": 0.0159
+  },
+  {
+   "id": "intersection/tavern_prep_sink/00/tav_hot_prep",
+   "kind": "branch",
+   "service": "hot",
+   "size_in": 0.5,
+   "material": "copper",
+   "path": [
+    [
+     7.02,
+     0.75,
+     -16.5
+    ],
+    [
+     7.12,
+     0.75,
+     -16.5
+    ],
+    [
+     7.12,
+     0.75,
+     -17.54
+    ],
+    [
+     7.12,
+     1.2,
+     -17.54
+    ]
+   ],
+   "main": "tav_hot_riser",
+   "serves": "intersection/tavern_prep_sink/00",
+   "end": "stop",
+   "drain": false,
+   "why": "Its hot, under the cold.",
+   "source": "",
+   "row": "tav_hot_prep",
+   "part": "run_tavern_prep_sink_00_tav_hot_prep",
+   "od_m": 0.0159
+  },
+  {
+   "id": "intersection/tavern_prep_sink/00/tav_waste_prep",
+   "kind": "branch",
+   "service": "drain",
+   "size_in": 1.5,
+   "material": "cast_iron",
+   "path": [
+    [
+     6.79,
+     0.45,
+     -17.46
+    ],
+    [
+     6.79,
+     0.45,
+     -15.9
+    ],
+    [
+     6.9,
+     0.45,
+     -15.9
+    ]
+   ],
+   "main": "tav_stack",
+   "serves": "intersection/tavern_prep_sink/00",
+   "end": "trap",
+   "drain": true,
+   "why": "Its waste into the stack.",
+   "source": "",
+   "row": "tav_waste_prep",
+   "part": "run_tavern_prep_sink_00_tav_waste_prep",
+   "od_m": 0.0457
+  },
+  {
+   "id": "intersection/tavern_bar/00/tav_waste_bar",
+   "kind": "branch",
+   "service": "drain",
+   "size_in": 1.5,
+   "material": "cast_iron",
+   "path": [
+    [
+     3.75,
+     0.35,
+     -6.25
+    ],
+    [
+     3.75,
+     -2.6,
+     -6.25
+    ],
+    [
+     3.75,
+     -2.6,
+     -15.9
+    ]
+   ],
+   "main": "tav_drain",
+   "serves": "intersection/tavern_bar/00",
+   "end": "trap",
+   "drain": true,
+   "why": "The bar sink's waste, down through the floor and under the cellar to the building drain.",
+   "source": "",
+   "row": "tav_waste_bar",
+   "part": "run_tavern_bar_00_tav_waste_bar",
+   "od_m": 0.0457
+  },
+  {
+   "id": "intersection/tavern_boiler/00/tav_gas_boiler",
+   "kind": "branch",
+   "service": "gas",
+   "size_in": 1.0,
+   "material": "steel",
+   "path": [
+    [
+     0.25,
+     -0.8,
+     -18.8
+    ],
+    [
+     2.8872,
+     -0.8,
+     -18.8
+    ],
+    [
+     2.8872,
+     -0.8,
+     -19.06
+    ],
+    [
+     2.8872,
+     -2.0,
+     -19.06
+    ]
+   ],
+   "main": "tav_gas_house",
+   "serves": "intersection/tavern_boiler/00",
+   "end": "valve",
+   "drain": false,
+   "why": "The boiler's gas, with its own cock.",
+   "source": "",
+   "row": "tav_gas_boiler",
+   "part": "run_tavern_boiler_00_tav_gas_boiler",
+   "od_m": 0.033
+  },
+  {
+   "id": "intersection/tavern_radiators/00/tav_steam_saloon",
+   "kind": "branch",
+   "service": "steam",
+   "size_in": 1.25,
+   "material": "steel",
+   "path": [
+    [
+     0.67,
+     -0.2,
+     -4.1273
+    ],
+    [
+     0.2,
+     -0.2,
+     -4.1273
+    ],
+    [
+     0.2,
+     0.15,
+     -4.1273
+    ]
+   ],
+   "main": "tav_steam",
+   "serves": "intersection/tavern_radiators/00",
+   "end": "valve",
+   "drain": false,
+   "why": "Each saloon radiator's runout, up through the floor from the main.",
+   "source": "",
+   "row": "tav_steam_saloon",
+   "part": "run_tavern_radiators_00_tav_steam_saloon",
+   "od_m": 0.0394
+  },
+  {
+   "id": "intersection/tavern_radiators/01/tav_steam_saloon",
+   "kind": "branch",
+   "service": "steam",
+   "size_in": 1.25,
+   "material": "steel",
+   "path": [
+    [
+     0.67,
+     -0.2,
+     -7.1273
+    ],
+    [
+     0.2,
+     -0.2,
+     -7.1273
+    ],
+    [
+     0.2,
+     0.15,
+     -7.1273
+    ]
+   ],
+   "main": "tav_steam",
+   "serves": "intersection/tavern_radiators/01",
+   "end": "valve",
+   "drain": false,
+   "why": "Each saloon radiator's runout, up through the floor from the main.",
+   "source": "",
+   "row": "tav_steam_saloon",
+   "part": "run_tavern_radiators_01_tav_steam_saloon",
+   "od_m": 0.0394
+  },
+  {
+   "id": "intersection/tavern_radiators/02/tav_steam_saloon",
+   "kind": "branch",
+   "service": "steam",
+   "size_in": 1.25,
+   "material": "steel",
+   "path": [
+    [
+     0.67,
+     -0.2,
+     -10.1273
+    ],
+    [
+     0.2,
+     -0.2,
+     -10.1273
+    ],
+    [
+     0.2,
+     0.15,
+     -10.1273
+    ]
+   ],
+   "main": "tav_steam",
+   "serves": "intersection/tavern_radiators/02",
+   "end": "valve",
+   "drain": false,
+   "why": "Each saloon radiator's runout, up through the floor from the main.",
+   "source": "",
+   "row": "tav_steam_saloon",
+   "part": "run_tavern_radiators_02_tav_steam_saloon",
+   "od_m": 0.0394
+  },
+  {
+   "id": "intersection/tavern_radiators/03/tav_steam_saloon",
+   "kind": "branch",
+   "service": "steam",
+   "size_in": 1.25,
+   "material": "steel",
+   "path": [
+    [
+     0.67,
+     -0.2,
+     -13.1273
+    ],
+    [
+     0.2,
+     -0.2,
+     -13.1273
+    ],
+    [
+     0.2,
+     0.15,
+     -13.1273
+    ]
+   ],
+   "main": "tav_steam",
+   "serves": "intersection/tavern_radiators/03",
+   "end": "valve",
+   "drain": false,
+   "why": "Each saloon radiator's runout, up through the floor from the main.",
+   "source": "",
+   "row": "tav_steam_saloon",
+   "part": "run_tavern_radiators_03_tav_steam_saloon",
+   "od_m": 0.0394
+  },
+  {
+   "id": "intersection/tavern_heater/00/tav_power_heater",
+   "kind": "branch",
+   "service": "power",
+   "size_in": 0.5,
+   "material": "steel",
+   "path": [
+    [
+     0.12,
+     -0.5,
+     -12.65
+    ],
+    [
+     0.12,
+     -0.47,
+     -12.65
+    ],
+    [
+     6.185,
+     -0.47,
+     -12.65
+    ],
+    [
+     6.185,
+     -0.47,
+     -18.536
+    ],
+    [
+     6.185,
+     -1.27,
+     -18.536
+    ]
+   ],
+   "main": "tav_bus",
+   "serves": "intersection/tavern_heater/00",
+   "end": "box",
+   "drain": false,
+   "why": "The heater's circuit, under the girder.",
+   "source": "",
+   "row": "tav_power_heater",
+   "part": "run_tavern_heater_00_tav_power_heater",
+   "od_m": 0.0178
+  },
+  {
+   "id": "intersection/tavern_oven/00/tav_power_oven",
+   "kind": "branch",
+   "service": "power",
+   "size_in": 0.5,
+   "material": "steel",
+   "path": [
+    [
+     0.12,
+     -0.5,
+     -12.65
+    ],
+    [
+     0.12,
+     -0.47,
+     -12.65
+    ],
+    [
+     3.79,
+     -0.47,
+     -12.65
+    ],
+    [
+     3.79,
+     -0.47,
+     -18.48
+    ],
+    [
+     3.79,
+     1.16,
+     -18.48
+    ]
+   ],
+   "main": "tav_bus",
+   "serves": "intersection/tavern_oven/00",
+   "end": "box",
+   "drain": false,
+   "why": "The oven's circuit, up through the kitchen floor.",
+   "source": "",
+   "row": "tav_power_oven",
+   "part": "run_tavern_oven_00_tav_power_oven",
+   "od_m": 0.0178
+  },
+  {
+   "id": "intersection/tavern_radiators_2/00/tav_steam_2",
+   "kind": "branch",
+   "service": "steam",
+   "size_in": 1.0,
+   "material": "steel",
+   "path": [
+    [
+     0.27,
+     4.5,
+     -9.2
+    ],
+    [
+     4.1867,
+     4.5,
+     -9.2
+    ],
+    [
+     4.1867,
+     4.5,
+     -0.224
+    ],
+    [
+     4.1867,
+     4.65,
+     -0.224
+    ]
+   ],
+   "main": "tav_steam_riser",
+   "serves": "intersection/tavern_radiators_2/00",
+   "end": "valve",
+   "drain": false,
+   "why": "Floor 2's radiators, their runouts in the floor from the riser.",
+   "source": "",
+   "row": "tav_steam_2",
+   "part": "run_tavern_radiators_2_00_tav_steam_2",
+   "od_m": 0.033
+  },
+  {
+   "id": "intersection/tavern_radiators_2/01/tav_steam_2",
+   "kind": "branch",
+   "service": "steam",
+   "size_in": 1.0,
+   "material": "steel",
+   "path": [
+    [
+     0.27,
+     4.5,
+     -9.2
+    ],
+    [
+     -0.006,
+     4.5,
+     -9.2
+    ],
+    [
+     -0.006,
+     4.5,
+     -7.1273
+    ],
+    [
+     -0.006,
+     4.65,
+     -7.1273
+    ]
+   ],
+   "main": "tav_steam_riser",
+   "serves": "intersection/tavern_radiators_2/01",
+   "end": "valve",
+   "drain": false,
+   "why": "Floor 2's radiators, their runouts in the floor from the riser.",
+   "source": "",
+   "row": "tav_steam_2",
+   "part": "run_tavern_radiators_2_01_tav_steam_2",
+   "od_m": 0.033
+  },
+  {
+   "id": "intersection/tavern_sink_2/00/tav_cold_sink_2",
+   "kind": "branch",
+   "service": "cold",
+   "size_in": 0.5,
+   "material": "copper",
+   "path": [
+    [
+     7.02,
+     5.3,
+     -16.35
+    ],
+    [
+     7.15,
+     5.3,
+     -16.35
+    ],
+    [
+     7.15,
+     5.3,
+     -17.28
+    ],
+    [
+     7.15,
+     5.6,
+     -17.28
+    ]
+   ],
+   "main": "tav_cold_riser",
+   "serves": "intersection/tavern_sink_2/00",
+   "end": "stop",
+   "drain": false,
+   "why": "The sink's cold.",
+   "source": "",
+   "row": "tav_cold_sink_2",
+   "part": "run_tavern_sink_2_00_tav_cold_sink_2",
+   "od_m": 0.0159
+  },
+  {
+   "id": "intersection/tavern_sink_2/00/tav_hot_sink_2",
+   "kind": "branch",
+   "service": "hot",
+   "size_in": 0.5,
+   "material": "copper",
+   "path": [
+    [
+     7.02,
+     5.45,
+     -16.5
+    ],
+    [
+     7.15,
+     5.45,
+     -16.5
+    ],
+    [
+     7.15,
+     5.45,
+     -17.12
+    ],
+    [
+     7.15,
+     5.6,
+     -17.12
+    ]
+   ],
+   "main": "tav_hot_riser",
+   "serves": "intersection/tavern_sink_2/00",
+   "end": "stop",
+   "drain": false,
+   "why": "The sink's hot, over the cold.",
+   "source": "",
+   "row": "tav_hot_sink_2",
+   "part": "run_tavern_sink_2_00_tav_hot_sink_2",
+   "od_m": 0.0159
+  },
+  {
+   "id": "intersection/tavern_sink_2/00/tav_waste_sink_2",
+   "kind": "branch",
+   "service": "drain",
+   "size_in": 1.5,
+   "material": "cast_iron",
+   "path": [
+    [
+     7.15,
+     5.1,
+     -17.2
+    ],
+    [
+     7.15,
+     5.1,
+     -15.9
+    ],
+    [
+     6.9,
+     5.1,
+     -15.9
+    ]
+   ],
+   "main": "tav_stack",
+   "serves": "intersection/tavern_sink_2/00",
+   "end": "trap",
+   "drain": true,
+   "why": "The sink's waste to the stack.",
+   "source": "",
+   "row": "tav_waste_sink_2",
+   "part": "run_tavern_sink_2_00_tav_waste_sink_2",
+   "od_m": 0.0457
+  },
+  {
+   "id": "intersection/tavern_wc_2/00/tav_cold_wc_2",
+   "kind": "branch",
+   "service": "cold",
+   "size_in": 0.5,
+   "material": "copper",
+   "path": [
+    [
+     7.02,
+     4.83,
+     -16.35
+    ],
+    [
+     7.1497,
+     4.83,
+     -16.35
+    ],
+    [
+     7.1497,
+     4.83,
+     -15.3525
+    ]
+   ],
+   "main": "tav_cold_riser",
+   "serves": "intersection/tavern_wc_2/00",
+   "end": "stop",
+   "drain": false,
+   "why": "The closet's tank.",
+   "source": "",
+   "row": "tav_cold_wc_2",
+   "part": "run_tavern_wc_2_00_tav_cold_wc_2",
+   "od_m": 0.0159
+  },
+  {
+   "id": "intersection/tavern_wc_2/00/tav_waste_wc_2",
+   "kind": "branch",
+   "service": "drain",
+   "size_in": 3,
+   "material": "cast_iron",
+   "path": [
+    [
+     6.8447,
+     4.65,
+     -15.2025
+    ],
+    [
+     6.8447,
+     4.5,
+     -15.2025
+    ],
+    [
+     6.8447,
+     4.5,
+     -15.9
+    ],
+    [
+     6.9,
+     4.5,
+     -15.9
+    ]
+   ],
+   "main": "tav_stack",
+   "serves": "intersection/tavern_wc_2/00",
+   "end": "direct",
+   "drain": true,
+   "why": "The closet's waste, in the floor to the stack.",
+   "source": "",
+   "row": "tav_waste_wc_2",
+   "part": "run_tavern_wc_2_00_tav_waste_wc_2",
+   "od_m": 0.0838
+  },
+  {
+   "id": "intersection/tavern_range_2/00/tav_gas_range_2",
+   "kind": "branch",
+   "service": "gas",
+   "size_in": 0.5,
+   "material": "steel",
+   "path": [
+    [
+     0.25,
+     4.85,
+     -18.8
+    ],
+    [
+     -0.066,
+     4.85,
+     -18.8
+    ],
+    [
+     -0.066,
+     4.85,
+     -18.394
+    ]
+   ],
+   "main": "tav_gas_riser",
+   "serves": "intersection/tavern_range_2/00",
+   "end": "valve",
+   "drain": false,
+   "why": "The range's gas off the riser beside it.",
+   "source": "",
+   "row": "tav_gas_range_2",
+   "part": "run_tavern_range_2_00_tav_gas_range_2",
+   "od_m": 0.0203
+  },
+  {
+   "id": "intersection/tavern_radiators_3/00/tav_steam_3",
+   "kind": "branch",
+   "service": "steam",
+   "size_in": 1.0,
+   "material": "steel",
+   "path": [
+    [
+     0.27,
+     7.5,
+     -9.2
+    ],
+    [
+     4.1867,
+     7.5,
+     -9.2
+    ],
+    [
+     4.1867,
+     7.5,
+     -0.224
+    ],
+    [
+     4.1867,
+     7.65,
+     -0.224
+    ]
+   ],
+   "main": "tav_steam_riser",
+   "serves": "intersection/tavern_radiators_3/00",
+   "end": "valve",
+   "drain": false,
+   "why": "Floor 3's radiators, their runouts in the floor from the riser.",
+   "source": "",
+   "row": "tav_steam_3",
+   "part": "run_tavern_radiators_3_00_tav_steam_3",
+   "od_m": 0.033
+  },
+  {
+   "id": "intersection/tavern_radiators_3/01/tav_steam_3",
+   "kind": "branch",
+   "service": "steam",
+   "size_in": 1.0,
+   "material": "steel",
+   "path": [
+    [
+     0.27,
+     7.5,
+     -9.2
+    ],
+    [
+     -0.006,
+     7.5,
+     -9.2
+    ],
+    [
+     -0.006,
+     7.5,
+     -7.1273
+    ],
+    [
+     -0.006,
+     7.65,
+     -7.1273
+    ]
+   ],
+   "main": "tav_steam_riser",
+   "serves": "intersection/tavern_radiators_3/01",
+   "end": "valve",
+   "drain": false,
+   "why": "Floor 3's radiators, their runouts in the floor from the riser.",
+   "source": "",
+   "row": "tav_steam_3",
+   "part": "run_tavern_radiators_3_01_tav_steam_3",
+   "od_m": 0.033
+  },
+  {
+   "id": "intersection/tavern_sink_3/00/tav_cold_sink_3",
+   "kind": "branch",
+   "service": "cold",
+   "size_in": 0.5,
+   "material": "copper",
+   "path": [
+    [
+     7.02,
+     8.3,
+     -16.35
+    ],
+    [
+     7.15,
+     8.3,
+     -16.35
+    ],
+    [
+     7.15,
+     8.3,
+     -17.28
+    ],
+    [
+     7.15,
+     8.6,
+     -17.28
+    ]
+   ],
+   "main": "tav_cold_riser",
+   "serves": "intersection/tavern_sink_3/00",
+   "end": "stop",
+   "drain": false,
+   "why": "The sink's cold.",
+   "source": "",
+   "row": "tav_cold_sink_3",
+   "part": "run_tavern_sink_3_00_tav_cold_sink_3",
+   "od_m": 0.0159
+  },
+  {
+   "id": "intersection/tavern_sink_3/00/tav_hot_sink_3",
+   "kind": "branch",
+   "service": "hot",
+   "size_in": 0.5,
+   "material": "copper",
+   "path": [
+    [
+     7.02,
+     8.45,
+     -16.5
+    ],
+    [
+     7.15,
+     8.45,
+     -16.5
+    ],
+    [
+     7.15,
+     8.45,
+     -17.12
+    ],
+    [
+     7.15,
+     8.6,
+     -17.12
+    ]
+   ],
+   "main": "tav_hot_riser",
+   "serves": "intersection/tavern_sink_3/00",
+   "end": "stop",
+   "drain": false,
+   "why": "The sink's hot, over the cold.",
+   "source": "",
+   "row": "tav_hot_sink_3",
+   "part": "run_tavern_sink_3_00_tav_hot_sink_3",
+   "od_m": 0.0159
+  },
+  {
+   "id": "intersection/tavern_sink_3/00/tav_waste_sink_3",
+   "kind": "branch",
+   "service": "drain",
+   "size_in": 1.5,
+   "material": "cast_iron",
+   "path": [
+    [
+     7.15,
+     8.1,
+     -17.2
+    ],
+    [
+     7.15,
+     8.1,
+     -15.9
+    ],
+    [
+     6.9,
+     8.1,
+     -15.9
+    ]
+   ],
+   "main": "tav_stack",
+   "serves": "intersection/tavern_sink_3/00",
+   "end": "trap",
+   "drain": true,
+   "why": "The sink's waste to the stack.",
+   "source": "",
+   "row": "tav_waste_sink_3",
+   "part": "run_tavern_sink_3_00_tav_waste_sink_3",
+   "od_m": 0.0457
+  },
+  {
+   "id": "intersection/tavern_wc_3/00/tav_cold_wc_3",
+   "kind": "branch",
+   "service": "cold",
+   "size_in": 0.5,
+   "material": "copper",
+   "path": [
+    [
+     7.02,
+     7.83,
+     -16.35
+    ],
+    [
+     7.1497,
+     7.83,
+     -16.35
+    ],
+    [
+     7.1497,
+     7.83,
+     -15.3525
+    ]
+   ],
+   "main": "tav_cold_riser",
+   "serves": "intersection/tavern_wc_3/00",
+   "end": "stop",
+   "drain": false,
+   "why": "The closet's tank.",
+   "source": "",
+   "row": "tav_cold_wc_3",
+   "part": "run_tavern_wc_3_00_tav_cold_wc_3",
+   "od_m": 0.0159
+  },
+  {
+   "id": "intersection/tavern_wc_3/00/tav_waste_wc_3",
+   "kind": "branch",
+   "service": "drain",
+   "size_in": 3,
+   "material": "cast_iron",
+   "path": [
+    [
+     6.8447,
+     7.65,
+     -15.2025
+    ],
+    [
+     6.8447,
+     7.5,
+     -15.2025
+    ],
+    [
+     6.8447,
+     7.5,
+     -15.9
+    ],
+    [
+     6.9,
+     7.5,
+     -15.9
+    ]
+   ],
+   "main": "tav_stack",
+   "serves": "intersection/tavern_wc_3/00",
+   "end": "direct",
+   "drain": true,
+   "why": "The closet's waste, in the floor to the stack.",
+   "source": "",
+   "row": "tav_waste_wc_3",
+   "part": "run_tavern_wc_3_00_tav_waste_wc_3",
+   "od_m": 0.0838
+  },
+  {
+   "id": "intersection/tavern_range_3/00/tav_gas_range_3",
+   "kind": "branch",
+   "service": "gas",
+   "size_in": 0.5,
+   "material": "steel",
+   "path": [
+    [
+     0.25,
+     7.85,
+     -18.8
+    ],
+    [
+     -0.066,
+     7.85,
+     -18.8
+    ],
+    [
+     -0.066,
+     7.85,
+     -18.394
+    ]
+   ],
+   "main": "tav_gas_riser",
+   "serves": "intersection/tavern_range_3/00",
+   "end": "valve",
+   "drain": false,
+   "why": "The range's gas off the riser beside it.",
+   "source": "",
+   "row": "tav_gas_range_3",
+   "part": "run_tavern_range_3_00_tav_gas_range_3",
+   "od_m": 0.0203
+  },
+  {
+   "id": "intersection/rowhouse_heater/00/row_cold_heater",
+   "kind": "branch",
+   "service": "cold",
+   "size_in": 0.75,
+   "material": "copper",
+   "path": [
+    [
+     12.014,
+     -0.8,
+     -10.825
+    ],
+    [
+     10.02,
+     -0.8,
+     -10.825
+    ],
+    [
+     10.02,
+     0.96,
+     -10.825
+    ]
+   ],
+   "main": "row_water",
+   "serves": "intersection/rowhouse_heater/00",
+   "end": "valve",
+   "drain": false,
+   "why": "The heater's cold feed up through the floor.",
+   "source": "",
+   "row": "row_cold_heater",
+   "part": "run_rowhouse_heater_00_row_cold_heater",
+   "od_m": 0.0222
+  },
+  {
+   "id": "intersection/rowhouse_sink/00/row_cold_sink",
+   "kind": "branch",
+   "service": "cold",
+   "size_in": 0.5,
+   "material": "copper",
+   "path": [
+    [
+     12.014,
+     -0.8,
+     -15.28
+    ],
+    [
+     13.15,
+     -0.8,
+     -15.28
+    ],
+    [
+     13.15,
+     0.35,
+     -15.28
+    ]
+   ],
+   "main": "row_water",
+   "serves": "intersection/rowhouse_sink/00",
+   "end": "stop",
+   "drain": false,
+   "why": "The sink's cold.",
+   "source": "",
+   "row": "row_cold_sink",
+   "part": "run_rowhouse_sink_00_row_cold_sink",
+   "od_m": 0.0159
+  },
+  {
+   "id": "intersection/rowhouse_sink/00/row_hot_sink",
+   "kind": "branch",
+   "service": "hot",
+   "size_in": 0.5,
+   "material": "copper",
+   "path": [
+    [
+     12.414,
+     -0.95,
+     -15.8
+    ],
+    [
+     12.414,
+     -0.95,
+     -15.12
+    ],
+    [
+     13.15,
+     -0.95,
+     -15.12
+    ],
+    [
+     13.15,
+     0.35,
+     -15.12
+    ]
+   ],
+   "main": "row_hot",
+   "serves": "intersection/rowhouse_sink/00",
+   "end": "stop",
+   "drain": false,
+   "why": "The sink's hot.",
+   "source": "",
+   "row": "row_hot_sink",
+   "part": "run_rowhouse_sink_00_row_hot_sink",
+   "od_m": 0.0159
+  },
+  {
+   "id": "intersection/rowhouse_sink/00/row_waste_sink",
+   "kind": "branch",
+   "service": "drain",
+   "size_in": 1.5,
+   "material": "cast_iron",
+   "path": [
+    [
+     13.15,
+     -0.15,
+     -15.2
+    ],
+    [
+     13.15,
+     -1.1,
+     -15.2
+    ],
+    [
+     9.214,
+     -1.1,
+     -15.2
+    ]
+   ],
+   "main": "row_drain",
+   "serves": "intersection/rowhouse_sink/00",
+   "end": "trap",
+   "drain": true,
+   "why": "The sink's waste under the slab to the house drain.",
+   "source": "",
+   "row": "row_waste_sink",
+   "part": "run_rowhouse_sink_00_row_waste_sink",
+   "od_m": 0.0457
+  },
+  {
+   "id": "intersection/rowhouse_wc/00/row_cold_wc",
+   "kind": "branch",
+   "service": "cold",
+   "size_in": 0.5,
+   "material": "copper",
+   "path": [
+    [
+     9.164,
+     7.08,
+     -16.0
+    ],
+    [
+     7.4343,
+     7.08,
+     -16.0
+    ],
+    [
+     7.4343,
+     7.08,
+     -15.2475
+    ]
+   ],
+   "main": "row_cold_riser",
+   "serves": "intersection/rowhouse_wc/00",
+   "end": "stop",
+   "drain": false,
+   "why": "The closet's tank.",
+   "source": "",
+   "row": "row_cold_wc",
+   "part": "run_rowhouse_wc_00_row_cold_wc",
+   "od_m": 0.0159
+  },
+  {
+   "id": "intersection/rowhouse_wc/00/row_waste_wc",
+   "kind": "branch",
+   "service": "drain",
+   "size_in": 3,
+   "material": "cast_iron",
+   "path": [
+    [
+     7.7393,
+     6.9,
+     -15.3975
+    ],
+    [
+     7.7393,
+     6.75,
+     -15.3975
+    ],
+    [
+     7.7393,
+     6.75,
+     -16.3
+    ],
+    [
+     9.214,
+     6.75,
+     -16.3
+    ]
+   ],
+   "main": "row_stack",
+   "serves": "intersection/rowhouse_wc/00",
+   "end": "direct",
+   "drain": true,
+   "why": "The closet's waste in the floor to the stack.",
+   "source": "",
+   "row": "row_waste_wc",
+   "part": "run_rowhouse_wc_00_row_waste_wc",
+   "od_m": 0.0838
+  },
+  {
+   "id": "intersection/rowhouse_heater/00/row_power_heater",
+   "kind": "branch",
+   "service": "power",
+   "size_in": 0.5,
+   "material": "steel",
+   "path": [
+    [
+     9.314,
+     1.35,
+     -7.1
+    ],
+    [
+     9.314,
+     2.0,
+     -7.1
+    ],
+    [
+     9.9,
+     2.0,
+     -7.1
+    ],
+    [
+     9.9,
+     2.0,
+     -11.125
+    ],
+    [
+     9.9,
+     0.58,
+     -11.125
+    ]
+   ],
+   "main": "row_bus",
+   "serves": "intersection/rowhouse_heater/00",
+   "end": "box",
+   "drain": false,
+   "why": "The heater's circuit along the garden floor's ceiling.",
+   "source": "",
+   "row": "row_power_heater",
+   "part": "run_rowhouse_heater_00_row_power_heater",
+   "od_m": 0.0178
+  },
+  {
+   "id": "intersection/loft_mop_0/00/loft_cold_mops",
+   "kind": "branch",
+   "service": "cold",
+   "size_in": 0.75,
+   "material": "steel",
+   "path": [
+    [
+     -15.1948,
+     1.75,
+     -17.5
+    ],
+    [
+     -14.6398,
+     1.75,
+     -17.5
+    ],
+    [
+     -14.6398,
+     1.75,
+     -18.0
+    ]
+   ],
+   "main": "loft_down",
+   "serves": "intersection/loft_mop_0/00",
+   "end": "stop",
+   "drain": false,
+   "why": "Each slop sink's cold off the down-feed.",
+   "source": "",
+   "row": "loft_cold_mops",
+   "part": "run_loft_mop_0_00_loft_cold_mops",
+   "od_m": 0.0267
+  },
+  {
+   "id": "intersection/loft_mop_2/00/loft_cold_mops",
+   "kind": "branch",
+   "service": "cold",
+   "size_in": 0.75,
+   "material": "steel",
+   "path": [
+    [
+     -15.1948,
+     5.65,
+     -17.5
+    ],
+    [
+     -14.6398,
+     5.65,
+     -17.5
+    ],
+    [
+     -14.6398,
+     5.65,
+     -18.0
+    ]
+   ],
+   "main": "loft_down",
+   "serves": "intersection/loft_mop_2/00",
+   "end": "stop",
+   "drain": false,
+   "why": "Each slop sink's cold off the down-feed.",
+   "source": "",
+   "row": "loft_cold_mops",
+   "part": "run_loft_mop_2_00_loft_cold_mops",
+   "od_m": 0.0267
+  },
+  {
+   "id": "intersection/loft_mop_3/00/loft_cold_mops",
+   "kind": "branch",
+   "service": "cold",
+   "size_in": 0.75,
+   "material": "steel",
+   "path": [
+    [
+     -15.1948,
+     10.15,
+     -17.5
+    ],
+    [
+     -14.6398,
+     10.15,
+     -17.5
+    ],
+    [
+     -14.6398,
+     10.15,
+     -18.0
+    ]
+   ],
+   "main": "loft_down",
+   "serves": "intersection/loft_mop_3/00",
+   "end": "stop",
+   "drain": false,
+   "why": "Each slop sink's cold off the down-feed.",
+   "source": "",
+   "row": "loft_cold_mops",
+   "part": "run_loft_mop_3_00_loft_cold_mops",
+   "od_m": 0.0267
+  },
+  {
+   "id": "intersection/loft_pump/00/loft_power_pump",
+   "kind": "branch",
+   "service": "power",
+   "size_in": 0.75,
+   "material": "steel",
+   "path": [
+    [
+     -21.8508,
+     2.7,
+     -4.2
+    ],
+    [
+     -21.8508,
+     4.05,
+     -4.2
+    ],
+    [
+     -16.8648,
+     4.05,
+     -4.2
+    ],
+    [
+     -16.8648,
+     4.05,
+     -14.54
+    ],
+    [
+     -16.8648,
+     1.17,
+     -14.54
+    ]
+   ],
+   "main": "loft_bus",
+   "serves": "intersection/loft_pump/00",
+   "end": "box",
+   "drain": false,
+   "why": "The pump's motor circuit, under the girder across the stock floor.",
+   "source": "",
+   "row": "loft_power_pump",
+   "part": "run_loft_pump_00_loft_power_pump",
+   "od_m": 0.0241
+  },
+  {
+   "id": "intersection/loft_mop_0/00/loft_waste_mop_0",
+   "kind": "branch",
+   "service": "drain",
+   "size_in": 3,
+   "material": "cast_iron",
+   "path": [
+    [
+     -14.9448,
+     0.75,
+     -18.1
+    ],
+    [
+     -14.9448,
+     0.6,
+     -18.1
+    ],
+    [
+     -14.9448,
+     0.6,
+     -17.35
+    ],
+    [
+     -14.7948,
+     0.6,
+     -17.35
+    ]
+   ],
+   "main": "loft_stack",
+   "serves": "intersection/loft_mop_0/00",
+   "end": "trap",
+   "drain": true,
+   "why": "The sink's waste in the floor to the stack.",
+   "source": "",
+   "row": "loft_waste_mop_0",
+   "part": "run_loft_mop_0_00_loft_waste_mop_0",
+   "od_m": 0.0838
+  },
+  {
+   "id": "intersection/loft_mop_2/00/loft_waste_mop_2",
+   "kind": "branch",
+   "service": "drain",
+   "size_in": 3,
+   "material": "cast_iron",
+   "path": [
+    [
+     -14.9448,
+     4.65,
+     -18.1
+    ],
+    [
+     -14.9448,
+     4.5,
+     -18.1
+    ],
+    [
+     -14.9448,
+     4.5,
+     -17.35
+    ],
+    [
+     -14.7948,
+     4.5,
+     -17.35
+    ]
+   ],
+   "main": "loft_stack",
+   "serves": "intersection/loft_mop_2/00",
+   "end": "trap",
+   "drain": true,
+   "why": "The sink's waste in the floor to the stack.",
+   "source": "",
+   "row": "loft_waste_mop_2",
+   "part": "run_loft_mop_2_00_loft_waste_mop_2",
+   "od_m": 0.0838
+  },
+  {
+   "id": "intersection/loft_mop_3/00/loft_waste_mop_3",
+   "kind": "branch",
+   "service": "drain",
+   "size_in": 3,
+   "material": "cast_iron",
+   "path": [
+    [
+     -14.9448,
+     9.15,
+     -18.1
+    ],
+    [
+     -14.9448,
+     9.0,
+     -18.1
+    ],
+    [
+     -14.9448,
+     9.0,
+     -17.35
+    ],
+    [
+     -14.7948,
+     9.0,
+     -17.35
+    ]
+   ],
+   "main": "loft_stack",
+   "serves": "intersection/loft_mop_3/00",
+   "end": "trap",
+   "drain": true,
+   "why": "The sink's waste in the floor to the stack.",
+   "source": "",
+   "row": "loft_waste_mop_3",
+   "part": "run_loft_mop_3_00_loft_waste_mop_3",
+   "od_m": 0.0838
+  },
+  {
+   "id": "intersection/quonset_lift/00/q_power_lift",
+   "kind": "branch",
+   "service": "power",
+   "size_in": 1,
+   "material": "steel",
+   "path": [
+    [
+     1.67,
+     1.3,
+     19.9496
+    ],
+    [
+     1.67,
+     -0.15,
+     19.9496
+    ],
+    [
+     11.17,
+     -0.15,
+     19.9496
+    ],
+    [
+     11.17,
+     -0.15,
+     26.7496
+    ],
+    [
+     11.17,
+     0.6,
+     26.7496
+    ]
+   ],
+   "main": "q_bus",
+   "serves": "intersection/quonset_lift/00",
+   "end": "box",
+   "drain": false,
+   "why": "The lift's motor circuit under the slab, round the grease pit.",
+   "source": "",
+   "row": "q_power_lift",
+   "part": "run_quonset_lift_00_q_power_lift",
+   "od_m": 0.0305
+  },
+  {
+   "id": "intersection/quonset_compressor/00/q_power_compressor",
+   "kind": "branch",
+   "service": "power",
+   "size_in": 0.75,
+   "material": "steel",
+   "path": [
+    [
+     1.67,
+     1.3,
+     19.9496
+    ],
+    [
+     1.67,
+     -0.15,
+     19.9496
+    ],
+    [
+     16.42,
+     -0.15,
+     19.9496
+    ],
+    [
+     16.42,
+     -0.15,
+     17.1496
+    ],
+    [
+     16.42,
+     1.01,
+     17.1496
+    ]
+   ],
+   "main": "q_bus",
+   "serves": "intersection/quonset_compressor/00",
+   "end": "box",
+   "drain": false,
+   "why": "The compressor's circuit under the slab.",
+   "source": "",
+   "row": "q_power_compressor",
+   "part": "run_quonset_compressor_00_q_power_compressor",
+   "od_m": 0.0241
+  }
+ ]
+}

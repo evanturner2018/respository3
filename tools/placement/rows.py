@@ -9,6 +9,7 @@ Row kinds (one key each; see README.md for every option):
            of the parent's building, or on its roof
   on       packed on a named surface of each record of an earlier row (cups on a table, bottles on a shelf)
   scatter  loose on a floor area (debris, litter)
+  paving   a walk laid flag by flag, and its curb stone by stone (tools/paving_layout.py's rules)
 
 A row's records serve its "serves" (a need, such as "customers"), a record of another row ({"row": id, "n": i} or
 {"row": id, "each": true}, resolved after every row so a row can serve one placed later), or, for attach and on, the
@@ -19,7 +20,7 @@ import math
 from .geom import add, qaxis, qmul, qrot, rng_for, yaw_q
 from .model import Rec
 
-KINDS = ("fixed", "at", "line", "run", "on", "attach", "scatter")
+KINDS = ("fixed", "at", "line", "run", "on", "attach", "scatter", "paving")
 
 
 def place_layers(place):
@@ -75,9 +76,9 @@ def install(place, row, part, p, q, floor=True):
     m = place.meta(part)
     if floor and "mount" in m:
         p[1] += m["mount"]
-    if m.get("place_by") == "origin" and "origin" in m:   # the spot is the builder's origin (a pole's foot)
-        o = qrot(q, m["origin"])
-        p = [p[0] - o[0], p[1], p[2] - o[2]]
+    if m.get("place_by") == "origin" and "origin" in m:   # the spot is the builder's origin, its height too (a
+        o = qrot(q, m["origin"])                           # pole's foot, a turret modelled from its building's corner)
+        p = [p[0] - o[0], p[1] - o[1], p[2] - o[2]]
     if row.get("wall"):
         d = place.size(place.kit_of(part), part)[2] / 2
         f = qrot(q, [0, 0, 1])
@@ -277,5 +278,86 @@ def row_scatter(place, row, rng):
         new(place, row, pick_part(row, rng), p, q, n=i)
 
 
+def opening(place, r):
+    """The plan rectangle [x0, z0, x1, z1] a record opens in the paving round it: its part's "hole" [along its own x,
+    along its own z] about its pivot (a tree pit's soil, a cellar door's frame), else its box."""
+    h = place.meta(r.part).get("hole")
+    if h is None:
+        lo, hi = place.aabb(r)
+        return [lo[0], lo[2], hi[0], hi[2]]
+    pts = [add(r.p, qrot(r.q, [sx * h[0] / 2, 0, sz * h[1] / 2])) for sx in (-1, 1) for sz in (-1, 1)]
+    return [min(p[0] for p in pts), min(p[2] for p in pts), max(p[0] for p in pts), max(p[2] for p in pts)]
+
+
+def row_paving(place, row, rng):
+    """A walk laid flag by flag (tools/paving_layout.walk; the recipe is tools/data/paving.json): from `from` to `to`
+    along the building line, `width` out from it on the side `out` ([x, z]) points to, up to the curb's back. Each
+    building's frontage (`ends`, metres along the walk from `from`) is divided into flags as close to 5 ft as
+    possible, and the flags are cut round the openings that the records of the rows in `holes_of` need (opening())
+    and round any `holes` ([u0, u1, v0, v1]: metres along the walk and out from the building line). Each flag is a
+    record of the row's part, drawn for each flag, scaled to its piece, its top at `from`'s y, and turned at random
+    as far as its shape allows (a square flag any quarter turn, an oblong one a half turn). `curb` ({part, from, to},
+    metres along the walk, or {part, runs: [[from, to], ...]} where driveways break it) lays the curb's stones on the
+    walk's far side, the longest stones first and a closer in the middle (paving_layout.curb_run), each scaled to
+    its length less a joint. Ids: <row>/f<row>-<col>[a-h] for a flag (a letter for each piece of a cut one),
+    <row>/k<n> for a curb stone (<row>/k<run>-<n> after the first run)."""
+    import paving_layout as pl
+    spec = pl.load()
+    pv = row["paving"]
+    a, b = pv["from"], pv["to"]
+    length = math.hypot(b[0] - a[0], b[2] - a[2])
+    d = ((b[0] - a[0]) / length, (b[2] - a[2]) / length)
+    o = pv["out"]
+    if abs(d[0] * o[0] + d[1] * o[1]) > 1e-6 or abs(math.hypot(*o) - 1) > 1e-6:
+        raise SystemExit(f"{row['id']}: paving.out must be a unit [x, z] square to the walk")
+    width, top = pv["width"], a[1]
+    yaw = math.degrees(math.atan2(o[0], o[1]))       # turns a part's +z out to the curb (geom.yaw_q)
+
+    def walk_rect(x0, z0, x1, z1):
+        us, vs = [], []
+        for x in (x0, x1):
+            for z in (z0, z1):
+                us.append((x - a[0]) * d[0] + (z - a[2]) * d[1])
+                vs.append((x - a[0]) * o[0] + (z - a[2]) * o[1])
+        return (min(us), max(us), min(vs), max(vs))
+    holes = [tuple(h) for h in pv.get("holes", [])]
+    holes += [walk_rect(*opening(place, r)) for r in place.rows_recs(pv.get("holes_of", []))]
+    lay = pl.walk(spec, 0.0, length, 0.0, width, ends=pv.get("ends", []), holes=holes, name=row["id"])
+    try:
+        place.log += [f"paving {row['id']}: {fact}" for fact in pl.check_walk(spec, lay)]
+    except AssertionError as e:
+        place.fail.append(f"paving {row['id']}: {e}")
+
+    def at(u, v, y):
+        return [a[0] + d[0] * u + o[0] * v, y, a[2] + d[1] * u + o[1] * v]
+    for n, f in enumerate(lay["flags"]):
+        u0, u1, v0, v1 = f["rect"]
+        part = pick_part(row, rng)
+        w, h, dep = place.size(place.kit_of(part), part)
+        square = abs((u1 - u0) - (v1 - v0)) < 1e-3
+        k = rng.randrange(4) if square else 2 * rng.randrange(2)
+        su, sv = (u1 - u0, v1 - v0) if k % 2 == 0 else (v1 - v0, u1 - u0)
+        r = new(place, row, part, at((u0 + u1) / 2, (v0 + v1) / 2, top - h), yaw_q(yaw + 90 * k), n=n,
+                rid=f"{place.pid}/{row['id']}/{f['id'].split('/')[-1]}")
+        r.s = [round(su / w, 5), 1.0, round(sv / dep, 5)]
+    cb = pv.get("curb")
+    if cb:
+        joint = spec["curb"]["joint_m"]
+        w, h, dep = place.size(place.kit_of(cb["part"]), cb["part"])
+        n = len(lay["flags"])
+        for k, (c0, c1) in enumerate(cb.get("runs", [[cb.get("from"), cb.get("to")]])):
+            run = pl.curb_run(spec, c0, c1, name=row["id"])
+            try:
+                place.log += [f"curb {row['id']}: {fact}" for fact in pl.check_curb(spec, run)]
+            except AssertionError as e:
+                place.fail.append(f"curb {row['id']}: {e}")
+            for s in run["stones"]:
+                sid = s["id"].split("/")[-1] if k == 0 else f"k{k}-{s['id'].split('/k')[-1]}"
+                r = new(place, row, cb["part"], at((s["a"] + s["b"]) / 2, width + dep / 2, top - h), yaw_q(yaw),
+                        n=n, rid=f"{place.pid}/{row['id']}/{sid}")
+                r.s = [round((s["b"] - s["a"] - joint) / w, 5), 1.0, 1.0]
+                n += 1
+
+
 KIND_FN = {"fixed": row_fixed, "at": row_at, "line": row_line, "run": row_run, "attach": row_attach, "on": row_on,
-           "scatter": row_scatter}
+           "scatter": row_scatter, "paving": row_paving}

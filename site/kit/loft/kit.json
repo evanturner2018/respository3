@@ -1,0 +1,498 @@
+{
+  "kit": "loft",
+  "label": "Cast-iron loft",
+  "units": "metres",
+  "grid": 0.5,
+  "pivot": "bottom-centre",
+  "front": "+Z (three.js) / -Y (Blender)",
+  "looks": [
+    {
+      "id": "as_built",
+      "label": "As built",
+      "materials": {}
+    },
+    {
+      "id": "xray",
+      "label": "X-ray",
+      "materials": {
+        "loft_boards": {
+          "opacity": 0.12
+        },
+        "loft_concrete": {
+          "opacity": 0.12
+        },
+        "loft_joist": {
+          "opacity": 0.12
+        },
+        "loft_plank": {
+          "opacity": 0.12
+        },
+        "loft_tar": {
+          "opacity": 0.12
+        },
+        "loft_granite": {
+          "opacity": 0.12
+        }
+      }
+    }
+  ],
+  "frames": {
+    "building": "origin at the front's west end on the walk; x along the front toward the side street, z out of the front (the building runs to -z), y up; place at that corner (a storey's piece again 4.5 m up)",
+    "opening": "origin at the opening's bottom middle on the wall's centre line, +z out of the wall; a shutter at its bay's bottom middle on the platform",
+    "size": [
+      7.744,
+      14.5,
+      24.244
+    ]
+  },
+  "parts": [
+    {
+      "id": "iron_ground",
+      "label": "Iron front, ground storey",
+      "category": "front",
+      "file": "iron_ground.gltf",
+      "thumb": "thumbs/iron_ground.png",
+      "size": [
+        7.54,
+        4.5,
+        0.439
+      ],
+      "tris": 1188,
+      "origin": [
+        -3.75,
+        -0.0,
+        0.0245
+      ]
+    },
+    {
+      "id": "iron_upper",
+      "label": "Iron front, upper storey",
+      "category": "front",
+      "file": "iron_upper.gltf",
+      "thumb": "thumbs/iron_upper.png",
+      "size": [
+        7.54,
+        4.5,
+        0.404
+      ],
+      "tris": 1028,
+      "origin": [
+        -3.75,
+        -4.5,
+        0.042
+      ]
+    },
+    {
+      "id": "iron_cornice",
+      "label": "Iron cornice",
+      "category": "front",
+      "file": "iron_cornice.gltf",
+      "thumb": "thumbs/iron_cornice.png",
+      "size": [
+        8.624,
+        0.98,
+        1.94
+      ],
+      "tris": 724,
+      "origin": [
+        -4.212,
+        -13.5,
+        0.23
+      ]
+    },
+    {
+      "id": "shopfront",
+      "label": "Shop front and doors",
+      "category": "openings",
+      "file": "shopfront.gltf",
+      "thumb": "thumbs/shopfront.png",
+      "size": [
+        6.56,
+        3.26,
+        0.166
+      ],
+      "tris": 792,
+      "origin": [
+        -3.75,
+        -0.6,
+        0.175
+      ]
+    },
+    {
+      "id": "shutter_half",
+      "label": "Rolling shutter, half down",
+      "category": "openings",
+      "file": "shutter_half.gltf",
+      "thumb": "thumbs/shutter_half.png",
+      "size": [
+        1.98,
+        3.4,
+        0.3
+      ],
+      "tris": 348,
+      "origin": [
+        -0.0,
+        -0.0,
+        -0.15
+      ]
+    },
+    {
+      "id": "shutter_up",
+      "label": "Rolling shutter, up",
+      "category": "openings",
+      "file": "shutter_up.gltf",
+      "thumb": "thumbs/shutter_up.png",
+      "size": [
+        1.98,
+        3.4,
+        0.3
+      ],
+      "tris": 84,
+      "origin": [
+        -0.0,
+        -0.0,
+        -0.15
+      ]
+    },
+    {
+      "id": "window_loft",
+      "label": "Loft window, paired sash",
+      "category": "openings",
+      "file": "window_loft.gltf",
+      "thumb": "thumbs/window_loft.png",
+      "size": [
+        1.91,
+        3.2,
+        0.14
+      ],
+      "tris": 576,
+      "origin": [
+        -0.0,
+        -0.0,
+        0.038
+      ]
+    },
+    {
+      "id": "window_loft_open",
+      "label": "Loft window, left open",
+      "category": "openings",
+      "file": "window_loft_open.gltf",
+      "thumb": "thumbs/window_loft_open.png",
+      "size": [
+        1.91,
+        3.2,
+        0.14
+      ],
+      "tris": 576,
+      "origin": [
+        -0.0,
+        -0.0,
+        0.038
+      ]
+    },
+    {
+      "id": "window_side",
+      "label": "Side window, iron shutters",
+      "category": "openings",
+      "file": "window_side.gltf",
+      "thumb": "thumbs/window_side.png",
+      "size": [
+        2.98,
+        2.325,
+        0.242
+      ],
+      "tris": 336,
+      "origin": [
+        -0.0,
+        -0.0,
+        -0.033
+      ]
+    },
+    {
+      "id": "window_steel",
+      "label": "Steel sash",
+      "category": "openings",
+      "file": "window_steel.gltf",
+      "thumb": "thumbs/window_steel.png",
+      "size": [
+        1.5,
+        2.385,
+        0.32
+      ],
+      "tris": 348,
+      "origin": [
+        -0.0,
+        0.06,
+        -0.0193
+      ]
+    },
+    {
+      "id": "door_freight",
+      "label": "Freight door",
+      "category": "openings",
+      "file": "door_freight.gltf",
+      "thumb": "thumbs/door_freight.png",
+      "size": [
+        2.25,
+        3.1,
+        1.223
+      ],
+      "tris": 228,
+      "origin": [
+        -0.0,
+        -0.02,
+        0.5195
+      ]
+    },
+    {
+      "id": "door_dock",
+      "label": "Freight door and dock",
+      "category": "openings",
+      "file": "door_dock.gltf",
+      "thumb": "thumbs/door_dock.png",
+      "size": [
+        4.1,
+        3.22,
+        2.264
+      ],
+      "tris": 288,
+      "origin": [
+        -0.45,
+        0.1,
+        -1.01
+      ]
+    },
+    {
+      "id": "platform",
+      "label": "Vault-light platform",
+      "category": "street",
+      "file": "platform.gltf",
+      "thumb": "thumbs/platform.png",
+      "size": [
+        7.5,
+        0.604,
+        0.61
+      ],
+      "tris": 2220,
+      "origin": [
+        -3.75,
+        -0.0,
+        -0.305
+      ]
+    },
+    {
+      "id": "fire_escape",
+      "label": "Fire escape",
+      "category": "street",
+      "file": "fire_escape.gltf",
+      "thumb": "thumbs/fire_escape.png",
+      "size": [
+        4.52,
+        8.13,
+        1.105
+      ],
+      "tris": 4176,
+      "origin": [
+        -4.925,
+        -2.7,
+        -0.5525
+      ]
+    },
+    {
+      "id": "slab_ground",
+      "label": "Ground floor slab",
+      "category": "frame",
+      "file": "slab_ground.gltf",
+      "thumb": "thumbs/slab_ground.png",
+      "size": [
+        7.256,
+        0.25,
+        23.756
+      ],
+      "tris": 12,
+      "origin": [
+        -3.872,
+        -0.35,
+        12.122
+      ]
+    },
+    {
+      "id": "frame_ground",
+      "label": "Columns and girder, ground",
+      "category": "frame",
+      "file": "frame_ground.gltf",
+      "thumb": "thumbs/frame_ground.png",
+      "size": [
+        0.3,
+        3.64,
+        23.756
+      ],
+      "tris": 1392,
+      "origin": [
+        -3.872,
+        -0.6,
+        12.122
+      ]
+    },
+    {
+      "id": "frame_upper",
+      "label": "Columns and girder, upper",
+      "category": "frame",
+      "file": "frame_upper.gltf",
+      "thumb": "thumbs/frame_upper.png",
+      "size": [
+        0.3,
+        4.24,
+        23.756
+      ],
+      "tris": 1392,
+      "origin": [
+        -3.872,
+        -4.5,
+        12.122
+      ]
+    },
+    {
+      "id": "floor_upper",
+      "label": "Upper floor",
+      "category": "frame",
+      "file": "floor_upper.gltf",
+      "thumb": "thumbs/floor_upper.png",
+      "size": [
+        7.331,
+        0.262,
+        23.756
+      ],
+      "tris": 1560,
+      "origin": [
+        -3.8345,
+        -4.238,
+        12.122
+      ]
+    },
+    {
+      "id": "roof_bulkhead",
+      "label": "Roof and stair bulkhead",
+      "category": "frame",
+      "file": "roof_bulkhead.gltf",
+      "thumb": "thumbs/roof_bulkhead.png",
+      "size": [
+        7.456,
+        2.842,
+        23.756
+      ],
+      "tris": 1044,
+      "origin": [
+        -3.772,
+        -13.238,
+        12.122
+      ]
+    },
+    {
+      "id": "stair_back",
+      "label": "Back stair",
+      "category": "frame",
+      "file": "stair_back.gltf",
+      "thumb": "thumbs/stair_back.png",
+      "size": [
+        2.256,
+        14.059,
+        4.674
+      ],
+      "tris": 1176,
+      "origin": [
+        -1.372,
+        -0.3574,
+        21.413
+      ]
+    },
+    {
+      "id": "water_tank",
+      "label": "Water tank",
+      "category": "frame",
+      "file": "water_tank.gltf",
+      "thumb": "thumbs/water_tank.png",
+      "size": [
+        3.16,
+        7.15,
+        3.18
+      ],
+      "tris": 1600,
+      "origin": [
+        -4.6,
+        -13.5,
+        14.99
+      ],
+      "ports": {
+        "inlet": [
+          0.6,
+          0.0,
+          0.59
+        ],
+        "outlet": [
+          -0.6,
+          0.0,
+          -0.61
+        ]
+      }
+    },
+    {
+      "id": "house_pump",
+      "label": "House pump",
+      "category": "frame",
+      "file": "house_pump.gltf",
+      "thumb": "thumbs/house_pump.png",
+      "size": [
+        0.84,
+        0.55,
+        0.4
+      ],
+      "tris": 240,
+      "ports": {
+        "inlet": [
+          0.42,
+          0.25,
+          0.0
+        ],
+        "outlet": [
+          0.2,
+          0.55,
+          0.0
+        ],
+        "power": [
+          -0.17,
+          0.42,
+          0.16
+        ]
+      }
+    },
+    {
+      "id": "hoist_beam",
+      "label": "Hoist beam",
+      "category": "frame",
+      "file": "hoist_beam.gltf",
+      "thumb": "thumbs/hoist_beam.png",
+      "size": [
+        0.16,
+        8.67,
+        2.3
+      ],
+      "tris": 260,
+      "origin": [
+        -5.869,
+        -5.7296,
+        24.394
+      ]
+    }
+  ],
+  "vary": {
+    "loft_iron": "blend",
+    "loft_granite": "blend",
+    "loft_frame": "blend",
+    "loft_glass": "blend",
+    "loft_shutter": "blend",
+    "loft_rust": "blend",
+    "loft_concrete": "blend",
+    "loft_tar": "blend"
+  }
+}

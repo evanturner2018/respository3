@@ -204,15 +204,16 @@ def area(poly):
 
 def corner(spec, x0, x1, z0, z1, c, radius, ramp_run, split=math.pi / 4, name="corner"):
     """A corner quadrant's pour: x0..x1 (x0 the side street's curb line) by z0..z1 (z1 the avenue's), its curb
-    return round c with `radius`. The curb stones take the curb's width inside the curb line. Two cast ramps take
+    return round c with `radius`; x1 may stop at the return's tangent point c.x (and z0 start at c.z), leaving the
+    walk beyond it to the walk's own flags. The curb stones take the curb's width inside the curb line. Two cast ramps take
     the return's band from the curb back to ramp_run inside the curb line, one for each crosswalk, split at the angle
     `split` round the return (0 at the side street's tangent point; the diagonal by default); flags scored from the
     return's tangent lines (x = c.x, z = c.z) take the rest, near 5 ft each, and the one round the centre is cut to the
     ramps' top edge."""
     nom, w = spec["flag"]["nominal_m"], spec["curb"]["top_m"]
     inner = radius - ramp_run
-    xs = divide(x0 + w, c[0], nom) + divide(c[0], x1, nom)[1:]
-    zs = divide(z0, c[1], nom) + divide(c[1], z1 - w, nom)[1:]
+    xs = divide(x0 + w, c[0], nom) + (divide(c[0], x1, nom)[1:] if x1 - c[0] > 1e-6 else [])
+    zs = (divide(z0, c[1], nom) if c[1] - z0 > 1e-6 else [z0]) + divide(c[1], z1 - w, nom)[1:]
     flags = []
     for i, (a, b) in enumerate(zip(xs, xs[1:])):
         for k, (d, e) in enumerate(zip(zs, zs[1:])):
@@ -272,8 +273,9 @@ def check_curb(spec, run):
     assert abs(sum(sizes) - (b - a)) < 1e-6, run["name"]
     assert all(lo - 1e-6 <= s <= hi + 1e-6 for s in sizes) or len(sizes) == 1, (run["name"], sizes)
     share = sum(s for s in sizes if abs(s - hi) < 1e-6) / (b - a)
-    if b - a >= 3 * hi:
-        assert share >= spec["curb"]["longest_share"] - 1e-9, (run["name"], share)
+    closers = [s for s in sizes if abs(s - hi) > 1e-6]
+    # the rule's own promise: every other stone is a longest one, with one closer or two equal ones in the middle
+    assert len(closers) <= 1 or (len(closers) == 2 and abs(closers[0] - closers[1]) < 1e-6), (run["name"], sizes)
     return [f"{len(sizes)} stones over {b - a:.2f} m: {sum(1 for s in sizes if abs(s - hi) < 1e-6)} of 12 ft, "
             f"{share:.0%} of the run in the longest length"
             + (f", closers {', '.join(f'{_ft(s):.1f} ft' for s in sizes if abs(s - hi) > 1e-6)}" if share < 1 else "")]

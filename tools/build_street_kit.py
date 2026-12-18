@@ -728,6 +728,44 @@ def p_signal_pole(bm):
     blade(bm, (0, h - 0.1, -0.6), 90, 43)                                       # along the side street
 
 
+def p_signal_pole_side(bm):
+    """Mast-arm signal for the side street's one southbound lane, from the corner on its west side (the intersection's
+    north-west one). Built as the café's pole is, arm out along +z and the head facing +x, and turned 90 degrees where
+    it stands, so the arm reaches over the side street and the head faces traffic arriving from the north. Ped
+    signals for both crosswalks at its corner, a push button, and both streets' name blades."""
+    h = 6.2
+    pole(bm, h, 0.13, 0.1, m="pole")
+    Lathe(bm, [(0.12, 0), (0.0, 0.11)], (0, h, 0), "pole", segs=12, cap_start=False)
+    arm_y = 5.5
+    head = sum(SIDE_LANE) / 2 - (FAR_SIDE - SIGNAL_BACK)       # over the lane's middle, the pole behind the west curb
+    arm = head + 0.5
+    R(bm, (0, arm_y, 0), (0, arm_y + 0.12, arm), 0.075, "pole", segs=10)              # mast arm over the side street
+    R(bm, (0, arm_y + 0.5, 0), (0, arm_y + 0.1, arm * 0.45), 0.028, "pole", segs=6)   # tie rod
+    R(bm, (0, arm_y + 0.1, head), (0, arm_y - 0.15, head), 0.02, "black", segs=6)
+    signal_head(bm, (0, arm_y - 0.7, head), 90)
+    ped_signal(bm, (0, 2.6, 0.28), 0)                                           # across the side street
+    ped_signal(bm, (-0.28, 2.6, 0), -90)                                        # across the avenue
+    Bc(bm, (0.12, 0.2, 0.08), (-0.16, 1.05, 0.04), "signal_yellow", yaw=-45)    # push button
+    Cz(bm, 0.03, 0.01, (-0.18, 1.07, 0.09), "galv", segs=10)
+    blade(bm, (0, h - 0.35, 0.6), 90, 45)                                       # along the avenue
+    blade(bm, (-0.6, h - 0.1, 0), 0, 47)                                        # along the side street
+
+
+def p_ped_post(bm):
+    """A pedestrian signal post for a corner with no signal pole: a head facing across each of its crosswalks (+z and
+    +x; the post is turned where it stands so they face the corners across the streets) and a push button for each
+    crossing, on the side its people wait."""
+    h = 3.1
+    pole(bm, h, 0.065, 0.055, m="pole", segs=12)
+    Lathe(bm, [(0.06, 0), (0.0, 0.05)], (0, h, 0), "pole", segs=10, cap_start=False)
+    ped_signal(bm, (0, 2.6, 0.27), 0)
+    ped_signal(bm, (0.27, 2.6, 0), 90)
+    Bc(bm, (0.12, 0.2, 0.08), (-0.1, 1.05, 0.0), "signal_yellow", yaw=-90)
+    Cx(bm, 0.03, 0.01, (-0.145, 1.07, 0.0), "galv", segs=10)
+    Bc(bm, (0.12, 0.2, 0.08), (0.0, 1.05, -0.1), "signal_yellow", yaw=180)
+    Cz(bm, 0.03, 0.01, (0.0, 1.07, -0.145), "galv", segs=10)
+
+
 def sign_post(bm, h=3.0):
     B(bm, (-0.025, 0.025), (0, h), (-0.02, 0.02), "galv")
     B(bm, (-0.02, 0.02), (0, h), (-0.022, -0.018), "black")
@@ -1131,11 +1169,15 @@ def p_facade_side(bm):
 
 
 # =========================================================================== the paving's primitives
-def p_flag(bm):
-    """One 5 x 5 ft sidewalk flag, 4 in thick, its tooled edge."""
-    h = PAVING["flag"]["nominal_m"] / 2
-    flag(bm, [(-h, -h), (h, -h), (h, h), (-h, h)], 0.0, FLAG_T, rect_uv((-h, h, -h, h), 0, 0))
-    paving_uvs(bm)
+def p_flag(col=0, row=0):
+    """One 5 x 5 ft sidewalk flag, 4 in thick, its tooled edge. Its top is the texture's tile (col, row): the
+    variants differ only in that, so the viewer's "turn" mirrors and tones each its own way, and a walk of them,
+    turned at random, doesn't repeat (paving rows draw each flag from the variants, tools/placement/rows.py)."""
+    def build(bm):
+        h = PAVING["flag"]["nominal_m"] / 2
+        flag(bm, [(-h, -h), (h, -h), (h, h), (-h, h)], 0.0, FLAG_T, rect_uv((-h, h, -h, h), col, row))
+        paving_uvs(bm)
+    return build
 
 
 def p_curb_stone(bm):
@@ -1192,6 +1234,8 @@ PARTS = [
     ("hydrant", "Hydrant", "street", p_hydrant, {}),
     ("lamp_pole", "Street light", "street", p_lamp_pole, {}),
     ("signal_pole", "Signal pole", "street", p_signal_pole, {}),
+    ("signal_pole_side", "Signal pole, side street", "street", p_signal_pole_side, {}),
+    ("ped_post", "Ped signal post", "street", p_ped_post, {}),
     ("sign_pole", "Parking sign", "street", p_sign_pole, {}),
     ("sign_pole_hydrant", "No standing sign", "street", p_sign_pole_hydrant, {}),
     ("muni_meter", "Parking meter", "street", p_muni_meter, {}),
@@ -1217,7 +1261,10 @@ PARTS = [
     ("facade_b", "Shopfront for a shop and door bay", "neighbours", p_facade_b, {}),
     ("facade_c", "Shopfront for a door, window and shop bay", "neighbours", p_facade_c, {}),
     ("facade_side", "Front for a house front bay", "neighbours", p_facade_side, {}),
-    ("flag", "Sidewalk flag, 5 x 5 ft", "paving", p_flag, {"recenter": True, "bevel": 0, "uv": "own"}),
+    ("flag", "Sidewalk flag, 5 x 5 ft", "paving", p_flag(), {"recenter": True, "bevel": 0, "uv": "own"}),
+    ("flag_b", "Sidewalk flag, 5 x 5 ft (b)", "paving", p_flag(1, 0), {"recenter": True, "bevel": 0, "uv": "own"}),
+    ("flag_c", "Sidewalk flag, 5 x 5 ft (c)", "paving", p_flag(0, 1), {"recenter": True, "bevel": 0, "uv": "own"}),
+    ("flag_d", "Sidewalk flag, 5 x 5 ft (d)", "paving", p_flag(1, 1), {"recenter": True, "bevel": 0, "uv": "own"}),
     ("curb_stone", "Granite curb stone, 12 ft", "paving", p_curb_stone, {"recenter": True, "bevel": 0, "uv": "own"}),
 ]
 
@@ -1229,7 +1276,7 @@ BOXY = {"muni_meter", "job_box", "road_plate", "cellar_doors"}
 
 
 def opts_for(pid, o):
-    if o.get("place_frame") or pid in ("flag", "curb_stone"):
+    if o.get("place_frame") or pid in ("flag", "flag_b", "flag_c", "flag_d", "curb_stone"):
         return o
     out = {"recenter": pid not in FLUSH and pid not in FACADES, "bevel": 0.004 if pid in BOXY else 0}
     if pid in FLUSH:

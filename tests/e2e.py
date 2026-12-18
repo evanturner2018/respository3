@@ -544,12 +544,12 @@ async def t_scenes(page):
     await wait_for(page, f"{ED}.objects.length === 1 && {ED}.objects[0].userData.part === 'crate'")
 
 
-async def t_block(page):
-    """The biggest place, a whole city block: a link opens it with every record, framed whole, and the camera's far
-    plane past its farthest corner, so no building is cut off."""
+async def t_intersection(page):
+    """The biggest place, the four-way intersection with its five buildings: a link opens it with every record, framed
+    whole, and the camera's far plane past its farthest corner, so no building is cut off."""
     import json
-    n = len(json.loads((SITE / "kit" / "block" / "scenes" / "city_block.json").read_text())["objects"])
-    await page.goto(page.url.split("?")[0] + "?scene=city_block")
+    n = len(json.loads((SITE / "kit" / "intersection" / "scenes" / "intersection.json").read_text())["objects"])
+    await page.goto(page.url.split("?")[0] + "?scene=intersection")
     await page.evaluate("window.kitbash.ready")
     await wait_for(page, f"{ED}.objects.length === {n}", 180000)
     far, reach = await page.evaluate(f"""(() => {{ const ed = {ED}; ed.root.updateMatrixWorld(true); let reach = 0;
@@ -558,7 +558,7 @@ async def t_block(page):
         for (const x of [b.min.x, b.max.x]) for (const y of [b.min.y, b.max.y]) for (const z of [b.min.z, b.max.z])
           reach = Math.max(reach, ed.camera.position.distanceTo(c.set(x, y, z))); }});
       return [ed.camera.far, reach]; }})()""")
-    assert far >= reach, f"the far plane ({far:.0f} m) cuts the block off: its farthest corner is {reach:.0f} m away"
+    assert far >= reach, f"the far plane ({far:.0f} m) cuts the place off: its farthest corner is {reach:.0f} m away"
 
 
 GROUND_AT = f"""((x, z) => {{ const o = {ED}.selected, from = o.position.clone().set(x, 200, z);
@@ -741,8 +741,8 @@ async def t_vary(page):
 SCENARIOS = {"editor": t_editor, "tabs": t_tabs, "center": t_center, "handles": t_handles,
              "crop": t_crop, "lock": t_lock, "panels": t_panels, "import": t_import, "memory": t_memory,
              "race": t_race, "looks": t_looks, "masonry": t_masonry,
-             "terrain": t_terrain, "scenes": t_scenes, "block": t_block, "dig": t_dig, "nature": t_nature,
-             "leaves": t_leaves, "vary": t_vary}
+             "terrain": t_terrain, "scenes": t_scenes, "intersection": t_intersection, "dig": t_dig,
+             "nature": t_nature, "leaves": t_leaves, "vary": t_vary}
 
 
 async def main(names):

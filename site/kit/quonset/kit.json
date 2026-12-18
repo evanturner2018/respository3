@@ -1,0 +1,360 @@
+{
+  "kit": "quonset",
+  "label": "Quonset garage",
+  "units": "metres",
+  "grid": 0.5,
+  "pivot": "bottom-centre",
+  "front": "+Z (three.js) / -Y (Blender)",
+  "looks": [
+    {
+      "id": "as_built",
+      "label": "As built",
+      "materials": {}
+    },
+    {
+      "id": "xray",
+      "label": "X-ray",
+      "materials": {
+        "quonset_concrete": {
+          "opacity": 0.12
+        },
+        "quonset_sheet": {
+          "opacity": 0.12
+        },
+        "quonset_lining": {
+          "opacity": 0.12
+        },
+        "quonset_stucco": {
+          "opacity": 0.12
+        },
+        "quonset_band": {
+          "opacity": 0.12
+        },
+        "quonset_plywood": {
+          "opacity": 0.12
+        }
+      }
+    }
+  ],
+  "frames": {
+    "building": "origin at the false front's corner on the avenue, on the walk; x along the front away from the avenue, z out of the front toward the side street (the hut runs to -z), y up; place at that corner (a rib or bay again at every rib line)",
+    "opening": "origin at the opening's bottom middle on the false front's centre line, +z out",
+    "bay": 1.1992,
+    "size": [
+      12.192,
+      7.3,
+      18.288
+    ]
+  },
+  "parts": [
+    {
+      "id": "rib",
+      "label": "Arch rib",
+      "category": "shell",
+      "file": "rib.gltf",
+      "thumb": "thumbs/rib.png",
+      "size": [
+        12.08,
+        5.995,
+        0.16
+      ],
+      "tris": 456,
+      "origin": [
+        -6.096,
+        -0.15,
+        0.3
+      ]
+    },
+    {
+      "id": "arch_bay",
+      "label": "Arch bay, corrugated",
+      "category": "shell",
+      "file": "arch_bay.gltf",
+      "thumb": "thumbs/arch_bay.png",
+      "size": [
+        12.036,
+        6.018,
+        1.199
+      ],
+      "tris": 2736,
+      "origin": [
+        -6.096,
+        -0.15,
+        0.8996
+      ]
+    },
+    {
+      "id": "arch_bay_light",
+      "label": "Arch bay, daylight sheets",
+      "category": "shell",
+      "file": "arch_bay_light.gltf",
+      "thumb": "thumbs/arch_bay_light.png",
+      "size": [
+        12.036,
+        6.018,
+        1.199
+      ],
+      "tris": 2736,
+      "origin": [
+        -6.096,
+        -0.15,
+        0.8996
+      ]
+    },
+    {
+      "id": "footings",
+      "label": "Footings",
+      "category": "shell",
+      "file": "footings.gltf",
+      "thumb": "thumbs/footings.png",
+      "size": [
+        12.192,
+        0.6,
+        18.038
+      ],
+      "tris": 24,
+      "origin": [
+        -6.096,
+        0.45,
+        9.269
+      ]
+    },
+    {
+      "id": "end_wall",
+      "label": "Back end wall",
+      "category": "shell",
+      "file": "end_wall.gltf",
+      "thumb": "thumbs/end_wall.png",
+      "size": [
+        12.023,
+        6.12,
+        1.11
+      ],
+      "tris": 1080,
+      "origin": [
+        -6.1095,
+        0.1,
+        18.733
+      ]
+    },
+    {
+      "id": "false_front",
+      "label": "False front",
+      "category": "front",
+      "file": "false_front.gltf",
+      "thumb": "thumbs/false_front.png",
+      "size": [
+        12.192,
+        7.3,
+        0.49
+      ],
+      "tris": 348,
+      "origin": [
+        -6.096,
+        -0.0,
+        0.155
+      ]
+    },
+    {
+      "id": "door_overhead",
+      "label": "Overhead door",
+      "category": "front",
+      "file": "door_overhead.gltf",
+      "thumb": "thumbs/door_overhead.png",
+      "size": [
+        3.838,
+        3.918,
+        3.91
+      ],
+      "tris": 300,
+      "origin": [
+        -0.0,
+        -0.0,
+        2.045
+      ]
+    },
+    {
+      "id": "door_shop",
+      "label": "Shop door",
+      "category": "front",
+      "file": "door_shop.gltf",
+      "thumb": "thumbs/door_shop.png",
+      "size": [
+        0.9,
+        2.1,
+        0.22
+      ],
+      "tris": 228,
+      "origin": [
+        -0.0,
+        -0.0,
+        0.15
+      ]
+    },
+    {
+      "id": "window_shop",
+      "label": "Shop window",
+      "category": "front",
+      "file": "window_shop.gltf",
+      "thumb": "thumbs/window_shop.png",
+      "size": [
+        1.8,
+        1.5,
+        0.05
+      ],
+      "tris": 120,
+      "origin": [
+        -0.0,
+        -0.0,
+        0.075
+      ]
+    },
+    {
+      "id": "slab_pit",
+      "label": "Slab and grease pit",
+      "category": "shop",
+      "file": "slab_pit.gltf",
+      "thumb": "thumbs/slab_pit.png",
+      "size": [
+        11.472,
+        1.655,
+        17.938
+      ],
+      "tris": 192,
+      "origin": [
+        -6.096,
+        1.65,
+        9.269
+      ]
+    },
+    {
+      "id": "lift",
+      "label": "Two-post lift",
+      "category": "shop",
+      "file": "lift.gltf",
+      "thumb": "thumbs/lift.png",
+      "size": [
+        3.4,
+        3.45,
+        1.64
+      ],
+      "tris": 372,
+      "origin": [
+        -0.1,
+        -0.0,
+        0.0
+      ],
+      "ports": {
+        "power": [
+          1.7,
+          0.45,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "bench",
+      "label": "Workbench",
+      "category": "shop",
+      "file": "bench.gltf",
+      "thumb": "thumbs/bench.png",
+      "size": [
+        2.4,
+        1.78,
+        0.88
+      ],
+      "tris": 128,
+      "origin": [
+        -0.0,
+        -0.0,
+        -0.07
+      ]
+    },
+    {
+      "id": "office",
+      "label": "Office partitions",
+      "category": "shop",
+      "file": "office.gltf",
+      "thumb": "thumbs/office.png",
+      "size": [
+        4.101,
+        2.43,
+        3.35
+      ],
+      "tris": 336,
+      "origin": [
+        -2.4103,
+        -0.0,
+        1.975
+      ]
+    },
+    {
+      "id": "stove",
+      "label": "Stove and flue",
+      "category": "shop",
+      "file": "stove.gltf",
+      "thumb": "thumbs/stove.png",
+      "size": [
+        1.0,
+        4.558,
+        1.0
+      ],
+      "tris": 568,
+      "origin": [
+        -1.2,
+        0.0099,
+        2.6
+      ]
+    },
+    {
+      "id": "compressor",
+      "label": "Air compressor",
+      "category": "shop",
+      "file": "compressor.gltf",
+      "thumb": "thumbs/compressor.png",
+      "size": [
+        1.5,
+        1.1,
+        0.6
+      ],
+      "tris": 156,
+      "ports": {
+        "power": [
+          -0.2,
+          0.86,
+          0.15
+        ]
+      }
+    },
+    {
+      "id": "chainlink",
+      "label": "Yard fence and gates",
+      "category": "yard",
+      "file": "chainlink.gltf",
+      "thumb": "thumbs/chainlink.png",
+      "size": [
+        6.91,
+        1.95,
+        1.808
+      ],
+      "tris": 376,
+      "origin": [
+        -15.617,
+        -0.0,
+        0.9091
+      ]
+    }
+  ],
+  "vary": {
+    "quonset_sheet": "blend",
+    "quonset_rib": "blend",
+    "quonset_lining": "blend",
+    "quonset_stucco": "blend",
+    "quonset_band": "blend",
+    "quonset_trim": "blend",
+    "quonset_door": "blend",
+    "quonset_glass": "blend",
+    "quonset_concrete": "blend",
+    "quonset_red": "blend"
+  }
+}

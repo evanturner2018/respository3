@@ -219,10 +219,13 @@ def check(spec, lay):
             full = bd if wy == "header" else bl
             for a, b in row:
                 assert (b - a) in (full, bl // 2, bl // 2 - h), f"course {c} {wy}: brick piece of {b - a} mm"
-            # tiling with the next bay: what is cut at the right edge is completed by the left edge's piece
+            # tiling with the next bay: what is cut at the right edge is completed by the left edge's piece. An
+            # opening or its lintel reaching an edge (a corner left open) has no bay beside it to tile with there
+            edge_open = any(v["kind"] != "coping" and (v["x0"] <= 0 or v["x1"] >= W) and v["z0"] <= zc
+                            and v["z1"] >= zc + C for v in lay["voids"])
             left = row[0][0] == 0 and (row[0][1] - row[0][0]) or 0
             right = row[-1][1] == W and (row[-1][1] - row[-1][0]) or 0
-            assert left + right in (0, full), f"course {c} {wy}: edge halves {left} + {right} do not make a brick"
+            assert edge_open or left + right in (0, full), f"course {c} {wy}: edge halves {left} + {right} do not make a brick"
     lay_ = spec["bond"].get("laying")
     if lay_:  # the bricklayer's noise must stay inside half a joint, so neighbours never touch
         import math

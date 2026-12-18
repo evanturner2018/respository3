@@ -12,7 +12,7 @@ import os
 from .geom import add, qrot
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-KIT_KEYS = ("ports", "surfaces", "mount", "pivot_at", "size", "origin", "flush")
+KIT_KEYS = ("ports", "surfaces", "mount", "pivot_at", "size", "origin", "flush", "hole")
 
 
 class Rec:

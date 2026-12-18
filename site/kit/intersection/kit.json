@@ -1,0 +1,979 @@
+{
+  "kit": "intersection",
+  "label": "Intersection",
+  "units": "metres",
+  "grid": 0.5,
+  "pivot": "bottom-centre",
+  "front": "+Z (three.js) / -Y (Blender)",
+  "looks": [
+    {
+      "id": "lit",
+      "label": "Lit"
+    },
+    {
+      "id": "xray",
+      "label": "X-ray",
+      "materials": {
+        "intersection_sidewalk": {
+          "opacity": 0.12
+        },
+        "intersection_asphalt": {
+          "opacity": 0.12
+        },
+        "intersection_curb": {
+          "opacity": 0.12
+        },
+        "intersection_soil": {
+          "opacity": 0.12
+        },
+        "intersection_domes": {
+          "opacity": 0.12
+        },
+        "intersection_paint_white": {
+          "opacity": 0.12
+        },
+        "intersection_concrete": {
+          "opacity": 0.12
+        }
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "intersection",
+      "label": "Intersection",
+      "file": "scenes/intersection.json",
+      "note": "One dense four-way crossing: a tavern and a rowhouse, a cast-iron loft, a Quonset garage and a salvage yard, every flag and curb stone its own piece"
+    },
+    {
+      "id": "intersection_services",
+      "label": "Intersection, services traced",
+      "file": "scenes/intersection.json",
+      "note": "See-through walls and floors; every pipe, drain and circuit in its colour",
+      "looks": {
+        "intersection": "xray",
+        "street": "xray",
+        "masonry": "xray",
+        "tavern": "xray",
+        "rowhouse": "xray",
+        "loft": "xray",
+        "quonset": "xray",
+        "salvage": "xray",
+        "intersection_runs": "traced"
+      }
+    }
+  ],
+  "composites": {
+    "corners": {
+      "model": "paving: tools/data/paving.json, laid by tools/paving_layout.py",
+      "children": {
+        "flag": {
+          "count": 3,
+          "cut": 1,
+          "ids": "<walk>/f<row>-<col>, a letter after it for each piece of a cut flag"
+        },
+        "curb_stone": {
+          "count": 2,
+          "ids": "<walk>/k<n>"
+        },
+        "ramp": {
+          "count": 2,
+          "ids": "corner/ramp<n>"
+        }
+      },
+      "ids_under": "corner_<ne|nw|se|sw>_: the street kit's corner, stopped at its tangent points, mirrored onto each corner",
+      "check": [
+        "3 flags and 2 cast ramps cover the 8.24 m2 inside the curb",
+        "2 curved stones of 7.7 ft round the 10 ft return"
+      ]
+    }
+  },
+  "place": {
+    "frame": "the caf\u00e9 corner's: x east, y up from the road, z south (the caf\u00e9's corner is the north-east one)",
+    "data": "tools/data/intersection.json",
+    "sidewalk": 0.15,
+    "crossing": [
+      -7.3404,
+      8.0248
+    ],
+    "building_lines": {
+      "east": -0.33,
+      "west": -14.3508,
+      "north": 0.1,
+      "south": 15.9496
+    }
+  },
+  "parts": [
+    {
+      "id": "road_avenue",
+      "label": "Avenue",
+      "category": "roads",
+      "file": "road_avenue.gltf",
+      "thumb": "thumbs/road_avenue.png",
+      "size": [
+        51.0,
+        0.336,
+        8.534
+      ],
+      "tris": 2380,
+      "pivot_at": [
+        -6.5,
+        -0.25,
+        8.0248
+      ]
+    },
+    {
+      "id": "road_side_n",
+      "label": "Side street, north arm",
+      "category": "roads",
+      "file": "road_side_n.gltf",
+      "thumb": "thumbs/road_side_n.png",
+      "size": [
+        13.925,
+        0.332,
+        39.014
+      ],
+      "tris": 1888,
+      "pivot_at": [
+        -7.3404,
+        -0.25,
+        -15.7496
+      ]
+    },
+    {
+      "id": "road_side_s",
+      "label": "Side street, south arm",
+      "category": "roads",
+      "file": "road_side_s.gltf",
+      "thumb": "thumbs/road_side_s.png",
+      "size": [
+        13.925,
+        0.328,
+        22.708
+      ],
+      "tris": 1460,
+      "pivot_at": [
+        -7.3404,
+        -0.25,
+        23.646
+      ]
+    },
+    {
+      "id": "gutters",
+      "label": "Gutters",
+      "category": "roads",
+      "file": "gutters.gltf",
+      "thumb": "thumbs/gutters.png",
+      "size": [
+        51.0,
+        0.011,
+        70.257
+      ],
+      "tris": 900,
+      "pivot_at": [
+        -6.5,
+        0.004,
+        -0.1284
+      ]
+    },
+    {
+      "id": "corner_ne_f0-0",
+      "label": "Corner NE, flag f0-0",
+      "category": "corners",
+      "file": "corner_ne_f0-0.gltf",
+      "thumb": "thumbs/corner_ne_f0-0.png",
+      "size": [
+        1.424,
+        0.178,
+        0.658
+      ],
+      "tris": 20,
+      "pivot_at": [
+        -2.5137,
+        -0.0278,
+        0.4288
+      ]
+    },
+    {
+      "id": "corner_ne_f0-1",
+      "label": "Corner NE, flag f0-1",
+      "category": "corners",
+      "file": "corner_ne_f0-1.gltf",
+      "thumb": "thumbs/corner_ne_f0-1.png",
+      "size": [
+        1.424,
+        0.178,
+        0.658
+      ],
+      "tris": 20,
+      "pivot_at": [
+        -1.0899,
+        -0.0278,
+        0.4288
+      ]
+    },
+    {
+      "id": "corner_ne_f1-1",
+      "label": "Corner NE, flag f1-1",
+      "category": "corners",
+      "file": "corner_ne_f1-1.gltf",
+      "thumb": "thumbs/corner_ne_f1-1.png",
+      "size": [
+        1.2,
+        0.178,
+        1.2
+      ],
+      "tris": 224,
+      "pivot_at": [
+        -0.978,
+        -0.0278,
+        1.3576
+      ]
+    },
+    {
+      "id": "corner_ne_ramp0",
+      "label": "Corner NE, ramp ramp0",
+      "category": "corners",
+      "file": "corner_ne_ramp0.gltf",
+      "thumb": "thumbs/corner_ne_ramp0.png",
+      "size": [
+        1.885,
+        0.315,
+        1.7
+      ],
+      "tris": 616,
+      "pivot_at": [
+        -2.2831,
+        -0.1651,
+        1.6078
+      ]
+    },
+    {
+      "id": "corner_ne_ramp1",
+      "label": "Corner NE, ramp ramp1",
+      "category": "corners",
+      "file": "corner_ne_ramp1.gltf",
+      "thumb": "thumbs/corner_ne_ramp1.png",
+      "size": [
+        2.284,
+        0.315,
+        2.131
+      ],
+      "tris": 812,
+      "pivot_at": [
+        -1.5201,
+        -0.1651,
+        2.5397
+      ]
+    },
+    {
+      "id": "corner_ne_k0",
+      "label": "Corner NE, curved curb stone k0",
+      "category": "corners",
+      "file": "corner_ne_k0.gltf",
+      "thumb": "thumbs/corner_ne_k0.png",
+      "size": [
+        0.984,
+        0.406,
+        2.116
+      ],
+      "tris": 186,
+      "pivot_at": [
+        -2.8858,
+        -0.2564,
+        1.8186
+      ]
+    },
+    {
+      "id": "corner_ne_k1",
+      "label": "Corner NE, curved curb stone k1",
+      "category": "corners",
+      "file": "corner_ne_k1.gltf",
+      "thumb": "thumbs/corner_ne_k1.png",
+      "size": [
+        2.116,
+        0.406,
+        0.984
+      ],
+      "tris": 186,
+      "pivot_at": [
+        -1.439,
+        -0.2564,
+        3.2654
+      ]
+    },
+    {
+      "id": "corner_nw_f0-0",
+      "label": "Corner NW, flag f0-0",
+      "category": "corners",
+      "file": "corner_nw_f0-0.gltf",
+      "thumb": "thumbs/corner_nw_f0-0.png",
+      "size": [
+        1.424,
+        0.178,
+        0.658
+      ],
+      "tris": 20,
+      "pivot_at": [
+        -12.1671,
+        -0.0278,
+        0.4288
+      ]
+    },
+    {
+      "id": "corner_nw_f0-1",
+      "label": "Corner NW, flag f0-1",
+      "category": "corners",
+      "file": "corner_nw_f0-1.gltf",
+      "thumb": "thumbs/corner_nw_f0-1.png",
+      "size": [
+        1.424,
+        0.178,
+        0.658
+      ],
+      "tris": 20,
+      "pivot_at": [
+        -13.5909,
+        -0.0278,
+        0.4288
+      ]
+    },
+    {
+      "id": "corner_nw_f1-1",
+      "label": "Corner NW, flag f1-1",
+      "category": "corners",
+      "file": "corner_nw_f1-1.gltf",
+      "thumb": "thumbs/corner_nw_f1-1.png",
+      "size": [
+        1.2,
+        0.178,
+        1.2
+      ],
+      "tris": 224,
+      "pivot_at": [
+        -13.7028,
+        -0.0278,
+        1.3576
+      ]
+    },
+    {
+      "id": "corner_nw_ramp0",
+      "label": "Corner NW, ramp ramp0",
+      "category": "corners",
+      "file": "corner_nw_ramp0.gltf",
+      "thumb": "thumbs/corner_nw_ramp0.png",
+      "size": [
+        1.885,
+        0.315,
+        1.7
+      ],
+      "tris": 616,
+      "pivot_at": [
+        -12.3977,
+        -0.1651,
+        1.6078
+      ]
+    },
+    {
+      "id": "corner_nw_ramp1",
+      "label": "Corner NW, ramp ramp1",
+      "category": "corners",
+      "file": "corner_nw_ramp1.gltf",
+      "thumb": "thumbs/corner_nw_ramp1.png",
+      "size": [
+        2.284,
+        0.315,
+        2.131
+      ],
+      "tris": 812,
+      "pivot_at": [
+        -13.1607,
+        -0.1651,
+        2.5397
+      ]
+    },
+    {
+      "id": "corner_nw_k0",
+      "label": "Corner NW, curved curb stone k0",
+      "category": "corners",
+      "file": "corner_nw_k0.gltf",
+      "thumb": "thumbs/corner_nw_k0.png",
+      "size": [
+        0.984,
+        0.406,
+        2.116
+      ],
+      "tris": 186,
+      "pivot_at": [
+        -11.795,
+        -0.2564,
+        1.8186
+      ]
+    },
+    {
+      "id": "corner_nw_k1",
+      "label": "Corner NW, curved curb stone k1",
+      "category": "corners",
+      "file": "corner_nw_k1.gltf",
+      "thumb": "thumbs/corner_nw_k1.png",
+      "size": [
+        2.116,
+        0.406,
+        0.984
+      ],
+      "tris": 186,
+      "pivot_at": [
+        -13.2418,
+        -0.2564,
+        3.2654
+      ]
+    },
+    {
+      "id": "corner_se_f0-0",
+      "label": "Corner SE, flag f0-0",
+      "category": "corners",
+      "file": "corner_se_f0-0.gltf",
+      "thumb": "thumbs/corner_se_f0-0.png",
+      "size": [
+        1.424,
+        0.178,
+        0.658
+      ],
+      "tris": 20,
+      "pivot_at": [
+        -2.5137,
+        -0.0278,
+        15.6208
+      ]
+    },
+    {
+      "id": "corner_se_f0-1",
+      "label": "Corner SE, flag f0-1",
+      "category": "corners",
+      "file": "corner_se_f0-1.gltf",
+      "thumb": "thumbs/corner_se_f0-1.png",
+      "size": [
+        1.424,
+        0.178,
+        0.658
+      ],
+      "tris": 20,
+      "pivot_at": [
+        -1.0899,
+        -0.0278,
+        15.6208
+      ]
+    },
+    {
+      "id": "corner_se_f1-1",
+      "label": "Corner SE, flag f1-1",
+      "category": "corners",
+      "file": "corner_se_f1-1.gltf",
+      "thumb": "thumbs/corner_se_f1-1.png",
+      "size": [
+        1.2,
+        0.178,
+        1.2
+      ],
+      "tris": 224,
+      "pivot_at": [
+        -0.978,
+        -0.0278,
+        14.692
+      ]
+    },
+    {
+      "id": "corner_se_ramp0",
+      "label": "Corner SE, ramp ramp0",
+      "category": "corners",
+      "file": "corner_se_ramp0.gltf",
+      "thumb": "thumbs/corner_se_ramp0.png",
+      "size": [
+        1.885,
+        0.315,
+        1.7
+      ],
+      "tris": 616,
+      "pivot_at": [
+        -2.2831,
+        -0.1651,
+        14.4418
+      ]
+    },
+    {
+      "id": "corner_se_ramp1",
+      "label": "Corner SE, ramp ramp1",
+      "category": "corners",
+      "file": "corner_se_ramp1.gltf",
+      "thumb": "thumbs/corner_se_ramp1.png",
+      "size": [
+        2.284,
+        0.315,
+        2.131
+      ],
+      "tris": 812,
+      "pivot_at": [
+        -1.5201,
+        -0.1651,
+        13.5099
+      ]
+    },
+    {
+      "id": "corner_se_k0",
+      "label": "Corner SE, curved curb stone k0",
+      "category": "corners",
+      "file": "corner_se_k0.gltf",
+      "thumb": "thumbs/corner_se_k0.png",
+      "size": [
+        0.984,
+        0.406,
+        2.116
+      ],
+      "tris": 186,
+      "pivot_at": [
+        -2.8858,
+        -0.2564,
+        14.231
+      ]
+    },
+    {
+      "id": "corner_se_k1",
+      "label": "Corner SE, curved curb stone k1",
+      "category": "corners",
+      "file": "corner_se_k1.gltf",
+      "thumb": "thumbs/corner_se_k1.png",
+      "size": [
+        2.116,
+        0.406,
+        0.984
+      ],
+      "tris": 186,
+      "pivot_at": [
+        -1.439,
+        -0.2564,
+        12.7842
+      ]
+    },
+    {
+      "id": "corner_sw_f0-0",
+      "label": "Corner SW, flag f0-0",
+      "category": "corners",
+      "file": "corner_sw_f0-0.gltf",
+      "thumb": "thumbs/corner_sw_f0-0.png",
+      "size": [
+        1.424,
+        0.178,
+        0.658
+      ],
+      "tris": 20,
+      "pivot_at": [
+        -12.1671,
+        -0.0278,
+        15.6208
+      ]
+    },
+    {
+      "id": "corner_sw_f0-1",
+      "label": "Corner SW, flag f0-1",
+      "category": "corners",
+      "file": "corner_sw_f0-1.gltf",
+      "thumb": "thumbs/corner_sw_f0-1.png",
+      "size": [
+        1.424,
+        0.178,
+        0.658
+      ],
+      "tris": 20,
+      "pivot_at": [
+        -13.5909,
+        -0.0278,
+        15.6208
+      ]
+    },
+    {
+      "id": "corner_sw_f1-1",
+      "label": "Corner SW, flag f1-1",
+      "category": "corners",
+      "file": "corner_sw_f1-1.gltf",
+      "thumb": "thumbs/corner_sw_f1-1.png",
+      "size": [
+        1.2,
+        0.178,
+        1.2
+      ],
+      "tris": 224,
+      "pivot_at": [
+        -13.7028,
+        -0.0278,
+        14.692
+      ]
+    },
+    {
+      "id": "corner_sw_ramp0",
+      "label": "Corner SW, ramp ramp0",
+      "category": "corners",
+      "file": "corner_sw_ramp0.gltf",
+      "thumb": "thumbs/corner_sw_ramp0.png",
+      "size": [
+        1.885,
+        0.315,
+        1.7
+      ],
+      "tris": 616,
+      "pivot_at": [
+        -12.3977,
+        -0.1651,
+        14.4418
+      ]
+    },
+    {
+      "id": "corner_sw_ramp1",
+      "label": "Corner SW, ramp ramp1",
+      "category": "corners",
+      "file": "corner_sw_ramp1.gltf",
+      "thumb": "thumbs/corner_sw_ramp1.png",
+      "size": [
+        2.284,
+        0.315,
+        2.131
+      ],
+      "tris": 812,
+      "pivot_at": [
+        -13.1607,
+        -0.1651,
+        13.5099
+      ]
+    },
+    {
+      "id": "corner_sw_k0",
+      "label": "Corner SW, curved curb stone k0",
+      "category": "corners",
+      "file": "corner_sw_k0.gltf",
+      "thumb": "thumbs/corner_sw_k0.png",
+      "size": [
+        0.984,
+        0.406,
+        2.116
+      ],
+      "tris": 186,
+      "pivot_at": [
+        -11.795,
+        -0.2564,
+        14.231
+      ]
+    },
+    {
+      "id": "corner_sw_k1",
+      "label": "Corner SW, curved curb stone k1",
+      "category": "corners",
+      "file": "corner_sw_k1.gltf",
+      "thumb": "thumbs/corner_sw_k1.png",
+      "size": [
+        2.116,
+        0.406,
+        0.984
+      ],
+      "tris": 186,
+      "pivot_at": [
+        -13.2418,
+        -0.2564,
+        12.7842
+      ]
+    },
+    {
+      "id": "alley_ne",
+      "label": "Alley (NE)",
+      "category": "alleys",
+      "file": "alley_ne.gltf",
+      "thumb": "thumbs/alley_ne.png",
+      "size": [
+        19.33,
+        0.18,
+        4.877
+      ],
+      "tris": 280,
+      "pivot_at": [
+        9.335,
+        -0.03,
+        -32.8184
+      ]
+    },
+    {
+      "id": "alley_nw",
+      "label": "Alley (NW)",
+      "category": "alleys",
+      "file": "alley_nw.gltf",
+      "thumb": "thumbs/alley_nw.png",
+      "size": [
+        17.649,
+        0.18,
+        4.877
+      ],
+      "tris": 240,
+      "pivot_at": [
+        -23.1754,
+        -0.03,
+        -32.8184
+      ]
+    },
+    {
+      "id": "apron_alley_ne",
+      "label": "Driveway apron: alley ne",
+      "category": "aprons",
+      "file": "apron_alley_ne.gltf",
+      "thumb": "thumbs/apron_alley_ne.png",
+      "size": [
+        1.052,
+        0.18,
+        5.477
+      ],
+      "tris": 476,
+      "pivot_at": [
+        -2.8518,
+        -0.03,
+        -32.5184
+      ]
+    },
+    {
+      "id": "apron_alley_nw",
+      "label": "Driveway apron: alley nw",
+      "category": "aprons",
+      "file": "apron_alley_nw.gltf",
+      "thumb": "thumbs/apron_alley_nw.png",
+      "size": [
+        1.052,
+        0.18,
+        5.477
+      ],
+      "tris": 476,
+      "pivot_at": [
+        -11.829,
+        -0.03,
+        -32.5184
+      ]
+    },
+    {
+      "id": "apron_quonset",
+      "label": "Driveway apron: quonset",
+      "category": "aprons",
+      "file": "apron_quonset.gltf",
+      "thumb": "thumbs/apron_quonset.png",
+      "size": [
+        1.052,
+        0.18,
+        4.858
+      ],
+      "tris": 428,
+      "pivot_at": [
+        -2.8518,
+        -0.03,
+        22.0456
+      ]
+    },
+    {
+      "id": "apron_garage_yard",
+      "label": "Driveway apron: garage yard",
+      "category": "aprons",
+      "file": "apron_garage_yard.gltf",
+      "thumb": "thumbs/apron_garage_yard.png",
+      "size": [
+        1.052,
+        0.18,
+        4.8
+      ],
+      "tris": 404,
+      "pivot_at": [
+        -2.8518,
+        -0.03,
+        31.3416
+      ]
+    },
+    {
+      "id": "apron_salvage",
+      "label": "Driveway apron: salvage",
+      "category": "aprons",
+      "file": "apron_salvage.gltf",
+      "thumb": "thumbs/apron_salvage.png",
+      "size": [
+        1.052,
+        0.18,
+        6.0
+      ],
+      "tris": 500,
+      "pivot_at": [
+        -11.829,
+        -0.03,
+        27.6996
+      ]
+    },
+    {
+      "id": "lot_tavern_yard",
+      "label": "Lot: tavern yard",
+      "category": "lots",
+      "file": "lot_tavern_yard.gltf",
+      "thumb": "thumbs/lot_tavern_yard.png",
+      "size": [
+        7.734,
+        0.3,
+        9.226
+      ],
+      "tris": 12,
+      "pivot_at": [
+        3.542,
+        -0.25,
+        -25.762
+      ]
+    },
+    {
+      "id": "lot_row_areaway",
+      "label": "Lot: row areaway",
+      "category": "lots",
+      "file": "lot_row_areaway.gltf",
+      "thumb": "thumbs/lot_row_areaway.png",
+      "size": [
+        5.99,
+        0.25,
+        4.29
+      ],
+      "tris": 12,
+      "pivot_at": [
+        10.414,
+        -0.85,
+        -2.05
+      ]
+    },
+    {
+      "id": "lot_row_yard",
+      "label": "Lot: row yard",
+      "category": "lots",
+      "file": "lot_row_yard.gltf",
+      "thumb": "thumbs/lot_row_yard.png",
+      "size": [
+        5.99,
+        0.25,
+        13.682
+      ],
+      "tris": 12,
+      "pivot_at": [
+        10.414,
+        -0.85,
+        -23.534
+      ]
+    },
+    {
+      "id": "lot_vacant_ne",
+      "label": "Lot: vacant ne",
+      "category": "lots",
+      "file": "lot_vacant_ne.gltf",
+      "thumb": "thumbs/lot_vacant_ne.png",
+      "size": [
+        5.576,
+        0.35,
+        30.47
+      ],
+      "tris": 12,
+      "pivot_at": [
+        16.207,
+        -0.25,
+        -15.14
+      ]
+    },
+    {
+      "id": "lot_loft_yard",
+      "label": "Lot: loft yard",
+      "category": "lots",
+      "file": "lot_loft_yard.gltf",
+      "thumb": "thumbs/lot_loft_yard.png",
+      "size": [
+        7.734,
+        0.3,
+        6.226
+      ],
+      "tris": 12,
+      "pivot_at": [
+        -18.2228,
+        -0.25,
+        -27.262
+      ]
+    },
+    {
+      "id": "lot_vacant_nw",
+      "label": "Lot: vacant nw",
+      "category": "lots",
+      "file": "lot_vacant_nw.gltf",
+      "thumb": "thumbs/lot_vacant_nw.png",
+      "size": [
+        9.895,
+        0.35,
+        30.47
+      ],
+      "tris": 12,
+      "pivot_at": [
+        -27.0474,
+        -0.25,
+        -15.14
+      ]
+    },
+    {
+      "id": "lot_garage_yard",
+      "label": "Lot: garage yard",
+      "category": "lots",
+      "file": "lot_garage_yard.gltf",
+      "thumb": "thumbs/lot_garage_yard.png",
+      "size": [
+        19.32,
+        0.35,
+        6.848
+      ],
+      "tris": 12,
+      "pivot_at": [
+        9.335,
+        -0.25,
+        31.5708
+      ]
+    },
+    {
+      "id": "lot_garage_side",
+      "label": "Lot: garage side",
+      "category": "lots",
+      "file": "lot_garage_side.gltf",
+      "thumb": "thumbs/lot_garage_side.png",
+      "size": [
+        1.032,
+        0.35,
+        12.182
+      ],
+      "tris": 12,
+      "pivot_at": [
+        18.479,
+        -0.25,
+        22.0456
+      ]
+    },
+    {
+      "id": "lot_salvage",
+      "label": "Lot: salvage",
+      "category": "lots",
+      "file": "lot_salvage.gltf",
+      "thumb": "thumbs/lot_salvage.png",
+      "size": [
+        17.639,
+        0.35,
+        19.04
+      ],
+      "tris": 12,
+      "pivot_at": [
+        -23.1754,
+        -0.25,
+        25.4748
+      ]
+    }
+  ],
+  "vary": {
+    "intersection_sidewalk": "turn",
+    "intersection_asphalt": "blend",
+    "intersection_curb": "blend",
+    "intersection_soil": "blend",
+    "intersection_concrete": "blend"
+  }
+}

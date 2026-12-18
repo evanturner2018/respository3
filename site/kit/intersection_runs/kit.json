@@ -1,0 +1,1911 @@
+{
+  "kit": "intersection_runs",
+  "label": "Intersection: services",
+  "units": "metres",
+  "grid": 0.5,
+  "pivot": "bottom-centre",
+  "front": "+Z (three.js) / -Y (Blender)",
+  "looks": [
+    {
+      "id": "plain",
+      "label": "Plain",
+      "materials": {
+        "intersection_runs_*": {
+          "emissiveIntensity": 0
+        }
+      }
+    },
+    {
+      "id": "traced",
+      "label": "Traced",
+      "materials": {
+        "intersection_runs_*": {
+          "color": "#141414",
+          "emissiveIntensity": 1,
+          "metalness": 0,
+          "roughness": 1,
+          "envMapIntensity": 0
+        }
+      }
+    }
+  ],
+  "place": {
+    "id": "intersection",
+    "frame": "the place's frame (see its kit)"
+  },
+  "notes": "Generated from the place's runs by tools/build_runs_kit.py; one part per run, each sits at its pivot_at.",
+  "parts": [
+    {
+      "id": "run_av_water",
+      "label": "Cold: av water",
+      "category": "cold",
+      "file": "run_av_water.glb",
+      "thumb": "thumbs/run_av_water.png",
+      "size": [
+        51.0,
+        0.403,
+        0.403
+      ],
+      "tris": 88,
+      "pivot_at": [
+        -6.5,
+        -1.7016,
+        11.0728
+      ]
+    },
+    {
+      "id": "run_side_water_n",
+      "label": "Cold: side water n",
+      "category": "cold",
+      "file": "run_side_water_n.glb",
+      "thumb": "thumbs/run_side_water_n.png",
+      "size": [
+        0.273,
+        0.273,
+        46.431
+      ],
+      "tris": 108,
+      "pivot_at": [
+        -10.3884,
+        -1.6366,
+        -12.0412
+      ]
+    },
+    {
+      "id": "run_side_water_s",
+      "label": "Cold: side water s",
+      "category": "cold",
+      "file": "run_side_water_s.glb",
+      "thumb": "thumbs/run_side_water_s.png",
+      "size": [
+        0.273,
+        0.273,
+        24.029
+      ],
+      "tris": 108,
+      "pivot_at": [
+        -10.3884,
+        -1.6366,
+        22.9856
+      ]
+    },
+    {
+      "id": "run_av_gas",
+      "label": "Gas: av gas",
+      "category": "gas",
+      "file": "run_av_gas.glb",
+      "thumb": "thumbs/run_av_gas.png",
+      "size": [
+        51.0,
+        0.273,
+        0.273
+      ],
+      "tris": 88,
+      "pivot_at": [
+        -6.5,
+        -1.2366,
+        4.9576
+      ]
+    },
+    {
+      "id": "run_side_gas_n",
+      "label": "Gas: side gas n",
+      "category": "gas",
+      "file": "run_side_gas_n.glb",
+      "thumb": "thumbs/run_side_gas_n.png",
+      "size": [
+        0.208,
+        0.208,
+        40.292
+      ],
+      "tris": 108,
+      "pivot_at": [
+        -4.578,
+        -1.2041,
+        -15.1109
+      ]
+    },
+    {
+      "id": "run_side_gas_s",
+      "label": "Gas: side gas s",
+      "category": "gas",
+      "file": "run_side_gas_s.glb",
+      "thumb": "thumbs/run_side_gas_s.png",
+      "size": [
+        0.208,
+        0.208,
+        30.12
+      ],
+      "tris": 108,
+      "pivot_at": [
+        -4.578,
+        -1.2041,
+        19.9401
+      ]
+    },
+    {
+      "id": "run_av_power",
+      "label": "Power: av power",
+      "category": "power",
+      "file": "run_av_power.glb",
+      "thumb": "thumbs/run_av_power.png",
+      "size": [
+        51.0,
+        0.107,
+        0.107
+      ],
+      "tris": 44,
+      "pivot_at": [
+        -6.5,
+        -0.8034,
+        1.65
+      ]
+    },
+    {
+      "id": "run_side_power_n",
+      "label": "Power: side power n",
+      "category": "power",
+      "file": "run_side_power_n.glb",
+      "thumb": "thumbs/run_side_power_n.png",
+      "size": [
+        0.107,
+        0.12,
+        36.958
+      ],
+      "tris": 64,
+      "pivot_at": [
+        -1.378,
+        -0.8098,
+        -16.778
+      ]
+    },
+    {
+      "id": "run_side_power_s",
+      "label": "Power: side power s",
+      "category": "power",
+      "file": "run_side_power_s.glb",
+      "thumb": "thumbs/run_side_power_s.png",
+      "size": [
+        0.107,
+        0.12,
+        33.401
+      ],
+      "tris": 64,
+      "pivot_at": [
+        -1.378,
+        -0.8098,
+        18.2996
+      ]
+    },
+    {
+      "id": "run_av_sewer",
+      "label": "Drain: av sewer",
+      "category": "drain",
+      "file": "run_av_sewer.glb",
+      "thumb": "thumbs/run_av_sewer.png",
+      "size": [
+        51.0,
+        0.467,
+        0.467
+      ],
+      "tris": 44,
+      "pivot_at": [
+        -6.5,
+        -3.7337,
+        8.0248
+      ]
+    },
+    {
+      "id": "run_side_sewer_n",
+      "label": "Drain: side sewer n",
+      "category": "drain",
+      "file": "run_side_sewer_n.glb",
+      "thumb": "thumbs/run_side_sewer_n.png",
+      "size": [
+        0.316,
+        0.353,
+        43.282
+      ],
+      "tris": 108,
+      "pivot_at": [
+        -7.3404,
+        -3.6764,
+        -13.616
+      ]
+    },
+    {
+      "id": "run_side_sewer_s",
+      "label": "Drain: side sewer s",
+      "category": "drain",
+      "file": "run_side_sewer_s.glb",
+      "thumb": "thumbs/run_side_sewer_s.png",
+      "size": [
+        0.316,
+        0.353,
+        26.975
+      ],
+      "tris": 108,
+      "pivot_at": [
+        -7.3404,
+        -3.6764,
+        21.5124
+      ]
+    },
+    {
+      "id": "run_lead_av_n",
+      "label": "Drain: lead av n",
+      "category": "drain",
+      "file": "run_lead_av_n.glb",
+      "thumb": "thumbs/run_lead_av_n.png",
+      "size": [
+        8.408,
+        1.676,
+        4.067
+      ],
+      "tris": 172,
+      "pivot_at": [
+        -3.1363,
+        -2.6764,
+        6.1487
+      ]
+    },
+    {
+      "id": "run_lead_av_s",
+      "label": "Drain: lead av s",
+      "category": "drain",
+      "file": "run_lead_av_s.glb",
+      "thumb": "thumbs/run_lead_av_s.png",
+      "size": [
+        8.566,
+        1.676,
+        3.91
+      ],
+      "tris": 172,
+      "pivot_at": [
+        -3.2152,
+        -2.6764,
+        9.9796
+      ]
+    },
+    {
+      "id": "run_lead_side_e",
+      "label": "Drain: lead side e",
+      "category": "drain",
+      "file": "run_lead_side_e.glb",
+      "thumb": "thumbs/run_lead_side_e.png",
+      "size": [
+        3.763,
+        1.676,
+        9.725
+      ],
+      "tris": 172,
+      "pivot_at": [
+        -5.6167,
+        -2.6764,
+        3.1625
+      ]
+    },
+    {
+      "id": "run_lead_side_w",
+      "label": "Drain: lead side w",
+      "category": "drain",
+      "file": "run_lead_side_w.glb",
+      "thumb": "thumbs/run_lead_side_w.png",
+      "size": [
+        3.605,
+        1.676,
+        9.882
+      ],
+      "tris": 172,
+      "pivot_at": [
+        -9.1429,
+        -2.6764,
+        3.2412
+      ]
+    },
+    {
+      "id": "run_tav_water",
+      "label": "Cold: tav water",
+      "category": "cold",
+      "file": "run_tav_water.glb",
+      "thumb": "thumbs/run_tav_water.png",
+      "size": [
+        17.429,
+        0.946,
+        2.871
+      ],
+      "tris": 220,
+      "pivot_at": [
+        -1.6739,
+        -1.5231,
+        -14.9147
+      ]
+    },
+    {
+      "id": "run_tav_cold_riser",
+      "label": "Cold: tav cold riser",
+      "category": "cold",
+      "file": "run_tav_cold_riser.glb",
+      "thumb": "thumbs/run_tav_cold_riser.png",
+      "size": [
+        0.029,
+        9.466,
+        0.029
+      ],
+      "tris": 48,
+      "pivot_at": [
+        7.02,
+        -0.616,
+        -16.35
+      ]
+    },
+    {
+      "id": "run_tav_hot",
+      "label": "Hot: tav hot",
+      "category": "hot",
+      "file": "run_tav_hot.glb",
+      "thumb": "thumbs/run_tav_hot.png",
+      "size": [
+        0.546,
+        0.202,
+        1.938
+      ],
+      "tris": 124,
+      "pivot_at": [
+        6.7469,
+        -0.89,
+        -17.458
+      ]
+    },
+    {
+      "id": "run_tav_hot_riser",
+      "label": "Hot: tav hot riser",
+      "category": "hot",
+      "file": "run_tav_hot_riser.glb",
+      "thumb": "thumbs/run_tav_hot_riser.png",
+      "size": [
+        0.022,
+        9.562,
+        0.022
+      ],
+      "tris": 48,
+      "pivot_at": [
+        7.02,
+        -0.7124,
+        -16.5
+      ]
+    },
+    {
+      "id": "run_tav_stack",
+      "label": "Drain: tav stack",
+      "category": "drain",
+      "file": "run_tav_stack.glb",
+      "thumb": "thumbs/run_tav_stack.png",
+      "size": [
+        0.143,
+        13.85,
+        0.143
+      ],
+      "tris": 88,
+      "pivot_at": [
+        6.9,
+        -2.6,
+        -15.9
+      ]
+    },
+    {
+      "id": "run_tav_drain",
+      "label": "Drain: tav drain",
+      "category": "drain",
+      "file": "run_tav_drain.glb",
+      "thumb": "thumbs/run_tav_drain.png",
+      "size": [
+        14.312,
+        0.972,
+        0.143
+      ],
+      "tris": 304,
+      "pivot_at": [
+        -0.256,
+        -3.5,
+        -15.9
+      ]
+    },
+    {
+      "id": "run_tav_gas",
+      "label": "Gas: tav gas",
+      "category": "gas",
+      "file": "run_tav_gas.glb",
+      "thumb": "thumbs/run_tav_gas.png",
+      "size": [
+        4.848,
+        0.932,
+        0.039
+      ],
+      "tris": 124,
+      "pivot_at": [
+        -2.1541,
+        -2.01,
+        -14.8
+      ]
+    },
+    {
+      "id": "run_tav_gas_house",
+      "label": "Gas: tav gas house",
+      "category": "gas",
+      "file": "run_tav_gas_house.glb",
+      "thumb": "thumbs/run_tav_gas_house.png",
+      "size": [
+        0.033,
+        1.228,
+        3.816
+      ],
+      "tris": 76,
+      "pivot_at": [
+        0.25,
+        -2.01,
+        -16.8918
+      ]
+    },
+    {
+      "id": "run_tav_gas_riser",
+      "label": "Gas: tav gas riser",
+      "category": "gas",
+      "file": "run_tav_gas_riser.glb",
+      "thumb": "thumbs/run_tav_gas_riser.png",
+      "size": [
+        0.027,
+        8.965,
+        0.027
+      ],
+      "tris": 48,
+      "pivot_at": [
+        0.25,
+        -0.815,
+        -18.8
+      ]
+    },
+    {
+      "id": "run_tav_steam",
+      "label": "Steam: tav steam",
+      "category": "steam",
+      "file": "run_tav_steam.glb",
+      "thumb": "thumbs/run_tav_steam.png",
+      "size": [
+        1.988,
+        0.23,
+        15.746
+      ],
+      "tris": 172,
+      "pivot_at": [
+        1.6286,
+        -0.39,
+        -11.7728
+      ]
+    },
+    {
+      "id": "run_tav_steam_riser",
+      "label": "Steam: tav steam riser",
+      "category": "steam",
+      "file": "run_tav_steam_riser.glb",
+      "thumb": "thumbs/run_tav_steam_riser.png",
+      "size": [
+        0.429,
+        7.783,
+        0.058
+      ],
+      "tris": 76,
+      "pivot_at": [
+        0.4554,
+        -0.2327,
+        -9.2
+      ]
+    },
+    {
+      "id": "run_tav_power",
+      "label": "Power: tav power",
+      "category": "power",
+      "file": "run_tav_power.glb",
+      "thumb": "thumbs/run_tav_power.png",
+      "size": [
+        1.498,
+        0.143,
+        0.056
+      ],
+      "tris": 124,
+      "pivot_at": [
+        -0.629,
+        -0.8613,
+        -11.2
+      ]
+    },
+    {
+      "id": "run_tav_feeder",
+      "label": "Power: tav feeder",
+      "category": "power",
+      "file": "run_tav_feeder.glb",
+      "thumb": "thumbs/run_tav_feeder.png",
+      "size": [
+        0.143,
+        1.144,
+        0.943
+      ],
+      "tris": 172,
+      "pivot_at": [
+        0.17,
+        -1.3,
+        -12.2
+      ]
+    },
+    {
+      "id": "run_row_water",
+      "label": "Cold: row water",
+      "category": "cold",
+      "file": "run_row_water.glb",
+      "thumb": "thumbs/run_row_water.png",
+      "size": [
+        0.029,
+        1.232,
+        26.573
+      ],
+      "tris": 268,
+      "pivot_at": [
+        12.014,
+        -1.516,
+        -2.2136
+      ]
+    },
+    {
+      "id": "run_row_cold_riser",
+      "label": "Cold: row cold riser",
+      "category": "cold",
+      "file": "run_row_cold_riser.glb",
+      "thumb": "thumbs/run_row_cold_riser.png",
+      "size": [
+        2.861,
+        8.112,
+        0.522
+      ],
+      "tris": 124,
+      "pivot_at": [
+        10.5834,
+        -0.8124,
+        -15.75
+      ]
+    },
+    {
+      "id": "run_row_hot",
+      "label": "Hot: row hot",
+      "category": "hot",
+      "file": "run_row_hot.glb",
+      "thumb": "thumbs/run_row_hot.png",
+      "size": [
+        2.911,
+        2.125,
+        4.997
+      ],
+      "tris": 220,
+      "pivot_at": [
+        10.9584,
+        -0.9624,
+        -13.3125
+      ]
+    },
+    {
+      "id": "run_row_stack",
+      "label": "Drain: row stack",
+      "category": "drain",
+      "file": "run_row_stack.glb",
+      "thumb": "thumbs/run_row_stack.png",
+      "size": [
+        0.107,
+        11.6,
+        0.107
+      ],
+      "tris": 88,
+      "pivot_at": [
+        9.214,
+        -1.1,
+        -16.3
+      ]
+    },
+    {
+      "id": "run_row_drain",
+      "label": "Drain: row drain",
+      "category": "drain",
+      "file": "run_row_drain.glb",
+      "thumb": "thumbs/run_row_drain.png",
+      "size": [
+        0.143,
+        2.472,
+        24.396
+      ],
+      "tris": 412,
+      "pivot_at": [
+        9.214,
+        -3.5,
+        -4.1018
+      ]
+    },
+    {
+      "id": "run_row_gas",
+      "label": "Gas: row gas",
+      "category": "gas",
+      "file": "run_row_gas.glb",
+      "thumb": "thumbs/run_row_gas.png",
+      "size": [
+        0.033,
+        0.958,
+        9.549
+      ],
+      "tris": 124,
+      "pivot_at": [
+        12.864,
+        -1.1185,
+        0.1833
+      ]
+    },
+    {
+      "id": "run_row_gas_house",
+      "label": "Gas: row gas house",
+      "category": "gas",
+      "file": "run_row_gas_house.glb",
+      "thumb": "thumbs/run_row_gas_house.png",
+      "size": [
+        0.122,
+        1.23,
+        8.702
+      ],
+      "tris": 268,
+      "pivot_at": [
+        12.7115,
+        -1.265,
+        -8.9122
+      ]
+    },
+    {
+      "id": "run_row_power",
+      "label": "Power: row power",
+      "category": "power",
+      "file": "run_row_power.glb",
+      "thumb": "thumbs/run_row_power.png",
+      "size": [
+        0.222,
+        1.818,
+        7.142
+      ],
+      "tris": 220,
+      "pivot_at": [
+        9.2032,
+        -0.7742,
+        -1.9208
+      ]
+    },
+    {
+      "id": "run_row_feeder",
+      "label": "Power: row feeder",
+      "category": "power",
+      "file": "run_row_feeder.glb",
+      "thumb": "thumbs/run_row_feeder.png",
+      "size": [
+        0.131,
+        1.317,
+        2.211
+      ],
+      "tris": 172,
+      "pivot_at": [
+        9.264,
+        0.55,
+        -6.01
+      ]
+    },
+    {
+      "id": "run_loft_water",
+      "label": "Cold: loft water",
+      "category": "cold",
+      "file": "run_loft_water.glb",
+      "thumb": "thumbs/run_loft_water.png",
+      "size": [
+        1.507,
+        2.56,
+        25.8
+      ],
+      "tris": 412,
+      "pivot_at": [
+        -15.5213,
+        -1.5302,
+        -1.8271
+      ]
+    },
+    {
+      "id": "run_loft_rise",
+      "label": "Cold: loft rise",
+      "category": "cold",
+      "file": "run_loft_rise.glb",
+      "thumb": "thumbs/run_loft_rise.png",
+      "size": [
+        0.459,
+        12.35,
+        0.458
+      ],
+      "tris": 172,
+      "pivot_at": [
+        -16.6948,
+        1.3,
+        -14.5
+      ]
+    },
+    {
+      "id": "run_loft_down",
+      "label": "Cold: loft down",
+      "category": "cold",
+      "file": "run_loft_down.glb",
+      "thumb": "thumbs/run_loft_down.png",
+      "size": [
+        2.946,
+        12.246,
+        2.046
+      ],
+      "tris": 268,
+      "pivot_at": [
+        -16.6448,
+        1.55,
+        -16.5
+      ]
+    },
+    {
+      "id": "run_loft_stack",
+      "label": "Drain: loft stack",
+      "category": "drain",
+      "file": "run_loft_stack.glb",
+      "thumb": "thumbs/run_loft_stack.png",
+      "size": [
+        0.143,
+        16.3,
+        0.143
+      ],
+      "tris": 88,
+      "pivot_at": [
+        -14.7948,
+        -2.05,
+        -17.35
+      ]
+    },
+    {
+      "id": "run_loft_drain",
+      "label": "Drain: loft drain",
+      "category": "drain",
+      "file": "run_loft_drain.glb",
+      "thumb": "thumbs/run_loft_drain.png",
+      "size": [
+        7.526,
+        1.522,
+        0.143
+      ],
+      "tris": 304,
+      "pivot_at": [
+        -11.0318,
+        -3.5,
+        -17.35
+      ]
+    },
+    {
+      "id": "run_loft_power",
+      "label": "Power: loft power",
+      "category": "power",
+      "file": "run_loft_power.glb",
+      "thumb": "thumbs/run_loft_power.png",
+      "size": [
+        0.384,
+        3.183,
+        4.278
+      ],
+      "tris": 220,
+      "pivot_at": [
+        -21.6588,
+        -0.7813,
+        -0.489
+      ]
+    },
+    {
+      "id": "run_loft_feeder",
+      "label": "Power: loft feeder",
+      "category": "power",
+      "file": "run_loft_feeder.glb",
+      "thumb": "thumbs/run_loft_feeder.png",
+      "size": [
+        0.137,
+        1.271,
+        1.087
+      ],
+      "tris": 172,
+      "pivot_at": [
+        -21.8008,
+        1.9,
+        -3.675
+      ]
+    },
+    {
+      "id": "run_q_power",
+      "label": "Power: q power",
+      "category": "power",
+      "file": "run_q_power.glb",
+      "thumb": "thumbs/run_q_power.png",
+      "size": [
+        3.726,
+        2.583,
+        0.078
+      ],
+      "tris": 220,
+      "pivot_at": [
+        0.485,
+        -0.7813,
+        19.9886
+      ]
+    },
+    {
+      "id": "run_q_feeder",
+      "label": "Power: q feeder",
+      "category": "power",
+      "file": "run_q_feeder.glb",
+      "thumb": "thumbs/run_q_feeder.png",
+      "size": [
+        1.237,
+        1.221,
+        0.137
+      ],
+      "tris": 172,
+      "pivot_at": [
+        2.27,
+        1.3,
+        19.9996
+      ]
+    },
+    {
+      "id": "run_hydrant_ne_00_hydrant_ne",
+      "label": "Cold: hydrant ne",
+      "category": "cold",
+      "file": "run_hydrant_ne_00_hydrant_ne.glb",
+      "thumb": "thumbs/run_hydrant_ne_00_hydrant_ne.png",
+      "size": [
+        7.56,
+        0.336,
+        0.494
+      ],
+      "tris": 188,
+      "pivot_at": [
+        -6.6082,
+        -1.6469,
+        -4.6
+      ]
+    },
+    {
+      "id": "run_hydrant_sw_00_hydrant_sw",
+      "label": "Cold: hydrant sw",
+      "category": "cold",
+      "file": "run_hydrant_sw_00_hydrant_sw.glb",
+      "thumb": "thumbs/run_hydrant_sw_00_hydrant_sw.png",
+      "size": [
+        1.464,
+        0.336,
+        0.494
+      ],
+      "tris": 188,
+      "pivot_at": [
+        -11.1206,
+        -1.6469,
+        20.6496
+      ]
+    },
+    {
+      "id": "run_signal_ne_00_poles_av",
+      "label": "Power: signal ne",
+      "category": "power",
+      "file": "run_signal_ne_00_poles_av.glb",
+      "thumb": "thumbs/run_signal_ne_00_poles_av.png",
+      "size": [
+        0.031,
+        0.317,
+        1.633
+      ],
+      "tris": 76,
+      "pivot_at": [
+        -0.75,
+        -0.7671,
+        2.4664
+      ]
+    },
+    {
+      "id": "run_signal_nw_00_poles_av",
+      "label": "Power: signal nw",
+      "category": "power",
+      "file": "run_signal_nw_00_poles_av.glb",
+      "thumb": "thumbs/run_signal_nw_00_poles_av.png",
+      "size": [
+        0.031,
+        0.317,
+        1.665
+      ],
+      "tris": 76,
+      "pivot_at": [
+        -11.7928,
+        -0.7671,
+        0.8174
+      ]
+    },
+    {
+      "id": "run_lamp_ne_00_poles_av",
+      "label": "Power: lamp ne",
+      "category": "power",
+      "file": "run_lamp_ne_00_poles_av.glb",
+      "thumb": "thumbs/run_lamp_ne_00_poles_av.png",
+      "size": [
+        0.031,
+        0.317,
+        1.515
+      ],
+      "tris": 76,
+      "pivot_at": [
+        -2.878,
+        -0.7671,
+        0.8924
+      ]
+    },
+    {
+      "id": "run_lamp_nw_00_poles_av",
+      "label": "Power: lamp nw",
+      "category": "power",
+      "file": "run_lamp_nw_00_poles_av.glb",
+      "thumb": "thumbs/run_lamp_nw_00_poles_av.png",
+      "size": [
+        0.031,
+        0.317,
+        1.623
+      ],
+      "tris": 76,
+      "pivot_at": [
+        -18.0,
+        -0.7671,
+        2.4614
+      ]
+    },
+    {
+      "id": "run_lamp_north_00_poles_north",
+      "label": "Power: lamp north",
+      "category": "power",
+      "file": "run_lamp_north_00_poles_north.glb",
+      "thumb": "thumbs/run_lamp_north_00_poles_north.png",
+      "size": [
+        10.44,
+        0.317,
+        0.03
+      ],
+      "tris": 76,
+      "pivot_at": [
+        -6.598,
+        -0.7671,
+        -28.3
+      ]
+    },
+    {
+      "id": "run_salvage_hut_meter_00_hut_power",
+      "label": "Power: salvage hut meter",
+      "category": "power",
+      "file": "run_salvage_hut_meter_00_hut_power.glb",
+      "thumb": "thumbs/run_salvage_hut_meter_00_hut_power.png",
+      "size": [
+        14.088,
+        0.267,
+        0.03
+      ],
+      "tris": 76,
+      "pivot_at": [
+        -8.422,
+        -0.7671,
+        31.0396
+      ]
+    },
+    {
+      "id": "run_ped_se_00_poles_south",
+      "label": "Power: ped se",
+      "category": "power",
+      "file": "run_ped_se_00_poles_south.glb",
+      "thumb": "thumbs/run_ped_se_00_poles_south.png",
+      "size": [
+        0.643,
+        0.317,
+        0.031
+      ],
+      "tris": 76,
+      "pivot_at": [
+        -1.0564,
+        -0.7671,
+        12.782
+      ]
+    },
+    {
+      "id": "run_ped_sw_00_poles_south",
+      "label": "Power: ped sw",
+      "category": "power",
+      "file": "run_ped_sw_00_poles_south.glb",
+      "thumb": "thumbs/run_ped_sw_00_poles_south.png",
+      "size": [
+        12.568,
+        0.317,
+        0.031
+      ],
+      "tris": 76,
+      "pivot_at": [
+        -7.662,
+        -0.7671,
+        12.782
+      ]
+    },
+    {
+      "id": "run_lamp_sw_00_poles_south",
+      "label": "Power: lamp sw",
+      "category": "power",
+      "file": "run_lamp_sw_00_poles_south.glb",
+      "thumb": "thumbs/run_lamp_sw_00_poles_south.png",
+      "size": [
+        10.44,
+        0.317,
+        0.031
+      ],
+      "tris": 76,
+      "pivot_at": [
+        -6.598,
+        -0.7671,
+        15.8996
+      ]
+    },
+    {
+      "id": "run_lamp_se_00_poles_south",
+      "label": "Power: lamp se",
+      "category": "power",
+      "file": "run_lamp_se_00_poles_south.glb",
+      "thumb": "thumbs/run_lamp_se_00_poles_south.png",
+      "size": [
+        4.893,
+        0.317,
+        0.031
+      ],
+      "tris": 76,
+      "pivot_at": [
+        1.0686,
+        -0.7671,
+        12.792
+      ]
+    },
+    {
+      "id": "run_tavern_bar_00_tav_cold_bar",
+      "label": "Cold: tavern bar",
+      "category": "cold",
+      "file": "run_tavern_bar_00_tav_cold_bar.glb",
+      "thumb": "thumbs/run_tavern_bar_00_tav_cold_bar.png",
+      "size": [
+        0.065,
+        1.059,
+        7.617
+      ],
+      "tris": 160,
+      "pivot_at": [
+        3.6884,
+        -0.6089,
+        -9.6917
+      ]
+    },
+    {
+      "id": "run_tavern_heater_00_tav_cold_heater",
+      "label": "Cold: tavern heater",
+      "category": "cold",
+      "file": "run_tavern_heater_00_tav_cold_heater.glb",
+      "thumb": "thumbs/run_tavern_heater_00_tav_cold_heater.png",
+      "size": [
+        0.556,
+        0.302,
+        2.351
+      ],
+      "tris": 224,
+      "pivot_at": [
+        6.742,
+        -0.89,
+        -17.5143
+      ]
+    },
+    {
+      "id": "run_tavern_prep_sink_00_tav_cold_prep",
+      "label": "Cold: tavern prep sink",
+      "category": "cold",
+      "file": "run_tavern_prep_sink_00_tav_cold_prep.glb",
+      "thumb": "thumbs/run_tavern_prep_sink_00_tav_cold_prep.png",
+      "size": [
+        0.151,
+        0.309,
+        1.055
+      ],
+      "tris": 208,
+      "pivot_at": [
+        7.0956,
+        0.8911,
+        -16.8693
+      ]
+    },
+    {
+      "id": "run_tavern_prep_sink_00_tav_hot_prep",
+      "label": "Hot: tavern prep sink",
+      "category": "hot",
+      "file": "run_tavern_prep_sink_00_tav_hot_prep.glb",
+      "thumb": "thumbs/run_tavern_prep_sink_00_tav_hot_prep.png",
+      "size": [
+        0.151,
+        0.459,
+        1.065
+      ],
+      "tris": 208,
+      "pivot_at": [
+        7.0956,
+        0.7411,
+        -17.0243
+      ]
+    },
+    {
+      "id": "run_tavern_prep_sink_00_tav_waste_prep",
+      "label": "Drain: tavern prep sink",
+      "category": "drain",
+      "file": "run_tavern_prep_sink_00_tav_waste_prep.glb",
+      "thumb": "thumbs/run_tavern_prep_sink_00_tav_waste_prep.png",
+      "size": [
+        0.139,
+        0.058,
+        1.583
+      ],
+      "tris": 104,
+      "pivot_at": [
+        6.8304,
+        0.4208,
+        -16.6686
+      ]
+    },
+    {
+      "id": "run_tavern_bar_00_tav_waste_bar",
+      "label": "Drain: tavern bar",
+      "category": "drain",
+      "file": "run_tavern_bar_00_tav_waste_bar.glb",
+      "thumb": "thumbs/run_tavern_bar_00_tav_waste_bar.png",
+      "size": [
+        0.058,
+        2.979,
+        9.679
+      ],
+      "tris": 132,
+      "pivot_at": [
+        3.75,
+        -2.6292,
+        -11.0604
+      ]
+    },
+    {
+      "id": "run_tavern_boiler_00_tav_gas_boiler",
+      "label": "Gas: tavern boiler",
+      "category": "gas",
+      "file": "run_tavern_boiler_00_tav_gas_boiler.glb",
+      "thumb": "thumbs/run_tavern_boiler_00_tav_gas_boiler.png",
+      "size": [
+        2.704,
+        1.218,
+        0.327
+      ],
+      "tris": 224,
+      "pivot_at": [
+        1.6018,
+        -2.0,
+        -18.9468
+      ]
+    },
+    {
+      "id": "run_tavern_radiators_00_tav_steam_saloon",
+      "label": "Steam: tavern radiators",
+      "category": "steam",
+      "file": "run_tavern_radiators_00_tav_steam_saloon.glb",
+      "thumb": "thumbs/run_tavern_radiators_00_tav_steam_saloon.png",
+      "size": [
+        0.506,
+        0.372,
+        0.12
+      ],
+      "tris": 176,
+      "pivot_at": [
+        0.4172,
+        -0.2221,
+        -4.1273
+      ]
+    },
+    {
+      "id": "run_tavern_radiators_01_tav_steam_saloon",
+      "label": "Steam: tavern radiators",
+      "category": "steam",
+      "file": "run_tavern_radiators_01_tav_steam_saloon.glb",
+      "thumb": "thumbs/run_tavern_radiators_01_tav_steam_saloon.png",
+      "size": [
+        0.506,
+        0.372,
+        0.12
+      ],
+      "tris": 176,
+      "pivot_at": [
+        0.4172,
+        -0.2221,
+        -7.1273
+      ]
+    },
+    {
+      "id": "run_tavern_radiators_02_tav_steam_saloon",
+      "label": "Steam: tavern radiators",
+      "category": "steam",
+      "file": "run_tavern_radiators_02_tav_steam_saloon.glb",
+      "thumb": "thumbs/run_tavern_radiators_02_tav_steam_saloon.png",
+      "size": [
+        0.506,
+        0.372,
+        0.12
+      ],
+      "tris": 176,
+      "pivot_at": [
+        0.4172,
+        -0.2221,
+        -10.1273
+      ]
+    },
+    {
+      "id": "run_tavern_radiators_03_tav_steam_saloon",
+      "label": "Steam: tavern radiators",
+      "category": "steam",
+      "file": "run_tavern_radiators_03_tav_steam_saloon.glb",
+      "thumb": "thumbs/run_tavern_radiators_03_tav_steam_saloon.png",
+      "size": [
+        0.506,
+        0.372,
+        0.12
+      ],
+      "tris": 176,
+      "pivot_at": [
+        0.4172,
+        -0.2221,
+        -13.1273
+      ]
+    },
+    {
+      "id": "run_tavern_heater_00_tav_power_heater",
+      "label": "Power: tavern heater",
+      "category": "power",
+      "file": "run_tavern_heater_00_tav_power_heater.glb",
+      "thumb": "thumbs/run_tavern_heater_00_tav_power_heater.png",
+      "size": [
+        6.083,
+        0.81,
+        5.904
+      ],
+      "tris": 172,
+      "pivot_at": [
+        3.1525,
+        -1.27,
+        -15.593
+      ]
+    },
+    {
+      "id": "run_tavern_oven_00_tav_power_oven",
+      "label": "Power: tavern oven",
+      "category": "power",
+      "file": "run_tavern_oven_00_tav_power_oven.glb",
+      "thumb": "thumbs/run_tavern_oven_00_tav_power_oven.png",
+      "size": [
+        3.688,
+        1.66,
+        5.848
+      ],
+      "tris": 172,
+      "pivot_at": [
+        1.955,
+        -0.5,
+        -15.565
+      ]
+    },
+    {
+      "id": "run_tavern_radiators_2_00_tav_steam_2",
+      "label": "Steam: tavern radiators 2",
+      "category": "steam",
+      "file": "run_tavern_radiators_2_00_tav_steam_2.glb",
+      "thumb": "thumbs/run_tavern_radiators_2_00_tav_steam_2.png",
+      "size": [
+        3.983,
+        0.168,
+        9.043
+      ],
+      "tris": 224,
+      "pivot_at": [
+        2.2615,
+        4.4815,
+        -4.6952
+      ]
+    },
+    {
+      "id": "run_tavern_radiators_2_01_tav_steam_2",
+      "label": "Steam: tavern radiators 2",
+      "category": "steam",
+      "file": "run_tavern_radiators_2_01_tav_steam_2.glb",
+      "thumb": "thumbs/run_tavern_radiators_2_01_tav_steam_2.png",
+      "size": [
+        0.306,
+        0.168,
+        2.139
+      ],
+      "tris": 224,
+      "pivot_at": [
+        0.1171,
+        4.4815,
+        -8.1468
+      ]
+    },
+    {
+      "id": "run_tavern_sink_2_00_tav_cold_sink_2",
+      "label": "Cold: tavern sink 2",
+      "category": "cold",
+      "file": "run_tavern_sink_2_00_tav_cold_sink_2.glb",
+      "thumb": "thumbs/run_tavern_sink_2_00_tav_cold_sink_2.png",
+      "size": [
+        0.181,
+        0.309,
+        0.955
+      ],
+      "tris": 208,
+      "pivot_at": [
+        7.1106,
+        5.2911,
+        -16.8193
+      ]
+    },
+    {
+      "id": "run_tavern_sink_2_00_tav_hot_sink_2",
+      "label": "Hot: tavern sink 2",
+      "category": "hot",
+      "file": "run_tavern_sink_2_00_tav_hot_sink_2.glb",
+      "thumb": "thumbs/run_tavern_sink_2_00_tav_hot_sink_2.png",
+      "size": [
+        0.181,
+        0.159,
+        0.645
+      ],
+      "tris": 208,
+      "pivot_at": [
+        7.1106,
+        5.4411,
+        -16.8143
+      ]
+    },
+    {
+      "id": "run_tavern_sink_2_00_tav_waste_sink_2",
+      "label": "Drain: tavern sink 2",
+      "category": "drain",
+      "file": "run_tavern_sink_2_00_tav_waste_sink_2.glb",
+      "thumb": "thumbs/run_tavern_sink_2_00_tav_waste_sink_2.png",
+      "size": [
+        0.279,
+        0.058,
+        1.323
+      ],
+      "tris": 104,
+      "pivot_at": [
+        7.0396,
+        5.0708,
+        -16.5386
+      ]
+    },
+    {
+      "id": "run_tavern_wc_2_00_tav_cold_wc_2",
+      "label": "Cold: tavern wc 2",
+      "category": "cold",
+      "file": "run_tavern_wc_2_00_tav_cold_wc_2.glb",
+      "thumb": "thumbs/run_tavern_wc_2_00_tav_cold_wc_2.png",
+      "size": [
+        0.146,
+        0.066,
+        1.005
+      ],
+      "tris": 160,
+      "pivot_at": [
+        7.0932,
+        4.8149,
+        -15.8552
+      ]
+    },
+    {
+      "id": "run_tavern_wc_2_00_tav_waste_wc_2",
+      "label": "Drain: tavern wc 2",
+      "category": "drain",
+      "file": "run_tavern_wc_2_00_tav_waste_wc_2.glb",
+      "thumb": "thumbs/run_tavern_wc_2_00_tav_waste_wc_2.png",
+      "size": [
+        0.109,
+        0.204,
+        0.781
+      ],
+      "tris": 216,
+      "pivot_at": [
+        6.8455,
+        4.4464,
+        -15.5513
+      ]
+    },
+    {
+      "id": "run_tavern_range_2_00_tav_gas_range_2",
+      "label": "Gas: tavern range 2",
+      "category": "gas",
+      "file": "run_tavern_range_2_00_tav_gas_range_2.glb",
+      "thumb": "thumbs/run_tavern_range_2_00_tav_gas_range_2.png",
+      "size": [
+        0.347,
+        0.074,
+        0.416
+      ],
+      "tris": 176,
+      "pivot_at": [
+        0.0766,
+        4.8307,
+        -18.6021
+      ]
+    },
+    {
+      "id": "run_tavern_radiators_3_00_tav_steam_3",
+      "label": "Steam: tavern radiators 3",
+      "category": "steam",
+      "file": "run_tavern_radiators_3_00_tav_steam_3.glb",
+      "thumb": "thumbs/run_tavern_radiators_3_00_tav_steam_3.png",
+      "size": [
+        3.983,
+        0.168,
+        9.043
+      ],
+      "tris": 224,
+      "pivot_at": [
+        2.2615,
+        7.4815,
+        -4.6952
+      ]
+    },
+    {
+      "id": "run_tavern_radiators_3_01_tav_steam_3",
+      "label": "Steam: tavern radiators 3",
+      "category": "steam",
+      "file": "run_tavern_radiators_3_01_tav_steam_3.glb",
+      "thumb": "thumbs/run_tavern_radiators_3_01_tav_steam_3.png",
+      "size": [
+        0.306,
+        0.168,
+        2.139
+      ],
+      "tris": 224,
+      "pivot_at": [
+        0.1171,
+        7.4815,
+        -8.1468
+      ]
+    },
+    {
+      "id": "run_tavern_sink_3_00_tav_cold_sink_3",
+      "label": "Cold: tavern sink 3",
+      "category": "cold",
+      "file": "run_tavern_sink_3_00_tav_cold_sink_3.glb",
+      "thumb": "thumbs/run_tavern_sink_3_00_tav_cold_sink_3.png",
+      "size": [
+        0.181,
+        0.309,
+        0.955
+      ],
+      "tris": 208,
+      "pivot_at": [
+        7.1106,
+        8.2911,
+        -16.8193
+      ]
+    },
+    {
+      "id": "run_tavern_sink_3_00_tav_hot_sink_3",
+      "label": "Hot: tavern sink 3",
+      "category": "hot",
+      "file": "run_tavern_sink_3_00_tav_hot_sink_3.glb",
+      "thumb": "thumbs/run_tavern_sink_3_00_tav_hot_sink_3.png",
+      "size": [
+        0.181,
+        0.159,
+        0.645
+      ],
+      "tris": 208,
+      "pivot_at": [
+        7.1106,
+        8.4411,
+        -16.8143
+      ]
+    },
+    {
+      "id": "run_tavern_sink_3_00_tav_waste_sink_3",
+      "label": "Drain: tavern sink 3",
+      "category": "drain",
+      "file": "run_tavern_sink_3_00_tav_waste_sink_3.glb",
+      "thumb": "thumbs/run_tavern_sink_3_00_tav_waste_sink_3.png",
+      "size": [
+        0.279,
+        0.058,
+        1.323
+      ],
+      "tris": 104,
+      "pivot_at": [
+        7.0396,
+        8.0708,
+        -16.5386
+      ]
+    },
+    {
+      "id": "run_tavern_wc_3_00_tav_cold_wc_3",
+      "label": "Cold: tavern wc 3",
+      "category": "cold",
+      "file": "run_tavern_wc_3_00_tav_cold_wc_3.glb",
+      "thumb": "thumbs/run_tavern_wc_3_00_tav_cold_wc_3.png",
+      "size": [
+        0.146,
+        0.066,
+        1.005
+      ],
+      "tris": 160,
+      "pivot_at": [
+        7.0932,
+        7.8149,
+        -15.8552
+      ]
+    },
+    {
+      "id": "run_tavern_wc_3_00_tav_waste_wc_3",
+      "label": "Drain: tavern wc 3",
+      "category": "drain",
+      "file": "run_tavern_wc_3_00_tav_waste_wc_3.glb",
+      "thumb": "thumbs/run_tavern_wc_3_00_tav_waste_wc_3.png",
+      "size": [
+        0.109,
+        0.204,
+        0.781
+      ],
+      "tris": 216,
+      "pivot_at": [
+        6.8455,
+        7.4464,
+        -15.5513
+      ]
+    },
+    {
+      "id": "run_tavern_range_3_00_tav_gas_range_3",
+      "label": "Gas: tavern range 3",
+      "category": "gas",
+      "file": "run_tavern_range_3_00_tav_gas_range_3.glb",
+      "thumb": "thumbs/run_tavern_range_3_00_tav_gas_range_3.png",
+      "size": [
+        0.347,
+        0.074,
+        0.416
+      ],
+      "tris": 176,
+      "pivot_at": [
+        0.0766,
+        7.8307,
+        -18.6021
+      ]
+    },
+    {
+      "id": "run_rowhouse_heater_00_row_cold_heater",
+      "label": "Cold: rowhouse heater",
+      "category": "cold",
+      "file": "run_rowhouse_heater_00_row_cold_heater.glb",
+      "thumb": "thumbs/run_rowhouse_heater_00_row_cold_heater.png",
+      "size": [
+        2.014,
+        1.772,
+        0.067
+      ],
+      "tris": 176,
+      "pivot_at": [
+        11.007,
+        -0.8124,
+        -10.825
+      ]
+    },
+    {
+      "id": "run_rowhouse_sink_00_row_cold_sink",
+      "label": "Cold: rowhouse sink",
+      "category": "cold",
+      "file": "run_rowhouse_sink_00_row_cold_sink.glb",
+      "thumb": "thumbs/run_rowhouse_sink_00_row_cold_sink.png",
+      "size": [
+        1.187,
+        1.159,
+        0.033
+      ],
+      "tris": 160,
+      "pivot_at": [
+        12.6076,
+        -0.8089,
+        -15.28
+      ]
+    },
+    {
+      "id": "run_rowhouse_sink_00_row_hot_sink",
+      "label": "Hot: rowhouse sink",
+      "category": "hot",
+      "file": "run_rowhouse_sink_00_row_hot_sink.glb",
+      "thumb": "thumbs/run_rowhouse_sink_00_row_hot_sink.png",
+      "size": [
+        0.795,
+        1.309,
+        0.697
+      ],
+      "tris": 208,
+      "pivot_at": [
+        12.8036,
+        -0.9589,
+        -15.4517
+      ]
+    },
+    {
+      "id": "run_rowhouse_sink_00_row_waste_sink",
+      "label": "Drain: rowhouse sink",
+      "category": "drain",
+      "file": "run_rowhouse_sink_00_row_waste_sink.glb",
+      "thumb": "thumbs/run_rowhouse_sink_00_row_waste_sink.png",
+      "size": [
+        3.965,
+        0.979,
+        0.058
+      ],
+      "tris": 132,
+      "pivot_at": [
+        11.1966,
+        -1.1292,
+        -15.2
+      ]
+    },
+    {
+      "id": "run_rowhouse_wc_00_row_cold_wc",
+      "label": "Cold: rowhouse wc",
+      "category": "cold",
+      "file": "run_rowhouse_wc_00_row_cold_wc.glb",
+      "thumb": "thumbs/run_rowhouse_wc_00_row_cold_wc.png",
+      "size": [
+        1.746,
+        0.066,
+        0.76
+      ],
+      "tris": 160,
+      "pivot_at": [
+        8.2908,
+        7.0649,
+        -15.6277
+      ]
+    },
+    {
+      "id": "run_rowhouse_wc_00_row_waste_wc",
+      "label": "Drain: rowhouse wc",
+      "category": "drain",
+      "file": "run_rowhouse_wc_00_row_waste_wc.glb",
+      "thumb": "thumbs/run_rowhouse_wc_00_row_waste_wc.png",
+      "size": [
+        1.528,
+        0.204,
+        0.998
+      ],
+      "tris": 260,
+      "pivot_at": [
+        8.4498,
+        6.6964,
+        -15.8546
+      ]
+    },
+    {
+      "id": "run_rowhouse_heater_00_row_power_heater",
+      "label": "Power: rowhouse heater",
+      "category": "power",
+      "file": "run_rowhouse_heater_00_row_power_heater.glb",
+      "thumb": "thumbs/run_rowhouse_heater_00_row_power_heater.png",
+      "size": [
+        0.604,
+        1.43,
+        4.043
+      ],
+      "tris": 172,
+      "pivot_at": [
+        9.607,
+        0.58,
+        -9.1125
+      ]
+    },
+    {
+      "id": "run_loft_mop_0_00_loft_cold_mops",
+      "label": "Cold: loft mop 0",
+      "category": "cold",
+      "file": "run_loft_mop_0_00_loft_cold_mops.glb",
+      "thumb": "thumbs/run_loft_mop_0_00_loft_cold_mops.png",
+      "size": [
+        0.583,
+        0.087,
+        0.513
+      ],
+      "tris": 160,
+      "pivot_at": [
+        -14.9033,
+        1.7246,
+        -17.7433
+      ]
+    },
+    {
+      "id": "run_loft_mop_2_00_loft_cold_mops",
+      "label": "Cold: loft mop 2",
+      "category": "cold",
+      "file": "run_loft_mop_2_00_loft_cold_mops.glb",
+      "thumb": "thumbs/run_loft_mop_2_00_loft_cold_mops.png",
+      "size": [
+        0.583,
+        0.087,
+        0.513
+      ],
+      "tris": 160,
+      "pivot_at": [
+        -14.9033,
+        5.6246,
+        -17.7433
+      ]
+    },
+    {
+      "id": "run_loft_mop_3_00_loft_cold_mops",
+      "label": "Cold: loft mop 3",
+      "category": "cold",
+      "file": "run_loft_mop_3_00_loft_cold_mops.glb",
+      "thumb": "thumbs/run_loft_mop_3_00_loft_cold_mops.png",
+      "size": [
+        0.583,
+        0.087,
+        0.513
+      ],
+      "tris": 160,
+      "pivot_at": [
+        -14.9033,
+        10.1246,
+        -17.7433
+      ]
+    },
+    {
+      "id": "run_loft_pump_00_loft_power_pump",
+      "label": "Power: loft pump",
+      "category": "power",
+      "file": "run_loft_pump_00_loft_power_pump.glb",
+      "thumb": "thumbs/run_loft_pump_00_loft_power_pump.png",
+      "size": [
+        5.01,
+        2.893,
+        10.364
+      ],
+      "tris": 172,
+      "pivot_at": [
+        -19.3578,
+        1.17,
+        -9.37
+      ]
+    },
+    {
+      "id": "run_loft_mop_0_00_loft_waste_mop_0",
+      "label": "Drain: loft mop 0",
+      "category": "drain",
+      "file": "run_loft_mop_0_00_loft_waste_mop_0.glb",
+      "thumb": "thumbs/run_loft_mop_0_00_loft_waste_mop_0.png",
+      "size": [
+        0.204,
+        0.204,
+        0.834
+      ],
+      "tris": 216,
+      "pivot_at": [
+        -14.8966,
+        0.5464,
+        -17.725
+      ]
+    },
+    {
+      "id": "run_loft_mop_2_00_loft_waste_mop_2",
+      "label": "Drain: loft mop 2",
+      "category": "drain",
+      "file": "run_loft_mop_2_00_loft_waste_mop_2.glb",
+      "thumb": "thumbs/run_loft_mop_2_00_loft_waste_mop_2.png",
+      "size": [
+        0.204,
+        0.204,
+        0.834
+      ],
+      "tris": 216,
+      "pivot_at": [
+        -14.8966,
+        4.4464,
+        -17.725
+      ]
+    },
+    {
+      "id": "run_loft_mop_3_00_loft_waste_mop_3",
+      "label": "Drain: loft mop 3",
+      "category": "drain",
+      "file": "run_loft_mop_3_00_loft_waste_mop_3.glb",
+      "thumb": "thumbs/run_loft_mop_3_00_loft_waste_mop_3.png",
+      "size": [
+        0.204,
+        0.204,
+        0.834
+      ],
+      "tris": 216,
+      "pivot_at": [
+        -14.8966,
+        8.9464,
+        -17.725
+      ]
+    },
+    {
+      "id": "run_quonset_lift_00_q_power_lift",
+      "label": "Power: quonset lift",
+      "category": "power",
+      "file": "run_quonset_lift_00_q_power_lift.glb",
+      "thumb": "thumbs/run_quonset_lift_00_q_power_lift.png",
+      "size": [
+        9.531,
+        1.467,
+        6.83
+      ],
+      "tris": 172,
+      "pivot_at": [
+        6.42,
+        -0.1671,
+        23.3496
+      ]
+    },
+    {
+      "id": "run_quonset_compressor_00_q_power_compressor",
+      "label": "Power: quonset compressor",
+      "category": "power",
+      "file": "run_quonset_compressor_00_q_power_compressor.glb",
+      "thumb": "thumbs/run_quonset_compressor_00_q_power_compressor.png",
+      "size": [
+        14.774,
+        1.463,
+        2.824
+      ],
+      "tris": 172,
+      "pivot_at": [
+        9.045,
+        -0.1635,
+        18.5496
+      ]
+    }
+  ]
+}

@@ -650,8 +650,8 @@ def run(kit_id, label, materials, parts, extra=None, bevel=0.008, uv="smart", fm
         pa = list(ob["pivot_at"])
         if opts.get("place_frame"):  # authored in a place's frame (room shells, service runs): it sits at pivot_at
             entry["pivot_at"] = [round(v, 4) for v in pa]
-        elif abs(pa[0]) > 0.02 or abs(pa[2]) > 0.02:  # the builder's origin (a pole's foot), from the pivot
-            entry["origin"] = [round(-v, 4) for v in pa]
+        elif abs(pa[0]) > 0.02 or abs(pa[2]) > 0.02 or opts.get("keep_origin"):  # the builder's origin (a pole's foot,
+            entry["origin"] = [round(-v, 4) for v in pa]                       # an opening's middle), from the pivot
         meta = json.loads(json.dumps(opts.get("meta", {})))
         # ports [x, y, z] and surfaces [x0, x1, z0, z1, y] are written in the builder's frame (three.js axes):
         # move them to the part's pivot
