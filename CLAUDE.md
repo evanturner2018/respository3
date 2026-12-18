@@ -57,6 +57,12 @@ in mobile Safari and keep changes small and reliable. Prototype stage: prefer si
   never the scene files. Its brick walls and the neighbours' fronts are masonry bays laid by the data; the café kit
   only lines them (plaster, tile) and fits their windows. Its plants and street trees are nature parts (a parts
   entry with `"kit": "nature"`, placed by their root with `place_by: "origin"`).
+  City block (`block`, `block_runs`): a second generated place, `tools/data/city_block.json`, laid out the same way:
+  25 lots round a 90 x 60 m block, the mains under its four streets and every building's own services. Its streets
+  are the café corner's, turned onto each corner (`tools/build_block_kit.py` imports the street kit's builders and
+  asserts the widths match); fronts and side walls are masonry bays with the street kit's shopfronts and the block
+  kit's sashes; the floors above are plain masses. The data's `site` (building lines, widths, yards, fences) and its
+  tree pit rows drive the kit, so rebuild the kit after moving a pit.
 - A kit.json may carry `looks`: style presets the viewer applies to the kit's shared materials
   (`{id, label, materials: {"<name or prefix*>": {roughness, metalness, emissiveIntensity, opacity, envMapIntensity,
   color: "#rrggbb"}}}`). The first look is the default, applied on load (usually the kit as built, `materials: {}`).
