@@ -2655,5 +2655,16 @@
       ],
       "tris": 80
     }
-  ]
+  ],
+  "vary": {
+    "cafe_ceiling": "blend",
+    "cafe_plaster": "blend",
+    "cafe_plaster_white": "blend",
+    "cafe_stainless": "blend",
+    "cafe_concrete": "blend",
+    "cafe_boh_floor": "blend",
+    "cafe_chalk": "blend",
+    "cafe_paint_green": "blend",
+    "cafe_glass": "blend"
+  }
 }

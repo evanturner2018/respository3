@@ -43,6 +43,7 @@ export function createViewport(canvas) {
   const sun = new THREE.DirectionalLight(0xffffff, 1.6);
   sun.position.set(4, 8, 5);
   const grid = new THREE.GridHelper(20, 40, 0x3a414d, 0x262b34); // 0.5 m cells
+  grid.position.y = -0.01; // just under y = 0, so a floor or road laid there hides it instead of flickering with it
   const sky = new THREE.HemisphereLight(0x5a6fb0, 0x3a1430, 0); // night fill: city-glow blue above, magenta bounce below
   scene.add(sun, sky, grid);
 

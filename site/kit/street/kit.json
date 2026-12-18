@@ -94,7 +94,7 @@
         0.45,
         5.79
       ],
-      "tris": 240,
+      "tris": 264,
       "pivot_at": [
         22.835,
         -0.3,
@@ -112,7 +112,7 @@
         0.45,
         28.1
       ],
-      "tris": 72,
+      "tris": 88,
       "pivot_at": [
         -2.765,
         -0.3,
@@ -148,7 +148,7 @@
         0.45,
         11.76
       ],
-      "tris": 252,
+      "tris": 268,
       "pivot_at": [
         16.0,
         -0.3,
@@ -605,5 +605,15 @@
       ],
       "tris": 928
     }
-  ]
+  ],
+  "vary": {
+    "street_sidewalk": "turn",
+    "street_asphalt": "blend",
+    "street_curb": "blend",
+    "street_soil": "blend",
+    "street_mud": "blend",
+    "street_rust": "blend",
+    "street_steel": "blend",
+    "street_glass": "blend"
+  }
 }

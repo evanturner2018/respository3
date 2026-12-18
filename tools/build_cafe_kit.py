@@ -24,7 +24,7 @@ import random
 import tempfile
 
 import textures as tx
-from kitlib import B, Bc, Cx, Cy, Cz, Lathe, Lump, R, Ring, Tube, V, flat, glyphs, loft, mat, ring_pts, run
+from kitlib import B, Bc, Cx, Cy, Cz, Lathe, Lump, R, Ring, Tube, V, flat, glyphs, loft, mat, ring_pts, run, weld
 
 TEX = tempfile.mkdtemp(prefix="cafe_tex_")
 
@@ -161,9 +161,7 @@ def text_lines(bm, lines, x0, y_top, z, cell, m, seed, line_gap=1.8, word=4):
 
 def wall(bm, along, a0, a1, t0, t1, y0, y1, m, holes=()):
     """A wall running along 'x' or 'z' from a0 to a1, t0..t1 thick, y0..y1 high, with holes (h0, h1, hy0, hy1).
-    Built as one closed mesh: a grid of blocks cut at every hole edge, the blocks in a hole left out, the faces
-    where blocks meet removed and the rest welded, so no seam or crack shows where the pieces join."""
-    from kitlib import bmesh
+    Built as one closed mesh: a grid of blocks cut at every hole edge, the blocks in a hole left out, welded."""
     lo, hi = sorted((a0, a1))
     hs = [(min(h[:2]), max(h[:2]), max(y0, h[2]), min(y1, h[3])) for h in holes]
     xs = sorted({lo, hi, *(c for h in hs for c in h[:2] if lo < c < hi)})
@@ -177,12 +175,7 @@ def wall(bm, along, a0, a1, t0, t1, y0, y1, m, holes=()):
             if any(h0 < bm_ < h1 and hy0 < cm < hy1 for h0, h1, hy0, hy1 in hs):
                 continue
             verts += B(bm, (b0, b1), (c0, c1), (t0, t1), m) if along == "x" else B(bm, (t0, t1), (c0, c1), (b0, b1), m)
-    faces = {f for v in verts for f in v.link_faces}
-    at = {}
-    for f in faces:                                     # faces two blocks share sit at the same centre
-        at.setdefault(tuple(round(c, 5) for c in f.calc_center_median()), []).append(f)
-    bmesh.ops.delete(bm, geom=[f for fs in at.values() if len(fs) > 1 for f in fs], context="FACES_ONLY")
-    bmesh.ops.remove_doubles(bm, verts=[v for v in verts if v.is_valid], dist=1e-5)
+    weld(bm, verts)
 
 
 def faucet(bm, base, reach=0.12, height=0.12, m="chrome", handles=True, yaw_out=0):

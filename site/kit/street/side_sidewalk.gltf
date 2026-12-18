@@ -127,7 +127,7 @@
 		{
 			"bufferView":0,
 			"componentType":5126,
-			"count":120,
+			"count":104,
 			"max":[
 				2.43500018119812,
 				0.45000001788139343,
@@ -143,19 +143,19 @@
 		{
 			"bufferView":1,
 			"componentType":5126,
-			"count":120,
+			"count":104,
 			"type":"VEC3"
 		},
 		{
 			"bufferView":2,
 			"componentType":5126,
-			"count":120,
+			"count":104,
 			"type":"VEC2"
 		},
 		{
 			"bufferView":3,
 			"componentType":5123,
-			"count":180,
+			"count":228,
 			"type":"SCALAR"
 		},
 		{
@@ -196,50 +196,50 @@
 	"bufferViews":[
 		{
 			"buffer":0,
-			"byteLength":1440,
+			"byteLength":1248,
 			"byteOffset":0,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":1440,
-			"byteOffset":1440,
+			"byteLength":1248,
+			"byteOffset":1248,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":960,
-			"byteOffset":2880,
+			"byteLength":832,
+			"byteOffset":2496,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":360,
-			"byteOffset":3840,
+			"byteLength":456,
+			"byteOffset":3328,
 			"target":34963
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":4200,
+			"byteOffset":3784,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":4488,
+			"byteOffset":4072,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":192,
-			"byteOffset":4776,
+			"byteOffset":4360,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":72,
-			"byteOffset":4968,
+			"byteOffset":4552,
 			"target":34963
 		}
 	],
@@ -251,7 +251,7 @@
 	],
 	"buffers":[
 		{
-			"byteLength":5040,
+			"byteLength":4624,
 			"uri":"side_sidewalk.bin"
 		}
 	]

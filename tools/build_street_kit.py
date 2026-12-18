@@ -24,7 +24,7 @@ import tempfile
 
 import masonry_layout as ml
 import textures as tx
-from kitlib import B, Bc, Cx, Cy, Cz, Lathe, Lump, Matrix, R, Ring, Tube, V, Vector, box, cyl, flat, glyphs, mat, run, rz
+from kitlib import B, Bc, Cx, Cy, Cz, Lathe, Lump, Matrix, R, Ring, Tube, V, Vector, box, cyl, flat, glyphs, mat, run, rz, weld
 
 TEX = tempfile.mkdtemp(prefix="street_tex_")
 
@@ -145,27 +145,20 @@ def ribbon(bm, pts, w, h, m, segs=10):
         f.material_index = _M[m]
 
 
-def rects_minus(x0, x1, z0, z1, holes):
-    """Splits a rectangle into rectangles that leave out the holes (x0, x1, z0, z1): strips along x."""
+def slab(bm, x0, x1, z0, z1, y0, y1, m, holes=()):
+    """A slab with rectangular holes, as one welded mesh: blocks on a grid cut at every hole edge (so the top has no
+    seam lines where blocks meet), the blocks in a hole left out."""
+    x0, x1, z0, z1 = min(x0, x1), max(x0, x1), min(z0, z1), max(z0, z1)
     hs = [(max(a, x0), min(b, x1), max(c, z0), min(d, z1)) for a, b, c, d in holes]
     hs = [h for h in hs if h[0] < h[1] and h[2] < h[3]]
-    xs = sorted({x0, x1, *[h[0] for h in hs], *[h[1] for h in hs]})
-    out = []
+    xs = sorted({x0, x1, *(v for h in hs for v in h[:2])})
+    zs = sorted({z0, z1, *(v for h in hs for v in h[2:])})
+    verts = []
     for a, b in zip(xs, xs[1:]):
-        cuts = sorted((h[2], h[3]) for h in hs if h[0] < b and h[1] > a)
-        z = z0
-        for c, d in cuts:
-            if c > z:
-                out.append((a, b, z, c))
-            z = max(z, d)
-        if z < z1:
-            out.append((a, b, z, z1))
-    return out
-
-
-def slab(bm, x0, x1, z0, z1, y0, y1, m, holes=()):
-    for a, b, c, d in rects_minus(x0, x1, z0, z1, holes):
-        B(bm, (a, b), (y0, y1), (c, d), m)
+        for c, d in zip(zs, zs[1:]):
+            if not any(h[0] < (a + b) / 2 < h[1] and h[2] < (c + d) / 2 < h[3] for h in hs):
+                verts += B(bm, (a, b), (y0, y1), (c, d), m)
+    weld(bm, verts)
 
 
 # =========================================================================== ground (modelled in the café's frame)

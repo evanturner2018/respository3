@@ -2,7 +2,14 @@
 
 Everything is built from periodic noise (filtered in the frequency domain), so every map tiles
 without seams. Each `make_*` writes base colour, roughness and normal maps and returns their paths.
+
+A tiling material's maker is marked @tiling: its noise has no features bigger than a third of the tile, so no tile
+carries one big blotch in the same spot as its neighbours, and its paths come back with `vary`, how the viewer
+breaks up the repeats (kit.json "vary"): "blend" draws each tile at a random offset and blends the seams (grime,
+paint, asphalt), "turn" flips and tones each tile at random without moving it (a texture that is one cell of a
+pattern, like a sidewalk flag with its joints at the edges). Regular patterns (brick, tile, tin) have neither.
 """
+import functools
 import math
 import os
 
@@ -10,18 +17,40 @@ import numpy as np
 from PIL import Image
 
 SIZE = 512
+_LOWCUT = [0.0]  # cycles per tile below which noise is faded out; @tiling makers set it while they run
 
 
-def noise(seed, beta=2.0, stretch=(1.0, 1.0), size=SIZE):
+def tiling(vary):
+    """Marks a tiling material's maker (see the module notes): while it runs, noise loses the frequencies below 3
+    cycles a tile, and its result carries vary ("blend" or "turn")."""
+    def mark(fn):
+        @functools.wraps(fn)
+        def make(*args, **kwargs):
+            outer, _LOWCUT[0] = _LOWCUT[0], 3.0
+            try:
+                return {**fn(*args, **kwargs), "vary": vary}
+            finally:
+                _LOWCUT[0] = outer
+        return make
+    return mark
+
+
+def noise(seed, beta=2.0, stretch=(1.0, 1.0), size=SIZE, lowcut=None):
     """Tiling fractal noise in 0..1. beta: higher = smoother. stretch: (x, y) frequency scale; a small x
-    value gives vertical streaks (drips, rain stains), a small y value horizontal ones (brushing)."""
+    value gives vertical streaks (drips, rain stains), a small y value horizontal ones (brushing).
+    lowcut (cycles per tile, default the @tiling maker's): fades out the lowest frequencies. A smooth noise is
+    otherwise mostly its four lowest waves, along x and y, so every tile gets one blob in the same place."""
     rng = np.random.default_rng(seed)
     f = np.fft.fft2(rng.standard_normal((size, size)))
     fy = np.fft.fftfreq(size)[:, None] * stretch[1]
     fx = np.fft.fftfreq(size)[None, :] * stretch[0]
     r = np.sqrt(fx * fx + fy * fy)
     r[0, 0] = 1
-    out = np.real(np.fft.ifft2(f / r ** (beta / 2)))
+    f = f / r ** (beta / 2)
+    cut = _LOWCUT[0] if lowcut is None else lowcut
+    if cut:
+        f = f * (1 - np.exp(-(r * size / cut) ** 4))
+    out = np.real(np.fft.ifft2(f))
     out -= out.min()
     return out / out.max()
 
@@ -60,6 +89,7 @@ def _write(out, name, color, rough, height, nstrength):
                 normal_tex=save(base + "_normal.jpg", normal_from_height(height, nstrength), quality=92))
 
 
+@tiling("blend")
 def make_concrete(out, name="concrete", tint=(0.42, 0.41, 0.40), seed=1):
     blotch = noise(seed, 2.6)
     grain = noise(seed + 1, 0.6)
@@ -70,6 +100,7 @@ def make_concrete(out, name="concrete", tint=(0.42, 0.41, 0.40), seed=1):
     return _write(out, name, color, rough, grain * 0.6 + blotch * 0.4, 1.6)
 
 
+@tiling("blend")
 def make_ground(out, name="ground", seed=11):
     grain = noise(seed, 0.4)
     blotch = noise(seed + 1, 2.8)
@@ -79,6 +110,7 @@ def make_ground(out, name="ground", seed=11):
     return _write(out, name, color, rough, grain, 2.2)
 
 
+@tiling("blend")
 def make_paint(out, name, paint, seed):
     wear = noise(seed, 2.4)
     chips = noise(seed + 1, 1.2)
@@ -93,6 +125,7 @@ def make_paint(out, name, paint, seed):
     return _write(out, name, color, rough, chips * 0.3 - bare * 0.4 + rust * 0.5, 1.4)
 
 
+@tiling("blend")
 def make_rust(out, name="rust", seed=21):
     a, b, c = noise(seed, 2.2), noise(seed + 1, 0.9), noise(seed + 2, 2.6)
     color = lerp((0.42, 0.20, 0.08), (0.18, 0.08, 0.04), a)
@@ -102,6 +135,7 @@ def make_rust(out, name="rust", seed=21):
     return _write(out, name, color, rough, b * 0.7 + a * 0.3, 2.4)
 
 
+@tiling("blend")
 def make_metal(out, name="metal", seed=31):
     brushed = noise(seed, 1.6, stretch=(1.0, 0.05))  # horizontal brushing
     grime = noise(seed + 1, 2.5)
@@ -132,6 +166,7 @@ def make_brick(out, name, tints, seed=41):
     return mats
 
 
+@tiling("blend")
 def make_mortar(out, name="mortar", tint=(0.52, 0.50, 0.46), seed=51):
     """Sandy lime mortar: grains of sand in a pale binder, a little grime."""
     grain = noise(seed, 0.3)
@@ -252,6 +287,7 @@ def make_brick_wall(out, name="brickwall", seed=91, tint=(0.46, 0.20, 0.13)):
     return _write(out, name, color, rough, (1 - joint) * 0.7 + grain * 0.2, 3.0)
 
 
+@tiling("blend")
 def make_plaster(out, name="plaster", seed=101, paint=(0.80, 0.77, 0.70)):
     """Painted plaster."""
     roller = noise(seed, 1.0, stretch=(1.0, 0.3))
@@ -262,6 +298,7 @@ def make_plaster(out, name="plaster", seed=101, paint=(0.80, 0.77, 0.70)):
 
 
 
+@tiling("blend")
 def make_glass(out, name="glass", seed=301, tint=(0.05, 0.07, 0.07)):
     """Window glass as left: a light film of dust, dried rain spots, rain runs and wiped smears. Roughness carries
     most of it, so reflections break up differently on every pane (cube UVs at a real tile size give each pane its own
@@ -301,6 +338,7 @@ def make_marble(out, name="marble", seed=121):
     return _write(out, name, color, rough, v * 0.1, 0.5)
 
 
+@tiling("blend")
 def make_sidewalk(out, name="sidewalk", seed=131):
     """Broom-finished concrete sidewalk with ground-in dirt and old chewing gum spots."""
     grain = noise(seed, 0.4)
@@ -314,6 +352,7 @@ def make_sidewalk(out, name="sidewalk", seed=131):
     return _write(out, name, color, rough, grain * 0.5 + broom * 0.3 + gum * 0.2, 1.6)
 
 
+@tiling("blend")
 def make_asphalt(out, name="asphalt", seed=141):
     """Worn asphalt: aggregate showing through, darker oily wheel paths, tar-sealed cracks."""
     grain = noise(seed, 0.3)
@@ -348,6 +387,7 @@ def make_stone(out, name="rubble", seed=151):
     return _write(out, name, color, rough * np.ones_like(u), (1 - joint) * 0.8 + grain * 0.2, 3.0)
 
 
+@tiling("blend")
 def make_chalk(out, name="chalkboard", seed=161):
     """Slate chalkboard with smeared chalk dust."""
     smear = noise(seed, 2.2, stretch=(1.0, 0.4))
@@ -357,6 +397,7 @@ def make_chalk(out, name="chalkboard", seed=161):
 
 
 # --------------------------------------------------------------------------- street (tools/build_street_kit.py)
+@tiling("turn")
 def make_flag(out, name="flag", seed=171):
     """One 5 x 5 ft broom-finished sidewalk flag with its scored joint at the tile edge (map at tile=1.524)."""
     u, v = _grid()
@@ -366,7 +407,7 @@ def make_flag(out, name="flag", seed=171):
     broom = noise(seed + 1, 0.8, stretch=(1.0, 0.05))
     blotch = noise(seed + 2, 2.8)
     gum = smooth_step(noise(seed + 3, 0.15), 0.93, 0.95)
-    color = lerp((0.60, 0.59, 0.56), (0.38, 0.37, 0.35), smooth_step(blotch, 0.4, 0.9) * 0.5)
+    color = lerp((0.60, 0.59, 0.56), (0.38, 0.37, 0.35), smooth_step(blotch, 0.4, 0.9) * 0.3)
     color = color * (0.9 + 0.14 * grain[..., None] + 0.05 * broom[..., None])
     color = lerp(color, (0.17, 0.17, 0.18), gum * 0.8)
     height = grain * 0.5 + broom * 0.3 - joint
@@ -375,6 +416,7 @@ def make_flag(out, name="flag", seed=171):
     return _write(out, name, color, rough, height, 1.8)
 
 
+@tiling("blend")
 def make_granite(out, name="granite", seed=191):
     """Grey speckled granite (curbs)."""
     a, b = noise(seed, 0.2), noise(seed + 1, 0.5)
@@ -385,6 +427,7 @@ def make_granite(out, name="granite", seed=191):
     return _write(out, name, color, 0.75 - 0.15 * fleck, b * 0.4 + fleck * 0.2, 1.0)
 
 
+@tiling("blend")
 def make_soil(out, name="soil", seed=201, wet=0.0):
     """Dug soil with stones; wet darkens it toward mud."""
     a, b, c = noise(seed, 0.5), noise(seed + 1, 2.2), noise(seed + 2, 0.25)
