@@ -48,7 +48,7 @@
       ],
       "tris": 88,
       "pivot_at": [
-        -60.7,
+        -56.9844,
         -1.7016,
         -0.0
       ]
@@ -66,7 +66,7 @@
       ],
       "tris": 88,
       "pivot_at": [
-        60.7,
+        56.9844,
         -1.7016,
         -0.0
       ]
@@ -78,7 +78,7 @@
       "file": "run_north_water.glb",
       "thumb": "thumbs/run_north_water.png",
       "size": [
-        121.614,
+        114.183,
         0.273,
         0.273
       ],
@@ -86,7 +86,7 @@
       "pivot_at": [
         0.0,
         -1.6366,
-        -42.67
+        -40.95
       ]
     },
     {
@@ -96,7 +96,7 @@
       "file": "run_south_water.glb",
       "thumb": "thumbs/run_south_water.png",
       "size": [
-        121.614,
+        114.183,
         0.273,
         0.273
       ],
@@ -104,7 +104,7 @@
       "pivot_at": [
         0.0,
         -1.6366,
-        42.67
+        40.95
       ]
     },
     {
@@ -120,7 +120,7 @@
       ],
       "tris": 88,
       "pivot_at": [
-        -51.9,
+        -50.6772,
         -1.2366,
         -0.0
       ]
@@ -138,7 +138,7 @@
       ],
       "tris": 88,
       "pivot_at": [
-        51.9,
+        50.6772,
         -1.2366,
         -0.0
       ]
@@ -150,7 +150,7 @@
       "file": "run_north_gas.glb",
       "thumb": "thumbs/run_north_gas.png",
       "size": [
-        103.963,
+        101.517,
         0.208,
         0.208
       ],
@@ -158,7 +158,7 @@
       "pivot_at": [
         0.0,
         -1.2041,
-        -35.6
+        -34.6876
       ]
     },
     {
@@ -168,7 +168,7 @@
       "file": "run_south_gas.glb",
       "thumb": "thumbs/run_south_gas.png",
       "size": [
-        103.963,
+        101.517,
         0.208,
         0.208
       ],
@@ -176,7 +176,7 @@
       "pivot_at": [
         0.0,
         -1.2041,
-        35.6
+        34.6876
       ]
     },
     {
@@ -192,7 +192,7 @@
       ],
       "tris": 44,
       "pivot_at": [
-        -48.49,
+        -46.8172,
         -0.8034,
         -0.0
       ]
@@ -210,7 +210,7 @@
       ],
       "tris": 44,
       "pivot_at": [
-        48.49,
+        46.8172,
         -0.8034,
         -0.0
       ]
@@ -222,7 +222,7 @@
       "file": "run_north_power.glb",
       "thumb": "thumbs/run_north_power.png",
       "size": [
-        97.087,
+        93.741,
         0.12,
         0.107
       ],
@@ -230,7 +230,7 @@
       "pivot_at": [
         0.0,
         -0.8098,
-        -32.57
+        -31.2076
       ]
     },
     {
@@ -240,7 +240,7 @@
       "file": "run_south_power.glb",
       "thumb": "thumbs/run_south_power.png",
       "size": [
-        97.087,
+        93.741,
         0.12,
         0.107
       ],
@@ -248,7 +248,7 @@
       "pivot_at": [
         0.0,
         -0.8098,
-        32.57
+        31.2076
       ]
     },
     {
@@ -264,7 +264,7 @@
       ],
       "tris": 44,
       "pivot_at": [
-        -56.295,
+        -53.5344,
         -3.7337,
         -0.0
       ]
@@ -282,7 +282,7 @@
       ],
       "tris": 44,
       "pivot_at": [
-        56.295,
+        53.5344,
         -3.7337,
         -0.0
       ]
@@ -294,7 +294,7 @@
       "file": "run_north_sewer.glb",
       "thumb": "thumbs/run_north_sewer.png",
       "size": [
-        112.748,
+        107.227,
         0.353,
         0.315
       ],
@@ -302,7 +302,7 @@
       "pivot_at": [
         -0.0789,
         -3.6764,
-        -39.12
+        -37.62
       ]
     },
     {
@@ -312,7 +312,7 @@
       "file": "run_south_sewer.glb",
       "thumb": "thumbs/run_south_sewer.png",
       "size": [
-        112.748,
+        107.227,
         0.353,
         0.315
       ],
@@ -320,7 +320,7 @@
       "pivot_at": [
         -0.0789,
         -3.6764,
-        39.12
+        37.62
       ]
     },
     {
@@ -330,15 +330,15 @@
       "file": "run_lead_nw_av.glb",
       "thumb": "thumbs/run_lead_nw_av.png",
       "size": [
-        5.606,
-        1.682,
-        10.107
+        4.068,
+        1.676,
+        9.02
       ],
       "tris": 172,
       "pivot_at": [
-        -53.65,
+        -51.6583,
         -2.6764,
-        -34.0662
+        -33.1101
       ]
     },
     {
@@ -348,15 +348,15 @@
       "file": "run_lead_nw_side.glb",
       "thumb": "thumbs/run_lead_nw_side.png",
       "size": [
-        11.053,
-        1.682,
-        4.35
+        9.725,
+        1.676,
+        3.762
       ],
       "tris": 172,
       "pivot_at": [
-        -50.7686,
+        -48.6719,
         -2.6764,
-        -37.1025
+        -35.8963
       ]
     },
     {
@@ -366,15 +366,15 @@
       "file": "run_lead_ne_av.glb",
       "thumb": "thumbs/run_lead_ne_av.png",
       "size": [
-        5.606,
-        1.682,
-        10.107
+        4.068,
+        1.676,
+        9.02
       ],
       "tris": 172,
       "pivot_at": [
-        53.65,
+        51.6583,
         -2.6764,
-        -34.0662
+        -33.1101
       ]
     },
     {
@@ -384,15 +384,15 @@
       "file": "run_lead_ne_side.glb",
       "thumb": "thumbs/run_lead_ne_side.png",
       "size": [
-        11.053,
-        1.682,
-        4.35
+        9.725,
+        1.676,
+        3.762
       ],
       "tris": 172,
       "pivot_at": [
-        50.7686,
+        48.6719,
         -2.6764,
-        -37.1025
+        -35.8963
       ]
     },
     {
@@ -402,15 +402,15 @@
       "file": "run_lead_se_av.glb",
       "thumb": "thumbs/run_lead_se_av.png",
       "size": [
-        5.606,
-        1.682,
-        10.107
+        4.068,
+        1.676,
+        9.02
       ],
       "tris": 172,
       "pivot_at": [
-        53.65,
+        51.6583,
         -2.6764,
-        34.0662
+        33.1101
       ]
     },
     {
@@ -420,15 +420,15 @@
       "file": "run_lead_se_side.glb",
       "thumb": "thumbs/run_lead_se_side.png",
       "size": [
-        11.053,
-        1.682,
-        4.35
+        9.725,
+        1.676,
+        3.762
       ],
       "tris": 172,
       "pivot_at": [
-        50.7686,
+        48.6719,
         -2.6764,
-        37.1025
+        35.8963
       ]
     },
     {
@@ -438,15 +438,15 @@
       "file": "run_lead_sw_av.glb",
       "thumb": "thumbs/run_lead_sw_av.png",
       "size": [
-        5.606,
-        1.682,
-        10.107
+        4.068,
+        1.676,
+        9.02
       ],
       "tris": 172,
       "pivot_at": [
-        -53.65,
+        -51.6583,
         -2.6764,
-        34.0662
+        33.1101
       ]
     },
     {
@@ -456,15 +456,15 @@
       "file": "run_lead_sw_side.glb",
       "thumb": "thumbs/run_lead_sw_side.png",
       "size": [
-        11.053,
-        1.682,
-        4.35
+        9.725,
+        1.676,
+        3.762
       ],
       "tris": 172,
       "pivot_at": [
-        -50.7686,
+        -48.6719,
         -2.6764,
-        37.1025
+        35.8963
       ]
     },
     {
@@ -474,13 +474,13 @@
       "file": "run_west_bays_00_water_w.glb",
       "thumb": "thumbs/run_west_bays_00_water_w.png",
       "size": [
-        15.908,
+        12.193,
         0.23,
         0.164
       ],
       "tris": 176,
       "pivot_at": [
-        -52.7458,
+        -50.888,
         -1.5302,
         -27.45
       ]
@@ -492,13 +492,13 @@
       "file": "run_west_bays_01_water_w.glb",
       "thumb": "thumbs/run_west_bays_01_water_w.png",
       "size": [
-        15.908,
+        12.193,
         0.23,
         0.164
       ],
       "tris": 176,
       "pivot_at": [
-        -52.7458,
+        -50.888,
         -1.5302,
         -19.95
       ]
@@ -510,13 +510,13 @@
       "file": "run_west_bays_02_water_w.glb",
       "thumb": "thumbs/run_west_bays_02_water_w.png",
       "size": [
-        15.908,
+        12.193,
         0.23,
         0.164
       ],
       "tris": 176,
       "pivot_at": [
-        -52.7458,
+        -50.888,
         -1.5302,
         -12.45
       ]
@@ -528,13 +528,13 @@
       "file": "run_west_bays_03_water_w.glb",
       "thumb": "thumbs/run_west_bays_03_water_w.png",
       "size": [
-        15.908,
+        12.193,
         0.23,
         0.164
       ],
       "tris": 176,
       "pivot_at": [
-        -52.7458,
+        -50.888,
         -1.5302,
         -4.95
       ]
@@ -546,13 +546,13 @@
       "file": "run_west_bays_04_water_w.glb",
       "thumb": "thumbs/run_west_bays_04_water_w.png",
       "size": [
-        15.908,
+        12.193,
         0.23,
         0.164
       ],
       "tris": 176,
       "pivot_at": [
-        -52.7458,
+        -50.888,
         -1.5302,
         2.55
       ]
@@ -564,13 +564,13 @@
       "file": "run_west_bays_05_water_w.glb",
       "thumb": "thumbs/run_west_bays_05_water_w.png",
       "size": [
-        15.908,
+        12.193,
         0.23,
         0.164
       ],
       "tris": 176,
       "pivot_at": [
-        -52.7458,
+        -50.888,
         -1.5302,
         10.05
       ]
@@ -582,13 +582,13 @@
       "file": "run_west_bays_06_water_w.glb",
       "thumb": "thumbs/run_west_bays_06_water_w.png",
       "size": [
-        15.908,
+        12.193,
         0.23,
         0.164
       ],
       "tris": 176,
       "pivot_at": [
-        -52.7458,
+        -50.888,
         -1.5302,
         17.55
       ]
@@ -600,13 +600,13 @@
       "file": "run_west_bays_07_water_w.glb",
       "thumb": "thumbs/run_west_bays_07_water_w.png",
       "size": [
-        15.908,
+        12.193,
         0.23,
         0.164
       ],
       "tris": 176,
       "pivot_at": [
-        -52.7458,
+        -50.888,
         -1.5302,
         25.05
       ]
@@ -618,13 +618,13 @@
       "file": "run_west_bays_00_sewer_w.glb",
       "thumb": "thumbs/run_west_bays_00_sewer_w.png",
       "size": [
-        11.498,
+        8.738,
         1.191,
         0.163
       ],
       "tris": 108,
       "pivot_at": [
-        -50.5458,
+        -49.1655,
         -3.5911,
         -25.05
       ]
@@ -636,13 +636,13 @@
       "file": "run_west_bays_01_sewer_w.glb",
       "thumb": "thumbs/run_west_bays_01_sewer_w.png",
       "size": [
-        11.498,
+        8.738,
         1.191,
         0.163
       ],
       "tris": 108,
       "pivot_at": [
-        -50.5458,
+        -49.1655,
         -3.5911,
         -17.55
       ]
@@ -654,13 +654,13 @@
       "file": "run_west_bays_02_sewer_w.glb",
       "thumb": "thumbs/run_west_bays_02_sewer_w.png",
       "size": [
-        11.498,
+        8.738,
         1.191,
         0.163
       ],
       "tris": 108,
       "pivot_at": [
-        -50.5458,
+        -49.1655,
         -3.5911,
         -10.05
       ]
@@ -672,13 +672,13 @@
       "file": "run_west_bays_03_sewer_w.glb",
       "thumb": "thumbs/run_west_bays_03_sewer_w.png",
       "size": [
-        11.498,
+        8.738,
         1.191,
         0.163
       ],
       "tris": 108,
       "pivot_at": [
-        -50.5458,
+        -49.1655,
         -3.5911,
         -2.55
       ]
@@ -690,13 +690,13 @@
       "file": "run_west_bays_04_sewer_w.glb",
       "thumb": "thumbs/run_west_bays_04_sewer_w.png",
       "size": [
-        11.498,
+        8.738,
         1.191,
         0.163
       ],
       "tris": 108,
       "pivot_at": [
-        -50.5458,
+        -49.1655,
         -3.5911,
         4.95
       ]
@@ -708,13 +708,13 @@
       "file": "run_west_bays_05_sewer_w.glb",
       "thumb": "thumbs/run_west_bays_05_sewer_w.png",
       "size": [
-        11.498,
+        8.738,
         1.191,
         0.163
       ],
       "tris": 108,
       "pivot_at": [
-        -50.5458,
+        -49.1655,
         -3.5911,
         12.45
       ]
@@ -726,13 +726,13 @@
       "file": "run_west_bays_06_sewer_w.glb",
       "thumb": "thumbs/run_west_bays_06_sewer_w.png",
       "size": [
-        11.498,
+        8.738,
         1.191,
         0.163
       ],
       "tris": 108,
       "pivot_at": [
-        -50.5458,
+        -49.1655,
         -3.5911,
         19.95
       ]
@@ -744,13 +744,13 @@
       "file": "run_west_bays_07_sewer_w.glb",
       "thumb": "thumbs/run_west_bays_07_sewer_w.png",
       "size": [
-        11.498,
+        8.738,
         1.191,
         0.163
       ],
       "tris": 108,
       "pivot_at": [
-        -50.5458,
+        -49.1655,
         -3.5911,
         27.45
       ]
@@ -762,13 +762,13 @@
       "file": "run_west_bays_00_gas_w.glb",
       "thumb": "thumbs/run_west_bays_00_gas_w.png",
       "size": [
-        7.112,
+        5.89,
         0.233,
         0.178
       ],
       "tris": 176,
       "pivot_at": [
-        -48.3438,
+        -47.7324,
         -1.1327,
         -29.25
       ]
@@ -780,13 +780,13 @@
       "file": "run_west_bays_01_gas_w.glb",
       "thumb": "thumbs/run_west_bays_01_gas_w.png",
       "size": [
-        7.112,
+        5.89,
         0.233,
         0.178
       ],
       "tris": 176,
       "pivot_at": [
-        -48.3438,
+        -47.7324,
         -1.1327,
         -21.75
       ]
@@ -798,13 +798,13 @@
       "file": "run_west_bays_02_gas_w.glb",
       "thumb": "thumbs/run_west_bays_02_gas_w.png",
       "size": [
-        7.112,
+        5.89,
         0.233,
         0.178
       ],
       "tris": 176,
       "pivot_at": [
-        -48.3438,
+        -47.7324,
         -1.1327,
         -14.25
       ]
@@ -816,13 +816,13 @@
       "file": "run_west_bays_03_gas_w.glb",
       "thumb": "thumbs/run_west_bays_03_gas_w.png",
       "size": [
-        7.112,
+        5.89,
         0.233,
         0.178
       ],
       "tris": 176,
       "pivot_at": [
-        -48.3438,
+        -47.7324,
         -1.1327,
         -6.75
       ]
@@ -834,13 +834,13 @@
       "file": "run_west_bays_04_gas_w.glb",
       "thumb": "thumbs/run_west_bays_04_gas_w.png",
       "size": [
-        7.112,
+        5.89,
         0.233,
         0.178
       ],
       "tris": 176,
       "pivot_at": [
-        -48.3438,
+        -47.7324,
         -1.1327,
         0.75
       ]
@@ -852,13 +852,13 @@
       "file": "run_west_bays_05_gas_w.glb",
       "thumb": "thumbs/run_west_bays_05_gas_w.png",
       "size": [
-        7.112,
+        5.89,
         0.233,
         0.178
       ],
       "tris": 176,
       "pivot_at": [
-        -48.3438,
+        -47.7324,
         -1.1327,
         8.25
       ]
@@ -870,13 +870,13 @@
       "file": "run_west_bays_06_gas_w.glb",
       "thumb": "thumbs/run_west_bays_06_gas_w.png",
       "size": [
-        7.112,
+        5.89,
         0.233,
         0.178
       ],
       "tris": 176,
       "pivot_at": [
-        -48.3438,
+        -47.7324,
         -1.1327,
         15.75
       ]
@@ -888,13 +888,13 @@
       "file": "run_west_bays_07_gas_w.glb",
       "thumb": "thumbs/run_west_bays_07_gas_w.png",
       "size": [
-        7.112,
+        5.89,
         0.233,
         0.178
       ],
       "tris": 176,
       "pivot_at": [
-        -48.3438,
+        -47.7324,
         -1.1327,
         23.25
       ]
@@ -906,13 +906,13 @@
       "file": "run_west_bays_00_power_w.glb",
       "thumb": "thumbs/run_west_bays_00_power_w.png",
       "size": [
-        3.64,
+        1.967,
         0.281,
         0.056
       ],
       "tris": 76,
       "pivot_at": [
-        -46.67,
+        -45.8336,
         -1.0,
         -23.25
       ]
@@ -924,13 +924,13 @@
       "file": "run_west_bays_01_power_w.glb",
       "thumb": "thumbs/run_west_bays_01_power_w.png",
       "size": [
-        3.64,
+        1.967,
         0.281,
         0.056
       ],
       "tris": 76,
       "pivot_at": [
-        -46.67,
+        -45.8336,
         -1.0,
         -15.75
       ]
@@ -942,13 +942,13 @@
       "file": "run_west_bays_02_power_w.glb",
       "thumb": "thumbs/run_west_bays_02_power_w.png",
       "size": [
-        3.64,
+        1.967,
         0.281,
         0.056
       ],
       "tris": 76,
       "pivot_at": [
-        -46.67,
+        -45.8336,
         -1.0,
         -8.25
       ]
@@ -960,13 +960,13 @@
       "file": "run_west_bays_03_power_w.glb",
       "thumb": "thumbs/run_west_bays_03_power_w.png",
       "size": [
-        3.64,
+        1.967,
         0.281,
         0.056
       ],
       "tris": 76,
       "pivot_at": [
-        -46.67,
+        -45.8336,
         -1.0,
         -0.75
       ]
@@ -978,13 +978,13 @@
       "file": "run_west_bays_04_power_w.glb",
       "thumb": "thumbs/run_west_bays_04_power_w.png",
       "size": [
-        3.64,
+        1.967,
         0.281,
         0.056
       ],
       "tris": 76,
       "pivot_at": [
-        -46.67,
+        -45.8336,
         -1.0,
         6.75
       ]
@@ -996,13 +996,13 @@
       "file": "run_west_bays_05_power_w.glb",
       "thumb": "thumbs/run_west_bays_05_power_w.png",
       "size": [
-        3.64,
+        1.967,
         0.281,
         0.056
       ],
       "tris": 76,
       "pivot_at": [
-        -46.67,
+        -45.8336,
         -1.0,
         14.25
       ]
@@ -1014,13 +1014,13 @@
       "file": "run_west_bays_06_power_w.glb",
       "thumb": "thumbs/run_west_bays_06_power_w.png",
       "size": [
-        3.64,
+        1.967,
         0.281,
         0.056
       ],
       "tris": 76,
       "pivot_at": [
-        -46.67,
+        -45.8336,
         -1.0,
         21.75
       ]
@@ -1032,13 +1032,13 @@
       "file": "run_west_bays_07_power_w.glb",
       "thumb": "thumbs/run_west_bays_07_power_w.png",
       "size": [
-        3.64,
+        1.967,
         0.281,
         0.056
       ],
       "tris": 76,
       "pivot_at": [
-        -46.67,
+        -45.8336,
         -1.0,
         29.25
       ]
@@ -1050,13 +1050,13 @@
       "file": "run_east_bays_00_water_e.glb",
       "thumb": "thumbs/run_east_bays_00_water_e.png",
       "size": [
-        15.871,
+        12.155,
         0.23,
         0.164
       ],
       "tris": 176,
       "pivot_at": [
-        52.7646,
+        50.9068,
         -1.5302,
         -25.05
       ]
@@ -1068,13 +1068,13 @@
       "file": "run_east_bays_01_water_e.glb",
       "thumb": "thumbs/run_east_bays_01_water_e.png",
       "size": [
-        15.871,
+        12.155,
         0.23,
         0.164
       ],
       "tris": 176,
       "pivot_at": [
-        52.7646,
+        50.9068,
         -1.5302,
         -17.55
       ]
@@ -1086,13 +1086,13 @@
       "file": "run_east_bays_02_water_e.glb",
       "thumb": "thumbs/run_east_bays_02_water_e.png",
       "size": [
-        15.871,
+        12.155,
         0.23,
         0.164
       ],
       "tris": 176,
       "pivot_at": [
-        52.7646,
+        50.9068,
         -1.5302,
         -10.05
       ]
@@ -1104,13 +1104,13 @@
       "file": "run_east_bays_03_water_e.glb",
       "thumb": "thumbs/run_east_bays_03_water_e.png",
       "size": [
-        15.871,
+        12.155,
         0.23,
         0.164
       ],
       "tris": 176,
       "pivot_at": [
-        52.7646,
+        50.9068,
         -1.5302,
         -2.55
       ]
@@ -1122,13 +1122,13 @@
       "file": "run_east_bays_04_water_e.glb",
       "thumb": "thumbs/run_east_bays_04_water_e.png",
       "size": [
-        15.871,
+        12.155,
         0.23,
         0.164
       ],
       "tris": 176,
       "pivot_at": [
-        52.7646,
+        50.9068,
         -1.5302,
         4.95
       ]
@@ -1140,13 +1140,13 @@
       "file": "run_east_bays_05_water_e.glb",
       "thumb": "thumbs/run_east_bays_05_water_e.png",
       "size": [
-        15.871,
+        12.155,
         0.23,
         0.164
       ],
       "tris": 176,
       "pivot_at": [
-        52.7646,
+        50.9068,
         -1.5302,
         12.45
       ]
@@ -1158,13 +1158,13 @@
       "file": "run_east_bays_06_water_e.glb",
       "thumb": "thumbs/run_east_bays_06_water_e.png",
       "size": [
-        15.871,
+        12.155,
         0.23,
         0.164
       ],
       "tris": 176,
       "pivot_at": [
-        52.7646,
+        50.9068,
         -1.5302,
         19.95
       ]
@@ -1176,13 +1176,13 @@
       "file": "run_east_bays_07_water_e.glb",
       "thumb": "thumbs/run_east_bays_07_water_e.png",
       "size": [
-        15.871,
+        12.155,
         0.23,
         0.164
       ],
       "tris": 176,
       "pivot_at": [
-        52.7646,
+        50.9068,
         -1.5302,
         27.45
       ]
@@ -1194,13 +1194,13 @@
       "file": "run_east_bays_00_sewer_e.glb",
       "thumb": "thumbs/run_east_bays_00_sewer_e.png",
       "size": [
-        11.498,
+        8.738,
         1.191,
         0.163
       ],
       "tris": 108,
       "pivot_at": [
-        50.5458,
+        49.1655,
         -3.5911,
         -27.45
       ]
@@ -1212,13 +1212,13 @@
       "file": "run_east_bays_01_sewer_e.glb",
       "thumb": "thumbs/run_east_bays_01_sewer_e.png",
       "size": [
-        11.498,
+        8.738,
         1.191,
         0.163
       ],
       "tris": 108,
       "pivot_at": [
-        50.5458,
+        49.1655,
         -3.5911,
         -19.95
       ]
@@ -1230,13 +1230,13 @@
       "file": "run_east_bays_02_sewer_e.glb",
       "thumb": "thumbs/run_east_bays_02_sewer_e.png",
       "size": [
-        11.498,
+        8.738,
         1.191,
         0.163
       ],
       "tris": 108,
       "pivot_at": [
-        50.5458,
+        49.1655,
         -3.5911,
         -12.45
       ]
@@ -1248,13 +1248,13 @@
       "file": "run_east_bays_03_sewer_e.glb",
       "thumb": "thumbs/run_east_bays_03_sewer_e.png",
       "size": [
-        11.498,
+        8.738,
         1.191,
         0.163
       ],
       "tris": 108,
       "pivot_at": [
-        50.5458,
+        49.1655,
         -3.5911,
         -4.95
       ]
@@ -1266,13 +1266,13 @@
       "file": "run_east_bays_04_sewer_e.glb",
       "thumb": "thumbs/run_east_bays_04_sewer_e.png",
       "size": [
-        11.498,
+        8.738,
         1.191,
         0.163
       ],
       "tris": 108,
       "pivot_at": [
-        50.5458,
+        49.1655,
         -3.5911,
         2.55
       ]
@@ -1284,13 +1284,13 @@
       "file": "run_east_bays_05_sewer_e.glb",
       "thumb": "thumbs/run_east_bays_05_sewer_e.png",
       "size": [
-        11.498,
+        8.738,
         1.191,
         0.163
       ],
       "tris": 108,
       "pivot_at": [
-        50.5458,
+        49.1655,
         -3.5911,
         10.05
       ]
@@ -1302,13 +1302,13 @@
       "file": "run_east_bays_06_sewer_e.glb",
       "thumb": "thumbs/run_east_bays_06_sewer_e.png",
       "size": [
-        11.498,
+        8.738,
         1.191,
         0.163
       ],
       "tris": 108,
       "pivot_at": [
-        50.5458,
+        49.1655,
         -3.5911,
         17.55
       ]
@@ -1320,13 +1320,13 @@
       "file": "run_east_bays_07_sewer_e.glb",
       "thumb": "thumbs/run_east_bays_07_sewer_e.png",
       "size": [
-        11.498,
+        8.738,
         1.191,
         0.163
       ],
       "tris": 108,
       "pivot_at": [
-        50.5458,
+        49.1655,
         -3.5911,
         25.05
       ]
@@ -1338,13 +1338,13 @@
       "file": "run_east_bays_00_gas_e.glb",
       "thumb": "thumbs/run_east_bays_00_gas_e.png",
       "size": [
-        7.075,
+        5.852,
         0.233,
         0.178
       ],
       "tris": 176,
       "pivot_at": [
-        48.3626,
+        47.7512,
         -1.1327,
         -23.25
       ]
@@ -1356,13 +1356,13 @@
       "file": "run_east_bays_01_gas_e.glb",
       "thumb": "thumbs/run_east_bays_01_gas_e.png",
       "size": [
-        7.075,
+        5.852,
         0.233,
         0.178
       ],
       "tris": 176,
       "pivot_at": [
-        48.3626,
+        47.7512,
         -1.1327,
         -15.75
       ]
@@ -1374,13 +1374,13 @@
       "file": "run_east_bays_02_gas_e.glb",
       "thumb": "thumbs/run_east_bays_02_gas_e.png",
       "size": [
-        7.075,
+        5.852,
         0.233,
         0.178
       ],
       "tris": 176,
       "pivot_at": [
-        48.3626,
+        47.7512,
         -1.1327,
         -8.25
       ]
@@ -1392,13 +1392,13 @@
       "file": "run_east_bays_03_gas_e.glb",
       "thumb": "thumbs/run_east_bays_03_gas_e.png",
       "size": [
-        7.075,
+        5.852,
         0.233,
         0.178
       ],
       "tris": 176,
       "pivot_at": [
-        48.3626,
+        47.7512,
         -1.1327,
         -0.75
       ]
@@ -1410,13 +1410,13 @@
       "file": "run_east_bays_04_gas_e.glb",
       "thumb": "thumbs/run_east_bays_04_gas_e.png",
       "size": [
-        7.075,
+        5.852,
         0.233,
         0.178
       ],
       "tris": 176,
       "pivot_at": [
-        48.3626,
+        47.7512,
         -1.1327,
         6.75
       ]
@@ -1428,13 +1428,13 @@
       "file": "run_east_bays_05_gas_e.glb",
       "thumb": "thumbs/run_east_bays_05_gas_e.png",
       "size": [
-        7.075,
+        5.852,
         0.233,
         0.178
       ],
       "tris": 176,
       "pivot_at": [
-        48.3626,
+        47.7512,
         -1.1327,
         14.25
       ]
@@ -1446,13 +1446,13 @@
       "file": "run_east_bays_06_gas_e.glb",
       "thumb": "thumbs/run_east_bays_06_gas_e.png",
       "size": [
-        7.075,
+        5.852,
         0.233,
         0.178
       ],
       "tris": 176,
       "pivot_at": [
-        48.3626,
+        47.7512,
         -1.1327,
         21.75
       ]
@@ -1464,13 +1464,13 @@
       "file": "run_east_bays_07_gas_e.glb",
       "thumb": "thumbs/run_east_bays_07_gas_e.png",
       "size": [
-        7.075,
+        5.852,
         0.233,
         0.178
       ],
       "tris": 176,
       "pivot_at": [
-        48.3626,
+        47.7512,
         -1.1327,
         29.25
       ]
@@ -1482,13 +1482,13 @@
       "file": "run_east_bays_00_power_e.glb",
       "thumb": "thumbs/run_east_bays_00_power_e.png",
       "size": [
-        3.64,
+        1.967,
         0.281,
         0.056
       ],
       "tris": 76,
       "pivot_at": [
-        46.67,
+        45.8336,
         -1.0,
         -29.25
       ]
@@ -1500,13 +1500,13 @@
       "file": "run_east_bays_01_power_e.glb",
       "thumb": "thumbs/run_east_bays_01_power_e.png",
       "size": [
-        3.64,
+        1.967,
         0.281,
         0.056
       ],
       "tris": 76,
       "pivot_at": [
-        46.67,
+        45.8336,
         -1.0,
         -21.75
       ]
@@ -1518,13 +1518,13 @@
       "file": "run_east_bays_02_power_e.glb",
       "thumb": "thumbs/run_east_bays_02_power_e.png",
       "size": [
-        3.64,
+        1.967,
         0.281,
         0.056
       ],
       "tris": 76,
       "pivot_at": [
-        46.67,
+        45.8336,
         -1.0,
         -14.25
       ]
@@ -1536,13 +1536,13 @@
       "file": "run_east_bays_03_power_e.glb",
       "thumb": "thumbs/run_east_bays_03_power_e.png",
       "size": [
-        3.64,
+        1.967,
         0.281,
         0.056
       ],
       "tris": 76,
       "pivot_at": [
-        46.67,
+        45.8336,
         -1.0,
         -6.75
       ]
@@ -1554,13 +1554,13 @@
       "file": "run_east_bays_04_power_e.glb",
       "thumb": "thumbs/run_east_bays_04_power_e.png",
       "size": [
-        3.64,
+        1.967,
         0.281,
         0.056
       ],
       "tris": 76,
       "pivot_at": [
-        46.67,
+        45.8336,
         -1.0,
         0.75
       ]
@@ -1572,13 +1572,13 @@
       "file": "run_east_bays_05_power_e.glb",
       "thumb": "thumbs/run_east_bays_05_power_e.png",
       "size": [
-        3.64,
+        1.967,
         0.281,
         0.056
       ],
       "tris": 76,
       "pivot_at": [
-        46.67,
+        45.8336,
         -1.0,
         8.25
       ]
@@ -1590,13 +1590,13 @@
       "file": "run_east_bays_06_power_e.glb",
       "thumb": "thumbs/run_east_bays_06_power_e.png",
       "size": [
-        3.64,
+        1.967,
         0.281,
         0.056
       ],
       "tris": 76,
       "pivot_at": [
-        46.67,
+        45.8336,
         -1.0,
         15.75
       ]
@@ -1608,13 +1608,13 @@
       "file": "run_east_bays_07_power_e.glb",
       "thumb": "thumbs/run_east_bays_07_power_e.png",
       "size": [
-        3.64,
+        1.967,
         0.281,
         0.056
       ],
       "tris": 76,
       "pivot_at": [
-        46.67,
+        45.8336,
         -1.0,
         23.25
       ]
@@ -1628,13 +1628,13 @@
       "size": [
         0.135,
         0.23,
-        12.874
+        11.154
       ],
       "tris": 176,
       "pivot_at": [
         -12.7312,
         -1.5302,
-        -36.233
+        -35.373
       ]
     },
     {
@@ -1646,13 +1646,13 @@
       "size": [
         0.135,
         0.23,
-        12.874
+        11.154
       ],
       "tris": 176,
       "pivot_at": [
         -6.7312,
         -1.5302,
-        -36.233
+        -35.373
       ]
     },
     {
@@ -1664,13 +1664,13 @@
       "size": [
         0.135,
         0.23,
-        12.874
+        11.154
       ],
       "tris": 176,
       "pivot_at": [
         -0.7312,
         -1.5302,
-        -36.233
+        -35.373
       ]
     },
     {
@@ -1682,13 +1682,13 @@
       "size": [
         0.135,
         0.23,
-        12.874
+        11.154
       ],
       "tris": 176,
       "pivot_at": [
         5.2688,
         -1.5302,
-        -36.233
+        -35.373
       ]
     },
     {
@@ -1700,13 +1700,13 @@
       "size": [
         0.135,
         0.23,
-        12.874
+        11.154
       ],
       "tris": 176,
       "pivot_at": [
         11.2688,
         -1.5302,
-        -36.233
+        -35.373
       ]
     },
     {
@@ -1718,13 +1718,13 @@
       "size": [
         0.163,
         1.191,
-        9.323
+        7.823
       ],
       "tris": 108,
       "pivot_at": [
         -10.35,
         -3.5911,
-        -34.4584
+        -33.7084
       ]
     },
     {
@@ -1736,13 +1736,13 @@
       "size": [
         0.163,
         1.191,
-        9.323
+        7.823
       ],
       "tris": 108,
       "pivot_at": [
         -4.35,
         -3.5911,
-        -34.4584
+        -33.7084
       ]
     },
     {
@@ -1754,13 +1754,13 @@
       "size": [
         0.163,
         1.191,
-        9.323
+        7.823
       ],
       "tris": 108,
       "pivot_at": [
         1.65,
         -3.5911,
-        -34.4584
+        -33.7084
       ]
     },
     {
@@ -1772,13 +1772,13 @@
       "size": [
         0.163,
         1.191,
-        9.323
+        7.823
       ],
       "tris": 108,
       "pivot_at": [
         7.65,
         -3.5911,
-        -34.4584
+        -33.7084
       ]
     },
     {
@@ -1790,13 +1790,13 @@
       "size": [
         0.163,
         1.191,
-        9.323
+        7.823
       ],
       "tris": 108,
       "pivot_at": [
         13.65,
         -3.5911,
-        -34.4584
+        -33.7084
       ]
     },
     {
@@ -1808,13 +1808,13 @@
       "size": [
         0.143,
         0.233,
-        5.811
+        4.898
       ],
       "tris": 176,
       "pivot_at": [
         -9.3811,
         -1.1327,
-        -32.6946
+        -32.2384
       ]
     },
     {
@@ -1826,13 +1826,13 @@
       "size": [
         0.143,
         0.233,
-        5.811
+        4.898
       ],
       "tris": 176,
       "pivot_at": [
         -3.3811,
         -1.1327,
-        -32.6946
+        -32.2384
       ]
     },
     {
@@ -1844,13 +1844,13 @@
       "size": [
         0.143,
         0.233,
-        5.811
+        4.898
       ],
       "tris": 176,
       "pivot_at": [
         2.6189,
         -1.1327,
-        -32.6946
+        -32.2384
       ]
     },
     {
@@ -1862,13 +1862,13 @@
       "size": [
         0.143,
         0.233,
-        5.811
+        4.898
       ],
       "tris": 176,
       "pivot_at": [
         8.6189,
         -1.1327,
-        -32.6946
+        -32.2384
       ]
     },
     {
@@ -1880,13 +1880,13 @@
       "size": [
         0.143,
         0.233,
-        5.811
+        4.898
       ],
       "tris": 176,
       "pivot_at": [
         14.6189,
         -1.1327,
-        -32.6946
+        -32.2384
       ]
     },
     {
@@ -1898,13 +1898,13 @@
       "size": [
         0.056,
         0.281,
-        2.72
+        1.358
       ],
       "tris": 76,
       "pivot_at": [
         -14.6,
         -1.0,
-        -31.21
+        -30.5288
       ]
     },
     {
@@ -1916,13 +1916,13 @@
       "size": [
         0.056,
         0.281,
-        2.72
+        1.358
       ],
       "tris": 76,
       "pivot_at": [
         -8.6,
         -1.0,
-        -31.21
+        -30.5288
       ]
     },
     {
@@ -1934,13 +1934,13 @@
       "size": [
         0.056,
         0.281,
-        2.72
+        1.358
       ],
       "tris": 76,
       "pivot_at": [
         -2.6,
         -1.0,
-        -31.21
+        -30.5288
       ]
     },
     {
@@ -1952,13 +1952,13 @@
       "size": [
         0.056,
         0.281,
-        2.72
+        1.358
       ],
       "tris": 76,
       "pivot_at": [
         3.4,
         -1.0,
-        -31.21
+        -30.5288
       ]
     },
     {
@@ -1970,13 +1970,13 @@
       "size": [
         0.056,
         0.281,
-        2.72
+        1.358
       ],
       "tris": 76,
       "pivot_at": [
         9.4,
         -1.0,
-        -31.21
+        -30.5288
       ]
     },
     {
@@ -1988,13 +1988,13 @@
       "size": [
         0.135,
         0.23,
-        12.874
+        11.154
       ],
       "tris": 176,
       "pivot_at": [
         -12.4312,
         -1.5302,
-        36.233
+        35.373
       ]
     },
     {
@@ -2006,13 +2006,13 @@
       "size": [
         0.135,
         0.23,
-        12.874
+        11.154
       ],
       "tris": 176,
       "pivot_at": [
         -4.9312,
         -1.5302,
-        36.233
+        35.373
       ]
     },
     {
@@ -2024,13 +2024,13 @@
       "size": [
         0.135,
         0.23,
-        12.874
+        11.154
       ],
       "tris": 176,
       "pivot_at": [
         2.5688,
         -1.5302,
-        36.233
+        35.373
       ]
     },
     {
@@ -2042,13 +2042,13 @@
       "size": [
         0.135,
         0.23,
-        12.874
+        11.154
       ],
       "tris": 176,
       "pivot_at": [
         10.0688,
         -1.5302,
-        36.233
+        35.373
       ]
     },
     {
@@ -2060,13 +2060,13 @@
       "size": [
         0.163,
         1.191,
-        9.323
+        7.823
       ],
       "tris": 108,
       "pivot_at": [
         -10.05,
         -3.5911,
-        34.4584
+        33.7084
       ]
     },
     {
@@ -2078,13 +2078,13 @@
       "size": [
         0.163,
         1.191,
-        9.323
+        7.823
       ],
       "tris": 108,
       "pivot_at": [
         -2.55,
         -3.5911,
-        34.4584
+        33.7084
       ]
     },
     {
@@ -2096,13 +2096,13 @@
       "size": [
         0.163,
         1.191,
-        9.323
+        7.823
       ],
       "tris": 108,
       "pivot_at": [
         4.95,
         -3.5911,
-        34.4584
+        33.7084
       ]
     },
     {
@@ -2114,13 +2114,13 @@
       "size": [
         0.163,
         1.191,
-        9.323
+        7.823
       ],
       "tris": 108,
       "pivot_at": [
         12.45,
         -3.5911,
-        34.4584
+        33.7084
       ]
     },
     {
@@ -2132,13 +2132,13 @@
       "size": [
         0.143,
         0.233,
-        5.811
+        4.898
       ],
       "tris": 176,
       "pivot_at": [
         -14.2311,
         -1.1327,
-        32.6946
+        32.2384
       ]
     },
     {
@@ -2150,13 +2150,13 @@
       "size": [
         0.143,
         0.233,
-        5.811
+        4.898
       ],
       "tris": 176,
       "pivot_at": [
         -6.7311,
         -1.1327,
-        32.6946
+        32.2384
       ]
     },
     {
@@ -2168,13 +2168,13 @@
       "size": [
         0.143,
         0.233,
-        5.811
+        4.898
       ],
       "tris": 176,
       "pivot_at": [
         0.7689,
         -1.1327,
-        32.6946
+        32.2384
       ]
     },
     {
@@ -2186,13 +2186,13 @@
       "size": [
         0.143,
         0.233,
-        5.811
+        4.898
       ],
       "tris": 176,
       "pivot_at": [
         8.2689,
         -1.1327,
-        32.6946
+        32.2384
       ]
     },
     {
@@ -2204,13 +2204,13 @@
       "size": [
         0.056,
         0.281,
-        2.72
+        1.358
       ],
       "tris": 76,
       "pivot_at": [
         -8.25,
         -1.0,
-        31.21
+        30.5288
       ]
     },
     {
@@ -2222,13 +2222,13 @@
       "size": [
         0.056,
         0.281,
-        2.72
+        1.358
       ],
       "tris": 76,
       "pivot_at": [
         -0.75,
         -1.0,
-        31.21
+        30.5288
       ]
     },
     {
@@ -2240,13 +2240,13 @@
       "size": [
         0.056,
         0.281,
-        2.72
+        1.358
       ],
       "tris": 76,
       "pivot_at": [
         6.75,
         -1.0,
-        31.21
+        30.5288
       ]
     },
     {
@@ -2258,13 +2258,13 @@
       "size": [
         0.056,
         0.281,
-        2.72
+        1.358
       ],
       "tris": 76,
       "pivot_at": [
         14.25,
         -1.0,
-        31.21
+        30.5288
       ]
     },
     {
@@ -2276,13 +2276,13 @@
       "size": [
         0.494,
         0.344,
-        8.65
+        7.842
       ],
       "tris": 188,
       "pivot_at": [
-        -40.9,
+        -40.4,
         -1.6545,
-        -38.345
+        -37.0288
       ]
     },
     {
@@ -2294,13 +2294,13 @@
       "size": [
         0.494,
         0.344,
-        8.65
+        7.842
       ],
       "tris": 188,
       "pivot_at": [
-        40.9,
+        40.4,
         -1.6545,
-        -38.345
+        -37.0288
       ]
     },
     {
@@ -2312,13 +2312,13 @@
       "size": [
         0.494,
         0.344,
-        8.65
+        7.842
       ],
       "tris": 188,
       "pivot_at": [
-        40.9,
+        40.4,
         -1.6545,
-        38.345
+        37.0288
       ]
     },
     {
@@ -2330,13 +2330,13 @@
       "size": [
         0.494,
         0.344,
-        8.65
+        7.842
       ],
       "tris": 188,
       "pivot_at": [
-        -40.9,
+        -40.4,
         -1.6545,
-        38.345
+        37.0288
       ]
     },
     {
@@ -2346,15 +2346,15 @@
       "file": "run_lamps_w_00_poles_w.glb",
       "thumb": "thumbs/run_lamps_w_00_poles_w.png",
       "size": [
-        1.465,
+        1.915,
         0.317,
         0.031
       ],
       "tris": 76,
       "pivot_at": [
-        -49.2226,
+        -47.7748,
         -0.7671,
-        -15.0
+        -0.0
       ]
     },
     {
@@ -2364,33 +2364,15 @@
       "file": "run_lamps_w_01_poles_w.glb",
       "thumb": "thumbs/run_lamps_w_01_poles_w.png",
       "size": [
-        1.465,
-        0.317,
-        0.031
-      ],
-      "tris": 76,
-      "pivot_at": [
-        -49.2226,
-        -0.7671,
-        15.0
-      ]
-    },
-    {
-      "id": "run_lamps_w_02_poles_w",
-      "label": "Power: lamps w",
-      "category": "power",
-      "file": "run_lamps_w_02_poles_w.glb",
-      "thumb": "thumbs/run_lamps_w_02_poles_w.png",
-      "size": [
-        1.525,
+        1.965,
         0.317,
         0.03
       ],
       "tris": 76,
       "pivot_at": [
-        -49.2526,
+        -47.7998,
         -0.7671,
-        30.67
+        30.5
       ]
     },
     {
@@ -2400,15 +2382,15 @@
       "file": "run_signals_w_00_poles_w.glb",
       "thumb": "thumbs/run_signals_w_00_poles_w.png",
       "size": [
-        1.525,
+        1.975,
         0.317,
         0.03
       ],
       "tris": 76,
       "pivot_at": [
-        -49.2526,
+        -47.8047,
         -0.7671,
-        -30.67
+        -30.42
       ]
     },
     {
@@ -2418,15 +2400,15 @@
       "file": "run_lamps_e_00_poles_e.glb",
       "thumb": "thumbs/run_lamps_e_00_poles_e.png",
       "size": [
-        1.465,
+        1.915,
         0.317,
         0.031
       ],
       "tris": 76,
       "pivot_at": [
-        49.2226,
+        47.7748,
         -0.7671,
-        -15.0
+        -0.0
       ]
     },
     {
@@ -2436,33 +2418,15 @@
       "file": "run_lamps_e_01_poles_e.glb",
       "thumb": "thumbs/run_lamps_e_01_poles_e.png",
       "size": [
-        1.465,
-        0.317,
-        0.031
-      ],
-      "tris": 76,
-      "pivot_at": [
-        49.2226,
-        -0.7671,
-        15.0
-      ]
-    },
-    {
-      "id": "run_lamps_e_02_poles_e",
-      "label": "Power: lamps e",
-      "category": "power",
-      "file": "run_lamps_e_02_poles_e.glb",
-      "thumb": "thumbs/run_lamps_e_02_poles_e.png",
-      "size": [
-        1.525,
+        1.965,
         0.317,
         0.03
       ],
       "tris": 76,
       "pivot_at": [
-        49.2526,
+        47.7998,
         -0.7671,
-        -30.67
+        -30.5
       ]
     },
     {
@@ -2472,15 +2436,15 @@
       "file": "run_signals_e_00_poles_e.glb",
       "thumb": "thumbs/run_signals_e_00_poles_e.png",
       "size": [
-        1.525,
+        1.975,
         0.317,
         0.03
       ],
       "tris": 76,
       "pivot_at": [
-        49.2526,
+        47.8047,
         -0.7671,
-        30.67
+        30.42
       ]
     },
     {
@@ -2492,13 +2456,13 @@
       "size": [
         0.031,
         0.317,
-        1.465
+        1.915
       ],
       "tris": 76,
       "pivot_at": [
         0.5,
         -0.7671,
-        -33.3026
+        -32.1652
       ]
     },
     {
@@ -2510,13 +2474,13 @@
       "size": [
         0.031,
         0.317,
-        1.515
+        1.966
       ],
       "tris": 76,
       "pivot_at": [
-        -45.9,
+        -45.5,
         -0.7671,
-        -33.3276
+        -32.1904
       ]
     },
     {
@@ -2528,13 +2492,13 @@
       "size": [
         0.031,
         0.317,
-        1.525
+        1.975
       ],
       "tris": 76,
       "pivot_at": [
-        45.67,
+        45.42,
         -0.7671,
-        -33.3326
+        -32.1951
       ]
     },
     {
@@ -2546,13 +2510,13 @@
       "size": [
         0.031,
         0.317,
-        1.465
+        1.915
       ],
       "tris": 76,
       "pivot_at": [
         0.0,
         -0.7671,
-        33.3026
+        32.1652
       ]
     },
     {
@@ -2564,13 +2528,13 @@
       "size": [
         0.031,
         0.317,
-        1.515
+        1.966
       ],
       "tris": 76,
       "pivot_at": [
-        45.9,
+        45.5,
         -0.7671,
-        33.3276
+        32.1904
       ]
     },
     {
@@ -2582,13 +2546,13 @@
       "size": [
         0.031,
         0.317,
-        1.525
+        1.975
       ],
       "tris": 76,
       "pivot_at": [
-        -45.67,
+        -45.42,
         -0.7671,
-        33.3326
+        32.1951
       ]
     }
   ]

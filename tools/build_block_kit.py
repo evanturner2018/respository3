@@ -5,12 +5,15 @@ Writes site/kit/block/: <part>.gltf + .bin per part, the shared tiling textures 
 
 The ground, yards and upper floors of the city block that tools/data/city_block.json lays out, in its frame: x east,
 y up from the road, z south, origin at the middle of the block. The kit reads that data:
-  site       the building lines, sidewalk and roadway widths, the yards and their fences
-  tree pits  every row of tree_pit parts: the walk gets a hole under each pit (rebuild after moving one)
-  masses     every mass_<width mm>_<depth mm>_<storeys>[_l|_r] part the rows use
+  site          the building lines, sidewalk and roadway widths, the yards and their fences
+  tree pits     every row of tree_pit parts: the walk gets a hole under each pit (rebuild after moving one)
+  catch basins  every row of catch_basin parts: the gutter and the road get a hole under each grate
+  masses        every mass_<width mm>_<depth mm>_<storeys>[_l|_r] part the rows use
 The streets are the street kit's café corner (tools/build_street_kit.py), so the two places match: the same walk and
-roadway widths and materials, and its corner, built by its own p_corner with the crosswalks and stop bar off its own
-road parts, turned or mirrored onto each corner of the block. Ground parts are modelled in the block's frame and carry
+roadway widths, crowns and materials, and its corner, built by its own p_corner with the crosswalks and stop bar off
+its own road parts, turned or mirrored onto each corner of the block. The roads are crowned as the café's are (road_y
+below is its road_y on all four streets): the avenues' crowns run through the intersections, the side streets' fade
+out before them, and the gutters and markings follow. Ground parts are modelled in the block's frame and carry
 pivot_at. Paved yards are the walks' concrete flags. The sash fills the masonry storey window bay's opening, in the
 bay's frame, so the side walls' windows aren't holes. A mass is the floors above a lot's masonry ground storey, not modelled yet: a plain box from the storey up
 to the roof, its front on the building line, with a parapet; below it a box set back behind the ground storey's wall
@@ -82,15 +85,25 @@ def rows():
     return [r for layer in DATA["layers"] for r in layer["rows"]]
 
 
-def pit_holes():
-    """A hole in the walk under each tree pit (the pit's soil sits 1 cm below the walk)."""
+def holes_under(part, size):
+    """A hole under each of a part's records, in the walk or the road: size is (along the part's x, along its z)."""
     out = []
     for r in rows():
-        if r.get("part") == "tree_pit" and "at" in r:
+        if r.get("part") == part and "at" in r:
             for x, _, z, yaw in r["at"]:
-                hx, hz = (st.PIT[1] / 2, st.PIT[0] / 2) if round(yaw) % 180 == 0 else (st.PIT[0] / 2, st.PIT[1] / 2)
+                hx, hz = (size[0] / 2, size[1] / 2) if round(yaw) % 180 == 0 else (size[1] / 2, size[0] / 2)
                 out.append((x - hx, x + hx, z - hz, z + hz))
     return out
+
+
+def pit_holes():
+    """A hole in the walk under each tree pit (the pit's soil sits 1 cm below the walk)."""
+    return holes_under("tree_pit", (st.PIT[1], st.PIT[0]))
+
+
+def basin_holes():
+    """A hole in the gutter and the road under each catch basin's grate (along the curb, out from it)."""
+    return holes_under("catch_basin", st.BASIN)
 
 
 def mass_names():
@@ -104,6 +117,9 @@ def mass_names():
 
 
 # --------------------------------------------------------------------------- the café corner, onto each corner
+CORNERS = ((-1, -1), (1, -1), (1, 1), (-1, 1))      # north-west, north-east, south-east, south-west
+
+
 def to_block(sx, sz):
     """The café's frame to the block's, for the corner whose avenue curb lies toward sx (x) and side curb toward sz
     (z): a turn where sx * sz is 1, a mirror where it is -1."""
@@ -127,6 +143,33 @@ def onto(bm, sx, sz, build):
     bpy.data.meshes.remove(me)
 
 
+def road_y(x, z):
+    """How far the road at (x, z) stands above its gutters: the café corner's crowns on every street. The avenues'
+    run through the intersections; the side streets' fade out over st.TAPER before each avenue."""
+    ax, az = abs(x), abs(z)
+    if CX <= ax <= FX:
+        return st.crown(ax, CX, FX, st.CROWN_AV)
+    if CZ <= az <= FZ:
+        fade = CX - ax if ax < CX else ax - FX
+        return st.crown(az, CZ, FZ, st.CROWN_SIDE) * min(1.0, fade / st.TAPER)
+    return 0.0
+
+
+def _same_crowns():
+    """road_y is the café's st.road_y, wherever the café's corner reaches, on every corner."""
+    for sx, sz in CORNERS:
+        f = to_block(sx, sz)
+        for cx in st.every(st.FAR_SIDE - 1.0, st.WALL_OUT, 0.37):
+            for cz in st.every(st.BLDG_Z, st.FAR_AV, 0.37):
+                bx, bz = f(cx, cz)
+                assert abs(road_y(bx, bz) - st.road_y(cx, cz)) < 1e-9, (sx, sz, cx, cz)
+
+
+def paint(bm, x0, x1, z0, z1):
+    """A road marking 4 mm proud of the crowned road under it (the street kit's paint, on the block's roads)."""
+    st.slab(bm, x0, x1, z0, z1, 0.0, 0.004, "paint_white", lift=road_y, cuts=(st.every(x0, x1), st.every(z0, z1)))
+
+
 def keep_paint(build, keep):
     """The paint off one of the café's road parts, kept where keep(centre) says (its crosswalk, its stop bar)."""
     def piece(bm):
@@ -136,30 +179,22 @@ def keep_paint(build, keep):
     return piece
 
 
-def corner_fill(bm):
-    """The road in the corner's cut beyond the curb return's gutter (the café's roads stop at the curb lines)."""
-    cx, cz = st.ARC_C
-    r = st.RETURN_R + GUTTER
-    a0, a1 = math.acos((cx - st.CURB_SIDE) / r), math.asin((st.CURB_AV - cz) / r)
-    q = bm.verts.new((st.CURB_SIDE, -st.CURB_AV, 0.0))
-    arc = [bm.verts.new((cx - r * math.cos(a), -(cz + r * math.sin(a)), 0.0))
-           for a in [a0 + (a1 - a0) * i / 12 for i in range(13)]]
-    for a, b in zip(arc, arc[1:]):
-        f = bm.faces.new((q, a, b))
-        f.material_index = _M["asphalt"]
-        f.normal_update()
-        if f.normal.z < 0:
-            f.normal_flip()
+def return_square(bm):
+    """The road in the curb return's square, under the corner's cut (the café's side road part fills it; the block's
+    roads stop at the curb lines)."""
+    st.slab(bm, st.CURB_SIDE, st.CURB_SIDE + st.RETURN_R, st.CURB_AV - st.RETURN_R, st.CURB_AV, -0.25, 0.0, "asphalt")
 
 
 def p_corners(bm):
-    # Blender y is -z (three.js): a face centre's three.js z is -c.y
-    avenue_cross = keep_paint(st.p_road_avenue, lambda c: c.x < -1.0)
-    avenue_stop = keep_paint(st.p_road_avenue, lambda c: -1.0 <= c.x < 1.0)
-    side_cross = keep_paint(st.p_road_side, lambda c: -c.y > 1.5)
-    side_stop = keep_paint(st.p_road_side, lambda c: -c.y <= 1.5)
-    for sx, sz in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
-        for piece in (st.p_corner, corner_fill, avenue_cross, side_cross):
+    # in the café's frame: the avenue's crosswalk ends at x = XW_AV[1] and its stop bar comes after; the side street's
+    # crosswalk starts at z = XW_SIDE[0] and its stop bar comes before. Blender y is -z: a face centre's z is -c.y
+    xa, zs = st.XW_AV[1] + 0.1, st.XW_SIDE[0] - 0.1
+    avenue_cross = keep_paint(st.p_road_avenue, lambda c: c.x < xa)
+    avenue_stop = keep_paint(st.p_road_avenue, lambda c: xa <= c.x < st.XW_AV[1] + st.STOP_GAP + 1.0)
+    side_cross = keep_paint(st.p_road_side, lambda c: -c.y > zs)
+    side_stop = keep_paint(st.p_road_side, lambda c: -c.y <= zs)
+    for sx, sz in CORNERS:
+        for piece in (st.p_corner, return_square, avenue_cross, side_cross):
             onto(bm, sx, sz, piece)
         # traffic runs one way round the block, so each corner's stop bar is for the street arriving along it:
         # the avenue's where the corner is a turn of the café's, the side street's where it is a mirror
@@ -168,18 +203,18 @@ def p_corners(bm):
 
 # --------------------------------------------------------------------------- walks and roads
 def p_walks(bm):
-    holes = pit_holes()
+    pits, basins = pit_holes(), basin_holes()
     for s in (-1, 1):
-        # avenue walks (x = s * 45 .. s * 50.49), between the corners
+        # avenue walks (x = s * X .. s * CX), between the corners, and their gutters, which follow the road's crown
         a, b = sorted((s * X, s * (CX - CURB)))
-        st.slab(bm, a, b, -Z, Z, -0.1, WALK, "sidewalk", holes)
+        st.slab(bm, a, b, -Z, Z, -0.1, WALK, "sidewalk", pits)
         B(bm, tuple(sorted((s * (CX - CURB), s * CX))), (-0.3, WALK), (-Z, Z), "curb")
-        B(bm, tuple(sorted((s * CX, s * (CX + GUTTER)))), (-0.1, 0.004), (-Z, Z), "sidewalk")
-        # side street walks (z = s * 30 .. s * 34.57)
+        st.slab(bm, s * CX, s * (CX + GUTTER), -Z, Z, -0.1, 0.004, "sidewalk", basins, lift=road_y)
+        # side street walks (z = s * Z .. s * CZ)
         a, b = sorted((s * Z, s * (CZ - CURB)))
-        st.slab(bm, -X, X, a, b, -0.1, WALK, "sidewalk", holes)
+        st.slab(bm, -X, X, a, b, -0.1, WALK, "sidewalk", pits)
         B(bm, (-X, X), (-0.3, WALK), tuple(sorted((s * (CZ - CURB), s * CZ))), "curb")
-        B(bm, (-X, X), (-0.1, 0.004), tuple(sorted((s * CZ, s * (CZ + GUTTER)))), "sidewalk")
+        st.slab(bm, -X, X, s * CZ, s * (CZ + GUTTER), -0.1, 0.004, "sidewalk", basins, lift=road_y)
 
 
 def curb(bm, xs, zs):
@@ -188,18 +223,25 @@ def curb(bm, xs, zs):
 
 def p_roads(bm):
     ez, ex = FZ + REACH, FX + REACH
+    basins = basin_holes()
+    fade = st.every(CX - st.TAPER, CX) + st.every(FX, FX + st.TAPER)      # where the side streets' crowns fade out
+    fade += [-v for v in fade]
     for s in (-1, 1):
-        # the avenues run on past both side streets; the intersections are theirs
-        B(bm, tuple(sorted((s * CX, s * FX))), (-0.25, 0.0), (-ez, ez), "asphalt")
+        # the avenues run on past both side streets, crowned all the way: the intersections are theirs
+        xs = sorted((s * CX, s * FX))
+        st.slab(bm, *xs, -ez, ez, -0.25, 0.0, "asphalt", basins, lift=road_y, cuts=(st.every(*xs), ()))
         # the side streets run between the avenues, and on past them a little
-        for xs in ((-CX, CX), (-ex, -FX), (FX, ex)):
-            B(bm, xs, (-0.25, 0.0), tuple(sorted((s * CZ, s * FZ))), "asphalt")
-        # the avenues' dashed lane line, between the stop bars
+        side = sorted((s * CZ, s * FZ))
+        for x0, x1 in ((-CX, CX), (-ex, -FX), (FX, ex)):
+            st.slab(bm, x0, x1, *side, -0.25, 0.0, "asphalt", basins, lift=road_y, cuts=(fade, st.every(*side)))
+        # the dashed line between the avenue's travel lanes: the café's 3 m dashes and 9 m gaps, from 3 m past the stop
+        # bar at the end traffic runs to (north on the west avenue, south on the east), along the block
         xl = s * (CX + st.LANES[2] - st.CURB_AV)
-        z = -Z + 1.0
-        while z < Z - 1.0:
-            B(bm, (xl - 0.05, xl + 0.05), (0.0, 0.004), (z, min(z + 3.0, Z - 1.0)), "paint_white")
-            z += 12.0
+        first = Z + st.WALL_OUT - (st.XW_AV[1] + st.STOP_GAP + 0.6 + 3.0)     # the café's first dash, turned
+        d = first
+        while d - 3.0 >= -first:
+            paint(bm, xl - 0.05, xl + 0.05, *sorted((s * d, s * (d - 3.0))))
+            d -= 12.0
         # curbs this block doesn't own: the far sides, and the next blocks' beyond the side streets and avenues
         for zs in ((-ez, -FZ), (-CZ, CZ), (FZ, ez)):
             curb(bm, (s * FX, s * (FX + CURB)), zs)
@@ -301,6 +343,7 @@ for name in mass_names():
     PARTS.append((name, label, "masses", p_mass(name), {"recenter": True, "bevel": 0}))
 
 if __name__ == "__main__":
+    _same_crowns()
     run("block", "City block", MATERIALS, PARTS, fmt="gltf", uv="cube", image_format="JPEG", crease=50,
         extra={"looks": LOOKS, "scenes": SCENES,
                "place": {"frame": "the city block's: x east, y up from the road, z south, origin at the middle of the "

@@ -112,11 +112,11 @@
       "file": "walks.gltf",
       "thumb": "thumbs/walks.png",
       "size": [
-        101.58,
+        99.134,
         0.45,
-        69.74
+        67.915
       ],
-      "tris": 888,
+      "tris": 1152,
       "pivot_at": [
         0.0,
         -0.3,
@@ -130,11 +130,11 @@
       "file": "corners.gltf",
       "thumb": "thumbs/corners.png",
       "size": [
-        124.0,
+        115.603,
         0.45,
-        86.74
+        82.565
       ],
-      "tris": 20624,
+      "tris": 18888,
       "pivot_at": [
         0.0,
         -0.3,
@@ -148,11 +148,11 @@
       "file": "roads.gltf",
       "thumb": "thumbs/roads.png",
       "size": [
-        140.2,
+        131.603,
         0.45,
-        103.34
+        99.165
       ],
-      "tris": 504,
+      "tris": 7972,
       "pivot_at": [
         0.0,
         -0.3,
@@ -281,5 +281,11 @@
       ],
       "tris": 84
     }
-  ]
+  ],
+  "vary": {
+    "block_sidewalk": "turn",
+    "block_asphalt": "blend",
+    "block_curb": "blend",
+    "block_soil": "blend"
+  }
 }
