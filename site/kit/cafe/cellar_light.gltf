@@ -112,7 +112,7 @@
 		{
 			"bufferView":0,
 			"componentType":5126,
-			"count":20,
+			"count":24,
 			"max":[
 				0.03200001269578934,
 				0.40000009536743164,
@@ -128,13 +128,13 @@
 		{
 			"bufferView":1,
 			"componentType":5126,
-			"count":20,
+			"count":24,
 			"type":"VEC3"
 		},
 		{
 			"bufferView":2,
 			"componentType":5126,
-			"count":20,
+			"count":24,
 			"type":"VEC2"
 		},
 		{
@@ -215,80 +215,80 @@
 	"bufferViews":[
 		{
 			"buffer":0,
-			"byteLength":240,
+			"byteLength":288,
 			"byteOffset":0,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":240,
-			"byteOffset":240,
+			"byteLength":288,
+			"byteOffset":288,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":160,
-			"byteOffset":480,
+			"byteLength":192,
+			"byteOffset":576,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":72,
-			"byteOffset":640,
+			"byteOffset":768,
 			"target":34963
 		},
 		{
 			"buffer":0,
 			"byteLength":768,
-			"byteOffset":712,
+			"byteOffset":840,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":768,
-			"byteOffset":1480,
+			"byteOffset":1608,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":512,
-			"byteOffset":2248,
+			"byteOffset":2376,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":312,
-			"byteOffset":2760,
+			"byteOffset":2888,
 			"target":34963
 		},
 		{
 			"buffer":0,
 			"byteLength":984,
-			"byteOffset":3072,
+			"byteOffset":3200,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":984,
-			"byteOffset":4056,
+			"byteOffset":4184,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":656,
-			"byteOffset":5040,
+			"byteOffset":5168,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":480,
-			"byteOffset":5696,
+			"byteOffset":5824,
 			"target":34963
 		}
 	],
 	"buffers":[
 		{
-			"byteLength":6176,
+			"byteLength":6304,
 			"uri":"cellar_light.bin"
 		}
 	]

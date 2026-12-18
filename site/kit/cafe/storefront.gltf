@@ -113,34 +113,34 @@
 						"NORMAL":5,
 						"TEXCOORD_0":6
 					},
-					"indices":7,
+					"indices":3,
 					"material":1
 				},
 				{
 					"attributes":{
-						"POSITION":8,
-						"NORMAL":9,
-						"TEXCOORD_0":10
+						"POSITION":7,
+						"NORMAL":8,
+						"TEXCOORD_0":9
 					},
-					"indices":11,
+					"indices":10,
 					"material":2
 				},
 				{
 					"attributes":{
-						"POSITION":12,
-						"NORMAL":13,
-						"TEXCOORD_0":14
+						"POSITION":11,
+						"NORMAL":12,
+						"TEXCOORD_0":13
 					},
-					"indices":15,
+					"indices":14,
 					"material":3
 				},
 				{
 					"attributes":{
-						"POSITION":16,
-						"NORMAL":17,
-						"TEXCOORD_0":18
+						"POSITION":15,
+						"NORMAL":16,
+						"TEXCOORD_0":17
 					},
-					"indices":19,
+					"indices":18,
 					"material":4
 				}
 			]
@@ -296,12 +296,6 @@
 		},
 		{
 			"bufferView":7,
-			"componentType":5123,
-			"count":72,
-			"type":"SCALAR"
-		},
-		{
-			"bufferView":8,
 			"componentType":5126,
 			"count":912,
 			"max":[
@@ -317,25 +311,25 @@
 			"type":"VEC3"
 		},
 		{
-			"bufferView":9,
+			"bufferView":8,
 			"componentType":5126,
 			"count":912,
 			"type":"VEC3"
 		},
 		{
-			"bufferView":10,
+			"bufferView":9,
 			"componentType":5126,
 			"count":912,
 			"type":"VEC2"
 		},
 		{
-			"bufferView":11,
+			"bufferView":10,
 			"componentType":5123,
 			"count":1368,
 			"type":"SCALAR"
 		},
 		{
-			"bufferView":12,
+			"bufferView":11,
 			"componentType":5126,
 			"count":24,
 			"max":[
@@ -351,27 +345,27 @@
 			"type":"VEC3"
 		},
 		{
-			"bufferView":13,
+			"bufferView":12,
 			"componentType":5126,
 			"count":24,
 			"type":"VEC3"
 		},
 		{
-			"bufferView":14,
+			"bufferView":13,
 			"componentType":5126,
 			"count":24,
 			"type":"VEC2"
 		},
 		{
-			"bufferView":15,
+			"bufferView":14,
 			"componentType":5123,
 			"count":36,
 			"type":"SCALAR"
 		},
 		{
-			"bufferView":16,
+			"bufferView":15,
 			"componentType":5126,
-			"count":876,
+			"count":888,
 			"max":[
 				1.9878242015838623,
 				3.990000009536743,
@@ -385,19 +379,19 @@
 			"type":"VEC3"
 		},
 		{
-			"bufferView":17,
+			"bufferView":16,
 			"componentType":5126,
-			"count":876,
+			"count":888,
 			"type":"VEC3"
 		},
 		{
-			"bufferView":18,
+			"bufferView":17,
 			"componentType":5126,
-			"count":876,
+			"count":888,
 			"type":"VEC2"
 		},
 		{
-			"bufferView":19,
+			"bufferView":18,
 			"componentType":5123,
 			"count":1332,
 			"type":"SCALAR"
@@ -448,80 +442,74 @@
 		},
 		{
 			"buffer":0,
-			"byteLength":144,
-			"byteOffset":3216,
-			"target":34963
-		},
-		{
-			"buffer":0,
 			"byteLength":10944,
-			"byteOffset":3360,
+			"byteOffset":3216,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":10944,
-			"byteOffset":14304,
+			"byteOffset":14160,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":7296,
-			"byteOffset":25248,
+			"byteOffset":25104,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":2736,
-			"byteOffset":32544,
+			"byteOffset":32400,
 			"target":34963
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":35280,
+			"byteOffset":35136,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":35568,
+			"byteOffset":35424,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":192,
-			"byteOffset":35856,
+			"byteOffset":35712,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":72,
-			"byteOffset":36048,
+			"byteOffset":35904,
 			"target":34963
 		},
 		{
 			"buffer":0,
-			"byteLength":10512,
-			"byteOffset":36120,
+			"byteLength":10656,
+			"byteOffset":35976,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":10512,
+			"byteLength":10656,
 			"byteOffset":46632,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":7008,
-			"byteOffset":57144,
+			"byteLength":7104,
+			"byteOffset":57288,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":2664,
-			"byteOffset":64152,
+			"byteOffset":64392,
 			"target":34963
 		}
 	],
@@ -533,7 +521,7 @@
 	],
 	"buffers":[
 		{
-			"byteLength":66816,
+			"byteLength":67056,
 			"uri":"storefront.bin"
 		}
 	]

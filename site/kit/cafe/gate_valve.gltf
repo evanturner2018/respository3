@@ -110,7 +110,7 @@
 		{
 			"bufferView":4,
 			"componentType":5126,
-			"count":282,
+			"count":356,
 			"max":[
 				0.058000002056360245,
 				0.27799999713897705,
@@ -126,13 +126,13 @@
 		{
 			"bufferView":5,
 			"componentType":5126,
-			"count":282,
+			"count":356,
 			"type":"VEC3"
 		},
 		{
 			"bufferView":6,
 			"componentType":5126,
-			"count":282,
+			"count":356,
 			"type":"VEC2"
 		},
 		{
@@ -169,32 +169,32 @@
 		},
 		{
 			"buffer":0,
-			"byteLength":3384,
+			"byteLength":4272,
 			"byteOffset":4216,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":3384,
-			"byteOffset":7600,
+			"byteLength":4272,
+			"byteOffset":8488,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":2256,
-			"byteOffset":10984,
+			"byteLength":2848,
+			"byteOffset":12760,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":1728,
-			"byteOffset":13240,
+			"byteOffset":15608,
 			"target":34963
 		}
 	],
 	"buffers":[
 		{
-			"byteLength":14968,
+			"byteLength":17336,
 			"uri":"gate_valve.bin"
 		}
 	]

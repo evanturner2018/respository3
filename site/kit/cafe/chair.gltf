@@ -87,7 +87,7 @@
 		{
 			"bufferView":0,
 			"componentType":5126,
-			"count":1050,
+			"count":1222,
 			"max":[
 				0.21400000154972076,
 				0.8974325656890869,
@@ -103,13 +103,13 @@
 		{
 			"bufferView":1,
 			"componentType":5126,
-			"count":1050,
+			"count":1222,
 			"type":"VEC3"
 		},
 		{
 			"bufferView":2,
 			"componentType":5126,
-			"count":1050,
+			"count":1222,
 			"type":"VEC2"
 		},
 		{
@@ -122,26 +122,26 @@
 	"bufferViews":[
 		{
 			"buffer":0,
-			"byteLength":12600,
+			"byteLength":14664,
 			"byteOffset":0,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":12600,
-			"byteOffset":12600,
+			"byteLength":14664,
+			"byteOffset":14664,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":8400,
-			"byteOffset":25200,
+			"byteLength":9776,
+			"byteOffset":29328,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":5880,
-			"byteOffset":33600,
+			"byteOffset":39104,
 			"target":34963
 		}
 	],
@@ -153,7 +153,7 @@
 	],
 	"buffers":[
 		{
-			"byteLength":39480,
+			"byteLength":44984,
 			"uri":"chair.bin"
 		}
 	]

@@ -100,7 +100,7 @@
 		{
 			"bufferView":0,
 			"componentType":5126,
-			"count":100,
+			"count":116,
 			"max":[
 				0.20398850739002228,
 				0.44252538681030273,
@@ -116,13 +116,13 @@
 		{
 			"bufferView":1,
 			"componentType":5126,
-			"count":100,
+			"count":116,
 			"type":"VEC3"
 		},
 		{
 			"bufferView":2,
 			"componentType":5126,
-			"count":100,
+			"count":116,
 			"type":"VEC2"
 		},
 		{
@@ -168,7 +168,7 @@
 		{
 			"bufferView":8,
 			"componentType":5126,
-			"count":288,
+			"count":296,
 			"max":[
 				0.25,
 				0.8199999928474426,
@@ -184,13 +184,13 @@
 		{
 			"bufferView":9,
 			"componentType":5126,
-			"count":288,
+			"count":296,
 			"type":"VEC3"
 		},
 		{
 			"bufferView":10,
 			"componentType":5126,
-			"count":288,
+			"count":296,
 			"type":"VEC2"
 		},
 		{
@@ -203,80 +203,80 @@
 	"bufferViews":[
 		{
 			"buffer":0,
-			"byteLength":1200,
+			"byteLength":1392,
 			"byteOffset":0,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":1200,
-			"byteOffset":1200,
+			"byteLength":1392,
+			"byteOffset":1392,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":800,
-			"byteOffset":2400,
+			"byteLength":928,
+			"byteOffset":2784,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":360,
-			"byteOffset":3200,
+			"byteOffset":3712,
 			"target":34963
 		},
 		{
 			"buffer":0,
 			"byteLength":7008,
-			"byteOffset":3560,
+			"byteOffset":4072,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":7008,
-			"byteOffset":10568,
+			"byteOffset":11080,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":4672,
-			"byteOffset":17576,
+			"byteOffset":18088,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":3708,
-			"byteOffset":22248,
+			"byteOffset":22760,
 			"target":34963
 		},
 		{
 			"buffer":0,
-			"byteLength":3456,
-			"byteOffset":25956,
+			"byteLength":3552,
+			"byteOffset":26468,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":3456,
-			"byteOffset":29412,
+			"byteLength":3552,
+			"byteOffset":30020,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":2304,
-			"byteOffset":32868,
+			"byteLength":2368,
+			"byteOffset":33572,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":1224,
-			"byteOffset":35172,
+			"byteOffset":35940,
 			"target":34963
 		}
 	],
 	"buffers":[
 		{
-			"byteLength":36396,
+			"byteLength":37164,
 			"uri":"hydrant.bin"
 		}
 	]

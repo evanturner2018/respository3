@@ -84,7 +84,8 @@ MATERIALS = {
     "plastic_yellow": mat((0.88, 0.70, 0.08), rough=0.45),
     "plastic_blue":   mat((0.08, 0.22, 0.45), rough=0.45),
     "red":            mat((0.55, 0.07, 0.05), rough=0.45),
-    "glass":          mat((0.05, 0.07, 0.07), rough=0.03, alpha=0.35),
+    "paint_green":    mat((0.10, 0.22, 0.13), metal=0.3, rough=0.55),
+    "glass":          mat((1, 1, 1), rough=1.0, alpha=0.35, tile=1.7, **flat(tx.make_glass(TEX, seed=307))),
     "screen":         mat((0.04, 0.06, 0.07), rough=0.15),
     "water":          mat((0.05, 0.06, 0.04), rough=0.02, alpha=0.85),
     "hose":           mat((0.12, 0.25, 0.55), rough=0.55),
@@ -433,17 +434,49 @@ def p_lamp_pole(bm):
     Lump(bm, 0.29, (c[0], c[1] - 0.06, c[2] + 0.02), "glow_lamp", squash=(0.55, 0.2, 0.95), rough=0.0, seed=2, subdiv=2)
 
 
+def visor(bm, centre, fwd, up, r, t, length, m, gap_deg=60, droop_deg=3, segs=20):
+    """A tunnel visor (Blender axes): a shell r inside and t thick, reaching `length` along fwd from centre, open
+    gap_deg at the bottom and tilted droop_deg down (ITE: at least 3 degrees, so rain and snow run off)."""
+    from kitlib import _M, bmesh
+    f = Vector(fwd).normalized()
+    u = Vector(up).normalized()
+    d = math.radians(droop_deg)
+    f2 = (f * math.cos(d) - u * math.sin(d)).normalized()
+    side = f.cross(u).normalized()
+    u2 = side.cross(f2).normalized()
+    a0, a1 = math.radians(-90 + gap_deg / 2), math.radians(270 - gap_deg / 2)
+    c = Vector(centre)
+    rings = {}
+    for key, rad, dep in (("ob", r + t, 0.0), ("of", r + t, length), ("ib", r, 0.0), ("if", r, length)):
+        rings[key] = [bm.verts.new(c + f2 * dep + (side * math.cos(a) + u2 * math.sin(a)) * rad)
+                      for a in [a0 + (a1 - a0) * i / segs for i in range(segs + 1)]]
+    ob, of, ib, fi = rings["ob"], rings["of"], rings["ib"], rings["if"]
+    faces = []
+    for i in range(segs):
+        faces += [bm.faces.new((ob[i], ob[i + 1], of[i + 1], of[i])), bm.faces.new((ib[i], fi[i], fi[i + 1], ib[i + 1])),
+                  bm.faces.new((ob[i], ib[i], ib[i + 1], ob[i + 1])), bm.faces.new((of[i], of[i + 1], fi[i + 1], fi[i]))]
+    faces += [bm.faces.new((ob[0], of[0], fi[0], ib[0])), bm.faces.new((ob[-1], ib[-1], fi[-1], of[-1]))]
+    bmesh.ops.recalc_face_normals(bm, faces=faces)
+    for fc in faces:
+        fc.material_index = _M[m]
+
+
 def signal_head(bm, c, facing_yaw):
-    """Three-light vehicle signal (red, amber, green, top down) facing along yaw (0 = +z), centred at c."""
-    Bc(bm, (0.36, 1.05, 0.25), c, "signal_yellow", yaw=facing_yaw)
+    """Three-section vehicle signal (red, amber, green, top down) facing along yaw (0 = +z), centred at c. Each
+    section is its own housing: a door with a 12 in lens set in it and a tunnel visor over the lens, 9.5 in deep and
+    open at the bottom (sizes from manufacturers' 12 in signal sheets and ITE's visor spec)."""
     Y = rz(facing_yaw)
+    fwd = Y @ V((0, 0, 1))
     for i, m in enumerate(("glow_red", "glow_amber", "glow_green")):
-        y = c[1] + 0.33 - i * 0.33
-        off = Y @ V((0, 0, 0.13))
-        lens = Vector(V((c[0], y, c[2]))) + off
-        cyl(bm, 0.105, 0.02, lens, m, axis=Y @ Matrix.Rotation(math.pi / 2, 3, "X"), segs=14)
-        vis = Vector(V((c[0], y + 0.07, c[2]))) + Y @ V((0, 0, 0.25))
-        box(bm, (0.25, 0.22, 0.015), vis, "black", rot=Y @ Matrix.Rotation(math.radians(-10), 3, "X"))
+        y = c[1] + 0.35 - i * 0.35
+        sc = Vector(V((c[0], y, c[2])))
+        Bc(bm, (0.36, 0.34, 0.24), (c[0], y, c[2]), "signal_yellow", yaw=facing_yaw)          # section housing
+        box(bm, (0.34, 0.02, 0.32), sc + fwd * 0.125, "signal_yellow", rot=Y)                   # its door
+        cyl(bm, 0.152, 0.012, sc + fwd * 0.138, "black", axis=Y @ Matrix.Rotation(math.pi / 2, 3, "X"), segs=24)
+        cyl(bm, 0.145, 0.012, sc + fwd * 0.142, m, axis=Y @ Matrix.Rotation(math.pi / 2, 3, "X"), segs=24)  # lens
+        visor(bm, sc + fwd * 0.135, fwd, Vector((0, 0, 1)), 0.158, 0.006, 0.24, "black")
+    for y in (c[1] + 0.525, c[1] - 0.525):                                                      # top and bottom caps
+        Bc(bm, (0.2, 0.03, 0.16), (c[0], y + (0.015 if y > c[1] else -0.015), c[2]), "signal_yellow", yaw=facing_yaw)
 
 
 def ped_signal(bm, c, yaw):
@@ -700,12 +733,78 @@ def p_road_plate(bm):
 
 
 def p_spoil_pile(bm):
-    Lump(bm, 0.5, (0, 0.0, 0), "soil", squash=(2.0, 1.4, 1.6), rough=0.22, seed=91, subdiv=3)
-    for k in range(6):
-        rng = random.Random(k + 5)
-        Lump(bm, 0.12, (rng.uniform(-0.8, 0.8), rng.uniform(0.0, 0.3), rng.uniform(-0.6, 0.6)), "soil",
-             squash=(1.2, 0.8, 1), seed=k, subdiv=1)
-    B(bm, (-0.25, 0.1), (0.48, 0.55), (0.25, 0.35), "rust", rot=Matrix.Rotation(0.3, 3, "Z"))   # chunk of asphalt
+    """The dig's spoil in a steel mini container on timber planks, as NYC's street-storage rule asks (34 RCNY
+    2-05(d): material in containers on planking, reflective markings on all four sides, the owner's name and phone
+    on two sides, nothing piled above 5 ft). The spoil is heaped the way an excavator leaves it: a ridge with
+    conical ends at loose soil's angle of repose (about 34 degrees), kept below the rim at the walls so none spills.
+    Front +z is the side facing the sidewalk."""
+    from kitlib import _M
+    X, Z, Y0, RIM, T = 1.4, 0.75, 0.05, 0.95, 0.04        # outer half-length, half-width, base, rim, wall
+    for x in (-1.15, 0.0, 1.15):                                                      # planks under it
+        B(bm, (x - 0.1, x + 0.1), (0, Y0), (-0.8, 0.8), "timber")
+    B(bm, (-X, X), (Y0, Y0 + 0.05), (-Z, Z), "paint_green")                            # floor
+    for sz in (-1, 1):                                                                 # long walls
+        B(bm, (-X, X), (Y0, RIM), (sz * (Z - T), sz * Z), "paint_green")
+    for sx in (-1, 1):                                                                 # end walls
+        B(bm, (sx * (X - T), sx * X), (Y0, RIM), (-Z + T, Z - T), "paint_green")
+    for sx in (-1, 1):                                                                 # corner posts and lift lugs
+        for sz in (-1, 1):
+            B(bm, (sx * X - 0.05, sx * X + 0.05), (Y0, RIM + 0.03), (sz * Z - 0.05, sz * Z + 0.05), "paint_green")
+            Ring(bm, 0.045, 0.012, (sx * (X + 0.045), RIM - 0.08, sz * (Z - 0.18)), "castiron", axis="z")
+    for sz in (-1, 1):                                                                 # top rail, ribs
+        B(bm, (-X - 0.03, X + 0.03), (RIM - 0.07, RIM), (sz * (Z - 0.01), sz * (Z + 0.03)), "paint_green")
+        for x in (-1.0, -0.45, 0.45, 1.0):
+            B(bm, (x - 0.03, x + 0.03), (Y0 + 0.05, RIM - 0.07), (sz * Z, sz * (Z + 0.03)), "paint_green")
+    for sx in (-1, 1):
+        B(bm, (sx * (X - 0.01), sx * (X + 0.03)), (RIM - 0.07, RIM), (-Z - 0.03, Z + 0.03), "paint_green")
+    # conspicuity tape on the rail, all four sides: red and white in 0.3 m pieces
+    for sz in (-1, 1):
+        for k in range(9):
+            x0 = -1.35 + k * 0.3
+            B(bm, (x0, x0 + 0.3), (RIM - 0.06, RIM - 0.01), (sz * (Z + 0.03), sz * (Z + 0.034)),
+              "reflective" if k % 2 else "red")
+    for sx in (-1, 1):
+        for k in range(5):
+            z0 = -0.75 + k * 0.3
+            B(bm, (sx * (X + 0.03), sx * (X + 0.034)), (RIM - 0.06, RIM - 0.01), (z0, z0 + 0.3),
+              "reflective" if k % 2 else "red")
+    # the owner's plate, name over phone in made-up glyphs, on both long sides
+    for sz, yaw in ((1, 0), (-1, 180)):
+        B(bm, (-0.2, 0.2), (0.45, 0.71), (sz * Z, sz * (Z + 0.006)), "sign_white")
+        face = sz * (Z + 0.008)
+        glyphs(bm, 6, (-0.13 * sz, 0.6, face), 0.014, "black", seed=61, yaw=yaw)
+        glyphs(bm, 8, (-0.14 * sz, 0.5, face), 0.012, "black", seed=67, yaw=yaw)
+    # the heap: a heightfield over the inside, the lower of a ridge-and-cones heap and the rim plus its slope
+    slope = math.tan(math.radians(34))
+    xi, zi = X - T, Z - T
+    peak, ridge = RIM + 0.38, 0.55
+
+    def h(x, z):
+        dx = max(abs(x) - ridge, 0.0)
+        heap = peak - slope * math.hypot(dx, z)
+        wall = RIM - 0.08 + slope * min(xi - abs(x), zi - abs(z))
+        bump = 0.018 * (math.sin(x * 7.1 + 1.3) * math.cos(z * 9.3 + 0.4) + math.sin(x * 15.7 - z * 11.1 + 2.0))
+        return max(min(heap, wall), RIM - 0.13) + bump
+
+    nx, nz = 48, 26
+    grid = [[bm.verts.new(V((-xi + 2 * xi * i / nx, 0, -zi + 2 * zi * j / nz))) for j in range(nz + 1)]
+            for i in range(nx + 1)]
+    for i in range(nx + 1):
+        for j in range(nz + 1):
+            v = grid[i][j]
+            x, z = v.co.x, -v.co.y
+            v.co.z = h(x, z)
+    for i in range(nx):
+        for j in range(nz):
+            f = bm.faces.new((grid[i][j], grid[i][j + 1], grid[i + 1][j + 1], grid[i + 1][j]))
+            f.material_index = _M["soil"]
+    rng = random.Random(91)
+    for k in range(9):                                                                 # clods on the heap
+        x, z = rng.uniform(-1.1, 1.1), rng.uniform(-0.5, 0.5)
+        r = rng.uniform(0.05, 0.1)
+        Lump(bm, r, (x, h(x, z) + r * 0.3, z), "soil", squash=(1.2, 0.7, 1.0), seed=k, subdiv=1)
+    x, z = 0.35, 0.18                                                                  # a slab of the cut asphalt
+    Bc(bm, (0.42, 0.06, 0.3), (x, h(x, z) + 0.02, z), "asphalt", yaw=24, tilt=-16)
 
 
 def p_trench_ladder(bm):
@@ -847,7 +946,7 @@ PARTS = [
     ("barricade", "Barricade", "work", p_barricade, {}),
     ("sign_stand", "Sign stand", "work", p_sign_stand, {}),
     ("road_plate", "Road plate", "work", p_road_plate, {}),
-    ("spoil_pile", "Spoil pile", "work", p_spoil_pile, {}),
+    ("spoil_pile", "Spoil container", "work", p_spoil_pile, {}),
     ("trench_ladder", "Ladder", "work", p_trench_ladder, {}),
     ("pipe_stock", "Pipe stock", "work", p_pipe_stock, {}),
     ("job_box", "Job box", "work", p_job_box, {}),
@@ -876,7 +975,7 @@ def opts_for(pid, o):
 
 if __name__ == "__main__":
     run("street", "Street corner", MATERIALS, [(*p[:4], opts_for(p[0], p[4])) for p in PARTS], fmt="gltf", uv="cube",
-        image_format="JPEG",
+        image_format="JPEG", crease=50,
         extra={"looks": LOOKS,
                "place": {"frame": "the café's: x east along the avenue from the café's side wall inner face, y up "
                                   "from the road, z south (building line z = 0.1, curb face z = 5.59)",

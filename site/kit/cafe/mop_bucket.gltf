@@ -249,7 +249,7 @@
 		{
 			"bufferView":12,
 			"componentType":5126,
-			"count":78,
+			"count":82,
 			"max":[
 				0.09205733239650726,
 				0.18851007521152496,
@@ -265,13 +265,13 @@
 		{
 			"bufferView":13,
 			"componentType":5126,
-			"count":78,
+			"count":82,
 			"type":"VEC3"
 		},
 		{
 			"bufferView":14,
 			"componentType":5126,
-			"count":78,
+			"count":82,
 			"type":"VEC2"
 		},
 		{
@@ -390,56 +390,56 @@
 		},
 		{
 			"buffer":0,
-			"byteLength":936,
+			"byteLength":984,
 			"byteOffset":12280,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":936,
-			"byteOffset":13216,
+			"byteLength":984,
+			"byteOffset":13264,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":624,
-			"byteOffset":14152,
+			"byteLength":656,
+			"byteOffset":14248,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":480,
-			"byteOffset":14776,
+			"byteOffset":14904,
 			"target":34963
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":15256,
+			"byteOffset":15384,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":15544,
+			"byteOffset":15672,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":192,
-			"byteOffset":15832,
+			"byteOffset":15960,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":72,
-			"byteOffset":16024,
+			"byteOffset":16152,
 			"target":34963
 		}
 	],
 	"buffers":[
 		{
-			"byteLength":16096,
+			"byteLength":16224,
 			"uri":"mop_bucket.bin"
 		}
 	]

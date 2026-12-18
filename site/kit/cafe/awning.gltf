@@ -90,7 +90,7 @@
 						"NORMAL":9,
 						"TEXCOORD_0":10
 					},
-					"indices":11,
+					"indices":7,
 					"material":2
 				}
 			]
@@ -192,12 +192,6 @@
 			"componentType":5126,
 			"count":336,
 			"type":"VEC2"
-		},
-		{
-			"bufferView":11,
-			"componentType":5123,
-			"count":504,
-			"type":"SCALAR"
 		}
 	],
 	"bufferViews":[
@@ -266,17 +260,11 @@
 			"byteLength":2688,
 			"byteOffset":25008,
 			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":1008,
-			"byteOffset":27696,
-			"target":34963
 		}
 	],
 	"buffers":[
 		{
-			"byteLength":28704,
+			"byteLength":27696,
 			"uri":"awning.bin"
 		}
 	]

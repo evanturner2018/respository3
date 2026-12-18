@@ -82,16 +82,16 @@
 						"NORMAL":5,
 						"TEXCOORD_0":6
 					},
-					"indices":7,
+					"indices":3,
 					"material":1
 				},
 				{
 					"attributes":{
-						"POSITION":8,
-						"NORMAL":9,
-						"TEXCOORD_0":10
+						"POSITION":7,
+						"NORMAL":8,
+						"TEXCOORD_0":9
 					},
-					"indices":11,
+					"indices":10,
 					"material":2
 				}
 			]
@@ -211,12 +211,6 @@
 		},
 		{
 			"bufferView":7,
-			"componentType":5123,
-			"count":72,
-			"type":"SCALAR"
-		},
-		{
-			"bufferView":8,
 			"componentType":5126,
 			"count":288,
 			"max":[
@@ -232,19 +226,19 @@
 			"type":"VEC3"
 		},
 		{
-			"bufferView":9,
+			"bufferView":8,
 			"componentType":5126,
 			"count":288,
 			"type":"VEC3"
 		},
 		{
-			"bufferView":10,
+			"bufferView":9,
 			"componentType":5126,
 			"count":288,
 			"type":"VEC2"
 		},
 		{
-			"bufferView":11,
+			"bufferView":10,
 			"componentType":5123,
 			"count":432,
 			"type":"SCALAR"
@@ -295,32 +289,26 @@
 		},
 		{
 			"buffer":0,
-			"byteLength":144,
-			"byteOffset":3216,
-			"target":34963
-		},
-		{
-			"buffer":0,
 			"byteLength":3456,
-			"byteOffset":3360,
+			"byteOffset":3216,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":3456,
-			"byteOffset":6816,
+			"byteOffset":6672,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":2304,
-			"byteOffset":10272,
+			"byteOffset":10128,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":864,
-			"byteOffset":12576,
+			"byteOffset":12432,
 			"target":34963
 		}
 	],
@@ -332,7 +320,7 @@
 	],
 	"buffers":[
 		{
-			"byteLength":13440,
+			"byteLength":13296,
 			"uri":"aframe.bin"
 		}
 	]

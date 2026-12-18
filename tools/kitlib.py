@@ -444,7 +444,7 @@ def _remove(ob):
 
 
 # --------------------------------------------------------------------------- build / export
-def build_part(pid, builder, mats, bevel=0.008, uv="smart", recenter=False, cube=2.0):
+def build_part(pid, builder, mats, bevel=0.008, uv="smart", recenter=False, cube=2.0, crease=None):
     bm = bmesh.new()
     builder(bm)
     sets = [_instance_set(pid, g, mats) for g in getattr(builder, "instances", None) or []]
@@ -475,6 +475,8 @@ def build_part(pid, builder, mats, bevel=0.008, uv="smart", recenter=False, cube
     if "cn" in me.attributes:  # per-vertex normals a builder set (layer "cn"): crisp faces, softly shaded bevels
         me.normals_split_custom_set_from_vertices([tuple(d.vector) for d in me.attributes["cn"].data])
         me.attributes.remove(me.attributes["cn"])
+    elif crease and not bevel:  # nothing to harden the normals: faces meeting at more than `crease` degrees stay
+        me.set_sharp_from_angle(angle=math.radians(crease))  # flat (a box's faces), gentler curves stay smooth
     if bevel:
         mod = ob.modifiers.new("bevel", "BEVEL")
         mod.width = bevel
@@ -588,9 +590,11 @@ def shrink_png(path):
 
 
 def run(kit_id, label, materials, parts, extra=None, bevel=0.008, uv="smart", fmt="glb", recenter=False,
-        image_format="AUTO"):
+        image_format="AUTO", crease=None):
     """Builds every part to site/kit/<kit_id>/ (one file each, see export_part; thumbnails; kit.json).
-    image_format "JPEG" keeps the exporter's packed metallic-roughness maps small (AUTO writes them as PNG)."""
+    image_format "JPEG" keeps the exporter's packed metallic-roughness maps small (AUTO writes them as PNG).
+    crease (degrees): on parts built without a bevel, edges sharper than this shade flat. Without it every face is
+    smooth-shaded, so a box's normals lean toward its corners and big flat faces shade unevenly."""
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=os.path.join(ROOT, "site", "kit", kit_id))
     ap.add_argument("--no-thumbs", action="store_true")
@@ -610,7 +614,8 @@ def run(kit_id, label, materials, parts, extra=None, bevel=0.008, uv="smart", fm
         if args.only and pid not in args.only:
             continue
         ob = build_part(pid, fn, mats, bevel=opts.get("bevel", bevel), uv=opts.get("uv", uv),
-                        recenter=opts.get("recenter", recenter), cube=opts.get("cube", 2.0))
+                        recenter=opts.get("recenter", recenter), cube=opts.get("cube", 2.0),
+                        crease=opts.get("crease", crease))
         sets = _SETS.pop(ob.name, [])
         file = export_part(ob, args.out, pid, fmt, image_format, sets)
         if sets:  # the part's size and triangles count every copy

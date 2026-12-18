@@ -100,7 +100,7 @@
 		{
 			"bufferView":0,
 			"componentType":5126,
-			"count":304,
+			"count":336,
 			"max":[
 				0.28078460693359375,
 				0.492000013589859,
@@ -116,13 +116,13 @@
 		{
 			"bufferView":1,
 			"componentType":5126,
-			"count":304,
+			"count":336,
 			"type":"VEC3"
 		},
 		{
 			"bufferView":2,
 			"componentType":5126,
-			"count":304,
+			"count":336,
 			"type":"VEC2"
 		},
 		{
@@ -168,7 +168,7 @@
 		{
 			"bufferView":8,
 			"componentType":5126,
-			"count":102,
+			"count":104,
 			"max":[
 				0.0669281929731369,
 				0.4360000193119049,
@@ -184,13 +184,13 @@
 		{
 			"bufferView":9,
 			"componentType":5126,
-			"count":102,
+			"count":104,
 			"type":"VEC3"
 		},
 		{
 			"bufferView":10,
 			"componentType":5126,
-			"count":102,
+			"count":104,
 			"type":"VEC2"
 		},
 		{
@@ -203,80 +203,80 @@
 	"bufferViews":[
 		{
 			"buffer":0,
-			"byteLength":3648,
+			"byteLength":4032,
 			"byteOffset":0,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":3648,
-			"byteOffset":3648,
+			"byteLength":4032,
+			"byteOffset":4032,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":2432,
-			"byteOffset":7296,
+			"byteLength":2688,
+			"byteOffset":8064,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":1176,
-			"byteOffset":9728,
+			"byteOffset":10752,
 			"target":34963
 		},
 		{
 			"buffer":0,
 			"byteLength":2016,
-			"byteOffset":10904,
+			"byteOffset":11928,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":2016,
-			"byteOffset":12920,
+			"byteOffset":13944,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":1344,
-			"byteOffset":14936,
+			"byteOffset":15960,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":792,
-			"byteOffset":16280,
+			"byteOffset":17304,
 			"target":34963
 		},
 		{
 			"buffer":0,
-			"byteLength":1224,
-			"byteOffset":17072,
+			"byteLength":1248,
+			"byteOffset":18096,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":1224,
-			"byteOffset":18296,
+			"byteLength":1248,
+			"byteOffset":19344,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":816,
-			"byteOffset":19520,
+			"byteLength":832,
+			"byteOffset":20592,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":408,
-			"byteOffset":20336,
+			"byteOffset":21424,
 			"target":34963
 		}
 	],
 	"buffers":[
 		{
-			"byteLength":20744,
+			"byteLength":21832,
 			"uri":"trash_pump.bin"
 		}
 	]

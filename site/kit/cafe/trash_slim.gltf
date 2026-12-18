@@ -67,7 +67,7 @@
 						"NORMAL":5,
 						"TEXCOORD_0":6
 					},
-					"indices":7,
+					"indices":3,
 					"material":1
 				}
 			]
@@ -135,12 +135,6 @@
 			"componentType":5126,
 			"count":24,
 			"type":"VEC2"
-		},
-		{
-			"bufferView":7,
-			"componentType":5123,
-			"count":36,
-			"type":"SCALAR"
 		}
 	],
 	"bufferViews":[
@@ -185,17 +179,11 @@
 			"byteLength":192,
 			"byteOffset":1416,
 			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":72,
-			"byteOffset":1608,
-			"target":34963
 		}
 	],
 	"buffers":[
 		{
-			"byteLength":1680,
+			"byteLength":1608,
 			"uri":"trash_slim.bin"
 		}
 	]
