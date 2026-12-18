@@ -42,7 +42,8 @@ age or destruction for now (DESIGN.md §8): what happens to a place over time is
 **parts**: per part, what the kit can't know: `kit` (if not the place's), `material`, `tags`, `mass_kg`,
 `place_by: "origin"`, `structure` (clear zones ignore it). The kit's `kit.json` gives each part `size` and, written by
 `tools/kitlib.py`, its function data: `ports` (`{name: [x, y, z]}`, where a service connects), `surfaces`
-(`{name: [x0, x1, z0, z1, y]}`, where things stand), `mount` (height above the floor), `pivot_at`, `origin`.
+(`{name: [x0, x1, z0, z1, y]}`, where things stand), `mount` (height above the floor), `pivot_at`, `origin`, `flush`
+(covers and grates set into the surface: clear zones ignore them, since they are walked over).
 
 **layers**: `[{id, rows: [...]}]`. A row places one kind of thing for one function. Every row has `id`, `why`, and
 `serves`: a need (`"customers"`), a record of another row (`{"row": id, "n": 0}`, or `{"row": id, "each": true}` for
