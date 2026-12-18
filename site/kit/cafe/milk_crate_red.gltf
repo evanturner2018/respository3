@@ -111,7 +111,7 @@
 		{
 			"bufferView":4,
 			"componentType":5126,
-			"count":116,
+			"count":120,
 			"max":[
 				0.16500000655651093,
 				0.2800000011920929,
@@ -127,13 +127,13 @@
 		{
 			"bufferView":5,
 			"componentType":5126,
-			"count":116,
+			"count":120,
 			"type":"VEC3"
 		},
 		{
 			"bufferView":6,
 			"componentType":5126,
-			"count":116,
+			"count":120,
 			"type":"VEC2"
 		},
 		{
@@ -170,32 +170,32 @@
 		},
 		{
 			"buffer":0,
-			"byteLength":1392,
+			"byteLength":1440,
 			"byteOffset":5040,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":1392,
-			"byteOffset":6432,
+			"byteLength":1440,
+			"byteOffset":6480,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":928,
-			"byteOffset":7824,
+			"byteLength":960,
+			"byteOffset":7920,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":360,
-			"byteOffset":8752,
+			"byteOffset":8880,
 			"target":34963
 		}
 	],
 	"buffers":[
 		{
-			"byteLength":9112,
+			"byteLength":9240,
 			"uri":"milk_crate_red.bin"
 		}
 	]

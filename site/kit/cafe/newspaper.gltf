@@ -111,7 +111,7 @@
 		{
 			"bufferView":4,
 			"componentType":5126,
-			"count":142,
+			"count":144,
 			"max":[
 				0.12999999523162842,
 				0.013000000268220901,
@@ -127,13 +127,13 @@
 		{
 			"bufferView":5,
 			"componentType":5126,
-			"count":142,
+			"count":144,
 			"type":"VEC3"
 		},
 		{
 			"bufferView":6,
 			"componentType":5126,
-			"count":142,
+			"count":144,
 			"type":"VEC2"
 		},
 		{
@@ -170,32 +170,32 @@
 		},
 		{
 			"buffer":0,
-			"byteLength":1704,
+			"byteLength":1728,
 			"byteOffset":840,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":1704,
-			"byteOffset":2544,
+			"byteLength":1728,
+			"byteOffset":2568,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":1136,
-			"byteOffset":4248,
+			"byteLength":1152,
+			"byteOffset":4296,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":432,
-			"byteOffset":5384,
+			"byteOffset":5448,
 			"target":34963
 		}
 	],
 	"buffers":[
 		{
-			"byteLength":5816,
+			"byteLength":5880,
 			"uri":"newspaper.bin"
 		}
 	]

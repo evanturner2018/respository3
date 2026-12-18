@@ -139,7 +139,7 @@
 		{
 			"bufferView":0,
 			"componentType":5126,
-			"count":128,
+			"count":192,
 			"max":[
 				0.03287707269191742,
 				0.18034949898719788,
@@ -155,13 +155,13 @@
 		{
 			"bufferView":1,
 			"componentType":5126,
-			"count":128,
+			"count":192,
 			"type":"VEC3"
 		},
 		{
 			"bufferView":2,
 			"componentType":5126,
-			"count":128,
+			"count":192,
 			"type":"VEC2"
 		},
 		{
@@ -208,50 +208,50 @@
 	"bufferViews":[
 		{
 			"buffer":0,
-			"byteLength":1536,
+			"byteLength":2304,
 			"byteOffset":0,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":1536,
-			"byteOffset":1536,
+			"byteLength":2304,
+			"byteOffset":2304,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":1024,
-			"byteOffset":3072,
+			"byteLength":1536,
+			"byteOffset":4608,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":576,
-			"byteOffset":4096,
+			"byteOffset":6144,
 			"target":34963
 		},
 		{
 			"buffer":0,
 			"byteLength":528,
-			"byteOffset":4672,
+			"byteOffset":6720,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":528,
-			"byteOffset":5200,
+			"byteOffset":7248,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":352,
-			"byteOffset":5728,
+			"byteOffset":7776,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":204,
-			"byteOffset":6080,
+			"byteOffset":8128,
 			"target":34963
 		}
 	],
@@ -263,7 +263,7 @@
 	],
 	"buffers":[
 		{
-			"byteLength":6284,
+			"byteLength":8332,
 			"uri":"stirrers.bin"
 		}
 	]

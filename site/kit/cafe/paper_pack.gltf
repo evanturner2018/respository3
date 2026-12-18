@@ -54,7 +54,7 @@
 		{
 			"bufferView":0,
 			"componentType":5126,
-			"count":1336,
+			"count":1344,
 			"max":[
 				0.2199999988079071,
 				0.2199999988079071,
@@ -70,13 +70,13 @@
 		{
 			"bufferView":1,
 			"componentType":5126,
-			"count":1336,
+			"count":1344,
 			"type":"VEC3"
 		},
 		{
 			"bufferView":2,
 			"componentType":5126,
-			"count":1336,
+			"count":1344,
 			"type":"VEC2"
 		},
 		{
@@ -89,32 +89,32 @@
 	"bufferViews":[
 		{
 			"buffer":0,
-			"byteLength":16032,
+			"byteLength":16128,
 			"byteOffset":0,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":16032,
-			"byteOffset":16032,
+			"byteLength":16128,
+			"byteOffset":16128,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":10688,
-			"byteOffset":32064,
+			"byteLength":10752,
+			"byteOffset":32256,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":6336,
-			"byteOffset":42752,
+			"byteOffset":43008,
 			"target":34963
 		}
 	],
 	"buffers":[
 		{
-			"byteLength":49088,
+			"byteLength":49344,
 			"uri":"paper_pack.bin"
 		}
 	]

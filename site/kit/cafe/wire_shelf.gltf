@@ -53,7 +53,7 @@
 		{
 			"bufferView":0,
 			"componentType":5126,
-			"count":1316,
+			"count":1696,
 			"max":[
 				0.6130000352859497,
 				1.8799999952316284,
@@ -69,13 +69,13 @@
 		{
 			"bufferView":1,
 			"componentType":5126,
-			"count":1316,
+			"count":1696,
 			"type":"VEC3"
 		},
 		{
 			"bufferView":2,
 			"componentType":5126,
-			"count":1316,
+			"count":1696,
 			"type":"VEC2"
 		},
 		{
@@ -88,32 +88,32 @@
 	"bufferViews":[
 		{
 			"buffer":0,
-			"byteLength":15792,
+			"byteLength":20352,
 			"byteOffset":0,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":15792,
-			"byteOffset":15792,
+			"byteLength":20352,
+			"byteOffset":20352,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":10528,
-			"byteOffset":31584,
+			"byteLength":13568,
+			"byteOffset":40704,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":5472,
-			"byteOffset":42112,
+			"byteOffset":54272,
 			"target":34963
 		}
 	],
 	"buffers":[
 		{
-			"byteLength":47584,
+			"byteLength":59744,
 			"uri":"wire_shelf.bin"
 		}
 	]

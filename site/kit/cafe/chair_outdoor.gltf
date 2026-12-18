@@ -54,67 +54,67 @@
 		{
 			"bufferView":0,
 			"componentType":5126,
-			"count":248,
+			"count":456,
 			"max":[
-				0.2019999921321869,
-				0.8772339820861816,
-				0.23065684735774994
+				0.20199693739414215,
+				0.8725927472114563,
+				0.25185567140579224
 			],
 			"min":[
-				-0.2019999921321869,
+				-0.20199693739414215,
 				0,
-				-0.23065684735774994
+				-0.25185567140579224
 			],
 			"type":"VEC3"
 		},
 		{
 			"bufferView":1,
 			"componentType":5126,
-			"count":248,
+			"count":456,
 			"type":"VEC3"
 		},
 		{
 			"bufferView":2,
 			"componentType":5126,
-			"count":248,
+			"count":456,
 			"type":"VEC2"
 		},
 		{
 			"bufferView":3,
 			"componentType":5123,
-			"count":480,
+			"count":900,
 			"type":"SCALAR"
 		}
 	],
 	"bufferViews":[
 		{
 			"buffer":0,
-			"byteLength":2976,
+			"byteLength":5472,
 			"byteOffset":0,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":2976,
-			"byteOffset":2976,
+			"byteLength":5472,
+			"byteOffset":5472,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":1984,
-			"byteOffset":5952,
+			"byteLength":3648,
+			"byteOffset":10944,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":960,
-			"byteOffset":7936,
+			"byteLength":1800,
+			"byteOffset":14592,
 			"target":34963
 		}
 	],
 	"buffers":[
 		{
-			"byteLength":8896,
+			"byteLength":16392,
 			"uri":"chair_outdoor.bin"
 		}
 	]

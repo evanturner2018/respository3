@@ -144,7 +144,7 @@
 		{
 			"bufferView":4,
 			"componentType":5126,
-			"count":434,
+			"count":508,
 			"max":[
 				0.20393472909927368,
 				0.7238140106201172,
@@ -160,13 +160,13 @@
 		{
 			"bufferView":5,
 			"componentType":5126,
-			"count":434,
+			"count":508,
 			"type":"VEC3"
 		},
 		{
 			"bufferView":6,
 			"componentType":5126,
-			"count":434,
+			"count":508,
 			"type":"VEC2"
 		},
 		{
@@ -203,26 +203,26 @@
 		},
 		{
 			"buffer":0,
-			"byteLength":5208,
+			"byteLength":6096,
 			"byteOffset":3272,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":5208,
-			"byteOffset":8480,
+			"byteLength":6096,
+			"byteOffset":9368,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":3472,
-			"byteOffset":13688,
+			"byteLength":4064,
+			"byteOffset":15464,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":2400,
-			"byteOffset":17160,
+			"byteOffset":19528,
 			"target":34963
 		}
 	],
@@ -234,7 +234,7 @@
 	],
 	"buffers":[
 		{
-			"byteLength":19560,
+			"byteLength":21928,
 			"uri":"stool.bin"
 		}
 	]

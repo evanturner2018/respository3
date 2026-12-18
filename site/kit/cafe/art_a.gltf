@@ -106,16 +106,16 @@
 						"NORMAL":9,
 						"TEXCOORD_0":10
 					},
-					"indices":11,
+					"indices":3,
 					"material":2
 				},
 				{
 					"attributes":{
-						"POSITION":12,
-						"NORMAL":13,
-						"TEXCOORD_0":14
+						"POSITION":11,
+						"NORMAL":12,
+						"TEXCOORD_0":13
 					},
-					"indices":15,
+					"indices":7,
 					"material":3
 				}
 			]
@@ -251,12 +251,6 @@
 		},
 		{
 			"bufferView":11,
-			"componentType":5123,
-			"count":36,
-			"type":"SCALAR"
-		},
-		{
-			"bufferView":12,
 			"componentType":5126,
 			"count":48,
 			"max":[
@@ -272,22 +266,16 @@
 			"type":"VEC3"
 		},
 		{
-			"bufferView":13,
+			"bufferView":12,
 			"componentType":5126,
 			"count":48,
 			"type":"VEC3"
 		},
 		{
-			"bufferView":14,
+			"bufferView":13,
 			"componentType":5126,
 			"count":48,
 			"type":"VEC2"
-		},
-		{
-			"bufferView":15,
-			"componentType":5123,
-			"count":72,
-			"type":"SCALAR"
 		}
 	],
 	"bufferViews":[
@@ -359,33 +347,21 @@
 		},
 		{
 			"buffer":0,
-			"byteLength":72,
-			"byteOffset":3288,
-			"target":34963
-		},
-		{
-			"buffer":0,
 			"byteLength":576,
-			"byteOffset":3360,
+			"byteOffset":3288,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":576,
-			"byteOffset":3936,
+			"byteOffset":3864,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":384,
-			"byteOffset":4512,
+			"byteOffset":4440,
 			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":144,
-			"byteOffset":4896,
-			"target":34963
 		}
 	],
 	"samplers":[
@@ -396,7 +372,7 @@
 	],
 	"buffers":[
 		{
-			"byteLength":5040,
+			"byteLength":4824,
 			"uri":"art_a.bin"
 		}
 	]

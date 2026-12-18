@@ -82,7 +82,7 @@
   "clear zone boiler_front (the boiler's burner side kept clear for service): clear",
   "clear zone sidewalk_clear (the 8 ft clear path NYC keeps past a sidewalk caf\u00e9): clear",
   "apart water_sewer (water service and building sewer at least 5 ft apart (pc6 603.2)): closest 2.38 m between cafe_corner/water_service and cafe_corner/house_sewer, needs 1.52 m",
-  "apart cafe_hydrant (a sidewalk caf\u00e9 8 ft from a hydrant): closest 6.15 m between cafe_corner/tables_out/00/chairs_out00 and cafe_corner/hydrant/00, needs 2.44 m",
+  "apart cafe_hydrant (a sidewalk caf\u00e9 8 ft from a hydrant): closest 6.13 m between cafe_corner/tables_out/00/chairs_out00 and cafe_corner/hydrant/00, needs 2.44 m",
   "apart newsrack_hydrant (newsracks 15 ft from a hydrant): closest 27.35 m between cafe_corner/newsracks/00 and cafe_corner/hydrant/00, needs 4.57 m",
   "apart newsrack_bike (newsracks 8 ft from a bike rack): closest 8.32 m between cafe_corner/newsracks/00 and cafe_corner/bike_rack/00, needs 2.44 m",
   "apart furniture_light (street furniture 4 ft from street lights): closest 2.50 m between cafe_corner/litter_basket/00 and cafe_corner/signal_pole/00, needs 1.22 m",
@@ -5601,7 +5601,7 @@
    "part": "chair_outdoor",
    "row": "chairs_out",
    "serves": "cafe_corner/tables_out/00",
-   "why": "Two chairs side by side, facing the street.",
+   "why": "Two chairs, one each side of the table, turned to it.",
    "p": [
     0.35,
     0.15,
@@ -5625,7 +5625,7 @@
    "part": "chair_outdoor",
    "row": "chairs_out",
    "serves": "cafe_corner/tables_out/00",
-   "why": "Two chairs side by side, facing the street.",
+   "why": "Two chairs, one each side of the table, turned to it.",
    "p": [
     1.25,
     0.15,
@@ -5649,7 +5649,7 @@
    "part": "chair_outdoor",
    "row": "chairs_out",
    "serves": "cafe_corner/tables_out/01",
-   "why": "Two chairs side by side, facing the street.",
+   "why": "Two chairs, one each side of the table, turned to it.",
    "p": [
     1.85,
     0.15,
@@ -5673,7 +5673,7 @@
    "part": "chair_outdoor",
    "row": "chairs_out",
    "serves": "cafe_corner/tables_out/01",
-   "why": "Two chairs side by side, facing the street.",
+   "why": "Two chairs, one each side of the table, turned to it.",
    "p": [
     2.75,
     0.15,
@@ -5697,7 +5697,7 @@
    "part": "chair_outdoor",
    "row": "chairs_out",
    "serves": "cafe_corner/tables_out/02",
-   "why": "Two chairs side by side, facing the street.",
+   "why": "Two chairs, one each side of the table, turned to it.",
    "p": [
     3.35,
     0.15,
@@ -5721,7 +5721,7 @@
    "part": "chair_outdoor",
    "row": "chairs_out",
    "serves": "cafe_corner/tables_out/02",
-   "why": "Two chairs side by side, facing the street.",
+   "why": "Two chairs, one each side of the table, turned to it.",
    "p": [
     4.25,
     0.15,
@@ -6478,11 +6478,11 @@
    "part": "spoil_pile",
    "row": "spoil_pile",
    "serves": "cafe_corner/trench",
-   "why": "Spoil heaped in the closed lane beside the dig.",
+   "why": "The dig's spoil, kept in a marked container on planks in the closed lane (34 RCNY 2-05(d)): clear of the gutter, the corner and the hydrant, heaped under 5 ft.",
    "p": [
-    3.4,
+    3.0,
     0.0,
-    6.75
+    6.8
    ],
    "q": [
     0.0,
@@ -6490,7 +6490,7 @@
     0.0,
     1.0
    ],
-   "material": "soil"
+   "material": "steel"
   },
   {
    "id": "cafe_corner/job_box/00",

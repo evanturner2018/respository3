@@ -225,7 +225,7 @@
 		{
 			"bufferView":12,
 			"componentType":5126,
-			"count":192,
+			"count":216,
 			"max":[
 				0.9716506004333496,
 				1.505753517150879,
@@ -241,13 +241,13 @@
 		{
 			"bufferView":13,
 			"componentType":5126,
-			"count":192,
+			"count":216,
 			"type":"VEC3"
 		},
 		{
 			"bufferView":14,
 			"componentType":5126,
-			"count":192,
+			"count":216,
 			"type":"VEC2"
 		},
 		{
@@ -332,32 +332,32 @@
 		},
 		{
 			"buffer":0,
-			"byteLength":2304,
+			"byteLength":2592,
 			"byteOffset":44520,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":2304,
-			"byteOffset":46824,
+			"byteLength":2592,
+			"byteOffset":47112,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":1536,
-			"byteOffset":49128,
+			"byteLength":1728,
+			"byteOffset":49704,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":720,
-			"byteOffset":50664,
+			"byteOffset":51432,
 			"target":34963
 		}
 	],
 	"buffers":[
 		{
-			"byteLength":51384,
+			"byteLength":52152,
 			"uri":"barricade.bin"
 		}
 	]

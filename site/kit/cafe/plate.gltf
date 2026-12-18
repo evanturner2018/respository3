@@ -111,7 +111,7 @@
 		{
 			"bufferView":4,
 			"componentType":5126,
-			"count":149,
+			"count":169,
 			"max":[
 				0.028206676244735718,
 				0.022013500332832336,
@@ -127,13 +127,13 @@
 		{
 			"bufferView":5,
 			"componentType":5126,
-			"count":149,
+			"count":169,
 			"type":"VEC3"
 		},
 		{
 			"bufferView":6,
 			"componentType":5126,
-			"count":149,
+			"count":169,
 			"type":"VEC2"
 		},
 		{
@@ -170,32 +170,32 @@
 		},
 		{
 			"buffer":0,
-			"byteLength":1788,
+			"byteLength":2028,
 			"byteOffset":4152,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":1788,
-			"byteOffset":5940,
+			"byteLength":2028,
+			"byteOffset":6180,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":1192,
-			"byteOffset":7728,
+			"byteLength":1352,
+			"byteOffset":8208,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":600,
-			"byteOffset":8920,
+			"byteOffset":9560,
 			"target":34963
 		}
 	],
 	"buffers":[
 		{
-			"byteLength":9520,
+			"byteLength":10160,
 			"uri":"plate.bin"
 		}
 	]

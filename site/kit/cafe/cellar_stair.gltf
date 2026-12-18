@@ -218,7 +218,7 @@
 		{
 			"bufferView":8,
 			"componentType":5126,
-			"count":2368,
+			"count":2624,
 			"max":[
 				0.4720001220703125,
 				3.7576723098754883,
@@ -234,13 +234,13 @@
 		{
 			"bufferView":9,
 			"componentType":5126,
-			"count":2368,
+			"count":2624,
 			"type":"VEC3"
 		},
 		{
 			"bufferView":10,
 			"componentType":5126,
-			"count":2368,
+			"count":2624,
 			"type":"VEC2"
 		},
 		{
@@ -301,26 +301,26 @@
 		},
 		{
 			"buffer":0,
-			"byteLength":28416,
+			"byteLength":31488,
 			"byteOffset":16104,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":28416,
-			"byteOffset":44520,
+			"byteLength":31488,
+			"byteOffset":47592,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":18944,
-			"byteOffset":72936,
+			"byteLength":20992,
+			"byteOffset":79080,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":9024,
-			"byteOffset":91880,
+			"byteOffset":100072,
 			"target":34963
 		}
 	],
@@ -332,7 +332,7 @@
 	],
 	"buffers":[
 		{
-			"byteLength":100904,
+			"byteLength":109096,
 			"uri":"cellar_stair.bin"
 		}
 	]

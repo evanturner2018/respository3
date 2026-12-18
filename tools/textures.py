@@ -261,6 +261,22 @@ def make_plaster(out, name="plaster", seed=101, paint=(0.80, 0.77, 0.70)):
     return _write(out, name, color, rough, height, 1.2)
 
 
+
+def make_glass(out, name="glass", seed=301, tint=(0.05, 0.07, 0.07)):
+    """Window glass as left: a light film of dust, dried rain spots, rain runs and wiped smears. Roughness carries
+    most of it, so reflections break up differently on every pane (cube UVs at a real tile size give each pane its own
+    patch of the texture)."""
+    dust = noise(seed, 2.6)
+    spots = noise(seed + 1, 0.7)
+    smear = noise(seed + 2, 1.8, stretch=(0.25, 1.0))
+    drip = noise(seed + 3, 2.0, stretch=(0.06, 1.0))          # vertical runs from rain
+    grime = (smooth_step(dust, 0.45, 0.9) * 0.6 + smooth_step(spots, 0.72, 0.8) * 0.5
+             + smooth_step(smear, 0.55, 0.85) * 0.35 + smooth_step(drip, 0.6, 0.9) * 0.3)
+    grime = np.clip(grime, 0, 1)
+    color = lerp(tint, (0.30, 0.28, 0.24), grime * 0.2)       # a light film: the panes stay clear to look through
+    rough = 0.05 + 0.5 * grime
+    return _write(out, name, color, rough, np.zeros_like(grime), 1.0)
+
 def make_wood(out, name="wood", seed=111, tint=(0.36, 0.22, 0.12)):
     """Planed hardwood, grain along U (the texture's x)."""
     grain = noise(seed, 1.8, stretch=(0.04, 1.0))

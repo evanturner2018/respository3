@@ -109,7 +109,7 @@
 		{
 			"bufferView":0,
 			"componentType":5126,
-			"count":210,
+			"count":226,
 			"max":[
 				0.10000000149011612,
 				0.16500000655651093,
@@ -125,13 +125,13 @@
 		{
 			"bufferView":1,
 			"componentType":5126,
-			"count":210,
+			"count":226,
 			"type":"VEC3"
 		},
 		{
 			"bufferView":2,
 			"componentType":5126,
-			"count":210,
+			"count":226,
 			"type":"VEC2"
 		},
 		{
@@ -178,50 +178,50 @@
 	"bufferViews":[
 		{
 			"buffer":0,
-			"byteLength":2520,
+			"byteLength":2712,
 			"byteOffset":0,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":2520,
-			"byteOffset":2520,
+			"byteLength":2712,
+			"byteOffset":2712,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":1680,
-			"byteOffset":5040,
+			"byteLength":1808,
+			"byteOffset":5424,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":1224,
-			"byteOffset":6720,
+			"byteOffset":7232,
 			"target":34963
 		},
 		{
 			"buffer":0,
 			"byteLength":2832,
-			"byteOffset":7944,
+			"byteOffset":8456,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":2832,
-			"byteOffset":10776,
+			"byteOffset":11288,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":1888,
-			"byteOffset":13608,
+			"byteOffset":14120,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":1032,
-			"byteOffset":15496,
+			"byteOffset":16008,
 			"target":34963
 		}
 	],
@@ -233,7 +233,7 @@
 	],
 	"buffers":[
 		{
-			"byteLength":16528,
+			"byteLength":17040,
 			"uri":"dipper_well.bin"
 		}
 	]
