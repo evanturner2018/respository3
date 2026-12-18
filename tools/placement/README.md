@@ -58,8 +58,8 @@ of bay; parents whose part isn't listed get nothing). Options:
 | `fixed` | `[part, ...]` modelled in the place's frame, set at their `pivot_at` |
 | `at` | `[[x, y, z, yaw, tilt], ...]` spots (y is the floor; mount is added) |
 | `line` | `{from, to, pitch or count, skip, yaw, jitter}` |
-| `run` | `{from, to, yaw, parts: [part, ...]}` laid end to end, each centred on its kit width; the widths must fill the run (walls of masonry bays). A part may be `{part, why}`: one lot's front in a street wall, with its own reason |
-| `attach` | `{to: row, offsets: [[x, y, z, yaw]], jitter, slide}` in each parent's frame |
+| `run` | `{from, to, yaw, parts: [part, ...], up}` laid end to end, each centred on its kit width; the widths must fill the run (walls of masonry bays). A part may be `{part, why, storeys}`: one lot's front in a street wall, with its own reason and how many storeys its building has. `up: {step, count}` lays the whole run `count` times, each `step` higher (a blank wall several storeys tall) |
+| `attach` | `{to: row, offsets: [[x, y, z, yaw]], jitter, slide, up}` in each parent's frame. `up: {step, each}` repeats the offsets on a parent that has `storeys`: `each: "floor"` on every floor above its ground storey, each `step` higher; `each: "roof"` once, on the roof over its top floor |
 | `on` | `{of: row, surface, yaw, turn, prefer: back/front/left/right, depth, margin, min}` packed on a surface |
 | `scatter` | `{region: [x0, z0, x1, z1], y, tilt: [...]}` |
 

@@ -3,12 +3,13 @@
 Run:  python3 tools/build_block_kit.py            (--no-thumbs to skip renders, --only <part> ... for some)
 Writes site/kit/block/: <part>.gltf + .bin per part, the shared tiling textures in textures/, thumbs/ and kit.json.
 
-The ground, yards and upper floors of the city block that tools/data/city_block.json lays out, in its frame: x east,
-y up from the road, z south, origin at the middle of the block. The kit reads that data:
+The ground, yards, windows, roof decks and ground floors of the city block that tools/data/city_block.json lays out,
+in its frame (x east,
+y up from the road, z south, origin at the middle of the block). The kit reads that data:
   site          the building lines, sidewalk and roadway widths, the yards and their fences
   tree pits     every row of tree_pit parts: the walk gets a hole under each pit (rebuild after moving one)
   catch basins  every row of catch_basin parts: the gutter and the road get a hole under each grate
-  masses        every mass_<width mm>_<depth mm>_<storeys>[_l|_r] part the rows use
+  roofs, floors every roof_<width mm>_<depth mm> and floor_<width mm>_<depth mm> part the rows use
 The streets are the street kit's café corner (tools/build_street_kit.py), so the two places match: the same walk and
 roadway widths, crowns and materials, and its corner, built by its own p_corner with the crosswalks and stop bar off
 its own road parts, turned or mirrored onto each corner of the block. The roads are crowned as the café's are (road_y
@@ -16,14 +17,13 @@ below is its road_y on all four streets): the avenues' crowns run through the in
 out before them, and the gutters and markings follow. The walks, corners and paved yards are the street kit's paving
 composites (tools/data/paving.json): flags along each building's frontage (read from the place's wall runs), cut round
 the tree pits, and granite curb stones from one curb return to the next; the walks across the streets are flags too.
-Ground parts are modelled in the block's frame and carry pivot_at. The sash fills the masonry storey window bay's opening, in the
-bay's frame, so the side walls' windows aren't holes. A mass is the floors above a lot's masonry ground storey, not modelled yet: a plain box from the storey up
-to the roof, its front on the building line, with a parapet; below it a box set back behind the ground storey's wall
-(and behind the side wall on a corner lot, the _l or _r side), so the shop windows don't show it. Pivot bottom centre,
-front +z.
+Ground parts are modelled in the block's frame and carry pivot_at. The buildings are masonry bays, from the ground
+storey to the parapets (tools/data/masonry.json); this kit fills their windows and back doors (fill_<bay>, in the bay's
+frame, read from the bay's openings) and adds each lot's roof deck and ground floor, slabs inside its front and back
+walls. Pivot bottom centre, front +z.
 
 Looks: Lit (as built), X-ray (walks, curbs, asphalt, soil and paint at 0.12 opacity, so the mains and services
-under the streets show), Upper floors ghosted (the masses at 0.15 opacity), and both together.
+under the streets show), Roofs and floors ghosted (at 0.15 opacity), and both together.
 """
 import json
 import math
@@ -53,32 +53,35 @@ CX, CZ = X + AVW, Z + SDW                       # near curb faces
 FX, FZ = CX + AVR, CZ + SDR                     # far curb faces
 REACH = SITE["reach"]                           # how far the roads run past the far curbs
 WALK, CURB, GUTTER = st.WALK, st.CURB_W, st.GUTTER
-STOREY, FLOOR, PARAPET = 4.5, 3.05, 0.9        # masonry ground storey, floors above, parapet
+MASONRY = json.load(open(os.path.join(ROOT, "tools", "data", "masonry.json")))
+BAYS = {b["id"]: b for b in MASONRY["bays"]}
+FILLED = ("storey_window", "upper_7500", "upper_6000", "upper_side", "back_7500", "back_6000")   # bays with windows to fill
 
 TEX = st.TEX
 MATERIALS = {k: st.MATERIALS[k] for k in ("sidewalk", "asphalt", "curb", "soil", "domes", "paint_white", "timber")}
 MATERIALS.update({
     "fence": mat((1, 1, 1), rough=1.0, tile=1.2, **flat(tx.make_wood(TEX, "fence", seed=251, tint=(0.40, 0.31, 0.21)))),
-    "mass": mat((0.32, 0.30, 0.28), rough=0.9),
     "roof": mat((0.17, 0.17, 0.18), rough=0.95),
+    "floor": mat((1, 1, 1), rough=1.0, tile=1.2, **flat(tx.make_wood(TEX, "floor", seed=263, tint=(0.46, 0.36, 0.25)))),
     "sash": mat((0.08, 0.16, 0.11), rough=0.6),
+    "door": mat((0.15, 0.07, 0.05), rough=0.7),
     "glass": mat((0.02, 0.025, 0.03), rough=0.25),
 })
 GROUND = ["sidewalk", "asphalt", "curb", "soil", "domes", "paint_white"]
 _xray = {f"block_{m}": {"opacity": 0.12} for m in GROUND}
-_ghost = {"block_mass": {"opacity": 0.15}, "block_roof": {"opacity": 0.15}}
+_ghost = {"block_roof": {"opacity": 0.15}, "block_floor": {"opacity": 0.15}}
 LOOKS = [
     {"id": "lit", "label": "Lit"},
     {"id": "xray", "label": "X-ray", "materials": _xray},
-    {"id": "ghost", "label": "Upper floors ghosted", "materials": _ghost},
-    {"id": "xray_ghost", "label": "X-ray, upper floors ghosted", "materials": {**_xray, **_ghost}},
+    {"id": "ghost", "label": "Roofs and floors ghosted", "materials": _ghost},
+    {"id": "xray_ghost", "label": "X-ray, roofs and floors ghosted", "materials": {**_xray, **_ghost}},
 ]
 SCENES = [
     {"id": "city_block", "label": "City block", "file": "scenes/city_block.json",
      "note": "A whole block laid out by function: 25 lots, four streets, every pole, pit and cover where its job puts it"},
     {"id": "city_block_services", "label": "City block, services traced", "file": "scenes/city_block.json",
      "note": "The water, gas, power and sewer mains under the streets and each building's own services, glowing",
-     "looks": {"block": "xray_ghost", "block_runs": "traced"}},
+     "looks": {"block": "xray_ghost", "block_runs": "traced", "masonry": "xray"}},
 ]
 
 
@@ -108,13 +111,13 @@ def basin_holes():
     return holes_under("catch_basin", st.BASIN)
 
 
-def mass_names():
+def slab_names(kind):
+    """The <kind>_<width mm>_<depth mm> parts (roof decks, ground floors) the rows use."""
     names = []
     for r in rows():
-        for item in r.get("run", {}).get("parts", []):
-            name = item["part"] if isinstance(item, dict) else item
-            if name.startswith("mass_") and name not in names:
-                names.append(name)
+        p = r.get("part")
+        if isinstance(p, str) and p.startswith(kind + "_") and p not in names:
+            names.append(p)
     return names
 
 
@@ -339,40 +342,57 @@ def p_yards(bm):
     st.paving_uvs(bm)
 
 
-# --------------------------------------------------------------------------- side windows
-def p_sash(bm):
-    """A double-hung sash window for the masonry kit's storey window bay, in the bay's frame (the bay brings the
-    stone sill and lintel): painted frame one brick in from the face, a meeting rail, dark glass."""
-    x, y0, y1 = 0.75, 1.05, 3.375                  # the bay's opening: 1.5 m wide, from 1.05 m to 3.375 m
+# --------------------------------------------------------------------------- what fills the bays' windows and doors
+def sash(bm, x0, x1, y0, y1):
+    """A double-hung sash window in an opening, one brick in from the face: painted frame, a meeting rail, dark glass."""
     mid = (y0 + y1) / 2
-    for xs in ((-x, -x + 0.07), (x - 0.07, x)):
+    for xs in ((x0, x0 + 0.07), (x1 - 0.07, x1)):
         B(bm, xs, (y0, y1), (-0.04, 0.04), "sash")
-    B(bm, (-x, x), (y1 - 0.08, y1), (-0.04, 0.04), "sash")
-    B(bm, (-x, x), (y0, y0 + 0.08), (-0.04, 0.04), "sash")
-    B(bm, (-x + 0.07, x - 0.07), (mid - 0.035, mid + 0.035), (-0.02, 0.03), "sash")
+    B(bm, (x0, x1), (y1 - 0.08, y1), (-0.04, 0.04), "sash")
+    B(bm, (x0, x1), (y0, y0 + 0.08), (-0.04, 0.04), "sash")
+    B(bm, (x0 + 0.07, x1 - 0.07), (mid - 0.035, mid + 0.035), (-0.02, 0.03), "sash")
     for ys in ((y0 + 0.08, mid - 0.035), (mid + 0.035, y1 - 0.08)):
-        B(bm, (-x + 0.07, x - 0.07), ys, (-0.005, 0.005), "glass")
+        B(bm, (x0 + 0.07, x1 - 0.07), ys, (-0.005, 0.005), "glass")
 
 
-# --------------------------------------------------------------------------- the floors above, as masses
-MASS = re.compile(r"mass_(\d+)_(\d+)_(\d+)(?:_([lr]))?$")
+def door(bm, x0, x1, y0, y1):
+    """A back door in an opening: a painted frame and a ledged plank leaf, shut, its rails on the yard side."""
+    for xs in ((x0, x0 + 0.07), (x1 - 0.07, x1)):
+        B(bm, xs, (y0, y1), (-0.05, 0.05), "sash")
+    B(bm, (x0, x1), (y1 - 0.07, y1), (-0.05, 0.05), "sash")
+    B(bm, (x0 + 0.07, x1 - 0.07), (y0 + 0.01, y1 - 0.07), (-0.02, 0.02), "door")
+    for y in (0.25, 1.0, 1.9):
+        B(bm, (x0 + 0.1, x1 - 0.1), (y0 + y, y0 + y + 0.15), (0.02, 0.04), "door")
+    B(bm, (x1 - 0.2, x1 - 0.16), (y0 + 1.0, y0 + 1.04), (0.04, 0.09), "sash")         # the handle
 
 
-def p_mass(name):
-    w, d, storeys, side = MASS.match(name).groups()
-    w, d, storeys = int(w) / 1000, int(d) / 1000, int(storeys)
-    top = STOREY + FLOOR * (storeys - 1)
+def p_fill(bay_id):
+    """What fills a masonry bay's openings (tools/data/masonry.json), in the bay's frame: a sash in each window and a
+    door in each door. The bay brings the stone sills and lintels."""
+    bay = BAYS[bay_id]
+    W = bay["width_mm"]
 
     def build(bm):
-        B(bm, (-w / 2, w / 2), (STOREY, top), (-d / 2, d / 2), "mass")
-        lx = -w / 2 + (0.25 if side == "l" else 0.0)
-        rx = w / 2 - (0.25 if side == "r" else 0.0)
-        B(bm, (lx, rx), (0.0, STOREY), (-d / 2, d / 2 - 0.25), "mass")          # behind the ground storey's wall
-        t = 0.3                                                                  # the parapet round the roof
-        for xs, zs in (((-w / 2, w / 2), (d / 2 - t, d / 2)), ((-w / 2, w / 2), (-d / 2, -d / 2 + t)),
-                       ((-w / 2, -w / 2 + t), (-d / 2 + t, d / 2 - t)), ((w / 2 - t, w / 2), (-d / 2 + t, d / 2 - t))):
-            B(bm, xs, (top, top + PARAPET), zs, "mass")
-        B(bm, (-w / 2 + t, w / 2 - t), (top, top + 0.03), (-d / 2 + t, d / 2 - t), "roof")
+        for o in bay["openings"]:
+            x0, x1 = (o["x_mm"] - W / 2) / 1000, (o["x_mm"] + o["w_mm"] - W / 2) / 1000
+            y0, y1 = o["z_mm"] / 1000, (o["z_mm"] + o["h_mm"]) / 1000
+            (door if o.get("use") == "door" else sash)(bm, x0, x1, y0, y1)
+    return build
+
+
+# --------------------------------------------------------------------------- roof decks and ground floors
+SLAB = re.compile(r"(roof|floor)_(\d+)_(\d+)$")
+SLAB_T = {"roof": 0.25, "floor": 0.45}
+
+
+def p_slab(name):
+    """A lot's roof deck (joists, boards and tar) or ground floor (boards on joists): a slab across the whole lot,
+    from the front wall's inner face to the back wall's. Pivot bottom centre."""
+    kind, w, d = SLAB.match(name).groups()
+    w, d = int(w) / 1000, int(d) / 1000
+
+    def build(bm):
+        B(bm, (-w / 2, w / 2), (0.0, SLAB_T[kind]), (-d / 2, d / 2), kind)
     return build
 
 
@@ -384,12 +404,16 @@ PARTS = [
     ("corners", "Corners, ramps and crosswalks", "ground", p_corners, PAVED),
     ("roads", "Roadways", "ground", p_roads, PLACE),
     ("yards", "Rear yards and fences", "yards", p_yards, PAVED),
-    ("sash", "Sash window (storey window bay)", "windows", p_sash, {"recenter": False, "bevel": 0}),
 ]
-for name in mass_names():
-    w, d, storeys, side = MASS.match(name).groups()
-    label = f"Upper floors, {int(w) / 1000:g} m lot, {storeys} storeys" + {"l": ", corner (left)", "r": ", corner (right)"}.get(side, "")
-    PARTS.append((name, label, "masses", p_mass(name), {"recenter": True, "bevel": 0}))
+for bay in FILLED:
+    has_door = any(o.get("use") == "door" for o in BAYS[bay]["openings"])
+    PARTS.append((f"fill_{bay}", f"{'Windows and door' if has_door else 'Windows'} for the {BAYS[bay]['label'][0].lower()}"
+                  f"{BAYS[bay]['label'][1:]}", "windows", p_fill(bay), {"recenter": False, "bevel": 0}))
+for kind, label in (("roof", "Roof deck"), ("floor", "Ground floor")):
+    for name in slab_names(kind):
+        _, w, d = SLAB.match(name).groups()
+        PARTS.append((name, f"{label}, {int(w) / 1000:g} x {int(d) / 1000:g} m", "buildings", p_slab(name),
+                      {"recenter": True, "bevel": 0}))
 
 if __name__ == "__main__":
     _same_crowns()
@@ -404,7 +428,7 @@ if __name__ == "__main__":
                "place": {"frame": "the city block's: x east, y up from the road, z south, origin at the middle of the "
                                   "block (building lines x = +-45, z = +-30)",
                          "data": "tools/data/city_block.json", "sidewalk": WALK},
-               "notes": {"sash": "in the masonry storey window bay's frame: attach it to the bay with no offset",
-                   "masses": "mass_<width mm>_<depth mm>_<storeys>[_l|_r]: the floors above a lot's masonry ground "
-                                   "storey, front on the building line; _l and _r set the lower box back from a "
-                                   "corner lot's side wall too"}})
+               "notes": {"windows": "fill_<bay>: what fills that masonry bay's windows and doors, in the bay's frame: "
+                                    "attach it to the bay with no offset",
+                         "buildings": "roof_<width mm>_<depth mm> and floor_<width mm>_<depth mm>: a lot's roof deck "
+                                      "and ground floor, inside its front and back walls; the walls are masonry bays"}})

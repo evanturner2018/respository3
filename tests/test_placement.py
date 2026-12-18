@@ -149,6 +149,46 @@ def test_run_parts_can_carry_their_own_why():
     assert [round(r.p[2], 3) for r in recs] == [-1.15, -1.45, -1.75]
 
 
+def test_run_can_repeat_storey_over_storey():
+    def edit(d):
+        d["layers"][0]["rows"].append({"id": "towel_run", "run": {"from": [0.5, 0, -1.0], "to": [0.5, 0, -1.6],
+                                       "yaw": 90, "parts": ["towels", "towels"], "up": {"step": 0.4, "count": 3}},
+                                       "serves": "staff", "why": "a test"})
+    place = demo(edit)
+    recs = place.by_row["towel_run"]
+    assert [r.id[-2:] for r in recs] == ["00", "01", "02", "03", "04", "05"]
+    assert [[round(v, 3) for v in r.p] for r in recs] == [[0.5, y, z] for y in (0, 0.4, 0.8) for z in (-1.15, -1.45)]
+    assert not [f for f in place.fail if "towel_run" in f], place.fail
+
+
+def test_attach_can_stack_on_each_floor_and_the_roof():
+    def edit(d):
+        d["layers"][0]["rows"].append({"id": "lots", "run": {"from": [0.5, 0, -1.0], "to": [0.5, 0, -1.2], "yaw": 90,
+                                       "parts": [{"part": "valve", "storeys": 3}, {"part": "valve", "storeys": 1}]},
+                                       "open": ["axis"], "serves": "staff", "why": "two buildings, three storeys and one"})
+        d["layers"][0]["rows"].append({"id": "floors", "part": "valve", "attach": {"to": "lots",
+                                       "offsets": [[0, 0.4, 0, 0], [0, 0.4, -0.2, 180]], "up": {"step": 0.4, "each": "floor"}},
+                                       "open": ["axis"], "why": "front and back on every floor above the ground"})
+        d["layers"][0]["rows"].append({"id": "roofs", "part": "valve", "attach": {"to": "lots", "offsets": [[0, 0.4, 0, 0]],
+                                       "up": {"step": 0.4, "each": "roof"}}, "open": ["axis"], "why": "on the roof"})
+    place = demo(edit)
+    floors = place.by_row["floors"]
+    assert [r.id for r in floors] == [f"demo_room/lots/00/floors{n:02d}" for n in range(4)], [r.id for r in floors]
+    assert [round(r.p[1], 3) for r in floors] == [0.4, 0.8, 0.4, 0.8]          # the one-storey lot gets no floors
+    assert [round(r.p[0], 3) for r in floors] == [0.5, 0.5, 0.3, 0.3]          # the back ones 0.2 m in, along -x
+    roofs = place.by_row["roofs"]
+    assert [(r.serves, round(r.p[1], 3)) for r in roofs] == [("demo_room/lots/00", 1.2), ("demo_room/lots/01", 0.4)]
+
+    def no_storeys(d):
+        edit(d)
+        d["layers"][0]["rows"][-3]["run"]["parts"][1] = "valve"
+    try:
+        demo(no_storeys)
+        raise AssertionError("a parent without storeys must stop the build")
+    except SystemExit as e:
+        assert "demo_room/lots/01 doesn't say how many storeys" in str(e), e
+
+
 def test_attach_part_can_follow_the_parents_part():
     def edit(d):
         d["layers"][1]["rows"].append({"id": "by_kind", "part": {"sink": "towels", "heater": "valve"},

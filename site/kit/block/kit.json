@@ -36,19 +36,19 @@
     },
     {
       "id": "ghost",
-      "label": "Upper floors ghosted",
+      "label": "Roofs and floors ghosted",
       "materials": {
-        "block_mass": {
+        "block_roof": {
           "opacity": 0.15
         },
-        "block_roof": {
+        "block_floor": {
           "opacity": 0.15
         }
       }
     },
     {
       "id": "xray_ghost",
-      "label": "X-ray, upper floors ghosted",
+      "label": "X-ray, roofs and floors ghosted",
       "materials": {
         "block_sidewalk": {
           "opacity": 0.12
@@ -68,10 +68,10 @@
         "block_paint_white": {
           "opacity": 0.12
         },
-        "block_mass": {
+        "block_roof": {
           "opacity": 0.15
         },
-        "block_roof": {
+        "block_floor": {
           "opacity": 0.15
         }
       }
@@ -91,7 +91,8 @@
       "note": "The water, gas, power and sewer mains under the streets and each building's own services, glowing",
       "looks": {
         "block": "xray_ghost",
-        "block_runs": "traced"
+        "block_runs": "traced",
+        "masonry": "xray"
       }
     }
   ],
@@ -381,8 +382,8 @@
     "sidewalk": 0.15
   },
   "notes": {
-    "sash": "in the masonry storey window bay's frame: attach it to the bay with no offset",
-    "masses": "mass_<width mm>_<depth mm>_<storeys>[_l|_r]: the floors above a lot's masonry ground storey, front on the building line; _l and _r set the lower box back from a corner lot's side wall too"
+    "windows": "fill_<bay>: what fills that masonry bay's windows and doors, in the bay's frame: attach it to the bay with no offset",
+    "buildings": "roof_<width mm>_<depth mm> and floor_<width mm>_<depth mm>: a lot's roof deck and ground floor, inside its front and back walls; the walls are masonry bays"
   },
   "parts": [
     {
@@ -458,11 +459,11 @@
       ]
     },
     {
-      "id": "sash",
-      "label": "Sash window (storey window bay)",
+      "id": "fill_storey_window",
+      "label": "Windows for the storey window bay, 3 m",
       "category": "windows",
-      "file": "sash.gltf",
-      "thumb": "thumbs/sash.png",
+      "file": "fill_storey_window.gltf",
+      "thumb": "thumbs/fill_storey_window.png",
       "size": [
         1.5,
         2.325,
@@ -471,95 +472,121 @@
       "tris": 84
     },
     {
-      "id": "mass_7500_21000_6_l",
-      "label": "Upper floors, 7.5 m lot, 6 storeys, corner (left)",
-      "category": "masses",
-      "file": "mass_7500_21000_6_l.gltf",
-      "thumb": "thumbs/mass_7500_21000_6_l.png",
+      "id": "fill_upper_7500",
+      "label": "Windows for the upper storey, 7.5 m, four windows",
+      "category": "windows",
+      "file": "fill_upper_7500.gltf",
+      "thumb": "thumbs/fill_upper_7500.png",
       "size": [
-        7.5,
-        20.65,
-        21.0
+        6.25,
+        1.725,
+        0.08
+      ],
+      "tris": 336
+    },
+    {
+      "id": "fill_upper_6000",
+      "label": "Windows for the upper storey, 6 m, three windows",
+      "category": "windows",
+      "file": "fill_upper_6000.gltf",
+      "thumb": "thumbs/fill_upper_6000.png",
+      "size": [
+        4.75,
+        1.725,
+        0.08
+      ],
+      "tris": 252
+    },
+    {
+      "id": "fill_upper_side",
+      "label": "Windows for the upper storey side bay, 3 m, one window",
+      "category": "windows",
+      "file": "fill_upper_side.gltf",
+      "thumb": "thumbs/fill_upper_side.png",
+      "size": [
+        1.0,
+        1.725,
+        0.08
       ],
       "tris": 84
     },
     {
-      "id": "mass_7500_21000_5",
-      "label": "Upper floors, 7.5 m lot, 5 storeys",
-      "category": "masses",
-      "file": "mass_7500_21000_5.gltf",
-      "thumb": "thumbs/mass_7500_21000_5.png",
+      "id": "fill_back_7500",
+      "label": "Windows and door for the back wall, ground storey, 7.5 m: a door and three windows",
+      "category": "windows",
+      "file": "fill_back_7500.gltf",
+      "thumb": "thumbs/fill_back_7500.png",
       "size": [
-        7.5,
-        17.6,
-        21.0
+        6.25,
+        2.775,
+        0.14
       ],
-      "tris": 84
+      "tris": 348
     },
     {
-      "id": "mass_7500_21000_4",
-      "label": "Upper floors, 7.5 m lot, 4 storeys",
-      "category": "masses",
-      "file": "mass_7500_21000_4.gltf",
-      "thumb": "thumbs/mass_7500_21000_4.png",
+      "id": "fill_back_6000",
+      "label": "Windows and door for the back wall, ground storey, 6 m: a door and two windows",
+      "category": "windows",
+      "file": "fill_back_6000.gltf",
+      "thumb": "thumbs/fill_back_6000.png",
       "size": [
-        7.5,
-        14.55,
-        21.0
+        4.75,
+        2.775,
+        0.14
       ],
-      "tris": 84
+      "tris": 264
     },
     {
-      "id": "mass_7500_21000_6_r",
-      "label": "Upper floors, 7.5 m lot, 6 storeys, corner (right)",
-      "category": "masses",
-      "file": "mass_7500_21000_6_r.gltf",
-      "thumb": "thumbs/mass_7500_21000_6_r.png",
+      "id": "roof_7500_20516",
+      "label": "Roof deck, 7.5 x 20.516 m",
+      "category": "buildings",
+      "file": "roof_7500_20516.gltf",
+      "thumb": "thumbs/roof_7500_20516.png",
       "size": [
         7.5,
-        20.65,
-        21.0
+        0.25,
+        20.516
       ],
-      "tris": 84
+      "tris": 12
     },
     {
-      "id": "mass_6000_15000_4",
-      "label": "Upper floors, 6 m lot, 4 storeys",
-      "category": "masses",
-      "file": "mass_6000_15000_4.gltf",
-      "thumb": "thumbs/mass_6000_15000_4.png",
+      "id": "roof_6000_14516",
+      "label": "Roof deck, 6 x 14.516 m",
+      "category": "buildings",
+      "file": "roof_6000_14516.gltf",
+      "thumb": "thumbs/roof_6000_14516.png",
       "size": [
         6.0,
-        14.55,
-        15.0
+        0.25,
+        14.516
       ],
-      "tris": 84
+      "tris": 12
     },
     {
-      "id": "mass_6000_15000_3",
-      "label": "Upper floors, 6 m lot, 3 storeys",
-      "category": "masses",
-      "file": "mass_6000_15000_3.gltf",
-      "thumb": "thumbs/mass_6000_15000_3.png",
-      "size": [
-        6.0,
-        11.5,
-        15.0
-      ],
-      "tris": 84
-    },
-    {
-      "id": "mass_7500_21000_6",
-      "label": "Upper floors, 7.5 m lot, 6 storeys",
-      "category": "masses",
-      "file": "mass_7500_21000_6.gltf",
-      "thumb": "thumbs/mass_7500_21000_6.png",
+      "id": "floor_7500_20516",
+      "label": "Ground floor, 7.5 x 20.516 m",
+      "category": "buildings",
+      "file": "floor_7500_20516.gltf",
+      "thumb": "thumbs/floor_7500_20516.png",
       "size": [
         7.5,
-        20.65,
-        21.0
+        0.45,
+        20.516
       ],
-      "tris": 84
+      "tris": 12
+    },
+    {
+      "id": "floor_6000_14516",
+      "label": "Ground floor, 6 x 14.516 m",
+      "category": "buildings",
+      "file": "floor_6000_14516.gltf",
+      "thumb": "thumbs/floor_6000_14516.png",
+      "size": [
+        6.0,
+        0.45,
+        14.516
+      ],
+      "tris": 12
     }
   ],
   "vary": {

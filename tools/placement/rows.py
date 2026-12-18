@@ -4,8 +4,9 @@ Row kinds (one key each; see README.md for every option):
   fixed    parts modelled in the place's own frame (room shells, ground), set at their pivot_at
   at       fixed spots [x, y, z, yaw, tilt]
   line     repeated along a line (stools, cones, tree pits)
-  run      different parts laid end to end along a line (a wall of masonry bays)
-  attach   offsets from each record of an earlier row (chairs round a table, soap by a hand sink)
+  run      different parts laid end to end along a line (a wall of masonry bays), once or storey over storey
+  attach   offsets from each record of an earlier row (chairs round a table, soap by a hand sink), or on each floor
+           of the parent's building, or on its roof
   on       packed on a named surface of each record of an earlier row (cups on a table, bottles on a shelf)
   scatter  loose on a floor area (debris, litter)
 
@@ -148,25 +149,53 @@ def row_line(place, row, rng):
 def row_run(place, row, rng):
     """Parts laid end to end from `from` to `to`, each centred on its own width (its kit size x), all turned by `yaw`.
     The widths must add up to the run's length: a wall of bays has no gaps and no overlaps. A part may be
-    {"part", "why"}: one lot's front in a street wall, with its own reason."""
+    {"part", "why", "storeys"}: one lot's front in a street wall, with its own reason and how many storeys its building
+    has (attach rows with "up" stack the floors above on it). "up": {"step", "count"} lays the whole run count times,
+    each step higher than the last: a blank wall several storeys tall."""
     rn = row["run"]
     a, b = rn["from"], rn["to"]
     length = math.dist(a, b)
     q = yaw_q(rn.get("yaw", 0))
-    done = 0.0
-    for i, item in enumerate(rn["parts"]):
-        part = item["part"] if isinstance(item, dict) else item
-        w = place.size(place.kit_of(part), part)[0]
-        t = (done + w / 2) / length
-        own = dict(row, why=item["why"]) if isinstance(item, dict) and "why" in item else row
-        new(place, own, part, [a[j] + (b[j] - a[j]) * t for j in range(3)], q, n=i)
-        done += w
+    up = rn.get("up", {})
+    n = 0
+    for level in range(up.get("count", 1)):
+        done = 0.0
+        for item in rn["parts"]:
+            part = item["part"] if isinstance(item, dict) else item
+            w = place.size(place.kit_of(part), part)[0]
+            t = (done + w / 2) / length
+            own = dict(row, why=item["why"]) if isinstance(item, dict) and "why" in item else row
+            p = [a[j] + (b[j] - a[j]) * t for j in range(3)]
+            p[1] += level * up.get("step", 0)
+            r = new(place, own, part, p, q, n=n)
+            if isinstance(item, dict) and "storeys" in item:
+                r.storeys = item["storeys"]
+            n += 1
+            done += w
     if abs(done - length) > 0.002:
         place.fail.append(f"run {row['id']}: its parts add up to {done:.3f} m, the run is {length:.3f} m")
 
 
+def storey_rises(row, parent):
+    """Heights above the parent at which an attach row's offsets repeat. With "up": {"step", "each"} the parent must
+    say how many storeys its building has (a run part's "storeys"): "floor" is every floor above the ground storey,
+    each step higher; "roof" is once, on the roof over the top floor."""
+    up = row["attach"].get("up")
+    if not up:
+        return [0.0]
+    n = getattr(parent, "storeys", None)
+    if n is None:
+        raise SystemExit(f"{row['id']}: {parent.id} doesn't say how many storeys its building has (a run part's storeys)")
+    if up["each"] == "floor":
+        return [k * up["step"] for k in range(n - 1)]
+    if up["each"] == "roof":
+        return [(n - 1) * up["step"]]
+    raise SystemExit(f"{row['id']}: up.each is floor or roof, not {up['each']!r}")
+
+
 def row_attach(place, row, rng):
-    """Offsets [x, y, z, yaw] in each parent's frame, y from the parent's floor (not its mount)."""
+    """Offsets [x, y, z, yaw] in each parent's frame, y from the parent's floor (not its mount); "up" stacks them on
+    each floor of the parent's building, or on its roof (storey_rises)."""
     at = row["attach"]
     for parent in place.rows_recs(at["to"]):
         if isinstance(row["part"], dict) and parent.part not in row["part"]:
@@ -174,16 +203,18 @@ def row_attach(place, row, rng):
         prng = rng_for(parent.id, row["id"])
         if prng.random() > row.get("chance_parent", 1):
             continue
+        rises = storey_rises(row, parent)
         for i, off in enumerate(at["offsets"]):
-            x, y, z, yaw = (off + [0])[:4]
-            if prng.random() > row.get("chance", 1):
-                continue
-            yaw += prng.uniform(-1, 1) * at.get("jitter", 0)
-            shift = [prng.uniform(-1, 1) * at.get("slide", 0), 0, prng.uniform(-1, 1) * at.get("slide", 0)]
-            part = pick_part(row, prng, parent)
-            q = qmul(parent.q, yaw_q(yaw))
-            floor = place.world(parent, add([x, y - place.meta(parent.part).get("mount", 0), z], shift))
-            new(place, row, part, install(place, row, part, floor, q), q, serves=parent, n=i)
+            for k, rise in enumerate(rises):
+                x, y, z, yaw = (off + [0])[:4]
+                if prng.random() > row.get("chance", 1):
+                    continue
+                yaw += prng.uniform(-1, 1) * at.get("jitter", 0)
+                shift = [prng.uniform(-1, 1) * at.get("slide", 0), 0, prng.uniform(-1, 1) * at.get("slide", 0)]
+                part = pick_part(row, prng, parent)
+                q = qmul(parent.q, yaw_q(yaw))
+                floor = place.world(parent, add([x, y + rise - place.meta(parent.part).get("mount", 0), z], shift))
+                new(place, row, part, install(place, row, part, floor, q), q, serves=parent, n=i * len(rises) + k)
 
 
 def row_on(place, row, rng):

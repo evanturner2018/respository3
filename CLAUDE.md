@@ -17,6 +17,9 @@ in mobile Safari and keep changes small and reliable. Prototype stage: prefer si
   bays; `tools/masonry_layout.py` lays bricks out in integer mm and checks the bay tiles exactly. Solid common bond: front (`s`) and back (`b`)
   wythes plus header (`h`) courses, no backing. Brick ids are `<bay>/c<course><s|b|h><slot>`. Storey bays (4.5 m, 60
   courses) tile end to end into walls; front bays carry openings whose `use` (shop, door, window) says what fills them.
+  The floors above are 3 m bays (40 courses) stacked on them (upper storeys with windows for fronts and backs, side
+  and blank bays), back walls have their own ground-storey bays with a door, and parapets are capped by their
+  `coping` (stones through the wall, proud of both faces).
   Kits build on the base kits instead of modelling their own brick: a place lays walls from bays (a `run` row), and a
   kit's parts dress them (the street kit's shopfronts read their bay's openings from masonry.json).
   Street: ground parts (sidewalks, corner, roads, trench, hose) in the café's frame (`place_frame`, see build_cafe_kit.py);
@@ -73,8 +76,11 @@ in mobile Safari and keep changes small and reliable. Prototype stage: prefer si
   25 lots round a 90 x 60 m block, the mains under its four streets and every building's own services. Its streets
   are the café corner's, turned onto each corner (`tools/build_block_kit.py` imports the street kit's builders and
   asserts the widths match; its `road_y` crowns all four roads as the street kit's does, checked on every build);
-  fronts and side walls are masonry bays with the street kit's shopfronts and the block kit's sashes; the floors above
-  are plain masses. The data's `site` (building lines, widths, yards, fences), its tree pit rows and its catch basin
+  every building is masonry bays from the ground storey to its parapets: each lot's front bay carries its `storeys`,
+  attach rows with `up` stack the floors above, the backs and the parapets on it, and runs lay the side and party walls
+  where they show (a run's `up` repeats it storey over storey). The street kit's shopfronts fill the fronts' openings,
+  the block kit's `fill_<bay>` parts the windows and back doors, and its `roof_` and `floor_` slabs are each lot's roof
+  deck and ground floor. The data's `site` (building lines, widths, yards, fences), its tree pit rows and its catch basin
   rows drive the kit (holes in the walks, gutters and roads), so rebuild the kit after moving a pit or a basin.
 - A kit.json may carry `looks`: style presets the viewer applies to the kit's shared materials
   (`{id, label, materials: {"<name or prefix*>": {roughness, metalness, emissiveIntensity, opacity, envMapIntensity,
