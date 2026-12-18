@@ -83,7 +83,7 @@ def draw(place, out, focus=(), max_w=1100, max_h=2300):
     s = min(max_w / (max(xs) + 1.5 - x0), max_h / (max(zs) + 1.5 - z0))
     services = [k for k in STYLE if any(r["service"] == k for r in runs)]
     W = max(int((max(xs) + 1.5 - x0) * s), 560)
-    sub = "street at the bottom, all floors overlaid; rings are risers and drops"
+    sub = place.data["place"].get("plan_note", "street at the bottom") + ", all floors overlaid; rings are risers and drops"
     if focus:
         sub = "tracing " + ", ".join(g.short(n) for n in focus) + " to the outside; " + sub
     sub = wrap(sub, font(14), (W - 24) * SS)

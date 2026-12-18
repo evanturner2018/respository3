@@ -122,6 +122,11 @@ def square_route(a, b, level, first):
 
 def seg_dist(p1, q1, p2, q2):
     """Shortest distance between two 3D segments."""
+    return math.dist(*closest(p1, q1, p2, q2))
+
+
+def closest(p1, q1, p2, q2):
+    """The nearest points of two 3D segments, one on each."""
     d1 = [q1[i] - p1[i] for i in range(3)]
     d2 = [q2[i] - p2[i] for i in range(3)]
     r = [p1[i] - p2[i] for i in range(3)]
@@ -129,7 +134,7 @@ def seg_dist(p1, q1, p2, q2):
     e = sum(c * c for c in d2)
     f = sum(d2[i] * r[i] for i in range(3))
     if a < 1e-12 and e < 1e-12:
-        return math.dist(p1, p2)
+        return list(p1), list(p2)
     if a < 1e-12:
         s, t = 0.0, max(0.0, min(1.0, f / e))
     else:
@@ -145,4 +150,4 @@ def seg_dist(p1, q1, p2, q2):
                 s, t = max(0.0, min(1.0, -c / a)), 0.0
             elif t > 1:
                 s, t = max(0.0, min(1.0, (b - c) / a)), 1.0
-    return math.dist([p1[i] + d1[i] * s for i in range(3)], [p2[i] + d2[i] * t for i in range(3)])
+    return [p1[i] + d1[i] * s for i in range(3)], [p2[i] + d2[i] * t for i in range(3)]

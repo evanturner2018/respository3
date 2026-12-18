@@ -138,6 +138,51 @@ def test_run_lays_parts_end_to_end():
     assert "run towel_run: its parts add up to 0.900 m, the run is 1.000 m" in short.fail, short.fail
 
 
+def test_run_parts_can_carry_their_own_why():
+    def edit(d):
+        d["layers"][0]["rows"].append({"id": "towel_run", "run": {"from": [0.5, 0, -1.0], "to": [0.5, 0, -1.9],
+                                       "yaw": 90, "parts": [{"part": "towels", "why": "the first lot"}, "towels",
+                                                            {"part": "towels"}]},
+                                       "serves": "staff", "why": "the row's reason"})
+    recs = demo(edit).by_row["towel_run"]
+    assert [r.why for r in recs] == ["the first lot", "the row's reason", "the row's reason"]
+    assert [round(r.p[2], 3) for r in recs] == [-1.15, -1.45, -1.75]
+
+
+def test_attach_part_can_follow_the_parents_part():
+    def edit(d):
+        d["layers"][1]["rows"].append({"id": "by_kind", "part": {"sink": "towels", "heater": "valve"},
+                                       "attach": {"to": ["sink", "heater", "shutoff"], "offsets": [[0, 0, 0.5, 0]]},
+                                       "open": ["axis"], "why": "one each, by the kind of parent"})
+    place = demo(edit)
+    got = {r.serves: r.part for r in place.by_row["by_kind"]}
+    assert got == {"demo_room/sink/00": "towels", "demo_room/heater/00": "valve"}, got   # the shutoff gets none
+    assert not place.fail, place.fail
+
+
+def test_separate_keeps_water_off_the_sewer():
+    def edit(min_=3.05, cross=0.46, y=0.3):
+        def e(d):
+            d["mains"].insert(2, {"id": "cross_main", "service": "cold", "size_in": 1, "material": "copper", "axis": "x",
+                                  "from": "water_service", "path": [[2.8, 0.3, 0.5], [-2.0, y, 0.5]],
+                                  "why": "a main over the building drain"})
+            d["checks"]["separate"] = [{"id": "water_sewer", "a": ["water_service", "cross_main"],
+                                        "b": "building_drain", "min": min_, "cross": cross, "above": "a",
+                                        "why": "a test"}]
+        return e
+    ok = demo(edit())
+    assert not ok.fail, ok.fail
+    line = next(n for n in ok.notes if n.startswith("separate water_sewer"))
+    assert "at least 0.84 m apart in height (cross_main and building_drain)" in line, line
+    assert "elsewhere at least 3.74 m apart in plan (water_service and building_drain)" in line, line
+    near = demo(edit(min_=4.0, cross=1.0))     # alongside within 4 m: it must clear the drain by 1 m in height
+    assert any("water_service only 0.84 m from building_drain" in f for f in near.fail), near.fail
+    low = demo(edit(y=-0.2))
+    assert any("cross_main only 0.44 m from building_drain" in f for f in low.fail), low.fail
+    under = demo(edit(y=-1.5))
+    assert any("cross_main under building_drain" in f for f in under.fail), under.fail
+
+
 def test_written_files_carry_the_trace():
     place = demo(write=True, keep=True)
     sd = os.path.join(place.root, "site", "kit", "demo", "scenes")

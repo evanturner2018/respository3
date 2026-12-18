@@ -32,6 +32,7 @@ FINISH = {
     "steel": dict(color=(0.09, 0.09, 0.09), metal=0.7, rough=0.55),
     "emt": dict(color=(0.62, 0.63, 0.65), metal=0.9, rough=0.35),
     "pvc": dict(color=(0.9, 0.9, 0.88), metal=0.0, rough=0.5),
+    "vcp": dict(color=(0.52, 0.27, 0.15), metal=0.0, rough=0.7),    # vitrified clay sewer pipe
 }
 # linear and fully saturated: the viewer's filmic tone mapping washes paler glows out to white
 GLOW = {"cold": (0.0, 0.08, 1.0), "hot": (1.0, 0.01, 0.0), "drain": (0.3, 0.09, 0.01), "vent": (0.0, 0.5, 0.4),
@@ -41,8 +42,8 @@ SERVICE_LABEL = {"cold": "Cold", "hot": "Hot", "drain": "Drain", "vent": "Vent",
 
 
 def finish_of(run_):
-    if run_["service"] == "power":
-        return "emt"
+    if run_["service"] == "power":      # conduit in buildings, PVC duct under the street
+        return "pvc" if run_.get("material") == "pvc" else "emt"
     return run_.get("material") if run_.get("material") in FINISH else "copper"
 
 

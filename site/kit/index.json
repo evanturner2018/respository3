@@ -47,6 +47,18 @@
       "label": "Nature",
       "note": "Trees, ivy, ground plants \u00b7 grown from species data \u00b7 3 looks",
       "manifest": "nature/kit.json"
+    },
+    {
+      "id": "block",
+      "label": "City block",
+      "note": "Whole block \u00b7 ground, yards, upper floors \u00b7 4 looks",
+      "manifest": "block/kit.json"
+    },
+    {
+      "id": "block_runs",
+      "label": "City block services",
+      "note": "Every main and service under the block's streets \u00b7 Plain and Traced looks",
+      "manifest": "block_runs/kit.json"
     }
   ]
 }

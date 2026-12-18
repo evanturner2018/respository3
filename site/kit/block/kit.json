@@ -1,0 +1,285 @@
+{
+  "kit": "block",
+  "label": "City block",
+  "units": "metres",
+  "grid": 0.5,
+  "pivot": "bottom-centre",
+  "front": "+Z (three.js) / -Y (Blender)",
+  "looks": [
+    {
+      "id": "lit",
+      "label": "Lit"
+    },
+    {
+      "id": "xray",
+      "label": "X-ray",
+      "materials": {
+        "block_sidewalk": {
+          "opacity": 0.12
+        },
+        "block_asphalt": {
+          "opacity": 0.12
+        },
+        "block_curb": {
+          "opacity": 0.12
+        },
+        "block_soil": {
+          "opacity": 0.12
+        },
+        "block_domes": {
+          "opacity": 0.12
+        },
+        "block_paint_white": {
+          "opacity": 0.12
+        }
+      }
+    },
+    {
+      "id": "ghost",
+      "label": "Upper floors ghosted",
+      "materials": {
+        "block_mass": {
+          "opacity": 0.15
+        },
+        "block_roof": {
+          "opacity": 0.15
+        }
+      }
+    },
+    {
+      "id": "xray_ghost",
+      "label": "X-ray, upper floors ghosted",
+      "materials": {
+        "block_sidewalk": {
+          "opacity": 0.12
+        },
+        "block_asphalt": {
+          "opacity": 0.12
+        },
+        "block_curb": {
+          "opacity": 0.12
+        },
+        "block_soil": {
+          "opacity": 0.12
+        },
+        "block_domes": {
+          "opacity": 0.12
+        },
+        "block_paint_white": {
+          "opacity": 0.12
+        },
+        "block_mass": {
+          "opacity": 0.15
+        },
+        "block_roof": {
+          "opacity": 0.15
+        }
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "city_block",
+      "label": "City block",
+      "file": "scenes/city_block.json",
+      "note": "A whole block laid out by function: 25 lots, four streets, every pole, pit and cover where its job puts it"
+    },
+    {
+      "id": "city_block_services",
+      "label": "City block, services traced",
+      "file": "scenes/city_block.json",
+      "note": "The water, gas, power and sewer mains under the streets and each building's own services, glowing",
+      "looks": {
+        "block": "xray_ghost",
+        "block_runs": "traced"
+      }
+    }
+  ],
+  "place": {
+    "frame": "the city block's: x east, y up from the road, z south, origin at the middle of the block (building lines x = +-45, z = +-30)",
+    "data": "tools/data/city_block.json",
+    "sidewalk": 0.15
+  },
+  "notes": {
+    "sash": "in the masonry storey window bay's frame: attach it to the bay with no offset",
+    "masses": "mass_<width mm>_<depth mm>_<storeys>[_l|_r]: the floors above a lot's masonry ground storey, front on the building line; _l and _r set the lower box back from a corner lot's side wall too"
+  },
+  "parts": [
+    {
+      "id": "walks",
+      "label": "Sidewalks",
+      "category": "ground",
+      "file": "walks.gltf",
+      "thumb": "thumbs/walks.png",
+      "size": [
+        101.58,
+        0.45,
+        69.74
+      ],
+      "tris": 888,
+      "pivot_at": [
+        0.0,
+        -0.3,
+        -0.0
+      ]
+    },
+    {
+      "id": "corners",
+      "label": "Corners, ramps and crosswalks",
+      "category": "ground",
+      "file": "corners.gltf",
+      "thumb": "thumbs/corners.png",
+      "size": [
+        124.0,
+        0.45,
+        86.74
+      ],
+      "tris": 20624,
+      "pivot_at": [
+        0.0,
+        -0.3,
+        -0.0
+      ]
+    },
+    {
+      "id": "roads",
+      "label": "Roadways",
+      "category": "ground",
+      "file": "roads.gltf",
+      "thumb": "thumbs/roads.png",
+      "size": [
+        140.2,
+        0.45,
+        103.34
+      ],
+      "tris": 504,
+      "pivot_at": [
+        0.0,
+        -0.3,
+        -0.0
+      ]
+    },
+    {
+      "id": "yards",
+      "label": "Rear yards and fences",
+      "category": "yards",
+      "file": "yards.gltf",
+      "thumb": "thumbs/yards.png",
+      "size": [
+        48.03,
+        2.55,
+        60.155
+      ],
+      "tris": 3384,
+      "pivot_at": [
+        0.0,
+        0.0,
+        0.0325
+      ]
+    },
+    {
+      "id": "sash",
+      "label": "Sash window (storey window bay)",
+      "category": "windows",
+      "file": "sash.gltf",
+      "thumb": "thumbs/sash.png",
+      "size": [
+        1.5,
+        2.325,
+        0.08
+      ],
+      "tris": 84
+    },
+    {
+      "id": "mass_7500_21000_6_l",
+      "label": "Upper floors, 7.5 m lot, 6 storeys, corner (left)",
+      "category": "masses",
+      "file": "mass_7500_21000_6_l.gltf",
+      "thumb": "thumbs/mass_7500_21000_6_l.png",
+      "size": [
+        7.5,
+        20.65,
+        21.0
+      ],
+      "tris": 84
+    },
+    {
+      "id": "mass_7500_21000_5",
+      "label": "Upper floors, 7.5 m lot, 5 storeys",
+      "category": "masses",
+      "file": "mass_7500_21000_5.gltf",
+      "thumb": "thumbs/mass_7500_21000_5.png",
+      "size": [
+        7.5,
+        17.6,
+        21.0
+      ],
+      "tris": 84
+    },
+    {
+      "id": "mass_7500_21000_4",
+      "label": "Upper floors, 7.5 m lot, 4 storeys",
+      "category": "masses",
+      "file": "mass_7500_21000_4.gltf",
+      "thumb": "thumbs/mass_7500_21000_4.png",
+      "size": [
+        7.5,
+        14.55,
+        21.0
+      ],
+      "tris": 84
+    },
+    {
+      "id": "mass_7500_21000_6_r",
+      "label": "Upper floors, 7.5 m lot, 6 storeys, corner (right)",
+      "category": "masses",
+      "file": "mass_7500_21000_6_r.gltf",
+      "thumb": "thumbs/mass_7500_21000_6_r.png",
+      "size": [
+        7.5,
+        20.65,
+        21.0
+      ],
+      "tris": 84
+    },
+    {
+      "id": "mass_6000_15000_4",
+      "label": "Upper floors, 6 m lot, 4 storeys",
+      "category": "masses",
+      "file": "mass_6000_15000_4.gltf",
+      "thumb": "thumbs/mass_6000_15000_4.png",
+      "size": [
+        6.0,
+        14.55,
+        15.0
+      ],
+      "tris": 84
+    },
+    {
+      "id": "mass_6000_15000_3",
+      "label": "Upper floors, 6 m lot, 3 storeys",
+      "category": "masses",
+      "file": "mass_6000_15000_3.gltf",
+      "thumb": "thumbs/mass_6000_15000_3.png",
+      "size": [
+        6.0,
+        11.5,
+        15.0
+      ],
+      "tris": 84
+    },
+    {
+      "id": "mass_7500_21000_6",
+      "label": "Upper floors, 7.5 m lot, 6 storeys",
+      "category": "masses",
+      "file": "mass_7500_21000_6.gltf",
+      "thumb": "thumbs/mass_7500_21000_6.png",
+      "size": [
+        7.5,
+        20.65,
+        21.0
+      ],
+      "tris": 84
+    }
+  ]
+}

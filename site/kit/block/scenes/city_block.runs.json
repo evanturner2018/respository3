@@ -1,0 +1,4691 @@
+{
+ "place": "city_block",
+ "runs": [
+  {
+   "id": "west_water",
+   "service": "cold",
+   "size_in": 12,
+   "material": "cast_iron",
+   "axis": "z",
+   "outside": "the city's distribution grid, fed from the trunk main to the north",
+   "path": [
+    [
+     -60.7,
+     -1.5,
+     -52.0
+    ],
+    [
+     -60.7,
+     -1.5,
+     52.0
+    ]
+   ],
+   "why": "The west avenue's 12 in water main, on the far side of the roadway 10 ft clear of the sewer, 5 ft down.",
+   "kind": "main",
+   "part": "run_west_water",
+   "od_m": 0.315
+  },
+  {
+   "id": "east_water",
+   "service": "cold",
+   "size_in": 12,
+   "material": "cast_iron",
+   "axis": "z",
+   "outside": "the city's distribution grid, fed from the trunk main to the north",
+   "path": [
+    [
+     60.7,
+     -1.5,
+     -52.0
+    ],
+    [
+     60.7,
+     -1.5,
+     52.0
+    ]
+   ],
+   "why": "The east avenue's 12 in water main, on the far side, 10 ft clear of the sewer.",
+   "kind": "main",
+   "part": "run_east_water",
+   "od_m": 0.315
+  },
+  {
+   "id": "north_water",
+   "service": "cold",
+   "size_in": 8,
+   "material": "cast_iron",
+   "axis": "x",
+   "from": "west_water",
+   "to": "east_water",
+   "path": [
+    [
+     -60.7,
+     -1.5,
+     -42.67
+    ],
+    [
+     -60.7,
+     -1.5,
+     -42.67
+    ],
+    [
+     60.7,
+     -1.5,
+     -42.67
+    ],
+    [
+     60.7,
+     -1.5,
+     -42.67
+    ]
+   ],
+   "why": "The north street's 8 in main, on the far side, teed off the west avenue's and looped into the east avenue's.",
+   "kind": "main",
+   "part": "run_north_water",
+   "od_m": 0.2134
+  },
+  {
+   "id": "south_water",
+   "service": "cold",
+   "size_in": 8,
+   "material": "cast_iron",
+   "axis": "x",
+   "from": "west_water",
+   "to": "east_water",
+   "path": [
+    [
+     -60.7,
+     -1.5,
+     42.67
+    ],
+    [
+     -60.7,
+     -1.5,
+     42.67
+    ],
+    [
+     60.7,
+     -1.5,
+     42.67
+    ],
+    [
+     60.7,
+     -1.5,
+     42.67
+    ]
+   ],
+   "why": "The south street's 8 in main, on the far side, looped between the avenue mains.",
+   "kind": "main",
+   "part": "run_south_water",
+   "od_m": 0.2134
+  },
+  {
+   "id": "west_gas",
+   "service": "gas",
+   "size_in": 8,
+   "material": "cast_iron",
+   "axis": "z",
+   "outside": "the gas utility's low-pressure grid, from the regulator station to the north",
+   "path": [
+    [
+     -51.9,
+     -1.1,
+     -52.0
+    ],
+    [
+     -51.9,
+     -1.1,
+     52.0
+    ]
+   ],
+   "why": "The west avenue's low-pressure gas main, in the near parking lane, 3.5 ft down.",
+   "kind": "main",
+   "part": "run_west_gas",
+   "od_m": 0.2134
+  },
+  {
+   "id": "east_gas",
+   "service": "gas",
+   "size_in": 8,
+   "material": "cast_iron",
+   "axis": "z",
+   "outside": "the gas utility's low-pressure grid, from the regulator station to the north",
+   "path": [
+    [
+     51.9,
+     -1.1,
+     -52.0
+    ],
+    [
+     51.9,
+     -1.1,
+     52.0
+    ]
+   ],
+   "why": "The east avenue's low-pressure gas main, in the near parking lane.",
+   "kind": "main",
+   "part": "run_east_gas",
+   "od_m": 0.2134
+  },
+  {
+   "id": "north_gas",
+   "service": "gas",
+   "size_in": 6,
+   "material": "cast_iron",
+   "axis": "x",
+   "from": "west_gas",
+   "to": "east_gas",
+   "path": [
+    [
+     -51.9,
+     -1.1,
+     -35.6
+    ],
+    [
+     -51.9,
+     -1.1,
+     -35.6
+    ],
+    [
+     51.9,
+     -1.1,
+     -35.6
+    ],
+    [
+     51.9,
+     -1.1,
+     -35.6
+    ]
+   ],
+   "why": "The north street's gas main, in the near parking lane, between the avenue mains.",
+   "kind": "main",
+   "part": "run_north_gas",
+   "od_m": 0.1626
+  },
+  {
+   "id": "south_gas",
+   "service": "gas",
+   "size_in": 6,
+   "material": "cast_iron",
+   "axis": "x",
+   "from": "west_gas",
+   "to": "east_gas",
+   "path": [
+    [
+     -51.9,
+     -1.1,
+     35.6
+    ],
+    [
+     -51.9,
+     -1.1,
+     35.6
+    ],
+    [
+     51.9,
+     -1.1,
+     35.6
+    ],
+    [
+     51.9,
+     -1.1,
+     35.6
+    ]
+   ],
+   "why": "The south street's gas main, in the near parking lane.",
+   "kind": "main",
+   "part": "run_south_gas",
+   "od_m": 0.1626
+  },
+  {
+   "id": "west_power",
+   "service": "power",
+   "size_in": 4,
+   "material": "pvc",
+   "axis": "z",
+   "outside": "the utility's network feeders, from the substation",
+   "path": [
+    [
+     -48.49,
+     -0.75,
+     -52.0
+    ],
+    [
+     -48.49,
+     -0.75,
+     52.0
+    ]
+   ],
+   "why": "The west avenue's duct bank of power cables, under the sidewalk 2 m in from the curb.",
+   "kind": "main",
+   "part": "run_west_power",
+   "od_m": 0.1067
+  },
+  {
+   "id": "east_power",
+   "service": "power",
+   "size_in": 4,
+   "material": "pvc",
+   "axis": "z",
+   "outside": "the utility's network feeders, from the substation",
+   "path": [
+    [
+     48.49,
+     -0.75,
+     -52.0
+    ],
+    [
+     48.49,
+     -0.75,
+     52.0
+    ]
+   ],
+   "why": "The east avenue's duct bank, under the sidewalk.",
+   "kind": "main",
+   "part": "run_east_power",
+   "od_m": 0.1067
+  },
+  {
+   "id": "north_power",
+   "service": "power",
+   "size_in": 4,
+   "material": "pvc",
+   "axis": "x",
+   "from": "west_power",
+   "to": "east_power",
+   "path": [
+    [
+     -48.49,
+     -0.75,
+     -32.57
+    ],
+    [
+     -48.49,
+     -0.75,
+     -32.57
+    ],
+    [
+     48.49,
+     -0.75,
+     -32.57
+    ],
+    [
+     48.49,
+     -0.75,
+     -32.57
+    ]
+   ],
+   "why": "The north street's duct bank under the sidewalk, between the avenues' banks.",
+   "kind": "main",
+   "part": "run_north_power",
+   "od_m": 0.1067
+  },
+  {
+   "id": "south_power",
+   "service": "power",
+   "size_in": 4,
+   "material": "pvc",
+   "axis": "x",
+   "from": "west_power",
+   "to": "east_power",
+   "path": [
+    [
+     -48.49,
+     -0.75,
+     32.57
+    ],
+    [
+     -48.49,
+     -0.75,
+     32.57
+    ],
+    [
+     48.49,
+     -0.75,
+     32.57
+    ],
+    [
+     48.49,
+     -0.75,
+     32.57
+    ]
+   ],
+   "why": "The south street's duct bank under the sidewalk.",
+   "kind": "main",
+   "part": "run_south_power",
+   "od_m": 0.1067
+  },
+  {
+   "id": "west_sewer",
+   "service": "drain",
+   "size_in": 18,
+   "material": "vcp",
+   "axis": "z",
+   "outside": "the trunk sewer south of the block, to the treatment plant",
+   "path": [
+    [
+     -56.295,
+     -3.5,
+     -52.0
+    ],
+    [
+     -56.295,
+     -3.5,
+     52.0
+    ]
+   ],
+   "why": "The west avenue's combined sewer, down the middle of the roadway, falling south; the side street sewers drain into it.",
+   "kind": "main",
+   "part": "run_west_sewer",
+   "od_m": 0.4674
+  },
+  {
+   "id": "east_sewer",
+   "service": "drain",
+   "size_in": 18,
+   "material": "vcp",
+   "axis": "z",
+   "outside": "the trunk sewer south of the block, to the treatment plant",
+   "path": [
+    [
+     56.295,
+     -3.5,
+     -52.0
+    ],
+    [
+     56.295,
+     -3.5,
+     52.0
+    ]
+   ],
+   "why": "The east avenue's combined sewer, down the middle, falling south.",
+   "kind": "main",
+   "part": "run_east_sewer",
+   "od_m": 0.4674
+  },
+  {
+   "id": "north_sewer",
+   "service": "drain",
+   "size_in": 12,
+   "material": "vcp",
+   "axis": "x",
+   "to": "west_sewer",
+   "path": [
+    [
+     56.295,
+     -3.5,
+     -39.12
+    ],
+    [
+     -56.295,
+     -3.5,
+     -39.12
+    ],
+    [
+     -56.295,
+     -3.5,
+     -39.12
+    ]
+   ],
+   "why": "The north street's sewer, down the middle, from its head in the north-east manhole west to the west avenue's.",
+   "kind": "main",
+   "part": "run_north_sewer",
+   "od_m": 0.315
+  },
+  {
+   "id": "south_sewer",
+   "service": "drain",
+   "size_in": 12,
+   "material": "vcp",
+   "axis": "x",
+   "to": "west_sewer",
+   "path": [
+    [
+     56.295,
+     -3.5,
+     39.12
+    ],
+    [
+     -56.295,
+     -3.5,
+     39.12
+    ],
+    [
+     -56.295,
+     -3.5,
+     39.12
+    ]
+   ],
+   "why": "The south street's sewer, from the south-east manhole west to the west avenue's.",
+   "kind": "main",
+   "part": "run_south_sewer",
+   "od_m": 0.315
+  },
+  {
+   "id": "lead_nw_av",
+   "service": "drain",
+   "size_in": 12,
+   "material": "vcp",
+   "axis": "z",
+   "start": {
+    "row": "basins",
+    "n": 0,
+    "port": "outlet"
+   },
+   "end": {
+    "row": "manholes",
+    "n": 0,
+    "port": "inlet"
+   },
+   "path": [
+    [
+     -51.005,
+     -0.994,
+     -29.17
+    ],
+    [
+     -51.005,
+     -2.5,
+     -29.17
+    ],
+    [
+     -56.295,
+     -2.5,
+     -29.17
+    ],
+    [
+     -56.295,
+     -2.5,
+     -39.12
+    ]
+   ],
+   "why": "The catch basin's lead to the corner manhole: DEP connects basins to manholes, never straight into a small sewer.",
+   "kind": "main",
+   "serves": "city_block/basins/00",
+   "part": "run_lead_nw_av",
+   "od_m": 0.315
+  },
+  {
+   "id": "lead_nw_side",
+   "service": "drain",
+   "size_in": 12,
+   "material": "vcp",
+   "axis": "z",
+   "start": {
+    "row": "basins",
+    "n": 1,
+    "port": "outlet"
+   },
+   "end": {
+    "row": "manholes",
+    "n": 0,
+    "port": "inlet"
+   },
+   "path": [
+    [
+     -45.4,
+     -0.994,
+     -35.085
+    ],
+    [
+     -45.4,
+     -2.5,
+     -35.085
+    ],
+    [
+     -45.4,
+     -2.5,
+     -39.12
+    ],
+    [
+     -56.295,
+     -2.5,
+     -39.12
+    ]
+   ],
+   "why": "The catch basin's lead to the corner manhole: DEP connects basins to manholes, never straight into a small sewer.",
+   "kind": "main",
+   "serves": "city_block/basins/01",
+   "part": "run_lead_nw_side",
+   "od_m": 0.315
+  },
+  {
+   "id": "lead_ne_av",
+   "service": "drain",
+   "size_in": 12,
+   "material": "vcp",
+   "axis": "z",
+   "start": {
+    "row": "basins",
+    "n": 2,
+    "port": "outlet"
+   },
+   "end": {
+    "row": "manholes",
+    "n": 1,
+    "port": "inlet"
+   },
+   "path": [
+    [
+     51.005,
+     -0.994,
+     -29.17
+    ],
+    [
+     51.005,
+     -2.5,
+     -29.17
+    ],
+    [
+     56.295,
+     -2.5,
+     -29.17
+    ],
+    [
+     56.295,
+     -2.5,
+     -39.12
+    ]
+   ],
+   "why": "The catch basin's lead to the corner manhole: DEP connects basins to manholes, never straight into a small sewer.",
+   "kind": "main",
+   "serves": "city_block/basins/02",
+   "part": "run_lead_ne_av",
+   "od_m": 0.315
+  },
+  {
+   "id": "lead_ne_side",
+   "service": "drain",
+   "size_in": 12,
+   "material": "vcp",
+   "axis": "z",
+   "start": {
+    "row": "basins",
+    "n": 3,
+    "port": "outlet"
+   },
+   "end": {
+    "row": "manholes",
+    "n": 1,
+    "port": "inlet"
+   },
+   "path": [
+    [
+     45.4,
+     -0.994,
+     -35.085
+    ],
+    [
+     45.4,
+     -2.5,
+     -35.085
+    ],
+    [
+     45.4,
+     -2.5,
+     -39.12
+    ],
+    [
+     56.295,
+     -2.5,
+     -39.12
+    ]
+   ],
+   "why": "The catch basin's lead to the corner manhole: DEP connects basins to manholes, never straight into a small sewer.",
+   "kind": "main",
+   "serves": "city_block/basins/03",
+   "part": "run_lead_ne_side",
+   "od_m": 0.315
+  },
+  {
+   "id": "lead_se_av",
+   "service": "drain",
+   "size_in": 12,
+   "material": "vcp",
+   "axis": "z",
+   "start": {
+    "row": "basins",
+    "n": 4,
+    "port": "outlet"
+   },
+   "end": {
+    "row": "manholes",
+    "n": 2,
+    "port": "inlet"
+   },
+   "path": [
+    [
+     51.005,
+     -0.994,
+     29.17
+    ],
+    [
+     51.005,
+     -2.5,
+     29.17
+    ],
+    [
+     56.295,
+     -2.5,
+     29.17
+    ],
+    [
+     56.295,
+     -2.5,
+     39.12
+    ]
+   ],
+   "why": "The catch basin's lead to the corner manhole: DEP connects basins to manholes, never straight into a small sewer.",
+   "kind": "main",
+   "serves": "city_block/basins/04",
+   "part": "run_lead_se_av",
+   "od_m": 0.315
+  },
+  {
+   "id": "lead_se_side",
+   "service": "drain",
+   "size_in": 12,
+   "material": "vcp",
+   "axis": "z",
+   "start": {
+    "row": "basins",
+    "n": 5,
+    "port": "outlet"
+   },
+   "end": {
+    "row": "manholes",
+    "n": 2,
+    "port": "inlet"
+   },
+   "path": [
+    [
+     45.4,
+     -0.994,
+     35.085
+    ],
+    [
+     45.4,
+     -2.5,
+     35.085
+    ],
+    [
+     45.4,
+     -2.5,
+     39.12
+    ],
+    [
+     56.295,
+     -2.5,
+     39.12
+    ]
+   ],
+   "why": "The catch basin's lead to the corner manhole: DEP connects basins to manholes, never straight into a small sewer.",
+   "kind": "main",
+   "serves": "city_block/basins/05",
+   "part": "run_lead_se_side",
+   "od_m": 0.315
+  },
+  {
+   "id": "lead_sw_av",
+   "service": "drain",
+   "size_in": 12,
+   "material": "vcp",
+   "axis": "z",
+   "start": {
+    "row": "basins",
+    "n": 6,
+    "port": "outlet"
+   },
+   "end": {
+    "row": "manholes",
+    "n": 3,
+    "port": "inlet"
+   },
+   "path": [
+    [
+     -51.005,
+     -0.994,
+     29.17
+    ],
+    [
+     -51.005,
+     -2.5,
+     29.17
+    ],
+    [
+     -56.295,
+     -2.5,
+     29.17
+    ],
+    [
+     -56.295,
+     -2.5,
+     39.12
+    ]
+   ],
+   "why": "The catch basin's lead to the corner manhole: DEP connects basins to manholes, never straight into a small sewer.",
+   "kind": "main",
+   "serves": "city_block/basins/06",
+   "part": "run_lead_sw_av",
+   "od_m": 0.315
+  },
+  {
+   "id": "lead_sw_side",
+   "service": "drain",
+   "size_in": 12,
+   "material": "vcp",
+   "axis": "z",
+   "start": {
+    "row": "basins",
+    "n": 7,
+    "port": "outlet"
+   },
+   "end": {
+    "row": "manholes",
+    "n": 3,
+    "port": "inlet"
+   },
+   "path": [
+    [
+     -45.4,
+     -0.994,
+     35.085
+    ],
+    [
+     -45.4,
+     -2.5,
+     35.085
+    ],
+    [
+     -45.4,
+     -2.5,
+     39.12
+    ],
+    [
+     -56.295,
+     -2.5,
+     39.12
+    ]
+   ],
+   "why": "The catch basin's lead to the corner manhole: DEP connects basins to manholes, never straight into a small sewer.",
+   "kind": "main",
+   "serves": "city_block/basins/07",
+   "part": "run_lead_sw_side",
+   "od_m": 0.315
+  },
+  {
+   "id": "city_block/west_bays/00/water_w",
+   "kind": "branch",
+   "service": "cold",
+   "size_in": 2,
+   "material": "copper",
+   "path": [
+    [
+     -60.7,
+     -1.5,
+     -27.45
+    ],
+    [
+     -44.878,
+     -1.5,
+     -27.45
+    ],
+    [
+     -44.878,
+     -1.3,
+     -27.45
+    ]
+   ],
+   "main": "west_water",
+   "serves": "city_block/west_bays/00",
+   "end": "valve",
+   "drain": false,
+   "why": "Each building's own water service, across the street from the main, through its curb valve and the front wall to the house valve.",
+   "source": "",
+   "row": "water_w",
+   "part": "run_west_bays_00_water_w",
+   "od_m": 0.054
+  },
+  {
+   "id": "city_block/west_bays/01/water_w",
+   "kind": "branch",
+   "service": "cold",
+   "size_in": 2,
+   "material": "copper",
+   "path": [
+    [
+     -60.7,
+     -1.5,
+     -19.95
+    ],
+    [
+     -44.878,
+     -1.5,
+     -19.95
+    ],
+    [
+     -44.878,
+     -1.3,
+     -19.95
+    ]
+   ],
+   "main": "west_water",
+   "serves": "city_block/west_bays/01",
+   "end": "valve",
+   "drain": false,
+   "why": "Each building's own water service, across the street from the main, through its curb valve and the front wall to the house valve.",
+   "source": "",
+   "row": "water_w",
+   "part": "run_west_bays_01_water_w",
+   "od_m": 0.054
+  },
+  {
+   "id": "city_block/west_bays/02/water_w",
+   "kind": "branch",
+   "service": "cold",
+   "size_in": 2,
+   "material": "copper",
+   "path": [
+    [
+     -60.7,
+     -1.5,
+     -12.45
+    ],
+    [
+     -44.878,
+     -1.5,
+     -12.45
+    ],
+    [
+     -44.878,
+     -1.3,
+     -12.45
+    ]
+   ],
+   "main": "west_water",
+   "serves": "city_block/west_bays/02",
+   "end": "valve",
+   "drain": false,
+   "why": "Each building's own water service, across the street from the main, through its curb valve and the front wall to the house valve.",
+   "source": "",
+   "row": "water_w",
+   "part": "run_west_bays_02_water_w",
+   "od_m": 0.054
+  },
+  {
+   "id": "city_block/west_bays/03/water_w",
+   "kind": "branch",
+   "service": "cold",
+   "size_in": 2,
+   "material": "copper",
+   "path": [
+    [
+     -60.7,
+     -1.5,
+     -4.95
+    ],
+    [
+     -44.878,
+     -1.5,
+     -4.95
+    ],
+    [
+     -44.878,
+     -1.3,
+     -4.95
+    ]
+   ],
+   "main": "west_water",
+   "serves": "city_block/west_bays/03",
+   "end": "valve",
+   "drain": false,
+   "why": "Each building's own water service, across the street from the main, through its curb valve and the front wall to the house valve.",
+   "source": "",
+   "row": "water_w",
+   "part": "run_west_bays_03_water_w",
+   "od_m": 0.054
+  },
+  {
+   "id": "city_block/west_bays/04/water_w",
+   "kind": "branch",
+   "service": "cold",
+   "size_in": 2,
+   "material": "copper",
+   "path": [
+    [
+     -60.7,
+     -1.5,
+     2.55
+    ],
+    [
+     -44.878,
+     -1.5,
+     2.55
+    ],
+    [
+     -44.878,
+     -1.3,
+     2.55
+    ]
+   ],
+   "main": "west_water",
+   "serves": "city_block/west_bays/04",
+   "end": "valve",
+   "drain": false,
+   "why": "Each building's own water service, across the street from the main, through its curb valve and the front wall to the house valve.",
+   "source": "",
+   "row": "water_w",
+   "part": "run_west_bays_04_water_w",
+   "od_m": 0.054
+  },
+  {
+   "id": "city_block/west_bays/05/water_w",
+   "kind": "branch",
+   "service": "cold",
+   "size_in": 2,
+   "material": "copper",
+   "path": [
+    [
+     -60.7,
+     -1.5,
+     10.05
+    ],
+    [
+     -44.878,
+     -1.5,
+     10.05
+    ],
+    [
+     -44.878,
+     -1.3,
+     10.05
+    ]
+   ],
+   "main": "west_water",
+   "serves": "city_block/west_bays/05",
+   "end": "valve",
+   "drain": false,
+   "why": "Each building's own water service, across the street from the main, through its curb valve and the front wall to the house valve.",
+   "source": "",
+   "row": "water_w",
+   "part": "run_west_bays_05_water_w",
+   "od_m": 0.054
+  },
+  {
+   "id": "city_block/west_bays/06/water_w",
+   "kind": "branch",
+   "service": "cold",
+   "size_in": 2,
+   "material": "copper",
+   "path": [
+    [
+     -60.7,
+     -1.5,
+     17.55
+    ],
+    [
+     -44.878,
+     -1.5,
+     17.55
+    ],
+    [
+     -44.878,
+     -1.3,
+     17.55
+    ]
+   ],
+   "main": "west_water",
+   "serves": "city_block/west_bays/06",
+   "end": "valve",
+   "drain": false,
+   "why": "Each building's own water service, across the street from the main, through its curb valve and the front wall to the house valve.",
+   "source": "",
+   "row": "water_w",
+   "part": "run_west_bays_06_water_w",
+   "od_m": 0.054
+  },
+  {
+   "id": "city_block/west_bays/07/water_w",
+   "kind": "branch",
+   "service": "cold",
+   "size_in": 2,
+   "material": "copper",
+   "path": [
+    [
+     -60.7,
+     -1.5,
+     25.05
+    ],
+    [
+     -44.878,
+     -1.5,
+     25.05
+    ],
+    [
+     -44.878,
+     -1.3,
+     25.05
+    ]
+   ],
+   "main": "west_water",
+   "serves": "city_block/west_bays/07",
+   "end": "valve",
+   "drain": false,
+   "why": "Each building's own water service, across the street from the main, through its curb valve and the front wall to the house valve.",
+   "source": "",
+   "row": "water_w",
+   "part": "run_west_bays_07_water_w",
+   "od_m": 0.054
+  },
+  {
+   "id": "city_block/west_bays/00/sewer_w",
+   "kind": "branch",
+   "service": "drain",
+   "size_in": 6,
+   "material": "vcp",
+   "path": [
+    [
+     -44.878,
+     -2.4,
+     -25.05
+    ],
+    [
+     -44.878,
+     -3.5,
+     -25.05
+    ],
+    [
+     -56.295,
+     -3.5,
+     -25.05
+    ]
+   ],
+   "main": "west_sewer",
+   "serves": "city_block/west_bays/00",
+   "end": "trap",
+   "drain": true,
+   "why": "Each building's house sewer, from the house trap under its cellar floor down to the street sewer.",
+   "source": "",
+   "row": "sewer_w",
+   "part": "run_west_bays_00_sewer_w",
+   "od_m": 0.1626
+  },
+  {
+   "id": "city_block/west_bays/01/sewer_w",
+   "kind": "branch",
+   "service": "drain",
+   "size_in": 6,
+   "material": "vcp",
+   "path": [
+    [
+     -44.878,
+     -2.4,
+     -17.55
+    ],
+    [
+     -44.878,
+     -3.5,
+     -17.55
+    ],
+    [
+     -56.295,
+     -3.5,
+     -17.55
+    ]
+   ],
+   "main": "west_sewer",
+   "serves": "city_block/west_bays/01",
+   "end": "trap",
+   "drain": true,
+   "why": "Each building's house sewer, from the house trap under its cellar floor down to the street sewer.",
+   "source": "",
+   "row": "sewer_w",
+   "part": "run_west_bays_01_sewer_w",
+   "od_m": 0.1626
+  },
+  {
+   "id": "city_block/west_bays/02/sewer_w",
+   "kind": "branch",
+   "service": "drain",
+   "size_in": 6,
+   "material": "vcp",
+   "path": [
+    [
+     -44.878,
+     -2.4,
+     -10.05
+    ],
+    [
+     -44.878,
+     -3.5,
+     -10.05
+    ],
+    [
+     -56.295,
+     -3.5,
+     -10.05
+    ]
+   ],
+   "main": "west_sewer",
+   "serves": "city_block/west_bays/02",
+   "end": "trap",
+   "drain": true,
+   "why": "Each building's house sewer, from the house trap under its cellar floor down to the street sewer.",
+   "source": "",
+   "row": "sewer_w",
+   "part": "run_west_bays_02_sewer_w",
+   "od_m": 0.1626
+  },
+  {
+   "id": "city_block/west_bays/03/sewer_w",
+   "kind": "branch",
+   "service": "drain",
+   "size_in": 6,
+   "material": "vcp",
+   "path": [
+    [
+     -44.878,
+     -2.4,
+     -2.55
+    ],
+    [
+     -44.878,
+     -3.5,
+     -2.55
+    ],
+    [
+     -56.295,
+     -3.5,
+     -2.55
+    ]
+   ],
+   "main": "west_sewer",
+   "serves": "city_block/west_bays/03",
+   "end": "trap",
+   "drain": true,
+   "why": "Each building's house sewer, from the house trap under its cellar floor down to the street sewer.",
+   "source": "",
+   "row": "sewer_w",
+   "part": "run_west_bays_03_sewer_w",
+   "od_m": 0.1626
+  },
+  {
+   "id": "city_block/west_bays/04/sewer_w",
+   "kind": "branch",
+   "service": "drain",
+   "size_in": 6,
+   "material": "vcp",
+   "path": [
+    [
+     -44.878,
+     -2.4,
+     4.95
+    ],
+    [
+     -44.878,
+     -3.5,
+     4.95
+    ],
+    [
+     -56.295,
+     -3.5,
+     4.95
+    ]
+   ],
+   "main": "west_sewer",
+   "serves": "city_block/west_bays/04",
+   "end": "trap",
+   "drain": true,
+   "why": "Each building's house sewer, from the house trap under its cellar floor down to the street sewer.",
+   "source": "",
+   "row": "sewer_w",
+   "part": "run_west_bays_04_sewer_w",
+   "od_m": 0.1626
+  },
+  {
+   "id": "city_block/west_bays/05/sewer_w",
+   "kind": "branch",
+   "service": "drain",
+   "size_in": 6,
+   "material": "vcp",
+   "path": [
+    [
+     -44.878,
+     -2.4,
+     12.45
+    ],
+    [
+     -44.878,
+     -3.5,
+     12.45
+    ],
+    [
+     -56.295,
+     -3.5,
+     12.45
+    ]
+   ],
+   "main": "west_sewer",
+   "serves": "city_block/west_bays/05",
+   "end": "trap",
+   "drain": true,
+   "why": "Each building's house sewer, from the house trap under its cellar floor down to the street sewer.",
+   "source": "",
+   "row": "sewer_w",
+   "part": "run_west_bays_05_sewer_w",
+   "od_m": 0.1626
+  },
+  {
+   "id": "city_block/west_bays/06/sewer_w",
+   "kind": "branch",
+   "service": "drain",
+   "size_in": 6,
+   "material": "vcp",
+   "path": [
+    [
+     -44.878,
+     -2.4,
+     19.95
+    ],
+    [
+     -44.878,
+     -3.5,
+     19.95
+    ],
+    [
+     -56.295,
+     -3.5,
+     19.95
+    ]
+   ],
+   "main": "west_sewer",
+   "serves": "city_block/west_bays/06",
+   "end": "trap",
+   "drain": true,
+   "why": "Each building's house sewer, from the house trap under its cellar floor down to the street sewer.",
+   "source": "",
+   "row": "sewer_w",
+   "part": "run_west_bays_06_sewer_w",
+   "od_m": 0.1626
+  },
+  {
+   "id": "city_block/west_bays/07/sewer_w",
+   "kind": "branch",
+   "service": "drain",
+   "size_in": 6,
+   "material": "vcp",
+   "path": [
+    [
+     -44.878,
+     -2.4,
+     27.45
+    ],
+    [
+     -44.878,
+     -3.5,
+     27.45
+    ],
+    [
+     -56.295,
+     -3.5,
+     27.45
+    ]
+   ],
+   "main": "west_sewer",
+   "serves": "city_block/west_bays/07",
+   "end": "trap",
+   "drain": true,
+   "why": "Each building's house sewer, from the house trap under its cellar floor down to the street sewer.",
+   "source": "",
+   "row": "sewer_w",
+   "part": "run_west_bays_07_sewer_w",
+   "od_m": 0.1626
+  },
+  {
+   "id": "city_block/west_bays/00/gas_w",
+   "kind": "branch",
+   "service": "gas",
+   "size_in": 2,
+   "material": "steel",
+   "path": [
+    [
+     -51.9,
+     -1.1,
+     -29.25
+    ],
+    [
+     -44.878,
+     -1.1,
+     -29.25
+    ],
+    [
+     -44.878,
+     -0.9,
+     -29.25
+    ]
+   ],
+   "main": "west_gas",
+   "serves": "city_block/west_bays/00",
+   "end": "valve",
+   "drain": false,
+   "why": "Each building's own gas service from the main to the service valve inside the front wall.",
+   "source": "",
+   "row": "gas_w",
+   "part": "run_west_bays_00_gas_w",
+   "od_m": 0.0584
+  },
+  {
+   "id": "city_block/west_bays/01/gas_w",
+   "kind": "branch",
+   "service": "gas",
+   "size_in": 2,
+   "material": "steel",
+   "path": [
+    [
+     -51.9,
+     -1.1,
+     -21.75
+    ],
+    [
+     -44.878,
+     -1.1,
+     -21.75
+    ],
+    [
+     -44.878,
+     -0.9,
+     -21.75
+    ]
+   ],
+   "main": "west_gas",
+   "serves": "city_block/west_bays/01",
+   "end": "valve",
+   "drain": false,
+   "why": "Each building's own gas service from the main to the service valve inside the front wall.",
+   "source": "",
+   "row": "gas_w",
+   "part": "run_west_bays_01_gas_w",
+   "od_m": 0.0584
+  },
+  {
+   "id": "city_block/west_bays/02/gas_w",
+   "kind": "branch",
+   "service": "gas",
+   "size_in": 2,
+   "material": "steel",
+   "path": [
+    [
+     -51.9,
+     -1.1,
+     -14.25
+    ],
+    [
+     -44.878,
+     -1.1,
+     -14.25
+    ],
+    [
+     -44.878,
+     -0.9,
+     -14.25
+    ]
+   ],
+   "main": "west_gas",
+   "serves": "city_block/west_bays/02",
+   "end": "valve",
+   "drain": false,
+   "why": "Each building's own gas service from the main to the service valve inside the front wall.",
+   "source": "",
+   "row": "gas_w",
+   "part": "run_west_bays_02_gas_w",
+   "od_m": 0.0584
+  },
+  {
+   "id": "city_block/west_bays/03/gas_w",
+   "kind": "branch",
+   "service": "gas",
+   "size_in": 2,
+   "material": "steel",
+   "path": [
+    [
+     -51.9,
+     -1.1,
+     -6.75
+    ],
+    [
+     -44.878,
+     -1.1,
+     -6.75
+    ],
+    [
+     -44.878,
+     -0.9,
+     -6.75
+    ]
+   ],
+   "main": "west_gas",
+   "serves": "city_block/west_bays/03",
+   "end": "valve",
+   "drain": false,
+   "why": "Each building's own gas service from the main to the service valve inside the front wall.",
+   "source": "",
+   "row": "gas_w",
+   "part": "run_west_bays_03_gas_w",
+   "od_m": 0.0584
+  },
+  {
+   "id": "city_block/west_bays/04/gas_w",
+   "kind": "branch",
+   "service": "gas",
+   "size_in": 2,
+   "material": "steel",
+   "path": [
+    [
+     -51.9,
+     -1.1,
+     0.75
+    ],
+    [
+     -44.878,
+     -1.1,
+     0.75
+    ],
+    [
+     -44.878,
+     -0.9,
+     0.75
+    ]
+   ],
+   "main": "west_gas",
+   "serves": "city_block/west_bays/04",
+   "end": "valve",
+   "drain": false,
+   "why": "Each building's own gas service from the main to the service valve inside the front wall.",
+   "source": "",
+   "row": "gas_w",
+   "part": "run_west_bays_04_gas_w",
+   "od_m": 0.0584
+  },
+  {
+   "id": "city_block/west_bays/05/gas_w",
+   "kind": "branch",
+   "service": "gas",
+   "size_in": 2,
+   "material": "steel",
+   "path": [
+    [
+     -51.9,
+     -1.1,
+     8.25
+    ],
+    [
+     -44.878,
+     -1.1,
+     8.25
+    ],
+    [
+     -44.878,
+     -0.9,
+     8.25
+    ]
+   ],
+   "main": "west_gas",
+   "serves": "city_block/west_bays/05",
+   "end": "valve",
+   "drain": false,
+   "why": "Each building's own gas service from the main to the service valve inside the front wall.",
+   "source": "",
+   "row": "gas_w",
+   "part": "run_west_bays_05_gas_w",
+   "od_m": 0.0584
+  },
+  {
+   "id": "city_block/west_bays/06/gas_w",
+   "kind": "branch",
+   "service": "gas",
+   "size_in": 2,
+   "material": "steel",
+   "path": [
+    [
+     -51.9,
+     -1.1,
+     15.75
+    ],
+    [
+     -44.878,
+     -1.1,
+     15.75
+    ],
+    [
+     -44.878,
+     -0.9,
+     15.75
+    ]
+   ],
+   "main": "west_gas",
+   "serves": "city_block/west_bays/06",
+   "end": "valve",
+   "drain": false,
+   "why": "Each building's own gas service from the main to the service valve inside the front wall.",
+   "source": "",
+   "row": "gas_w",
+   "part": "run_west_bays_06_gas_w",
+   "od_m": 0.0584
+  },
+  {
+   "id": "city_block/west_bays/07/gas_w",
+   "kind": "branch",
+   "service": "gas",
+   "size_in": 2,
+   "material": "steel",
+   "path": [
+    [
+     -51.9,
+     -1.1,
+     23.25
+    ],
+    [
+     -44.878,
+     -1.1,
+     23.25
+    ],
+    [
+     -44.878,
+     -0.9,
+     23.25
+    ]
+   ],
+   "main": "west_gas",
+   "serves": "city_block/west_bays/07",
+   "end": "valve",
+   "drain": false,
+   "why": "Each building's own gas service from the main to the service valve inside the front wall.",
+   "source": "",
+   "row": "gas_w",
+   "part": "run_west_bays_07_gas_w",
+   "od_m": 0.0584
+  },
+  {
+   "id": "city_block/west_bays/00/power_w",
+   "kind": "branch",
+   "service": "power",
+   "size_in": 2,
+   "material": "pvc",
+   "path": [
+    [
+     -48.49,
+     -0.75,
+     -23.25
+    ],
+    [
+     -44.878,
+     -0.75,
+     -23.25
+    ],
+    [
+     -44.878,
+     -1.0,
+     -23.25
+    ]
+   ],
+   "main": "west_power",
+   "serves": "city_block/west_bays/00",
+   "end": "box",
+   "drain": false,
+   "why": "Each building's own service lateral from the duct bank to the service box inside the front wall.",
+   "source": "",
+   "row": "power_w",
+   "part": "run_west_bays_00_power_w",
+   "od_m": 0.0559
+  },
+  {
+   "id": "city_block/west_bays/01/power_w",
+   "kind": "branch",
+   "service": "power",
+   "size_in": 2,
+   "material": "pvc",
+   "path": [
+    [
+     -48.49,
+     -0.75,
+     -15.75
+    ],
+    [
+     -44.878,
+     -0.75,
+     -15.75
+    ],
+    [
+     -44.878,
+     -1.0,
+     -15.75
+    ]
+   ],
+   "main": "west_power",
+   "serves": "city_block/west_bays/01",
+   "end": "box",
+   "drain": false,
+   "why": "Each building's own service lateral from the duct bank to the service box inside the front wall.",
+   "source": "",
+   "row": "power_w",
+   "part": "run_west_bays_01_power_w",
+   "od_m": 0.0559
+  },
+  {
+   "id": "city_block/west_bays/02/power_w",
+   "kind": "branch",
+   "service": "power",
+   "size_in": 2,
+   "material": "pvc",
+   "path": [
+    [
+     -48.49,
+     -0.75,
+     -8.25
+    ],
+    [
+     -44.878,
+     -0.75,
+     -8.25
+    ],
+    [
+     -44.878,
+     -1.0,
+     -8.25
+    ]
+   ],
+   "main": "west_power",
+   "serves": "city_block/west_bays/02",
+   "end": "box",
+   "drain": false,
+   "why": "Each building's own service lateral from the duct bank to the service box inside the front wall.",
+   "source": "",
+   "row": "power_w",
+   "part": "run_west_bays_02_power_w",
+   "od_m": 0.0559
+  },
+  {
+   "id": "city_block/west_bays/03/power_w",
+   "kind": "branch",
+   "service": "power",
+   "size_in": 2,
+   "material": "pvc",
+   "path": [
+    [
+     -48.49,
+     -0.75,
+     -0.75
+    ],
+    [
+     -44.878,
+     -0.75,
+     -0.75
+    ],
+    [
+     -44.878,
+     -1.0,
+     -0.75
+    ]
+   ],
+   "main": "west_power",
+   "serves": "city_block/west_bays/03",
+   "end": "box",
+   "drain": false,
+   "why": "Each building's own service lateral from the duct bank to the service box inside the front wall.",
+   "source": "",
+   "row": "power_w",
+   "part": "run_west_bays_03_power_w",
+   "od_m": 0.0559
+  },
+  {
+   "id": "city_block/west_bays/04/power_w",
+   "kind": "branch",
+   "service": "power",
+   "size_in": 2,
+   "material": "pvc",
+   "path": [
+    [
+     -48.49,
+     -0.75,
+     6.75
+    ],
+    [
+     -44.878,
+     -0.75,
+     6.75
+    ],
+    [
+     -44.878,
+     -1.0,
+     6.75
+    ]
+   ],
+   "main": "west_power",
+   "serves": "city_block/west_bays/04",
+   "end": "box",
+   "drain": false,
+   "why": "Each building's own service lateral from the duct bank to the service box inside the front wall.",
+   "source": "",
+   "row": "power_w",
+   "part": "run_west_bays_04_power_w",
+   "od_m": 0.0559
+  },
+  {
+   "id": "city_block/west_bays/05/power_w",
+   "kind": "branch",
+   "service": "power",
+   "size_in": 2,
+   "material": "pvc",
+   "path": [
+    [
+     -48.49,
+     -0.75,
+     14.25
+    ],
+    [
+     -44.878,
+     -0.75,
+     14.25
+    ],
+    [
+     -44.878,
+     -1.0,
+     14.25
+    ]
+   ],
+   "main": "west_power",
+   "serves": "city_block/west_bays/05",
+   "end": "box",
+   "drain": false,
+   "why": "Each building's own service lateral from the duct bank to the service box inside the front wall.",
+   "source": "",
+   "row": "power_w",
+   "part": "run_west_bays_05_power_w",
+   "od_m": 0.0559
+  },
+  {
+   "id": "city_block/west_bays/06/power_w",
+   "kind": "branch",
+   "service": "power",
+   "size_in": 2,
+   "material": "pvc",
+   "path": [
+    [
+     -48.49,
+     -0.75,
+     21.75
+    ],
+    [
+     -44.878,
+     -0.75,
+     21.75
+    ],
+    [
+     -44.878,
+     -1.0,
+     21.75
+    ]
+   ],
+   "main": "west_power",
+   "serves": "city_block/west_bays/06",
+   "end": "box",
+   "drain": false,
+   "why": "Each building's own service lateral from the duct bank to the service box inside the front wall.",
+   "source": "",
+   "row": "power_w",
+   "part": "run_west_bays_06_power_w",
+   "od_m": 0.0559
+  },
+  {
+   "id": "city_block/west_bays/07/power_w",
+   "kind": "branch",
+   "service": "power",
+   "size_in": 2,
+   "material": "pvc",
+   "path": [
+    [
+     -48.49,
+     -0.75,
+     29.25
+    ],
+    [
+     -44.878,
+     -0.75,
+     29.25
+    ],
+    [
+     -44.878,
+     -1.0,
+     29.25
+    ]
+   ],
+   "main": "west_power",
+   "serves": "city_block/west_bays/07",
+   "end": "box",
+   "drain": false,
+   "why": "Each building's own service lateral from the duct bank to the service box inside the front wall.",
+   "source": "",
+   "row": "power_w",
+   "part": "run_west_bays_07_power_w",
+   "od_m": 0.0559
+  },
+  {
+   "id": "city_block/east_bays/00/water_e",
+   "kind": "branch",
+   "service": "cold",
+   "size_in": 2,
+   "material": "copper",
+   "path": [
+    [
+     60.7,
+     -1.5,
+     -25.05
+    ],
+    [
+     44.878,
+     -1.5,
+     -25.05
+    ],
+    [
+     44.878,
+     -1.3,
+     -25.05
+    ]
+   ],
+   "main": "east_water",
+   "serves": "city_block/east_bays/00",
+   "end": "valve",
+   "drain": false,
+   "why": "Each building's own water service, across the street from the main, through its curb valve and the front wall to the house valve.",
+   "source": "",
+   "row": "water_e",
+   "part": "run_east_bays_00_water_e",
+   "od_m": 0.054
+  },
+  {
+   "id": "city_block/east_bays/01/water_e",
+   "kind": "branch",
+   "service": "cold",
+   "size_in": 2,
+   "material": "copper",
+   "path": [
+    [
+     60.7,
+     -1.5,
+     -17.55
+    ],
+    [
+     44.878,
+     -1.5,
+     -17.55
+    ],
+    [
+     44.878,
+     -1.3,
+     -17.55
+    ]
+   ],
+   "main": "east_water",
+   "serves": "city_block/east_bays/01",
+   "end": "valve",
+   "drain": false,
+   "why": "Each building's own water service, across the street from the main, through its curb valve and the front wall to the house valve.",
+   "source": "",
+   "row": "water_e",
+   "part": "run_east_bays_01_water_e",
+   "od_m": 0.054
+  },
+  {
+   "id": "city_block/east_bays/02/water_e",
+   "kind": "branch",
+   "service": "cold",
+   "size_in": 2,
+   "material": "copper",
+   "path": [
+    [
+     60.7,
+     -1.5,
+     -10.05
+    ],
+    [
+     44.878,
+     -1.5,
+     -10.05
+    ],
+    [
+     44.878,
+     -1.3,
+     -10.05
+    ]
+   ],
+   "main": "east_water",
+   "serves": "city_block/east_bays/02",
+   "end": "valve",
+   "drain": false,
+   "why": "Each building's own water service, across the street from the main, through its curb valve and the front wall to the house valve.",
+   "source": "",
+   "row": "water_e",
+   "part": "run_east_bays_02_water_e",
+   "od_m": 0.054
+  },
+  {
+   "id": "city_block/east_bays/03/water_e",
+   "kind": "branch",
+   "service": "cold",
+   "size_in": 2,
+   "material": "copper",
+   "path": [
+    [
+     60.7,
+     -1.5,
+     -2.55
+    ],
+    [
+     44.878,
+     -1.5,
+     -2.55
+    ],
+    [
+     44.878,
+     -1.3,
+     -2.55
+    ]
+   ],
+   "main": "east_water",
+   "serves": "city_block/east_bays/03",
+   "end": "valve",
+   "drain": false,
+   "why": "Each building's own water service, across the street from the main, through its curb valve and the front wall to the house valve.",
+   "source": "",
+   "row": "water_e",
+   "part": "run_east_bays_03_water_e",
+   "od_m": 0.054
+  },
+  {
+   "id": "city_block/east_bays/04/water_e",
+   "kind": "branch",
+   "service": "cold",
+   "size_in": 2,
+   "material": "copper",
+   "path": [
+    [
+     60.7,
+     -1.5,
+     4.95
+    ],
+    [
+     44.878,
+     -1.5,
+     4.95
+    ],
+    [
+     44.878,
+     -1.3,
+     4.95
+    ]
+   ],
+   "main": "east_water",
+   "serves": "city_block/east_bays/04",
+   "end": "valve",
+   "drain": false,
+   "why": "Each building's own water service, across the street from the main, through its curb valve and the front wall to the house valve.",
+   "source": "",
+   "row": "water_e",
+   "part": "run_east_bays_04_water_e",
+   "od_m": 0.054
+  },
+  {
+   "id": "city_block/east_bays/05/water_e",
+   "kind": "branch",
+   "service": "cold",
+   "size_in": 2,
+   "material": "copper",
+   "path": [
+    [
+     60.7,
+     -1.5,
+     12.45
+    ],
+    [
+     44.878,
+     -1.5,
+     12.45
+    ],
+    [
+     44.878,
+     -1.3,
+     12.45
+    ]
+   ],
+   "main": "east_water",
+   "serves": "city_block/east_bays/05",
+   "end": "valve",
+   "drain": false,
+   "why": "Each building's own water service, across the street from the main, through its curb valve and the front wall to the house valve.",
+   "source": "",
+   "row": "water_e",
+   "part": "run_east_bays_05_water_e",
+   "od_m": 0.054
+  },
+  {
+   "id": "city_block/east_bays/06/water_e",
+   "kind": "branch",
+   "service": "cold",
+   "size_in": 2,
+   "material": "copper",
+   "path": [
+    [
+     60.7,
+     -1.5,
+     19.95
+    ],
+    [
+     44.878,
+     -1.5,
+     19.95
+    ],
+    [
+     44.878,
+     -1.3,
+     19.95
+    ]
+   ],
+   "main": "east_water",
+   "serves": "city_block/east_bays/06",
+   "end": "valve",
+   "drain": false,
+   "why": "Each building's own water service, across the street from the main, through its curb valve and the front wall to the house valve.",
+   "source": "",
+   "row": "water_e",
+   "part": "run_east_bays_06_water_e",
+   "od_m": 0.054
+  },
+  {
+   "id": "city_block/east_bays/07/water_e",
+   "kind": "branch",
+   "service": "cold",
+   "size_in": 2,
+   "material": "copper",
+   "path": [
+    [
+     60.7,
+     -1.5,
+     27.45
+    ],
+    [
+     44.878,
+     -1.5,
+     27.45
+    ],
+    [
+     44.878,
+     -1.3,
+     27.45
+    ]
+   ],
+   "main": "east_water",
+   "serves": "city_block/east_bays/07",
+   "end": "valve",
+   "drain": false,
+   "why": "Each building's own water service, across the street from the main, through its curb valve and the front wall to the house valve.",
+   "source": "",
+   "row": "water_e",
+   "part": "run_east_bays_07_water_e",
+   "od_m": 0.054
+  },
+  {
+   "id": "city_block/east_bays/00/sewer_e",
+   "kind": "branch",
+   "service": "drain",
+   "size_in": 6,
+   "material": "vcp",
+   "path": [
+    [
+     44.878,
+     -2.4,
+     -27.45
+    ],
+    [
+     44.878,
+     -3.5,
+     -27.45
+    ],
+    [
+     56.295,
+     -3.5,
+     -27.45
+    ]
+   ],
+   "main": "east_sewer",
+   "serves": "city_block/east_bays/00",
+   "end": "trap",
+   "drain": true,
+   "why": "Each building's house sewer, from the house trap under its cellar floor down to the street sewer.",
+   "source": "",
+   "row": "sewer_e",
+   "part": "run_east_bays_00_sewer_e",
+   "od_m": 0.1626
+  },
+  {
+   "id": "city_block/east_bays/01/sewer_e",
+   "kind": "branch",
+   "service": "drain",
+   "size_in": 6,
+   "material": "vcp",
+   "path": [
+    [
+     44.878,
+     -2.4,
+     -19.95
+    ],
+    [
+     44.878,
+     -3.5,
+     -19.95
+    ],
+    [
+     56.295,
+     -3.5,
+     -19.95
+    ]
+   ],
+   "main": "east_sewer",
+   "serves": "city_block/east_bays/01",
+   "end": "trap",
+   "drain": true,
+   "why": "Each building's house sewer, from the house trap under its cellar floor down to the street sewer.",
+   "source": "",
+   "row": "sewer_e",
+   "part": "run_east_bays_01_sewer_e",
+   "od_m": 0.1626
+  },
+  {
+   "id": "city_block/east_bays/02/sewer_e",
+   "kind": "branch",
+   "service": "drain",
+   "size_in": 6,
+   "material": "vcp",
+   "path": [
+    [
+     44.878,
+     -2.4,
+     -12.45
+    ],
+    [
+     44.878,
+     -3.5,
+     -12.45
+    ],
+    [
+     56.295,
+     -3.5,
+     -12.45
+    ]
+   ],
+   "main": "east_sewer",
+   "serves": "city_block/east_bays/02",
+   "end": "trap",
+   "drain": true,
+   "why": "Each building's house sewer, from the house trap under its cellar floor down to the street sewer.",
+   "source": "",
+   "row": "sewer_e",
+   "part": "run_east_bays_02_sewer_e",
+   "od_m": 0.1626
+  },
+  {
+   "id": "city_block/east_bays/03/sewer_e",
+   "kind": "branch",
+   "service": "drain",
+   "size_in": 6,
+   "material": "vcp",
+   "path": [
+    [
+     44.878,
+     -2.4,
+     -4.95
+    ],
+    [
+     44.878,
+     -3.5,
+     -4.95
+    ],
+    [
+     56.295,
+     -3.5,
+     -4.95
+    ]
+   ],
+   "main": "east_sewer",
+   "serves": "city_block/east_bays/03",
+   "end": "trap",
+   "drain": true,
+   "why": "Each building's house sewer, from the house trap under its cellar floor down to the street sewer.",
+   "source": "",
+   "row": "sewer_e",
+   "part": "run_east_bays_03_sewer_e",
+   "od_m": 0.1626
+  },
+  {
+   "id": "city_block/east_bays/04/sewer_e",
+   "kind": "branch",
+   "service": "drain",
+   "size_in": 6,
+   "material": "vcp",
+   "path": [
+    [
+     44.878,
+     -2.4,
+     2.55
+    ],
+    [
+     44.878,
+     -3.5,
+     2.55
+    ],
+    [
+     56.295,
+     -3.5,
+     2.55
+    ]
+   ],
+   "main": "east_sewer",
+   "serves": "city_block/east_bays/04",
+   "end": "trap",
+   "drain": true,
+   "why": "Each building's house sewer, from the house trap under its cellar floor down to the street sewer.",
+   "source": "",
+   "row": "sewer_e",
+   "part": "run_east_bays_04_sewer_e",
+   "od_m": 0.1626
+  },
+  {
+   "id": "city_block/east_bays/05/sewer_e",
+   "kind": "branch",
+   "service": "drain",
+   "size_in": 6,
+   "material": "vcp",
+   "path": [
+    [
+     44.878,
+     -2.4,
+     10.05
+    ],
+    [
+     44.878,
+     -3.5,
+     10.05
+    ],
+    [
+     56.295,
+     -3.5,
+     10.05
+    ]
+   ],
+   "main": "east_sewer",
+   "serves": "city_block/east_bays/05",
+   "end": "trap",
+   "drain": true,
+   "why": "Each building's house sewer, from the house trap under its cellar floor down to the street sewer.",
+   "source": "",
+   "row": "sewer_e",
+   "part": "run_east_bays_05_sewer_e",
+   "od_m": 0.1626
+  },
+  {
+   "id": "city_block/east_bays/06/sewer_e",
+   "kind": "branch",
+   "service": "drain",
+   "size_in": 6,
+   "material": "vcp",
+   "path": [
+    [
+     44.878,
+     -2.4,
+     17.55
+    ],
+    [
+     44.878,
+     -3.5,
+     17.55
+    ],
+    [
+     56.295,
+     -3.5,
+     17.55
+    ]
+   ],
+   "main": "east_sewer",
+   "serves": "city_block/east_bays/06",
+   "end": "trap",
+   "drain": true,
+   "why": "Each building's house sewer, from the house trap under its cellar floor down to the street sewer.",
+   "source": "",
+   "row": "sewer_e",
+   "part": "run_east_bays_06_sewer_e",
+   "od_m": 0.1626
+  },
+  {
+   "id": "city_block/east_bays/07/sewer_e",
+   "kind": "branch",
+   "service": "drain",
+   "size_in": 6,
+   "material": "vcp",
+   "path": [
+    [
+     44.878,
+     -2.4,
+     25.05
+    ],
+    [
+     44.878,
+     -3.5,
+     25.05
+    ],
+    [
+     56.295,
+     -3.5,
+     25.05
+    ]
+   ],
+   "main": "east_sewer",
+   "serves": "city_block/east_bays/07",
+   "end": "trap",
+   "drain": true,
+   "why": "Each building's house sewer, from the house trap under its cellar floor down to the street sewer.",
+   "source": "",
+   "row": "sewer_e",
+   "part": "run_east_bays_07_sewer_e",
+   "od_m": 0.1626
+  },
+  {
+   "id": "city_block/east_bays/00/gas_e",
+   "kind": "branch",
+   "service": "gas",
+   "size_in": 2,
+   "material": "steel",
+   "path": [
+    [
+     51.9,
+     -1.1,
+     -23.25
+    ],
+    [
+     44.878,
+     -1.1,
+     -23.25
+    ],
+    [
+     44.878,
+     -0.9,
+     -23.25
+    ]
+   ],
+   "main": "east_gas",
+   "serves": "city_block/east_bays/00",
+   "end": "valve",
+   "drain": false,
+   "why": "Each building's own gas service from the main to the service valve inside the front wall.",
+   "source": "",
+   "row": "gas_e",
+   "part": "run_east_bays_00_gas_e",
+   "od_m": 0.0584
+  },
+  {
+   "id": "city_block/east_bays/01/gas_e",
+   "kind": "branch",
+   "service": "gas",
+   "size_in": 2,
+   "material": "steel",
+   "path": [
+    [
+     51.9,
+     -1.1,
+     -15.75
+    ],
+    [
+     44.878,
+     -1.1,
+     -15.75
+    ],
+    [
+     44.878,
+     -0.9,
+     -15.75
+    ]
+   ],
+   "main": "east_gas",
+   "serves": "city_block/east_bays/01",
+   "end": "valve",
+   "drain": false,
+   "why": "Each building's own gas service from the main to the service valve inside the front wall.",
+   "source": "",
+   "row": "gas_e",
+   "part": "run_east_bays_01_gas_e",
+   "od_m": 0.0584
+  },
+  {
+   "id": "city_block/east_bays/02/gas_e",
+   "kind": "branch",
+   "service": "gas",
+   "size_in": 2,
+   "material": "steel",
+   "path": [
+    [
+     51.9,
+     -1.1,
+     -8.25
+    ],
+    [
+     44.878,
+     -1.1,
+     -8.25
+    ],
+    [
+     44.878,
+     -0.9,
+     -8.25
+    ]
+   ],
+   "main": "east_gas",
+   "serves": "city_block/east_bays/02",
+   "end": "valve",
+   "drain": false,
+   "why": "Each building's own gas service from the main to the service valve inside the front wall.",
+   "source": "",
+   "row": "gas_e",
+   "part": "run_east_bays_02_gas_e",
+   "od_m": 0.0584
+  },
+  {
+   "id": "city_block/east_bays/03/gas_e",
+   "kind": "branch",
+   "service": "gas",
+   "size_in": 2,
+   "material": "steel",
+   "path": [
+    [
+     51.9,
+     -1.1,
+     -0.75
+    ],
+    [
+     44.878,
+     -1.1,
+     -0.75
+    ],
+    [
+     44.878,
+     -0.9,
+     -0.75
+    ]
+   ],
+   "main": "east_gas",
+   "serves": "city_block/east_bays/03",
+   "end": "valve",
+   "drain": false,
+   "why": "Each building's own gas service from the main to the service valve inside the front wall.",
+   "source": "",
+   "row": "gas_e",
+   "part": "run_east_bays_03_gas_e",
+   "od_m": 0.0584
+  },
+  {
+   "id": "city_block/east_bays/04/gas_e",
+   "kind": "branch",
+   "service": "gas",
+   "size_in": 2,
+   "material": "steel",
+   "path": [
+    [
+     51.9,
+     -1.1,
+     6.75
+    ],
+    [
+     44.878,
+     -1.1,
+     6.75
+    ],
+    [
+     44.878,
+     -0.9,
+     6.75
+    ]
+   ],
+   "main": "east_gas",
+   "serves": "city_block/east_bays/04",
+   "end": "valve",
+   "drain": false,
+   "why": "Each building's own gas service from the main to the service valve inside the front wall.",
+   "source": "",
+   "row": "gas_e",
+   "part": "run_east_bays_04_gas_e",
+   "od_m": 0.0584
+  },
+  {
+   "id": "city_block/east_bays/05/gas_e",
+   "kind": "branch",
+   "service": "gas",
+   "size_in": 2,
+   "material": "steel",
+   "path": [
+    [
+     51.9,
+     -1.1,
+     14.25
+    ],
+    [
+     44.878,
+     -1.1,
+     14.25
+    ],
+    [
+     44.878,
+     -0.9,
+     14.25
+    ]
+   ],
+   "main": "east_gas",
+   "serves": "city_block/east_bays/05",
+   "end": "valve",
+   "drain": false,
+   "why": "Each building's own gas service from the main to the service valve inside the front wall.",
+   "source": "",
+   "row": "gas_e",
+   "part": "run_east_bays_05_gas_e",
+   "od_m": 0.0584
+  },
+  {
+   "id": "city_block/east_bays/06/gas_e",
+   "kind": "branch",
+   "service": "gas",
+   "size_in": 2,
+   "material": "steel",
+   "path": [
+    [
+     51.9,
+     -1.1,
+     21.75
+    ],
+    [
+     44.878,
+     -1.1,
+     21.75
+    ],
+    [
+     44.878,
+     -0.9,
+     21.75
+    ]
+   ],
+   "main": "east_gas",
+   "serves": "city_block/east_bays/06",
+   "end": "valve",
+   "drain": false,
+   "why": "Each building's own gas service from the main to the service valve inside the front wall.",
+   "source": "",
+   "row": "gas_e",
+   "part": "run_east_bays_06_gas_e",
+   "od_m": 0.0584
+  },
+  {
+   "id": "city_block/east_bays/07/gas_e",
+   "kind": "branch",
+   "service": "gas",
+   "size_in": 2,
+   "material": "steel",
+   "path": [
+    [
+     51.9,
+     -1.1,
+     29.25
+    ],
+    [
+     44.878,
+     -1.1,
+     29.25
+    ],
+    [
+     44.878,
+     -0.9,
+     29.25
+    ]
+   ],
+   "main": "east_gas",
+   "serves": "city_block/east_bays/07",
+   "end": "valve",
+   "drain": false,
+   "why": "Each building's own gas service from the main to the service valve inside the front wall.",
+   "source": "",
+   "row": "gas_e",
+   "part": "run_east_bays_07_gas_e",
+   "od_m": 0.0584
+  },
+  {
+   "id": "city_block/east_bays/00/power_e",
+   "kind": "branch",
+   "service": "power",
+   "size_in": 2,
+   "material": "pvc",
+   "path": [
+    [
+     48.49,
+     -0.75,
+     -29.25
+    ],
+    [
+     44.878,
+     -0.75,
+     -29.25
+    ],
+    [
+     44.878,
+     -1.0,
+     -29.25
+    ]
+   ],
+   "main": "east_power",
+   "serves": "city_block/east_bays/00",
+   "end": "box",
+   "drain": false,
+   "why": "Each building's own service lateral from the duct bank to the service box inside the front wall.",
+   "source": "",
+   "row": "power_e",
+   "part": "run_east_bays_00_power_e",
+   "od_m": 0.0559
+  },
+  {
+   "id": "city_block/east_bays/01/power_e",
+   "kind": "branch",
+   "service": "power",
+   "size_in": 2,
+   "material": "pvc",
+   "path": [
+    [
+     48.49,
+     -0.75,
+     -21.75
+    ],
+    [
+     44.878,
+     -0.75,
+     -21.75
+    ],
+    [
+     44.878,
+     -1.0,
+     -21.75
+    ]
+   ],
+   "main": "east_power",
+   "serves": "city_block/east_bays/01",
+   "end": "box",
+   "drain": false,
+   "why": "Each building's own service lateral from the duct bank to the service box inside the front wall.",
+   "source": "",
+   "row": "power_e",
+   "part": "run_east_bays_01_power_e",
+   "od_m": 0.0559
+  },
+  {
+   "id": "city_block/east_bays/02/power_e",
+   "kind": "branch",
+   "service": "power",
+   "size_in": 2,
+   "material": "pvc",
+   "path": [
+    [
+     48.49,
+     -0.75,
+     -14.25
+    ],
+    [
+     44.878,
+     -0.75,
+     -14.25
+    ],
+    [
+     44.878,
+     -1.0,
+     -14.25
+    ]
+   ],
+   "main": "east_power",
+   "serves": "city_block/east_bays/02",
+   "end": "box",
+   "drain": false,
+   "why": "Each building's own service lateral from the duct bank to the service box inside the front wall.",
+   "source": "",
+   "row": "power_e",
+   "part": "run_east_bays_02_power_e",
+   "od_m": 0.0559
+  },
+  {
+   "id": "city_block/east_bays/03/power_e",
+   "kind": "branch",
+   "service": "power",
+   "size_in": 2,
+   "material": "pvc",
+   "path": [
+    [
+     48.49,
+     -0.75,
+     -6.75
+    ],
+    [
+     44.878,
+     -0.75,
+     -6.75
+    ],
+    [
+     44.878,
+     -1.0,
+     -6.75
+    ]
+   ],
+   "main": "east_power",
+   "serves": "city_block/east_bays/03",
+   "end": "box",
+   "drain": false,
+   "why": "Each building's own service lateral from the duct bank to the service box inside the front wall.",
+   "source": "",
+   "row": "power_e",
+   "part": "run_east_bays_03_power_e",
+   "od_m": 0.0559
+  },
+  {
+   "id": "city_block/east_bays/04/power_e",
+   "kind": "branch",
+   "service": "power",
+   "size_in": 2,
+   "material": "pvc",
+   "path": [
+    [
+     48.49,
+     -0.75,
+     0.75
+    ],
+    [
+     44.878,
+     -0.75,
+     0.75
+    ],
+    [
+     44.878,
+     -1.0,
+     0.75
+    ]
+   ],
+   "main": "east_power",
+   "serves": "city_block/east_bays/04",
+   "end": "box",
+   "drain": false,
+   "why": "Each building's own service lateral from the duct bank to the service box inside the front wall.",
+   "source": "",
+   "row": "power_e",
+   "part": "run_east_bays_04_power_e",
+   "od_m": 0.0559
+  },
+  {
+   "id": "city_block/east_bays/05/power_e",
+   "kind": "branch",
+   "service": "power",
+   "size_in": 2,
+   "material": "pvc",
+   "path": [
+    [
+     48.49,
+     -0.75,
+     8.25
+    ],
+    [
+     44.878,
+     -0.75,
+     8.25
+    ],
+    [
+     44.878,
+     -1.0,
+     8.25
+    ]
+   ],
+   "main": "east_power",
+   "serves": "city_block/east_bays/05",
+   "end": "box",
+   "drain": false,
+   "why": "Each building's own service lateral from the duct bank to the service box inside the front wall.",
+   "source": "",
+   "row": "power_e",
+   "part": "run_east_bays_05_power_e",
+   "od_m": 0.0559
+  },
+  {
+   "id": "city_block/east_bays/06/power_e",
+   "kind": "branch",
+   "service": "power",
+   "size_in": 2,
+   "material": "pvc",
+   "path": [
+    [
+     48.49,
+     -0.75,
+     15.75
+    ],
+    [
+     44.878,
+     -0.75,
+     15.75
+    ],
+    [
+     44.878,
+     -1.0,
+     15.75
+    ]
+   ],
+   "main": "east_power",
+   "serves": "city_block/east_bays/06",
+   "end": "box",
+   "drain": false,
+   "why": "Each building's own service lateral from the duct bank to the service box inside the front wall.",
+   "source": "",
+   "row": "power_e",
+   "part": "run_east_bays_06_power_e",
+   "od_m": 0.0559
+  },
+  {
+   "id": "city_block/east_bays/07/power_e",
+   "kind": "branch",
+   "service": "power",
+   "size_in": 2,
+   "material": "pvc",
+   "path": [
+    [
+     48.49,
+     -0.75,
+     23.25
+    ],
+    [
+     44.878,
+     -0.75,
+     23.25
+    ],
+    [
+     44.878,
+     -1.0,
+     23.25
+    ]
+   ],
+   "main": "east_power",
+   "serves": "city_block/east_bays/07",
+   "end": "box",
+   "drain": false,
+   "why": "Each building's own service lateral from the duct bank to the service box inside the front wall.",
+   "source": "",
+   "row": "power_e",
+   "part": "run_east_bays_07_power_e",
+   "od_m": 0.0559
+  },
+  {
+   "id": "city_block/north_bays/00/water_n",
+   "kind": "branch",
+   "service": "cold",
+   "size_in": 2,
+   "material": "copper",
+   "path": [
+    [
+     -12.75,
+     -1.5,
+     -42.67
+    ],
+    [
+     -12.75,
+     -1.5,
+     -29.878
+    ],
+    [
+     -12.75,
+     -1.3,
+     -29.878
+    ]
+   ],
+   "main": "north_water",
+   "serves": "city_block/north_bays/00",
+   "end": "valve",
+   "drain": false,
+   "why": "Each building's own water service, across the street from the main, through its curb valve and the front wall to the house valve.",
+   "source": "",
+   "row": "water_n",
+   "part": "run_north_bays_00_water_n",
+   "od_m": 0.054
+  },
+  {
+   "id": "city_block/north_bays/01/water_n",
+   "kind": "branch",
+   "service": "cold",
+   "size_in": 2,
+   "material": "copper",
+   "path": [
+    [
+     -6.75,
+     -1.5,
+     -42.67
+    ],
+    [
+     -6.75,
+     -1.5,
+     -29.878
+    ],
+    [
+     -6.75,
+     -1.3,
+     -29.878
+    ]
+   ],
+   "main": "north_water",
+   "serves": "city_block/north_bays/01",
+   "end": "valve",
+   "drain": false,
+   "why": "Each building's own water service, across the street from the main, through its curb valve and the front wall to the house valve.",
+   "source": "",
+   "row": "water_n",
+   "part": "run_north_bays_01_water_n",
+   "od_m": 0.054
+  },
+  {
+   "id": "city_block/north_bays/02/water_n",
+   "kind": "branch",
+   "service": "cold",
+   "size_in": 2,
+   "material": "copper",
+   "path": [
+    [
+     -0.75,
+     -1.5,
+     -42.67
+    ],
+    [
+     -0.75,
+     -1.5,
+     -29.878
+    ],
+    [
+     -0.75,
+     -1.3,
+     -29.878
+    ]
+   ],
+   "main": "north_water",
+   "serves": "city_block/north_bays/02",
+   "end": "valve",
+   "drain": false,
+   "why": "Each building's own water service, across the street from the main, through its curb valve and the front wall to the house valve.",
+   "source": "",
+   "row": "water_n",
+   "part": "run_north_bays_02_water_n",
+   "od_m": 0.054
+  },
+  {
+   "id": "city_block/north_bays/03/water_n",
+   "kind": "branch",
+   "service": "cold",
+   "size_in": 2,
+   "material": "copper",
+   "path": [
+    [
+     5.25,
+     -1.5,
+     -42.67
+    ],
+    [
+     5.25,
+     -1.5,
+     -29.878
+    ],
+    [
+     5.25,
+     -1.3,
+     -29.878
+    ]
+   ],
+   "main": "north_water",
+   "serves": "city_block/north_bays/03",
+   "end": "valve",
+   "drain": false,
+   "why": "Each building's own water service, across the street from the main, through its curb valve and the front wall to the house valve.",
+   "source": "",
+   "row": "water_n",
+   "part": "run_north_bays_03_water_n",
+   "od_m": 0.054
+  },
+  {
+   "id": "city_block/north_bays/04/water_n",
+   "kind": "branch",
+   "service": "cold",
+   "size_in": 2,
+   "material": "copper",
+   "path": [
+    [
+     11.25,
+     -1.5,
+     -42.67
+    ],
+    [
+     11.25,
+     -1.5,
+     -29.878
+    ],
+    [
+     11.25,
+     -1.3,
+     -29.878
+    ]
+   ],
+   "main": "north_water",
+   "serves": "city_block/north_bays/04",
+   "end": "valve",
+   "drain": false,
+   "why": "Each building's own water service, across the street from the main, through its curb valve and the front wall to the house valve.",
+   "source": "",
+   "row": "water_n",
+   "part": "run_north_bays_04_water_n",
+   "od_m": 0.054
+  },
+  {
+   "id": "city_block/north_bays/00/sewer_n",
+   "kind": "branch",
+   "service": "drain",
+   "size_in": 6,
+   "material": "vcp",
+   "path": [
+    [
+     -10.35,
+     -2.4,
+     -29.878
+    ],
+    [
+     -10.35,
+     -3.5,
+     -29.878
+    ],
+    [
+     -10.35,
+     -3.5,
+     -39.12
+    ]
+   ],
+   "main": "north_sewer",
+   "serves": "city_block/north_bays/00",
+   "end": "trap",
+   "drain": true,
+   "why": "Each building's house sewer, from the house trap under its cellar floor down to the street sewer.",
+   "source": "",
+   "row": "sewer_n",
+   "part": "run_north_bays_00_sewer_n",
+   "od_m": 0.1626
+  },
+  {
+   "id": "city_block/north_bays/01/sewer_n",
+   "kind": "branch",
+   "service": "drain",
+   "size_in": 6,
+   "material": "vcp",
+   "path": [
+    [
+     -4.35,
+     -2.4,
+     -29.878
+    ],
+    [
+     -4.35,
+     -3.5,
+     -29.878
+    ],
+    [
+     -4.35,
+     -3.5,
+     -39.12
+    ]
+   ],
+   "main": "north_sewer",
+   "serves": "city_block/north_bays/01",
+   "end": "trap",
+   "drain": true,
+   "why": "Each building's house sewer, from the house trap under its cellar floor down to the street sewer.",
+   "source": "",
+   "row": "sewer_n",
+   "part": "run_north_bays_01_sewer_n",
+   "od_m": 0.1626
+  },
+  {
+   "id": "city_block/north_bays/02/sewer_n",
+   "kind": "branch",
+   "service": "drain",
+   "size_in": 6,
+   "material": "vcp",
+   "path": [
+    [
+     1.65,
+     -2.4,
+     -29.878
+    ],
+    [
+     1.65,
+     -3.5,
+     -29.878
+    ],
+    [
+     1.65,
+     -3.5,
+     -39.12
+    ]
+   ],
+   "main": "north_sewer",
+   "serves": "city_block/north_bays/02",
+   "end": "trap",
+   "drain": true,
+   "why": "Each building's house sewer, from the house trap under its cellar floor down to the street sewer.",
+   "source": "",
+   "row": "sewer_n",
+   "part": "run_north_bays_02_sewer_n",
+   "od_m": 0.1626
+  },
+  {
+   "id": "city_block/north_bays/03/sewer_n",
+   "kind": "branch",
+   "service": "drain",
+   "size_in": 6,
+   "material": "vcp",
+   "path": [
+    [
+     7.65,
+     -2.4,
+     -29.878
+    ],
+    [
+     7.65,
+     -3.5,
+     -29.878
+    ],
+    [
+     7.65,
+     -3.5,
+     -39.12
+    ]
+   ],
+   "main": "north_sewer",
+   "serves": "city_block/north_bays/03",
+   "end": "trap",
+   "drain": true,
+   "why": "Each building's house sewer, from the house trap under its cellar floor down to the street sewer.",
+   "source": "",
+   "row": "sewer_n",
+   "part": "run_north_bays_03_sewer_n",
+   "od_m": 0.1626
+  },
+  {
+   "id": "city_block/north_bays/04/sewer_n",
+   "kind": "branch",
+   "service": "drain",
+   "size_in": 6,
+   "material": "vcp",
+   "path": [
+    [
+     13.65,
+     -2.4,
+     -29.878
+    ],
+    [
+     13.65,
+     -3.5,
+     -29.878
+    ],
+    [
+     13.65,
+     -3.5,
+     -39.12
+    ]
+   ],
+   "main": "north_sewer",
+   "serves": "city_block/north_bays/04",
+   "end": "trap",
+   "drain": true,
+   "why": "Each building's house sewer, from the house trap under its cellar floor down to the street sewer.",
+   "source": "",
+   "row": "sewer_n",
+   "part": "run_north_bays_04_sewer_n",
+   "od_m": 0.1626
+  },
+  {
+   "id": "city_block/north_bays/00/gas_n",
+   "kind": "branch",
+   "service": "gas",
+   "size_in": 2,
+   "material": "steel",
+   "path": [
+    [
+     -9.4,
+     -1.1,
+     -35.6
+    ],
+    [
+     -9.4,
+     -1.1,
+     -29.878
+    ],
+    [
+     -9.4,
+     -0.9,
+     -29.878
+    ]
+   ],
+   "main": "north_gas",
+   "serves": "city_block/north_bays/00",
+   "end": "valve",
+   "drain": false,
+   "why": "Each building's own gas service from the main to the service valve inside the front wall.",
+   "source": "",
+   "row": "gas_n",
+   "part": "run_north_bays_00_gas_n",
+   "od_m": 0.0584
+  },
+  {
+   "id": "city_block/north_bays/01/gas_n",
+   "kind": "branch",
+   "service": "gas",
+   "size_in": 2,
+   "material": "steel",
+   "path": [
+    [
+     -3.4,
+     -1.1,
+     -35.6
+    ],
+    [
+     -3.4,
+     -1.1,
+     -29.878
+    ],
+    [
+     -3.4,
+     -0.9,
+     -29.878
+    ]
+   ],
+   "main": "north_gas",
+   "serves": "city_block/north_bays/01",
+   "end": "valve",
+   "drain": false,
+   "why": "Each building's own gas service from the main to the service valve inside the front wall.",
+   "source": "",
+   "row": "gas_n",
+   "part": "run_north_bays_01_gas_n",
+   "od_m": 0.0584
+  },
+  {
+   "id": "city_block/north_bays/02/gas_n",
+   "kind": "branch",
+   "service": "gas",
+   "size_in": 2,
+   "material": "steel",
+   "path": [
+    [
+     2.6,
+     -1.1,
+     -35.6
+    ],
+    [
+     2.6,
+     -1.1,
+     -29.878
+    ],
+    [
+     2.6,
+     -0.9,
+     -29.878
+    ]
+   ],
+   "main": "north_gas",
+   "serves": "city_block/north_bays/02",
+   "end": "valve",
+   "drain": false,
+   "why": "Each building's own gas service from the main to the service valve inside the front wall.",
+   "source": "",
+   "row": "gas_n",
+   "part": "run_north_bays_02_gas_n",
+   "od_m": 0.0584
+  },
+  {
+   "id": "city_block/north_bays/03/gas_n",
+   "kind": "branch",
+   "service": "gas",
+   "size_in": 2,
+   "material": "steel",
+   "path": [
+    [
+     8.6,
+     -1.1,
+     -35.6
+    ],
+    [
+     8.6,
+     -1.1,
+     -29.878
+    ],
+    [
+     8.6,
+     -0.9,
+     -29.878
+    ]
+   ],
+   "main": "north_gas",
+   "serves": "city_block/north_bays/03",
+   "end": "valve",
+   "drain": false,
+   "why": "Each building's own gas service from the main to the service valve inside the front wall.",
+   "source": "",
+   "row": "gas_n",
+   "part": "run_north_bays_03_gas_n",
+   "od_m": 0.0584
+  },
+  {
+   "id": "city_block/north_bays/04/gas_n",
+   "kind": "branch",
+   "service": "gas",
+   "size_in": 2,
+   "material": "steel",
+   "path": [
+    [
+     14.6,
+     -1.1,
+     -35.6
+    ],
+    [
+     14.6,
+     -1.1,
+     -29.878
+    ],
+    [
+     14.6,
+     -0.9,
+     -29.878
+    ]
+   ],
+   "main": "north_gas",
+   "serves": "city_block/north_bays/04",
+   "end": "valve",
+   "drain": false,
+   "why": "Each building's own gas service from the main to the service valve inside the front wall.",
+   "source": "",
+   "row": "gas_n",
+   "part": "run_north_bays_04_gas_n",
+   "od_m": 0.0584
+  },
+  {
+   "id": "city_block/north_bays/00/power_n",
+   "kind": "branch",
+   "service": "power",
+   "size_in": 2,
+   "material": "pvc",
+   "path": [
+    [
+     -14.6,
+     -0.75,
+     -32.57
+    ],
+    [
+     -14.6,
+     -0.75,
+     -29.878
+    ],
+    [
+     -14.6,
+     -1.0,
+     -29.878
+    ]
+   ],
+   "main": "north_power",
+   "serves": "city_block/north_bays/00",
+   "end": "box",
+   "drain": false,
+   "why": "Each building's own service lateral from the duct bank to the service box inside the front wall.",
+   "source": "",
+   "row": "power_n",
+   "part": "run_north_bays_00_power_n",
+   "od_m": 0.0559
+  },
+  {
+   "id": "city_block/north_bays/01/power_n",
+   "kind": "branch",
+   "service": "power",
+   "size_in": 2,
+   "material": "pvc",
+   "path": [
+    [
+     -8.6,
+     -0.75,
+     -32.57
+    ],
+    [
+     -8.6,
+     -0.75,
+     -29.878
+    ],
+    [
+     -8.6,
+     -1.0,
+     -29.878
+    ]
+   ],
+   "main": "north_power",
+   "serves": "city_block/north_bays/01",
+   "end": "box",
+   "drain": false,
+   "why": "Each building's own service lateral from the duct bank to the service box inside the front wall.",
+   "source": "",
+   "row": "power_n",
+   "part": "run_north_bays_01_power_n",
+   "od_m": 0.0559
+  },
+  {
+   "id": "city_block/north_bays/02/power_n",
+   "kind": "branch",
+   "service": "power",
+   "size_in": 2,
+   "material": "pvc",
+   "path": [
+    [
+     -2.6,
+     -0.75,
+     -32.57
+    ],
+    [
+     -2.6,
+     -0.75,
+     -29.878
+    ],
+    [
+     -2.6,
+     -1.0,
+     -29.878
+    ]
+   ],
+   "main": "north_power",
+   "serves": "city_block/north_bays/02",
+   "end": "box",
+   "drain": false,
+   "why": "Each building's own service lateral from the duct bank to the service box inside the front wall.",
+   "source": "",
+   "row": "power_n",
+   "part": "run_north_bays_02_power_n",
+   "od_m": 0.0559
+  },
+  {
+   "id": "city_block/north_bays/03/power_n",
+   "kind": "branch",
+   "service": "power",
+   "size_in": 2,
+   "material": "pvc",
+   "path": [
+    [
+     3.4,
+     -0.75,
+     -32.57
+    ],
+    [
+     3.4,
+     -0.75,
+     -29.878
+    ],
+    [
+     3.4,
+     -1.0,
+     -29.878
+    ]
+   ],
+   "main": "north_power",
+   "serves": "city_block/north_bays/03",
+   "end": "box",
+   "drain": false,
+   "why": "Each building's own service lateral from the duct bank to the service box inside the front wall.",
+   "source": "",
+   "row": "power_n",
+   "part": "run_north_bays_03_power_n",
+   "od_m": 0.0559
+  },
+  {
+   "id": "city_block/north_bays/04/power_n",
+   "kind": "branch",
+   "service": "power",
+   "size_in": 2,
+   "material": "pvc",
+   "path": [
+    [
+     9.4,
+     -0.75,
+     -32.57
+    ],
+    [
+     9.4,
+     -0.75,
+     -29.878
+    ],
+    [
+     9.4,
+     -1.0,
+     -29.878
+    ]
+   ],
+   "main": "north_power",
+   "serves": "city_block/north_bays/04",
+   "end": "box",
+   "drain": false,
+   "why": "Each building's own service lateral from the duct bank to the service box inside the front wall.",
+   "source": "",
+   "row": "power_n",
+   "part": "run_north_bays_04_power_n",
+   "od_m": 0.0559
+  },
+  {
+   "id": "city_block/south_bays/00/water_s",
+   "kind": "branch",
+   "service": "cold",
+   "size_in": 2,
+   "material": "copper",
+   "path": [
+    [
+     -12.45,
+     -1.5,
+     42.67
+    ],
+    [
+     -12.45,
+     -1.5,
+     29.878
+    ],
+    [
+     -12.45,
+     -1.3,
+     29.878
+    ]
+   ],
+   "main": "south_water",
+   "serves": "city_block/south_bays/00",
+   "end": "valve",
+   "drain": false,
+   "why": "Each building's own water service, across the street from the main, through its curb valve and the front wall to the house valve.",
+   "source": "",
+   "row": "water_s",
+   "part": "run_south_bays_00_water_s",
+   "od_m": 0.054
+  },
+  {
+   "id": "city_block/south_bays/01/water_s",
+   "kind": "branch",
+   "service": "cold",
+   "size_in": 2,
+   "material": "copper",
+   "path": [
+    [
+     -4.95,
+     -1.5,
+     42.67
+    ],
+    [
+     -4.95,
+     -1.5,
+     29.878
+    ],
+    [
+     -4.95,
+     -1.3,
+     29.878
+    ]
+   ],
+   "main": "south_water",
+   "serves": "city_block/south_bays/01",
+   "end": "valve",
+   "drain": false,
+   "why": "Each building's own water service, across the street from the main, through its curb valve and the front wall to the house valve.",
+   "source": "",
+   "row": "water_s",
+   "part": "run_south_bays_01_water_s",
+   "od_m": 0.054
+  },
+  {
+   "id": "city_block/south_bays/02/water_s",
+   "kind": "branch",
+   "service": "cold",
+   "size_in": 2,
+   "material": "copper",
+   "path": [
+    [
+     2.55,
+     -1.5,
+     42.67
+    ],
+    [
+     2.55,
+     -1.5,
+     29.878
+    ],
+    [
+     2.55,
+     -1.3,
+     29.878
+    ]
+   ],
+   "main": "south_water",
+   "serves": "city_block/south_bays/02",
+   "end": "valve",
+   "drain": false,
+   "why": "Each building's own water service, across the street from the main, through its curb valve and the front wall to the house valve.",
+   "source": "",
+   "row": "water_s",
+   "part": "run_south_bays_02_water_s",
+   "od_m": 0.054
+  },
+  {
+   "id": "city_block/south_bays/03/water_s",
+   "kind": "branch",
+   "service": "cold",
+   "size_in": 2,
+   "material": "copper",
+   "path": [
+    [
+     10.05,
+     -1.5,
+     42.67
+    ],
+    [
+     10.05,
+     -1.5,
+     29.878
+    ],
+    [
+     10.05,
+     -1.3,
+     29.878
+    ]
+   ],
+   "main": "south_water",
+   "serves": "city_block/south_bays/03",
+   "end": "valve",
+   "drain": false,
+   "why": "Each building's own water service, across the street from the main, through its curb valve and the front wall to the house valve.",
+   "source": "",
+   "row": "water_s",
+   "part": "run_south_bays_03_water_s",
+   "od_m": 0.054
+  },
+  {
+   "id": "city_block/south_bays/00/sewer_s",
+   "kind": "branch",
+   "service": "drain",
+   "size_in": 6,
+   "material": "vcp",
+   "path": [
+    [
+     -10.05,
+     -2.4,
+     29.878
+    ],
+    [
+     -10.05,
+     -3.5,
+     29.878
+    ],
+    [
+     -10.05,
+     -3.5,
+     39.12
+    ]
+   ],
+   "main": "south_sewer",
+   "serves": "city_block/south_bays/00",
+   "end": "trap",
+   "drain": true,
+   "why": "Each building's house sewer, from the house trap under its cellar floor down to the street sewer.",
+   "source": "",
+   "row": "sewer_s",
+   "part": "run_south_bays_00_sewer_s",
+   "od_m": 0.1626
+  },
+  {
+   "id": "city_block/south_bays/01/sewer_s",
+   "kind": "branch",
+   "service": "drain",
+   "size_in": 6,
+   "material": "vcp",
+   "path": [
+    [
+     -2.55,
+     -2.4,
+     29.878
+    ],
+    [
+     -2.55,
+     -3.5,
+     29.878
+    ],
+    [
+     -2.55,
+     -3.5,
+     39.12
+    ]
+   ],
+   "main": "south_sewer",
+   "serves": "city_block/south_bays/01",
+   "end": "trap",
+   "drain": true,
+   "why": "Each building's house sewer, from the house trap under its cellar floor down to the street sewer.",
+   "source": "",
+   "row": "sewer_s",
+   "part": "run_south_bays_01_sewer_s",
+   "od_m": 0.1626
+  },
+  {
+   "id": "city_block/south_bays/02/sewer_s",
+   "kind": "branch",
+   "service": "drain",
+   "size_in": 6,
+   "material": "vcp",
+   "path": [
+    [
+     4.95,
+     -2.4,
+     29.878
+    ],
+    [
+     4.95,
+     -3.5,
+     29.878
+    ],
+    [
+     4.95,
+     -3.5,
+     39.12
+    ]
+   ],
+   "main": "south_sewer",
+   "serves": "city_block/south_bays/02",
+   "end": "trap",
+   "drain": true,
+   "why": "Each building's house sewer, from the house trap under its cellar floor down to the street sewer.",
+   "source": "",
+   "row": "sewer_s",
+   "part": "run_south_bays_02_sewer_s",
+   "od_m": 0.1626
+  },
+  {
+   "id": "city_block/south_bays/03/sewer_s",
+   "kind": "branch",
+   "service": "drain",
+   "size_in": 6,
+   "material": "vcp",
+   "path": [
+    [
+     12.45,
+     -2.4,
+     29.878
+    ],
+    [
+     12.45,
+     -3.5,
+     29.878
+    ],
+    [
+     12.45,
+     -3.5,
+     39.12
+    ]
+   ],
+   "main": "south_sewer",
+   "serves": "city_block/south_bays/03",
+   "end": "trap",
+   "drain": true,
+   "why": "Each building's house sewer, from the house trap under its cellar floor down to the street sewer.",
+   "source": "",
+   "row": "sewer_s",
+   "part": "run_south_bays_03_sewer_s",
+   "od_m": 0.1626
+  },
+  {
+   "id": "city_block/south_bays/00/gas_s",
+   "kind": "branch",
+   "service": "gas",
+   "size_in": 2,
+   "material": "steel",
+   "path": [
+    [
+     -14.25,
+     -1.1,
+     35.6
+    ],
+    [
+     -14.25,
+     -1.1,
+     29.878
+    ],
+    [
+     -14.25,
+     -0.9,
+     29.878
+    ]
+   ],
+   "main": "south_gas",
+   "serves": "city_block/south_bays/00",
+   "end": "valve",
+   "drain": false,
+   "why": "Each building's own gas service from the main to the service valve inside the front wall.",
+   "source": "",
+   "row": "gas_s",
+   "part": "run_south_bays_00_gas_s",
+   "od_m": 0.0584
+  },
+  {
+   "id": "city_block/south_bays/01/gas_s",
+   "kind": "branch",
+   "service": "gas",
+   "size_in": 2,
+   "material": "steel",
+   "path": [
+    [
+     -6.75,
+     -1.1,
+     35.6
+    ],
+    [
+     -6.75,
+     -1.1,
+     29.878
+    ],
+    [
+     -6.75,
+     -0.9,
+     29.878
+    ]
+   ],
+   "main": "south_gas",
+   "serves": "city_block/south_bays/01",
+   "end": "valve",
+   "drain": false,
+   "why": "Each building's own gas service from the main to the service valve inside the front wall.",
+   "source": "",
+   "row": "gas_s",
+   "part": "run_south_bays_01_gas_s",
+   "od_m": 0.0584
+  },
+  {
+   "id": "city_block/south_bays/02/gas_s",
+   "kind": "branch",
+   "service": "gas",
+   "size_in": 2,
+   "material": "steel",
+   "path": [
+    [
+     0.75,
+     -1.1,
+     35.6
+    ],
+    [
+     0.75,
+     -1.1,
+     29.878
+    ],
+    [
+     0.75,
+     -0.9,
+     29.878
+    ]
+   ],
+   "main": "south_gas",
+   "serves": "city_block/south_bays/02",
+   "end": "valve",
+   "drain": false,
+   "why": "Each building's own gas service from the main to the service valve inside the front wall.",
+   "source": "",
+   "row": "gas_s",
+   "part": "run_south_bays_02_gas_s",
+   "od_m": 0.0584
+  },
+  {
+   "id": "city_block/south_bays/03/gas_s",
+   "kind": "branch",
+   "service": "gas",
+   "size_in": 2,
+   "material": "steel",
+   "path": [
+    [
+     8.25,
+     -1.1,
+     35.6
+    ],
+    [
+     8.25,
+     -1.1,
+     29.878
+    ],
+    [
+     8.25,
+     -0.9,
+     29.878
+    ]
+   ],
+   "main": "south_gas",
+   "serves": "city_block/south_bays/03",
+   "end": "valve",
+   "drain": false,
+   "why": "Each building's own gas service from the main to the service valve inside the front wall.",
+   "source": "",
+   "row": "gas_s",
+   "part": "run_south_bays_03_gas_s",
+   "od_m": 0.0584
+  },
+  {
+   "id": "city_block/south_bays/00/power_s",
+   "kind": "branch",
+   "service": "power",
+   "size_in": 2,
+   "material": "pvc",
+   "path": [
+    [
+     -8.25,
+     -0.75,
+     32.57
+    ],
+    [
+     -8.25,
+     -0.75,
+     29.878
+    ],
+    [
+     -8.25,
+     -1.0,
+     29.878
+    ]
+   ],
+   "main": "south_power",
+   "serves": "city_block/south_bays/00",
+   "end": "box",
+   "drain": false,
+   "why": "Each building's own service lateral from the duct bank to the service box inside the front wall.",
+   "source": "",
+   "row": "power_s",
+   "part": "run_south_bays_00_power_s",
+   "od_m": 0.0559
+  },
+  {
+   "id": "city_block/south_bays/01/power_s",
+   "kind": "branch",
+   "service": "power",
+   "size_in": 2,
+   "material": "pvc",
+   "path": [
+    [
+     -0.75,
+     -0.75,
+     32.57
+    ],
+    [
+     -0.75,
+     -0.75,
+     29.878
+    ],
+    [
+     -0.75,
+     -1.0,
+     29.878
+    ]
+   ],
+   "main": "south_power",
+   "serves": "city_block/south_bays/01",
+   "end": "box",
+   "drain": false,
+   "why": "Each building's own service lateral from the duct bank to the service box inside the front wall.",
+   "source": "",
+   "row": "power_s",
+   "part": "run_south_bays_01_power_s",
+   "od_m": 0.0559
+  },
+  {
+   "id": "city_block/south_bays/02/power_s",
+   "kind": "branch",
+   "service": "power",
+   "size_in": 2,
+   "material": "pvc",
+   "path": [
+    [
+     6.75,
+     -0.75,
+     32.57
+    ],
+    [
+     6.75,
+     -0.75,
+     29.878
+    ],
+    [
+     6.75,
+     -1.0,
+     29.878
+    ]
+   ],
+   "main": "south_power",
+   "serves": "city_block/south_bays/02",
+   "end": "box",
+   "drain": false,
+   "why": "Each building's own service lateral from the duct bank to the service box inside the front wall.",
+   "source": "",
+   "row": "power_s",
+   "part": "run_south_bays_02_power_s",
+   "od_m": 0.0559
+  },
+  {
+   "id": "city_block/south_bays/03/power_s",
+   "kind": "branch",
+   "service": "power",
+   "size_in": 2,
+   "material": "pvc",
+   "path": [
+    [
+     14.25,
+     -0.75,
+     32.57
+    ],
+    [
+     14.25,
+     -0.75,
+     29.878
+    ],
+    [
+     14.25,
+     -1.0,
+     29.878
+    ]
+   ],
+   "main": "south_power",
+   "serves": "city_block/south_bays/03",
+   "end": "box",
+   "drain": false,
+   "why": "Each building's own service lateral from the duct bank to the service box inside the front wall.",
+   "source": "",
+   "row": "power_s",
+   "part": "run_south_bays_03_power_s",
+   "od_m": 0.0559
+  },
+  {
+   "id": "city_block/hydrants_n/00/hydrant_n",
+   "kind": "branch",
+   "service": "cold",
+   "size_in": 6,
+   "material": "cast_iron",
+   "path": [
+    [
+     -40.9,
+     -1.5,
+     -42.67
+    ],
+    [
+     -40.9,
+     -1.5,
+     -34.02
+    ]
+   ],
+   "main": "north_water",
+   "serves": "city_block/hydrants_n/00",
+   "end": "valve",
+   "drain": false,
+   "why": "Each hydrant's own 6 in branch off the main with its 6 in valve, as DEP builds them.",
+   "source": "",
+   "row": "hydrant_n",
+   "part": "run_hydrants_n_00_hydrant_n",
+   "od_m": 0.1626
+  },
+  {
+   "id": "city_block/hydrants_n/01/hydrant_n",
+   "kind": "branch",
+   "service": "cold",
+   "size_in": 6,
+   "material": "cast_iron",
+   "path": [
+    [
+     40.9,
+     -1.5,
+     -42.67
+    ],
+    [
+     40.9,
+     -1.5,
+     -34.02
+    ]
+   ],
+   "main": "north_water",
+   "serves": "city_block/hydrants_n/01",
+   "end": "valve",
+   "drain": false,
+   "why": "Each hydrant's own 6 in branch off the main with its 6 in valve, as DEP builds them.",
+   "source": "",
+   "row": "hydrant_n",
+   "part": "run_hydrants_n_01_hydrant_n",
+   "od_m": 0.1626
+  },
+  {
+   "id": "city_block/hydrants_s/00/hydrant_s",
+   "kind": "branch",
+   "service": "cold",
+   "size_in": 6,
+   "material": "cast_iron",
+   "path": [
+    [
+     40.9,
+     -1.5,
+     42.67
+    ],
+    [
+     40.9,
+     -1.5,
+     34.02
+    ]
+   ],
+   "main": "south_water",
+   "serves": "city_block/hydrants_s/00",
+   "end": "valve",
+   "drain": false,
+   "why": "Each hydrant's own 6 in branch off the main with its 6 in valve.",
+   "source": "",
+   "row": "hydrant_s",
+   "part": "run_hydrants_s_00_hydrant_s",
+   "od_m": 0.1626
+  },
+  {
+   "id": "city_block/hydrants_s/01/hydrant_s",
+   "kind": "branch",
+   "service": "cold",
+   "size_in": 6,
+   "material": "cast_iron",
+   "path": [
+    [
+     -40.9,
+     -1.5,
+     42.67
+    ],
+    [
+     -40.9,
+     -1.5,
+     34.02
+    ]
+   ],
+   "main": "south_water",
+   "serves": "city_block/hydrants_s/01",
+   "end": "valve",
+   "drain": false,
+   "why": "Each hydrant's own 6 in branch off the main with its 6 in valve.",
+   "source": "",
+   "row": "hydrant_s",
+   "part": "run_hydrants_s_01_hydrant_s",
+   "od_m": 0.1626
+  },
+  {
+   "id": "city_block/lamps_w/00/poles_w",
+   "kind": "branch",
+   "service": "power",
+   "size_in": 1,
+   "material": "pvc",
+   "path": [
+    [
+     -48.49,
+     -0.75,
+     -15.0
+    ],
+    [
+     -49.94,
+     -0.75,
+     -15.0
+    ],
+    [
+     -49.94,
+     -0.45,
+     -15.0
+    ]
+   ],
+   "main": "west_power",
+   "serves": "city_block/lamps_w/00",
+   "end": "box",
+   "drain": false,
+   "why": "Each light and signal pole's own circuit from the duct bank to the handhole in its base.",
+   "source": "",
+   "row": "poles_w",
+   "part": "run_lamps_w_00_poles_w",
+   "od_m": 0.0305
+  },
+  {
+   "id": "city_block/lamps_w/01/poles_w",
+   "kind": "branch",
+   "service": "power",
+   "size_in": 1,
+   "material": "pvc",
+   "path": [
+    [
+     -48.49,
+     -0.75,
+     15.0
+    ],
+    [
+     -49.94,
+     -0.75,
+     15.0
+    ],
+    [
+     -49.94,
+     -0.45,
+     15.0
+    ]
+   ],
+   "main": "west_power",
+   "serves": "city_block/lamps_w/01",
+   "end": "box",
+   "drain": false,
+   "why": "Each light and signal pole's own circuit from the duct bank to the handhole in its base.",
+   "source": "",
+   "row": "poles_w",
+   "part": "run_lamps_w_01_poles_w",
+   "od_m": 0.0305
+  },
+  {
+   "id": "city_block/lamps_w/02/poles_w",
+   "kind": "branch",
+   "service": "power",
+   "size_in": 1,
+   "material": "pvc",
+   "path": [
+    [
+     -48.49,
+     -0.75,
+     30.67
+    ],
+    [
+     -50.0,
+     -0.75,
+     30.67
+    ],
+    [
+     -50.0,
+     -0.45,
+     30.67
+    ]
+   ],
+   "main": "west_power",
+   "serves": "city_block/lamps_w/02",
+   "end": "box",
+   "drain": false,
+   "why": "Each light and signal pole's own circuit from the duct bank to the handhole in its base.",
+   "source": "",
+   "row": "poles_w",
+   "part": "run_lamps_w_02_poles_w",
+   "od_m": 0.0305
+  },
+  {
+   "id": "city_block/signals_w/00/poles_w",
+   "kind": "branch",
+   "service": "power",
+   "size_in": 1,
+   "material": "pvc",
+   "path": [
+    [
+     -48.49,
+     -0.75,
+     -30.67
+    ],
+    [
+     -50.0,
+     -0.75,
+     -30.67
+    ],
+    [
+     -50.0,
+     -0.45,
+     -30.67
+    ]
+   ],
+   "main": "west_power",
+   "serves": "city_block/signals_w/00",
+   "end": "box",
+   "drain": false,
+   "why": "Each light and signal pole's own circuit from the duct bank to the handhole in its base.",
+   "source": "",
+   "row": "poles_w",
+   "part": "run_signals_w_00_poles_w",
+   "od_m": 0.0305
+  },
+  {
+   "id": "city_block/lamps_e/00/poles_e",
+   "kind": "branch",
+   "service": "power",
+   "size_in": 1,
+   "material": "pvc",
+   "path": [
+    [
+     48.49,
+     -0.75,
+     -15.0
+    ],
+    [
+     49.94,
+     -0.75,
+     -15.0
+    ],
+    [
+     49.94,
+     -0.45,
+     -15.0
+    ]
+   ],
+   "main": "east_power",
+   "serves": "city_block/lamps_e/00",
+   "end": "box",
+   "drain": false,
+   "why": "Each light and signal pole's own circuit from the duct bank to the handhole in its base.",
+   "source": "",
+   "row": "poles_e",
+   "part": "run_lamps_e_00_poles_e",
+   "od_m": 0.0305
+  },
+  {
+   "id": "city_block/lamps_e/01/poles_e",
+   "kind": "branch",
+   "service": "power",
+   "size_in": 1,
+   "material": "pvc",
+   "path": [
+    [
+     48.49,
+     -0.75,
+     15.0
+    ],
+    [
+     49.94,
+     -0.75,
+     15.0
+    ],
+    [
+     49.94,
+     -0.45,
+     15.0
+    ]
+   ],
+   "main": "east_power",
+   "serves": "city_block/lamps_e/01",
+   "end": "box",
+   "drain": false,
+   "why": "Each light and signal pole's own circuit from the duct bank to the handhole in its base.",
+   "source": "",
+   "row": "poles_e",
+   "part": "run_lamps_e_01_poles_e",
+   "od_m": 0.0305
+  },
+  {
+   "id": "city_block/lamps_e/02/poles_e",
+   "kind": "branch",
+   "service": "power",
+   "size_in": 1,
+   "material": "pvc",
+   "path": [
+    [
+     48.49,
+     -0.75,
+     -30.67
+    ],
+    [
+     50.0,
+     -0.75,
+     -30.67
+    ],
+    [
+     50.0,
+     -0.45,
+     -30.67
+    ]
+   ],
+   "main": "east_power",
+   "serves": "city_block/lamps_e/02",
+   "end": "box",
+   "drain": false,
+   "why": "Each light and signal pole's own circuit from the duct bank to the handhole in its base.",
+   "source": "",
+   "row": "poles_e",
+   "part": "run_lamps_e_02_poles_e",
+   "od_m": 0.0305
+  },
+  {
+   "id": "city_block/signals_e/00/poles_e",
+   "kind": "branch",
+   "service": "power",
+   "size_in": 1,
+   "material": "pvc",
+   "path": [
+    [
+     48.49,
+     -0.75,
+     30.67
+    ],
+    [
+     50.0,
+     -0.75,
+     30.67
+    ],
+    [
+     50.0,
+     -0.45,
+     30.67
+    ]
+   ],
+   "main": "east_power",
+   "serves": "city_block/signals_e/00",
+   "end": "box",
+   "drain": false,
+   "why": "Each light and signal pole's own circuit from the duct bank to the handhole in its base.",
+   "source": "",
+   "row": "poles_e",
+   "part": "run_signals_e_00_poles_e",
+   "od_m": 0.0305
+  },
+  {
+   "id": "city_block/lamps_n/00/poles_n",
+   "kind": "branch",
+   "service": "power",
+   "size_in": 1,
+   "material": "pvc",
+   "path": [
+    [
+     0.5,
+     -0.75,
+     -32.57
+    ],
+    [
+     0.5,
+     -0.75,
+     -34.02
+    ],
+    [
+     0.5,
+     -0.45,
+     -34.02
+    ]
+   ],
+   "main": "north_power",
+   "serves": "city_block/lamps_n/00",
+   "end": "box",
+   "drain": false,
+   "why": "Each light and signal pole's own circuit from the duct bank to the handhole in its base.",
+   "source": "",
+   "row": "poles_n",
+   "part": "run_lamps_n_00_poles_n",
+   "od_m": 0.0305
+  },
+  {
+   "id": "city_block/lamps_n/01/poles_n",
+   "kind": "branch",
+   "service": "power",
+   "size_in": 1,
+   "material": "pvc",
+   "path": [
+    [
+     -45.9,
+     -0.75,
+     -32.57
+    ],
+    [
+     -45.9,
+     -0.75,
+     -34.07
+    ],
+    [
+     -45.9,
+     -0.45,
+     -34.07
+    ]
+   ],
+   "main": "north_power",
+   "serves": "city_block/lamps_n/01",
+   "end": "box",
+   "drain": false,
+   "why": "Each light and signal pole's own circuit from the duct bank to the handhole in its base.",
+   "source": "",
+   "row": "poles_n",
+   "part": "run_lamps_n_01_poles_n",
+   "od_m": 0.0305
+  },
+  {
+   "id": "city_block/signals_n/00/poles_n",
+   "kind": "branch",
+   "service": "power",
+   "size_in": 1,
+   "material": "pvc",
+   "path": [
+    [
+     45.67,
+     -0.75,
+     -32.57
+    ],
+    [
+     45.67,
+     -0.75,
+     -34.08
+    ],
+    [
+     45.67,
+     -0.45,
+     -34.08
+    ]
+   ],
+   "main": "north_power",
+   "serves": "city_block/signals_n/00",
+   "end": "box",
+   "drain": false,
+   "why": "Each light and signal pole's own circuit from the duct bank to the handhole in its base.",
+   "source": "",
+   "row": "poles_n",
+   "part": "run_signals_n_00_poles_n",
+   "od_m": 0.0305
+  },
+  {
+   "id": "city_block/lamps_s/00/poles_s",
+   "kind": "branch",
+   "service": "power",
+   "size_in": 1,
+   "material": "pvc",
+   "path": [
+    [
+     0.0,
+     -0.75,
+     32.57
+    ],
+    [
+     0.0,
+     -0.75,
+     34.02
+    ],
+    [
+     0.0,
+     -0.45,
+     34.02
+    ]
+   ],
+   "main": "south_power",
+   "serves": "city_block/lamps_s/00",
+   "end": "box",
+   "drain": false,
+   "why": "Each light and signal pole's own circuit from the duct bank to the handhole in its base.",
+   "source": "",
+   "row": "poles_s",
+   "part": "run_lamps_s_00_poles_s",
+   "od_m": 0.0305
+  },
+  {
+   "id": "city_block/lamps_s/01/poles_s",
+   "kind": "branch",
+   "service": "power",
+   "size_in": 1,
+   "material": "pvc",
+   "path": [
+    [
+     45.9,
+     -0.75,
+     32.57
+    ],
+    [
+     45.9,
+     -0.75,
+     34.07
+    ],
+    [
+     45.9,
+     -0.45,
+     34.07
+    ]
+   ],
+   "main": "south_power",
+   "serves": "city_block/lamps_s/01",
+   "end": "box",
+   "drain": false,
+   "why": "Each light and signal pole's own circuit from the duct bank to the handhole in its base.",
+   "source": "",
+   "row": "poles_s",
+   "part": "run_lamps_s_01_poles_s",
+   "od_m": 0.0305
+  },
+  {
+   "id": "city_block/signals_s/00/poles_s",
+   "kind": "branch",
+   "service": "power",
+   "size_in": 1,
+   "material": "pvc",
+   "path": [
+    [
+     -45.67,
+     -0.75,
+     32.57
+    ],
+    [
+     -45.67,
+     -0.75,
+     34.08
+    ],
+    [
+     -45.67,
+     -0.45,
+     34.08
+    ]
+   ],
+   "main": "south_power",
+   "serves": "city_block/signals_s/00",
+   "end": "box",
+   "drain": false,
+   "why": "Each light and signal pole's own circuit from the duct bank to the handhole in its base.",
+   "source": "",
+   "row": "poles_s",
+   "part": "run_signals_s_00_poles_s",
+   "od_m": 0.0305
+  }
+ ]
+}
