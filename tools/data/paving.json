@@ -19,7 +19,7 @@
     "sources": ["rcny_2_09", "sdm_concrete"]
   },
   "corner": {
-    "rule": "A corner quadrant is its own pour, 7 in thick: scored from the curb return's tangent lines into flags near 5 ft, a flag round the return's centre, and one cast ramp on each half of the return, between the curb and the ramp's top.",
+    "rule": "A corner quadrant is its own pour, 7 in thick: scored from the curb return's tangent lines into flags near 5 ft, a flag round the return's centre, and one cast ramp for each crosswalk, the return split between them, between the curb and the ramp's top.",
     "sources": ["rcny_2_09"]
   },
   "base": {

@@ -37,14 +37,14 @@ WALL_OUT = -0.33        # café side wall outer face (building line on the side 
 BLDG_Z = 0.1            # building line on the avenue
 WALK = 0.15             # sidewalk top
 PARK, LANE = 8 * FT, 10 * FT                 # parking and travel lanes (NACTO: 7-9 ft parking, 10 ft travel)
-CURB_AV = BLDG_Z + 14 * FT                   # avenue curb face (z): a 14 ft sidewalk
-CURB_SIDE = WALL_OUT - 12 * FT               # side street curb face (x): a 12 ft sidewalk
+CURB_AV = BLDG_Z + 12 * FT                   # avenue curb face (z): a 12 ft sidewalk
+CURB_SIDE = WALL_OUT - 10 * FT               # side street curb face (x): a 10 ft sidewalk
 GUTTER = 0.3
 FAR_AV = CURB_AV + PARK + 2 * LANE           # far curb of the avenue: 28 ft, parking on the café side only
 FAR_SIDE = CURB_SIDE - 2 * PARK - LANE       # far edge of the side street: 26 ft, parking both sides
 EAST, NORTH = 46.0, -28.0
 RETURN_R = 3.0          # curb return radius at the corner
-PIT = (1.52, 3.05)      # tree pit, z by x
+PIT = (4 * FT, 10 * FT)                      # tree pit, z by x: 4 x 10 ft on a 12 ft walk
 PIT_Z = CURB_AV - 0.28 - PIT[0] / 2          # pits touch the curb's back
 PIT_X = (10.5, 18.5, 26.5, 34.5, 42.5)
 CELLAR_HOLE = (-1.65, -0.45, -17.5, -16.1)   # x0, x1, z0, z1
@@ -52,7 +52,8 @@ TRENCH = (6.0, 7.3, CURB_AV + 0.16, CURB_AV + 2.01)   # x0, x1, z0, z1: the dig,
 TRENCH_BOT = -2.0
 LANES = (CURB_AV, CURB_AV + PARK, CURB_AV + PARK + LANE, FAR_AV, FAR_AV)   # parking, travel, travel, parking (z)
 SIDE_LANE = (CURB_SIDE - PARK - LANE, CURB_SIDE - PARK)                    # the side street's travel lane (x)
-XW_AV = (CURB_SIDE, CURB_SIDE + 3.0)         # the crosswalk across the avenue (x), 10 ft
+XW_AV = (WALL_OUT - 3.66, WALL_OUT - 0.66)   # the crosswalk across the avenue (x), 10 ft, leaving the corner
+                                             # signal pole room by the building line
 XW_SIDE = (CURB_AV - 3.4, CURB_AV - 0.4)     # the crosswalk across the side street (z)
 STOP_GAP = 1.2                               # stop bars 4 ft before the crosswalk (MUTCD 2009 §3B.16)
 # Crowns (LA's cross-section standard: C = 0.006 W + 0.10 ft), parabolic, highest on the centreline and level with
@@ -435,12 +436,17 @@ def p_side_sidewalk(bm):
 CX0, CX1, CZ0, CZ1 = CURB_SIDE, WALL_OUT, BLDG_Z, CURB_AV
 ARC_C = (CURB_SIDE + RETURN_R, CURB_AV - RETURN_R)
 RAMP_W, RAMP_RUN, FLARE, DOMES = 1.2, 1.8, 0.6, 0.6      # 1:12 down the 0.15 m curb; 2 ft of detectable warning
-# Each ramp lands in its crosswalk, 0.2 m off the crosswalk's middle toward the return's, so the two sit evenly
-# either side of the corner's diagonal and their flares end before the return's tangent points. Angles round the
-# return: 0 at the side street's tangent point, 90 degrees at the avenue's (paving_layout.on_return).
-_AV_RAMP = math.acos((ARC_C[0] - (sum(XW_AV) / 2 + 0.2)) / RETURN_R)
-RAMP_TH = (math.pi / 2 - _AV_RAMP, _AV_RAMP)                     # the side street's ramp, the avenue's
-CORNER = pl.corner(PAVING, CX0, CX1, CZ0, CZ1, ARC_C, RETURN_R, RAMP_RUN, name="corner")
+# Each ramp lands in its crosswalk, square to the curb, with its flares on the return (a flare past a tangent point
+# would leave a step against the straight walk's flags): the avenue's 0.2 m off its crosswalk's middle toward the
+# return's centre, the side street's 0.3 m off its own away from the avenue, or as near that as its flares allow.
+# Angles round the return: 0 at the side street's tangent point, 90 degrees at the avenue's (paving_layout.on_return).
+_EDGE = (RAMP_W / 2 + FLARE) / RETURN_R
+RAMP_TH = (max(_EDGE, math.asin((sum(XW_SIDE) / 2 - 0.3 - ARC_C[1]) / RETURN_R)),                # the side street's
+           min(math.pi / 2 - _EDGE, math.acos((ARC_C[0] - (sum(XW_AV) / 2 + 0.2)) / RETURN_R)))  # the avenue's
+for _th, (_lo, _hi), _k in ((RAMP_TH[0], XW_SIDE, 1), (RAMP_TH[1], XW_AV, 0)):
+    _ends = [pl.on_return(ARC_C, RETURN_R, _th + s * RAMP_W / 2 / RETURN_R)[_k] for s in (-1, 1)]
+    assert _lo <= min(_ends) and max(_ends) <= _hi, "a corner ramp misses its crosswalk"
+CORNER = pl.corner(PAVING, CX0, CX1, CZ0, CZ1, ARC_C, RETURN_R, RAMP_RUN, split=sum(RAMP_TH) / 2, name="corner")
 
 
 def ramp_y(d, th):
@@ -456,7 +462,7 @@ def ramp_y(d, th):
 
 def p_corner(bm):
     """The corner quadrant, its own 7 in pour (paving_layout.corner): flags scored from the curb return's tangent
-    lines, a cast ramp either side of the return's diagonal falling to the gutter at each crosswalk, a detectable
+    lines, a cast ramp for each crosswalk, falling to the gutter where the crosswalk meets the return, a detectable
     warning pad at each ramp's foot, curved granite stones round the return, and the gutter strip outside it."""
     for f in CORNER["flags"]:
         flag(bm, f["poly"], WALK - CORNER_T, WALK, rect_uv(f["cell"], f["col"], f["row"]))

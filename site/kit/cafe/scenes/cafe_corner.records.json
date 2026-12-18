@@ -82,13 +82,13 @@
   "clear zone boiler_front (the boiler's burner side kept clear for service): clear",
   "clear zone sidewalk_clear (the 8 ft clear path NYC keeps past a sidewalk caf\u00e9): clear",
   "apart water_sewer (water service and building sewer at least 5 ft apart (pc6 603.2)): closest 2.38 m between cafe_corner/water_service and cafe_corner/house_sewer, needs 1.52 m",
-  "apart cafe_hydrant (a sidewalk caf\u00e9 8 ft from a hydrant): closest 5.55 m between cafe_corner/tables_out/00/chairs_out00 and cafe_corner/hydrant/00, needs 2.44 m",
-  "apart newsrack_hydrant (newsracks 15 ft from a hydrant): closest 26.12 m between cafe_corner/newsracks/00 and cafe_corner/hydrant/00, needs 4.57 m",
+  "apart cafe_hydrant (a sidewalk caf\u00e9 8 ft from a hydrant): closest 5.47 m between cafe_corner/tables_out/00/chairs_out00 and cafe_corner/hydrant/00, needs 2.44 m",
+  "apart newsrack_hydrant (newsracks 15 ft from a hydrant): closest 25.53 m between cafe_corner/newsracks/00 and cafe_corner/hydrant/00, needs 4.57 m",
   "apart newsrack_bike (newsracks 8 ft from a bike rack): closest 8.32 m between cafe_corner/newsracks/00 and cafe_corner/bike_rack/00, needs 2.44 m",
-  "apart furniture_light (street furniture 4 ft from street lights): closest 1.31 m between cafe_corner/litter_basket/00 and cafe_corner/lamp_pole/00, needs 1.22 m",
+  "apart furniture_light (street furniture 4 ft from street lights): closest 1.26 m between cafe_corner/litter_basket/00 and cafe_corner/lamp_pole/00, needs 1.22 m",
   "apart furniture_sign (street furniture 3 ft from signs and meters): closest 1.82 m between cafe_corner/bike_rack/00 and cafe_corner/muni_meter/00, needs 0.91 m",
   "apart bike_trees (bike racks 2 ft from tree pits): closest 0.80 m between cafe_corner/bike_rack/00 and cafe_corner/tree_pits/00, needs 0.61 m",
-  "apart trees_hydrant (tree pits 5 ft from a hydrant): closest 13.70 m between cafe_corner/tree_pits/00 and cafe_corner/hydrant/00, needs 1.52 m",
+  "apart trees_hydrant (tree pits 5 ft from a hydrant): closest 13.30 m between cafe_corner/tree_pits/00 and cafe_corner/hydrant/00, needs 1.52 m",
   "within hand_sinks (a hand sink within 25 ft of every food station (NYC)): cafe_corner/pastry_case/00 is 5.10 m away, limit 7.62 m",
   "within hand_sinks (a hand sink within 25 ft of every food station (NYC)): cafe_corner/espresso_machine/00 is 3.41 m away, limit 7.62 m",
   "within hand_sinks (a hand sink within 25 ft of every food station (NYC)): cafe_corner/work_table/00 is 1.71 m away, limit 7.62 m",
@@ -5398,9 +5398,9 @@
    "serves": "street",
    "why": "The avenue's and the side street's sidewalks and roadways, with the corner, its ramps and crosswalks.",
    "p": [
-    22.5077,
+    22.8125,
     -0.2564,
-    2.3836
+    2.0788
    ],
    "q": [
     0,
@@ -5417,9 +5417,9 @@
    "serves": "street",
    "why": "The avenue's and the side street's sidewalks and roadways, with the corner, its ramps and crosswalks.",
    "p": [
-    -2.3088,
+    -2.004,
     -0.2564,
-    -13.3179
+    -13.6227
    ],
    "q": [
     0,
@@ -5436,9 +5436,9 @@
    "serves": "street",
    "why": "The avenue's and the side street's sidewalks and roadways, with the corner, its ramps and crosswalks.",
    "p": [
-    -2.3088,
+    -2.004,
     -0.2564,
-    2.3836
+    2.0788
    ],
    "q": [
     0,
@@ -5455,9 +5455,9 @@
    "serves": "street",
    "why": "The avenue's and the side street's sidewalks and roadways, with the corner, its ramps and crosswalks.",
    "p": [
-    17.0438,
+    17.3486,
     -0.2564,
-    8.7106
+    8.101
    ],
    "q": [
     0,
@@ -5474,9 +5474,9 @@
    "serves": "street",
    "why": "The avenue's and the side street's sidewalks and roadways, with the corner, its ramps and crosswalks.",
    "p": [
-    -6.45,
+    -5.8404,
     -0.25,
-    -11.8164
+    -12.1212
    ],
    "q": [
     0,
@@ -5533,7 +5533,7 @@
    "p": [
     0.8,
     0.15,
-    0.95
+    0.65
    ],
    "q": [
     0.0,
@@ -5557,7 +5557,7 @@
    "p": [
     2.3,
     0.15,
-    0.95
+    0.65
    ],
    "q": [
     0.0,
@@ -5581,7 +5581,7 @@
    "p": [
     3.8,
     0.15,
-    0.95
+    0.65
    ],
    "q": [
     0.0,
@@ -5605,7 +5605,7 @@
    "p": [
     0.35,
     0.15,
-    0.95
+    0.65
    ],
    "q": [
     0.0,
@@ -5629,7 +5629,7 @@
    "p": [
     1.25,
     0.15,
-    0.95
+    0.65
    ],
    "q": [
     0.0,
@@ -5653,7 +5653,7 @@
    "p": [
     1.85,
     0.15,
-    0.95
+    0.65
    ],
    "q": [
     0.0,
@@ -5677,7 +5677,7 @@
    "p": [
     2.75,
     0.15,
-    0.95
+    0.65
    ],
    "q": [
     0.0,
@@ -5701,7 +5701,7 @@
    "p": [
     3.35,
     0.15,
-    0.95
+    0.65
    ],
    "q": [
     0.0,
@@ -5725,7 +5725,7 @@
    "p": [
     4.25,
     0.15,
-    0.95
+    0.65
    ],
    "q": [
     0.0,
@@ -5749,7 +5749,7 @@
    "p": [
     5.9,
     0.15,
-    1.0
+    0.7
    ],
    "q": [
     0.0,
@@ -5766,9 +5766,9 @@
    "serves": "fire department",
    "why": "Hydrant on the side street near the corner, pumper nozzle to the road; 15 ft of curb kept clear.",
    "p": [
-    -3.438,
+    -2.828,
     0.15,
-    -4.0
+    -4.6
    ],
    "q": [
     0.0,
@@ -5787,9 +5787,9 @@
    "serves": "street",
    "why": "Street light in the corner quadrant, its arm out over the side street.",
    "p": [
-    -4.855,
+    -4.245,
     0.15,
-    0.6
+    0.15
    ],
    "q": [
     0.0,
@@ -5809,7 +5809,7 @@
    "p": [
     -1.1584,
     0.15,
-    7.278
+    6.668
    ],
    "q": [
     0.0,
@@ -5827,9 +5827,9 @@
    "serves": "street",
    "why": "Storm inlets in the gutters by each stop bar, so the corner doesn't pond where people cross; the crowned roads shed rain to them. Their grates sit a little below the gutter.",
    "p": [
-    0.912,
+    0.91,
     0.0,
-    4.682
+    4.073
    ],
    "q": [
     0.0,
@@ -5846,9 +5846,9 @@
    "serves": "street",
    "why": "Storm inlets in the gutters by each stop bar, so the corner doesn't pond where people cross; the crowned roads shed rain to them. Their grates sit a little below the gutter.",
    "p": [
-    -4.303,
+    -3.693,
     0.0,
-    -0.933
+    -1.542
    ],
    "q": [
     0.0,
@@ -5865,9 +5865,9 @@
    "serves": "street",
    "why": "Sewer manholes on the avenue's centreline, on top of its crown, at the intersection and mid-block.",
    "p": [
-    -7.95,
+    -7.34,
     0.082,
-    8.634
+    8.025
    ],
    "q": [
     0.0,
@@ -5886,7 +5886,7 @@
    "p": [
     30.0,
     0.082,
-    8.634
+    8.025
    ],
    "q": [
     0.0,
@@ -5905,7 +5905,7 @@
    "p": [
     6.6,
     0.15,
-    3.907
+    3.297
    ],
    "q": [
     0.0,
@@ -5941,9 +5941,9 @@
    "serves": "street",
    "why": "Corner litter basket by the side street's curb, just outside the corner quadrant: the avenue walk in front of the caf\u00e9 keeps its 8 ft clear path.",
    "p": [
-    -3.238,
+    -2.628,
     0.15,
-    -1.2
+    -1.6
    ],
    "q": [
     0.0,
@@ -5960,9 +5960,9 @@
    "serves": "street",
    "why": "Letter box by the side street's curb near the corner, its slot to the walk.",
    "p": [
-    -3.238,
+    -2.628,
     0.15,
-    -2.3
+    -2.7
    ],
    "q": [
     0.0,
@@ -5981,7 +5981,7 @@
    "p": [
     8.4,
     0.15,
-    4.067
+    3.457
    ],
    "q": [
     0.0,
@@ -6000,7 +6000,7 @@
    "p": [
     13.2,
     0.15,
-    3.277
+    2.667
    ],
    "q": [
     0.0,
@@ -6019,7 +6019,7 @@
    "p": [
     15.5,
     0.15,
-    3.877
+    3.267
    ],
    "q": [
     0.0,
@@ -6041,7 +6041,7 @@
    "p": [
     22.5,
     0.15,
-    3.777
+    3.167
    ],
    "q": [
     0.0,
@@ -6056,11 +6056,11 @@
    "part": "tree_pit",
    "row": "tree_pits",
    "serves": "street",
-   "why": "5 x 10 ft pits touching the curb at 26 ft centres, none in front of the caf\u00e9 (its tables need the clear path), the first 40 ft from the intersection.",
+   "why": "4 x 10 ft pits touching the curb at 26 ft centres, none in front of the caf\u00e9 (its tables need the clear path), the first 40 ft from the intersection.",
    "p": [
     10.5,
     0.0,
-    3.327
+    2.868
    ],
    "q": [
     0.0,
@@ -6075,11 +6075,11 @@
    "part": "tree_pit",
    "row": "tree_pits",
    "serves": "street",
-   "why": "5 x 10 ft pits touching the curb at 26 ft centres, none in front of the caf\u00e9 (its tables need the clear path), the first 40 ft from the intersection.",
+   "why": "4 x 10 ft pits touching the curb at 26 ft centres, none in front of the caf\u00e9 (its tables need the clear path), the first 40 ft from the intersection.",
    "p": [
     18.5,
     0.0,
-    3.327
+    2.868
    ],
    "q": [
     0.0,
@@ -6094,11 +6094,11 @@
    "part": "tree_pit",
    "row": "tree_pits",
    "serves": "street",
-   "why": "5 x 10 ft pits touching the curb at 26 ft centres, none in front of the caf\u00e9 (its tables need the clear path), the first 40 ft from the intersection.",
+   "why": "4 x 10 ft pits touching the curb at 26 ft centres, none in front of the caf\u00e9 (its tables need the clear path), the first 40 ft from the intersection.",
    "p": [
     26.5,
     0.0,
-    3.327
+    2.868
    ],
    "q": [
     0.0,
@@ -6113,11 +6113,11 @@
    "part": "tree_pit",
    "row": "tree_pits",
    "serves": "street",
-   "why": "5 x 10 ft pits touching the curb at 26 ft centres, none in front of the caf\u00e9 (its tables need the clear path), the first 40 ft from the intersection.",
+   "why": "4 x 10 ft pits touching the curb at 26 ft centres, none in front of the caf\u00e9 (its tables need the clear path), the first 40 ft from the intersection.",
    "p": [
     34.5,
     0.0,
-    3.327
+    2.868
    ],
    "q": [
     0.0,
@@ -6132,11 +6132,11 @@
    "part": "tree_pit",
    "row": "tree_pits",
    "serves": "street",
-   "why": "5 x 10 ft pits touching the curb at 26 ft centres, none in front of the caf\u00e9 (its tables need the clear path), the first 40 ft from the intersection.",
+   "why": "4 x 10 ft pits touching the curb at 26 ft centres, none in front of the caf\u00e9 (its tables need the clear path), the first 40 ft from the intersection.",
    "p": [
     42.5,
     0.0,
-    3.327
+    2.868
    ],
    "q": [
     0.0,
@@ -6155,7 +6155,7 @@
    "p": [
     10.364,
     0.14,
-    3.3791
+    2.9201
    ],
    "q": [
     0.0,
@@ -6178,7 +6178,7 @@
    "p": [
     18.3624,
     0.14,
-    3.2795
+    2.8205
    ],
    "q": [
     0.0,
@@ -6201,7 +6201,7 @@
    "p": [
     26.4082,
     0.14,
-    3.4401
+    2.9811
    ],
    "q": [
     0.0,
@@ -6224,7 +6224,7 @@
    "p": [
     34.5749,
     0.14,
-    3.4519
+    2.9929
    ],
    "q": [
     0.0,
@@ -6247,7 +6247,7 @@
    "p": [
     42.643,
     0.14,
-    3.2994
+    2.8404
    ],
    "q": [
     0.0,
@@ -6422,7 +6422,7 @@
    "p": [
     6.65,
     -2.05,
-    5.4522
+    4.8426
    ],
    "q": [
     0,
@@ -6439,9 +6439,9 @@
    "serves": "building",
    "why": "The crew's dig over the caf\u00e9's water service in the parking lane, shored, with a trash pump sending seepage to the catch basin.",
    "p": [
-    4.8335,
+    4.8323,
     -1.8378,
-    5.4632
+    4.8535
    ],
    "q": [
     0,
@@ -6460,7 +6460,7 @@
    "p": [
     8.3,
     0.05,
-    5.977
+    5.367
    ],
    "q": [
     0.0,
@@ -6482,7 +6482,7 @@
    "p": [
     3.0,
     0.04,
-    5.577
+    4.967
    ],
    "q": [
     -0.013709,
@@ -6502,7 +6502,7 @@
    "p": [
     5.2,
     0.057,
-    6.277
+    5.667
    ],
    "q": [
     0.0,
@@ -6522,7 +6522,7 @@
    "p": [
     5.6,
     0.022,
-    4.977
+    4.367
    ],
    "q": [
     0.0,
@@ -6543,7 +6543,7 @@
    "p": [
     7.7,
     0.022,
-    4.977
+    4.367
    ],
    "q": [
     0.0,
@@ -6564,7 +6564,7 @@
    "p": [
     6.5,
     -2.05,
-    5.507
+    4.897
    ],
    "q": [
     0.121869,
@@ -6583,7 +6583,7 @@
    "p": [
     10.9,
     0.045,
-    5.777
+    5.167
    ],
    "q": [
     0.0,
@@ -6606,7 +6606,7 @@
    "p": [
     14.6,
     0.04,
-    5.577
+    4.967
    ],
    "q": [
     0.0,
@@ -6627,7 +6627,7 @@
    "p": [
     14.6,
     0.07,
-    5.577
+    4.967
    ],
    "q": [
     0.0,
@@ -6648,7 +6648,7 @@
    "p": [
     16.6,
     0.041,
-    5.627
+    5.017
    ],
    "q": [
     0.0,
@@ -6667,7 +6667,7 @@
    "p": [
     15.6,
     0.065,
-    6.677
+    6.067
    ],
    "q": [
     0.0,
@@ -6688,7 +6688,7 @@
    "p": [
     13.6571,
     0.065,
-    6.677
+    6.067
    ],
    "q": [
     0.0,
@@ -6709,7 +6709,7 @@
    "p": [
     11.7143,
     0.065,
-    6.677
+    6.067
    ],
    "q": [
     0.0,
@@ -6730,7 +6730,7 @@
    "p": [
     9.7714,
     0.065,
-    6.677
+    6.067
    ],
    "q": [
     0.0,
@@ -6751,7 +6751,7 @@
    "p": [
     7.8286,
     0.065,
-    6.677
+    6.067
    ],
    "q": [
     0.0,
@@ -6772,7 +6772,7 @@
    "p": [
     5.8857,
     0.065,
-    6.677
+    6.067
    ],
    "q": [
     0.0,
@@ -6793,7 +6793,7 @@
    "p": [
     3.9429,
     0.065,
-    6.677
+    6.067
    ],
    "q": [
     0.0,
@@ -6814,7 +6814,7 @@
    "p": [
     2.0,
     0.065,
-    6.677
+    6.067
    ],
    "q": [
     0.0,
@@ -6835,7 +6835,7 @@
    "p": [
     21.5,
     0.013,
-    4.727
+    4.117
    ],
    "q": [
     0.0,
@@ -6856,7 +6856,7 @@
    "p": [
     19.55,
     0.0375,
-    5.627
+    5.017
    ],
    "q": [
     0.0,
@@ -6877,7 +6877,7 @@
    "p": [
     17.6,
     0.062,
-    6.527
+    5.917
    ],
    "q": [
     0.0,
@@ -6898,7 +6898,7 @@
    "p": [
     27.0,
     0.034,
-    5.377
+    4.767
    ],
    "q": [
     0.0,
@@ -7455,7 +7455,7 @@
    "p": [
     0.6987,
     0.89,
-    0.9314
+    0.6314
    ],
    "q": [
     0.0,
@@ -7479,7 +7479,7 @@
    "p": [
     2.4324,
     0.89,
-    0.8258
+    0.5258
    ],
    "q": [
     0.0,
@@ -7503,7 +7503,7 @@
    "p": [
     3.8731,
     0.89,
-    0.8671
+    0.5671
    ],
    "q": [
     0.0,
@@ -7527,7 +7527,7 @@
    "p": [
     3.7059,
     0.89,
-    0.8351
+    0.5351
    ],
    "q": [
     0.0,
@@ -7551,7 +7551,7 @@
    "p": [
     6.6,
     -1.7707,
-    2.5135
+    2.2085
    ],
    "q": [
     0,
@@ -7815,7 +7815,7 @@
    "p": [
     4.1,
     -3.2811,
-    4.3195
+    4.0152
    ],
    "q": [
     0,
@@ -7881,7 +7881,7 @@
    "p": [
     0.7,
     -1.3221,
-    3.1872
+    2.8822
    ],
    "q": [
     0,
@@ -7969,7 +7969,7 @@
    "p": [
     1.9,
     -1.2455,
-    2.3885
+    2.0835
    ],
    "q": [
     0,

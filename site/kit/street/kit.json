@@ -151,7 +151,7 @@
       "model": "paving: tools/data/paving.json, laid by tools/paving_layout.py",
       "children": {
         "flag": {
-          "count": 90,
+          "count": 70,
           "cut": 20,
           "ids": "<walk>/f<row>-<col>, a letter after it for each piece of a cut flag"
         },
@@ -171,11 +171,11 @@
         ]
       },
       "check": [
-        "90 flags, 20 of them cut round 5 openings; 5 frontages, each divided into flags as close to 5 ft as possible",
-        "flags 3.66 to 6.94 ft along the walk, in 3 rows of 4.50 ft",
-        "the flags and openings cover the walk's 190.64 m2 exactly",
+        "70 flags, 20 of them cut round 5 openings; 5 frontages, each divided into flags as close to 5 ft as possible",
+        "flags 3.66 to 6.94 ft along the walk, in 2 rows of 5.75 ft",
+        "the flags and openings cover the walk's 162.40 m2 exactly",
         "thinnest cut piece 128 mm, at an opening's side (its ends are joints)",
-        "13 stones over 46.99 m: 12 of 12 ft, 93% of the run in the longest length, closers 10.2 ft"
+        "13 stones over 46.38 m: 12 of 12 ft, 95% of the run in the longest length, closers 8.2 ft"
       ]
     },
     "side_sidewalk": {
@@ -187,7 +187,7 @@
           "ids": "<walk>/f<row>-<col>, a letter after it for each piece of a cut flag"
         },
         "curb_stone": {
-          "count": 9,
+          "count": 8,
           "ids": "<walk>/k<n>"
         }
       },
@@ -200,10 +200,10 @@
       },
       "check": [
         "39 flags, 2 of them cut round 1 openings; 2 frontages, each divided into flags as close to 5 ft as possible",
-        "flags 4.59 to 5.13 ft along the walk, in 2 rows of 5.75 ft",
-        "the flags and openings cover the walk's 98.50 m2 exactly",
+        "flags 4.59 to 5.13 ft along the walk, in 2 rows of 4.75 ft",
+        "the flags and openings cover the walk's 81.37 m2 exactly",
         "thinnest cut piece 120 mm, at an opening's side (its ends are joints)",
-        "9 stones over 29.37 m: 7 of 12 ft, 87% of the run in the longest length, closers 6.2 ft, 6.2 ft"
+        "8 stones over 28.76 m: 7 of 12 ft, 89% of the run in the longest length, closers 10.3 ft"
       ]
     },
     "corner": {
@@ -224,28 +224,28 @@
         }
       },
       "check": [
-        "6 flags and 2 cast ramps cover the 12.68 m2 inside the curb",
+        "6 flags and 2 cast ramps cover the 8.41 m2 inside the curb",
         "2 curved stones of 7.7 ft round the 10 ft return"
       ]
     }
   },
   "place": {
-    "frame": "the caf\u00e9's: x east along the avenue from the caf\u00e9's side wall inner face, y up from the gutters, z south (building line z = 0.1, curb face z = 4.367)",
+    "frame": "the caf\u00e9's: x east along the avenue from the caf\u00e9's side wall inner face, y up from the gutters, z south (building line z = 0.1, curb face z = 3.758)",
     "sidewalk": 0.15,
-    "curb_avenue": 4.3672,
-    "curb_side": -3.9876,
-    "far_avenue": 12.9016,
-    "far_side": -11.9124,
+    "curb_avenue": 3.7576,
+    "curb_side": -3.378,
+    "far_avenue": 12.292,
+    "far_side": -11.3028,
     "lanes": [
-      4.3672,
-      6.8056,
-      9.8536,
-      12.9016,
-      12.9016
+      3.7576,
+      6.196,
+      9.244,
+      12.292,
+      12.292
     ],
     "side_lane": [
-      -9.474,
-      -6.426
+      -8.8644,
+      -5.8164
     ],
     "crown": {
       "avenue": 0.0817,
@@ -255,12 +255,12 @@
     },
     "basins": [
       [
-        0.9124,
-        4.6822
+        0.91,
+        4.0726
       ],
       [
-        -4.3026,
-        -0.9328
+        -3.693,
+        -1.5424
       ]
     ],
     "traffic": "avenue one-way westbound, side street one-way southbound"
@@ -277,15 +277,15 @@
       "file": "avenue_sidewalk.gltf",
       "thumb": "thumbs/avenue_sidewalk.png",
       "size": [
-        46.985,
+        46.375,
         0.406,
-        4.567
+        3.958
       ],
-      "tris": 2100,
+      "tris": 1700,
       "pivot_at": [
-        22.5077,
+        22.8125,
         -0.2564,
-        2.3836
+        2.0788
       ]
     },
     {
@@ -295,15 +295,15 @@
       "file": "side_sidewalk.gltf",
       "thumb": "thumbs/side_sidewalk.png",
       "size": [
-        3.958,
+        3.348,
         0.406,
-        29.364
+        28.755
       ],
-      "tris": 968,
+      "tris": 964,
       "pivot_at": [
-        -2.3088,
+        -2.004,
         -0.2564,
-        -13.3179
+        -13.6227
       ]
     },
     {
@@ -313,15 +313,15 @@
       "file": "corner.gltf",
       "thumb": "thumbs/corner.png",
       "size": [
-        3.958,
+        3.348,
         0.406,
-        4.567
+        3.958
       ],
-      "tris": 2178,
+      "tris": 2202,
       "pivot_at": [
-        -2.3088,
+        -2.004,
         -0.2564,
-        2.3836
+        2.0788
       ]
     },
     {
@@ -331,15 +331,15 @@
       "file": "road_avenue.gltf",
       "thumb": "thumbs/road_avenue.png",
       "size": [
-        57.912,
+        57.303,
         0.406,
         8.687
       ],
       "tris": 2028,
       "pivot_at": [
-        17.0438,
+        17.3486,
         -0.2564,
-        8.7106
+        8.101
       ]
     },
     {
@@ -351,13 +351,13 @@
       "size": [
         10.925,
         0.332,
-        32.367
+        31.758
       ],
       "tris": 1760,
       "pivot_at": [
-        -6.45,
+        -5.8404,
         -0.25,
-        -11.8164
+        -12.1212
       ]
     },
     {
@@ -375,7 +375,7 @@
       "pivot_at": [
         6.65,
         -2.05,
-        5.4522
+        4.8426
       ]
     },
     {
@@ -385,15 +385,15 @@
       "file": "pump_hose.gltf",
       "thumb": "thumbs/pump_hose.png",
       "size": [
-        7.343,
+        7.345,
         2.19,
         2.142
       ],
       "tris": 428,
       "pivot_at": [
-        4.8335,
+        4.8323,
         -1.8378,
-        5.4632
+        4.8535
       ]
     },
     {
@@ -403,9 +403,9 @@
       "file": "tree_pit.gltf",
       "thumb": "thumbs/tree_pit.png",
       "size": [
-        3.081,
+        3.079,
         0.47,
-        1.556
+        1.255
       ],
       "tris": 832
     },

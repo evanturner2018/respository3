@@ -7,7 +7,7 @@ list of pieces.
   curb_run(...)        a straight curb's stones, from one curb return's tangent point to the next
   arc_stones(...)      a curb return's curved stones
   corner(...)          a corner quadrant's own pour: flags scored from the return's tangent lines, one round the
-                       return's centre, and a cast ramp on each half of the return
+                       return's centre, and a cast ramp for each crosswalk, the return split between them
   frontage_ends(...)   where buildings' frontages end along a street, from a place's wall runs
   check_*(...)         prove the pieces cover what they pave and keep the recipe's sizes (run this file to see them)
 Coordinates are a builder's: walk() takes u along the walk and v across it (building line to curb); corner() takes
@@ -202,12 +202,13 @@ def area(poly):
     return abs(sum(p[0] * q[1] - q[0] * p[1] for p, q in zip(poly, poly[1:] + poly[:1]))) / 2
 
 
-def corner(spec, x0, x1, z0, z1, c, radius, ramp_run, name="corner"):
+def corner(spec, x0, x1, z0, z1, c, radius, ramp_run, split=math.pi / 4, name="corner"):
     """A corner quadrant's pour: x0..x1 (x0 the side street's curb line) by z0..z1 (z1 the avenue's), its curb
     return round c with `radius`. The curb stones take the curb's width inside the curb line. Two cast ramps take
-    the return's band from the curb back to ramp_run inside the curb line, split on its diagonal; flags scored from
-    the return's tangent lines (x = c.x, z = c.z) take the rest, near 5 ft each, and the one round the centre is
-    cut to the ramps' top edge."""
+    the return's band from the curb back to ramp_run inside the curb line, one for each crosswalk, split at the angle
+    `split` round the return (0 at the side street's tangent point; the diagonal by default); flags scored from the
+    return's tangent lines (x = c.x, z = c.z) take the rest, near 5 ft each, and the one round the centre is cut to the
+    ramps' top edge."""
     nom, w = spec["flag"]["nominal_m"], spec["curb"]["top_m"]
     inner = radius - ramp_run
     xs = divide(x0 + w, c[0], nom) + divide(c[0], x1, nom)[1:]
@@ -223,8 +224,8 @@ def corner(spec, x0, x1, z0, z1, c, radius, ramp_run, name="corner"):
                     continue
             flags.append(dict(id=f"{name}/f{k}-{i}", row=k, col=i, poly=poly, cell=cell,
                               cut=len(poly) != 4))
-    half = math.pi / 4
-    ramps = [dict(id=f"{name}/ramp{j}", a=j * half, b=(j + 1) * half, r0=inner, r1=radius - w) for j in range(2)]
+    ends = (0.0, split, math.pi / 2)
+    ramps = [dict(id=f"{name}/ramp{j}", a=ends[j], b=ends[j + 1], r0=inner, r1=radius - w) for j in range(2)]
     stones = arc_stones(spec, radius, 0.0, math.pi / 2, name=name)["stones"]
     return dict(name=name, quadrant=(x0, x1, z0, z1), centre=c, radius=radius, ramp_run=ramp_run, xs=xs, zs=zs,
                 flags=flags, ramps=ramps, stones=stones)
