@@ -34,14 +34,14 @@ WALL_OUT = -0.33        # café side wall outer face (building line on the side 
 BLDG_Z = 0.1            # building line on the avenue
 WALK = 0.15             # sidewalk top
 PARK, LANE = 8 * FT, 10 * FT                 # parking and travel lanes (NACTO: 7-9 ft parking, 10 ft travel)
-CURB_AV = BLDG_Z + 14 * FT                   # avenue curb face (z): a 14 ft sidewalk
-CURB_SIDE = WALL_OUT - 12 * FT               # side street curb face (x): a 12 ft sidewalk
+CURB_AV = BLDG_Z + 12 * FT                   # avenue curb face (z): a 12 ft sidewalk
+CURB_SIDE = WALL_OUT - 10 * FT               # side street curb face (x): a 10 ft sidewalk
 GUTTER = 0.3
 FAR_AV = CURB_AV + PARK + 2 * LANE           # far curb of the avenue: 28 ft, parking on the café side only
 FAR_SIDE = CURB_SIDE - 2 * PARK - LANE       # far edge of the side street: 26 ft, parking both sides
 EAST, NORTH = 46.0, -28.0
 RETURN_R = 3.0          # curb return radius at the corner
-PIT = (1.52, 3.05)      # tree pit, z by x
+PIT = (4 * FT, 10 * FT)                      # tree pit, z by x: 4 x 10 ft on a 12 ft walk
 PIT_Z = CURB_AV - 0.28 - PIT[0] / 2          # pits touch the curb's back
 PIT_X = (10.5, 18.5, 26.5, 34.5, 42.5)
 CELLAR_HOLE = (-1.65, -0.45, -17.5, -16.1)   # x0, x1, z0, z1
@@ -49,7 +49,8 @@ TRENCH = (6.0, 7.3, CURB_AV + 0.16, CURB_AV + 2.01)   # x0, x1, z0, z1: the dig,
 TRENCH_BOT = -2.0
 LANES = (CURB_AV, CURB_AV + PARK, CURB_AV + PARK + LANE, FAR_AV, FAR_AV)   # parking, travel, travel, parking (z)
 SIDE_LANE = (CURB_SIDE - PARK - LANE, CURB_SIDE - PARK)                    # the side street's travel lane (x)
-XW_AV = (CURB_SIDE, CURB_SIDE + 3.0)         # the crosswalk across the avenue (x), 10 ft
+XW_AV = (WALL_OUT - 3.66, WALL_OUT - 0.66)   # the crosswalk across the avenue (x), 10 ft, leaving the corner
+                                             # signal pole room by the building line
 XW_SIDE = (CURB_AV - 3.4, CURB_AV - 0.4)     # the crosswalk across the side street (z)
 STOP_GAP = 1.2                               # stop bars 4 ft before the crosswalk (MUTCD 2009 §3B.16)
 # Crowns (LA's cross-section standard: C = 0.006 W + 0.10 ft), parabolic, highest on the centreline and level with
@@ -244,7 +245,7 @@ def p_side_sidewalk(bm):
 CX0, CX1, CZ0, CZ1 = CURB_SIDE, WALL_OUT, BLDG_Z, CURB_AV
 ARC_C = (CURB_SIDE + RETURN_R, CURB_AV - RETURN_R)
 RAMP_W, RAMP_RUN, DOMES = 1.2, 1.8, 0.6
-RAMP_AV_X, RAMP_SIDE_Z = sum(XW_AV) / 2 + 0.2, sum(XW_SIDE) / 2      # each ramp lands in its crosswalk
+RAMP_AV_X, RAMP_SIDE_Z = sum(XW_AV) / 2 + 0.2, sum(XW_SIDE) / 2 - 0.3   # each lands in its crosswalk, apart
 
 
 def curb_dist(x, z):
@@ -262,6 +263,23 @@ def to_curb(x, z):
         d = math.hypot(x - cx, z - cz)
         return cx + (x - cx) * RETURN_R / d, cz + (z - cz) * RETURN_R / d
     return (x, min(z, CURB_AV)) if CURB_AV - z < x - CURB_SIDE else (max(x, CURB_SIDE), z)
+
+
+def curb_at(along, u):
+    """Where the curb line crosses x = u (along "x": its z) or z = u (along "z": its x), on the straight or the arc."""
+    cx, cz = ARC_C
+    if along == "x":
+        return cz + math.sqrt(max(0.0, RETURN_R ** 2 - (u - cx) ** 2)) if u < cx else CURB_AV
+    return cx - math.sqrt(max(0.0, RETURN_R ** 2 - (u - cz) ** 2)) if u > cz else CURB_SIDE
+
+
+def inward(x, z):
+    """The unit normal into the walk at a point on the curb line, (x, z)."""
+    cx, cz = ARC_C
+    if x < cx - 1e-6 and z > cz + 1e-6:
+        d = math.hypot(cx - x, cz - z)
+        return (cx - x) / d, (cz - z) / d
+    return (0.0, -1.0) if z >= CURB_AV - 1e-6 else (1.0, 0.0)
 
 
 def ramp_at(x, z):
@@ -339,12 +357,9 @@ def p_corner(bm):
         prev = None
         for i in range(n + 1):
             u = centre - RAMP_W / 2 + RAMP_W * i / n
-            if along == "x":
-                zc = to_curb(u, CURB_AV + 1)[1] - 0.02
-                a, b = (u, zc - DOMES), (u, zc)
-            else:
-                xc = to_curb(CURB_SIDE - 1, u)[0] + 0.02
-                a, b = (xc + DOMES, u), (xc, u)
+            c = (u, curb_at("x", u)) if along == "x" else (curb_at("z", u), u)   # on the curb line, then in
+            w = inward(*c)                                                        # square to it
+            a, b = (c[0] + w[0] * DOMES, c[1] + w[1] * DOMES), (c[0] + w[0] * 0.02, c[1] + w[1] * 0.02)
             ya, yb = ramp_at(*a)[0] + 0.004, ramp_at(*b)[0] + 0.004
             cur = ((a[0], ya, a[1]), (b[0], yb, b[1]))
             if prev:
