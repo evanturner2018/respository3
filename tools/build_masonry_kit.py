@@ -46,8 +46,10 @@ MATERIALS = {
     "brick_b": mat((1, 1, 1), rough=1.0, **_BRICKS[1]),
     "brick_c": mat((1, 1, 1), rough=1.0, **_BRICKS[2]),
     "brick_d": mat((1, 1, 1), rough=1.0, **_BRICKS[3]),
-    "mortar":  mat((1, 1, 1), rough=1.0, **tx.make_mortar(TEX)),
-    "stone":   mat((1, 1, 1), rough=1.0, **tx.make_concrete(TEX, "stone", tint=(0.66, 0.63, 0.56), seed=71)),
+    # mortar joints and stones are too small for a texture's repeat to show, so the viewer draws them plainly: its vary
+    # shader samples each map four times, and a brick wall is mostly joints (it made the x-rayed café crawl)
+    "mortar":  mat((1, 1, 1), rough=1.0, **dict(tx.make_mortar(TEX), vary=None)),
+    "stone":   mat((1, 1, 1), rough=1.0, **dict(tx.make_concrete(TEX, "stone", tint=(0.66, 0.63, 0.56), seed=71), vary=None)),
 }
 LOOKS = [
     {"id": "dry", "label": "Dry", "materials": {}},
@@ -193,7 +195,7 @@ def brick_at(bm, p, W, M=None):
 
 def stone_at(bm, p, W, M=None):
     lo = ((p["x0"] - W / 2) * MM, Y(0) - p["proud"] * MM, p["z0"] * MM)
-    hi = ((p["x1"] - W / 2) * MM, Y(T_MM), p["z1"] * MM)
+    hi = ((p["x1"] - W / 2) * MM, Y(T_MM) + p.get("proud_back", 0) * MM, p["z1"] * MM)   # a coping is proud of both faces
     bevelled(bm, lo, hi, "stone", BEV, M=M)
 
 
@@ -454,6 +456,7 @@ def composite_entry(bay, lay, state, facts):
     e = {"child": "brick", "child_id": f"{bay['id']}/c<course><s|b|h><slot>", "bond": SPEC["bond"]["kind"],
          "header_every": SPEC["bond"]["header_every"], "wall_mm": T_MM,
          "size_mm": [bay["width_mm"], bay["height_mm"]], "openings": bay["openings"],
+         **({"coping": bay["coping"]} if "coping" in bay else {}),
          "bricks": len(lay["bricks"]), "check": facts}
     if state:
         kept, loose, fallen, _, fate = ml.damage(SPEC, lay, SPEC["states"][state])

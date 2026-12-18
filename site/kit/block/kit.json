@@ -1,0 +1,598 @@
+{
+  "kit": "block",
+  "label": "City block",
+  "units": "metres",
+  "grid": 0.5,
+  "pivot": "bottom-centre",
+  "front": "+Z (three.js) / -Y (Blender)",
+  "looks": [
+    {
+      "id": "lit",
+      "label": "Lit"
+    },
+    {
+      "id": "xray",
+      "label": "X-ray",
+      "materials": {
+        "block_sidewalk": {
+          "opacity": 0.12
+        },
+        "block_asphalt": {
+          "opacity": 0.12
+        },
+        "block_curb": {
+          "opacity": 0.12
+        },
+        "block_soil": {
+          "opacity": 0.12
+        },
+        "block_domes": {
+          "opacity": 0.12
+        },
+        "block_paint_white": {
+          "opacity": 0.12
+        }
+      }
+    },
+    {
+      "id": "ghost",
+      "label": "Roofs and floors ghosted",
+      "materials": {
+        "block_roof": {
+          "opacity": 0.15
+        },
+        "block_floor": {
+          "opacity": 0.15
+        }
+      }
+    },
+    {
+      "id": "xray_ghost",
+      "label": "X-ray, roofs and floors ghosted",
+      "materials": {
+        "block_sidewalk": {
+          "opacity": 0.12
+        },
+        "block_asphalt": {
+          "opacity": 0.12
+        },
+        "block_curb": {
+          "opacity": 0.12
+        },
+        "block_soil": {
+          "opacity": 0.12
+        },
+        "block_domes": {
+          "opacity": 0.12
+        },
+        "block_paint_white": {
+          "opacity": 0.12
+        },
+        "block_roof": {
+          "opacity": 0.15
+        },
+        "block_floor": {
+          "opacity": 0.15
+        }
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "city_block",
+      "label": "City block",
+      "file": "scenes/city_block.json",
+      "note": "A whole block laid out by function: 25 lots, four streets, every pole, pit and cover where its job puts it"
+    },
+    {
+      "id": "city_block_services",
+      "label": "City block, services traced",
+      "file": "scenes/city_block.json",
+      "note": "The water, gas, power and sewer mains under the streets and each building's own services, glowing",
+      "looks": {
+        "block": "xray_ghost",
+        "block_runs": "traced",
+        "masonry": "xray"
+      }
+    }
+  ],
+  "paving": "the street kit's (tools/data/paving.json)",
+  "composites": {
+    "walks": {
+      "model": "paving: tools/data/paving.json, laid by tools/paving_layout.py",
+      "children": {
+        "flag": {
+          "count": 868,
+          "cut": 80,
+          "ids": "<walk>/f<row>-<col>, a letter after it for each piece of a cut flag"
+        },
+        "curb_stone": {
+          "count": 84,
+          "ids": "<walk>/k<n>"
+        }
+      },
+      "frontages": {
+        "walks/west": [
+          -30.0,
+          -22.5,
+          -15.0,
+          -7.5,
+          0.0,
+          7.5,
+          15.0,
+          22.5,
+          30.0
+        ],
+        "walks/east": [
+          -30.0,
+          -22.5,
+          -15.0,
+          -7.5,
+          0.0,
+          7.5,
+          15.0,
+          22.5,
+          30.0
+        ],
+        "walks/north": [
+          -45.0,
+          -23.99,
+          -15,
+          -9.0,
+          -3.0,
+          3.0,
+          9.0,
+          15,
+          23.99,
+          45.0
+        ],
+        "walks/south": [
+          -45.0,
+          -23.99,
+          -15,
+          -7.5,
+          0.0,
+          7.5,
+          15,
+          23.99,
+          45.0
+        ],
+        "walks/across_west": [
+          -33.048,
+          33.048
+        ],
+        "walks/across_east": [
+          -33.048,
+          33.048
+        ],
+        "walks/across_north": [
+          -48.658,
+          48.658
+        ],
+        "walks/across_south": [
+          -48.658,
+          48.658
+        ]
+      },
+      "check": [
+        "88 flags, 16 of them cut round 4 openings; 8 frontages, each divided into flags as close to 5 ft as possible",
+        "flags 3.20 to 6.64 ft along the walk, in 2 rows of 5.75 ft",
+        "the flags and openings cover the walk's 210.31 m2 exactly",
+        "thinnest cut piece 128 mm, at an opening's side (its ends are joints)",
+        "88 flags, 16 of them cut round 4 openings; 8 frontages, each divided into flags as close to 5 ft as possible",
+        "flags 3.20 to 6.64 ft along the walk, in 2 rows of 5.75 ft",
+        "the flags and openings cover the walk's 210.31 m2 exactly",
+        "thinnest cut piece 128 mm, at an opening's side (its ends are joints)",
+        "132 flags, 24 of them cut round 6 openings; 9 frontages, each divided into flags as close to 5 ft as possible",
+        "flags 4.08 to 6.48 ft along the walk, in 2 rows of 4.75 ft",
+        "the flags and openings cover the walk's 260.60 m2 exactly",
+        "thinnest cut piece 101 mm, at an opening's side (its ends are joints)",
+        "132 flags, 24 of them cut round 6 openings; 8 frontages, each divided into flags as close to 5 ft as possible",
+        "flags 3.20 to 6.64 ft along the walk, in 2 rows of 4.75 ft",
+        "the flags and openings cover the walk's 260.60 m2 exactly",
+        "thinnest cut piece 101 mm, at an opening's side (its ends are joints)",
+        "86 flags, 0 of them cut round 0 openings; 1 frontages, each divided into flags as close to 5 ft as possible",
+        "flags 5.04 to 5.04 ft along the walk, in 2 rows of 5.75 ft",
+        "the flags and openings cover the walk's 231.68 m2 exactly",
+        "86 flags, 0 of them cut round 0 openings; 1 frontages, each divided into flags as close to 5 ft as possible",
+        "flags 5.04 to 5.04 ft along the walk, in 2 rows of 5.75 ft",
+        "the flags and openings cover the walk's 231.68 m2 exactly",
+        "128 flags, 0 of them cut round 0 openings; 1 frontages, each divided into flags as close to 5 ft as possible",
+        "flags 4.99 to 4.99 ft along the walk, in 2 rows of 4.75 ft",
+        "the flags and openings cover the walk's 281.79 m2 exactly",
+        "128 flags, 0 of them cut round 0 openings; 1 frontages, each divided into flags as close to 5 ft as possible",
+        "flags 4.99 to 4.99 ft along the walk, in 2 rows of 4.75 ft",
+        "the flags and openings cover the walk's 281.79 m2 exactly",
+        "17 stones over 60.10 m: 16 of 12 ft, 97% of the run in the longest length, closers 5.2 ft",
+        "17 stones over 60.10 m: 16 of 12 ft, 97% of the run in the longest length, closers 5.2 ft",
+        "25 stones over 91.32 m: 24 of 12 ft, 96% of the run in the longest length, closers 11.6 ft",
+        "25 stones over 91.32 m: 24 of 12 ft, 96% of the run in the longest length, closers 11.6 ft"
+      ]
+    },
+    "corners": {
+      "model": "paving: tools/data/paving.json, laid by tools/paving_layout.py",
+      "children": {
+        "flag": {
+          "count": 6,
+          "cut": 1,
+          "ids": "<walk>/f<row>-<col>, a letter after it for each piece of a cut flag"
+        },
+        "curb_stone": {
+          "count": 2,
+          "ids": "<walk>/k<n>"
+        },
+        "ramp": {
+          "count": 2,
+          "ids": "corner/ramp<n>"
+        }
+      },
+      "ids_under": "corners/<nw|ne|se|sw>/: the street kit's corner, turned or mirrored onto each corner of the block",
+      "check": [
+        "6 flags and 2 cast ramps cover the 8.41 m2 inside the curb",
+        "2 curved stones of 7.7 ft round the 10 ft return"
+      ]
+    },
+    "roads": {
+      "model": "paving: tools/data/paving.json, laid by tools/paving_layout.py",
+      "children": {
+        "curb_stone": {
+          "count": 140,
+          "ids": "<walk>/k<n>"
+        }
+      },
+      "check": [
+        "3 stones over 8.00 m: 1 of 12 ft, 46% of the run in the longest length, closers 7.1 ft, 7.1 ft",
+        "19 stones over 66.10 m: 17 of 12 ft, 94% of the run in the longest length, closers 6.4 ft, 6.4 ft",
+        "3 stones over 8.00 m: 1 of 12 ft, 46% of the run in the longest length, closers 7.1 ft, 7.1 ft",
+        "3 stones over 8.00 m: 1 of 12 ft, 46% of the run in the longest length, closers 7.1 ft, 7.1 ft",
+        "3 stones over 8.00 m: 1 of 12 ft, 46% of the run in the longest length, closers 7.1 ft, 7.1 ft",
+        "3 stones over 8.00 m: 1 of 12 ft, 46% of the run in the longest length, closers 7.1 ft, 7.1 ft",
+        "27 stones over 97.32 m: 26 of 12 ft, 98% of the run in the longest length, closers 7.3 ft",
+        "3 stones over 8.00 m: 1 of 12 ft, 46% of the run in the longest length, closers 7.1 ft, 7.1 ft",
+        "3 stones over 8.00 m: 1 of 12 ft, 46% of the run in the longest length, closers 7.1 ft, 7.1 ft",
+        "3 stones over 8.00 m: 1 of 12 ft, 46% of the run in the longest length, closers 7.1 ft, 7.1 ft",
+        "3 stones over 8.00 m: 1 of 12 ft, 46% of the run in the longest length, closers 7.1 ft, 7.1 ft",
+        "19 stones over 66.10 m: 17 of 12 ft, 94% of the run in the longest length, closers 6.4 ft, 6.4 ft",
+        "3 stones over 8.00 m: 1 of 12 ft, 46% of the run in the longest length, closers 7.1 ft, 7.1 ft",
+        "3 stones over 8.00 m: 1 of 12 ft, 46% of the run in the longest length, closers 7.1 ft, 7.1 ft",
+        "3 stones over 8.00 m: 1 of 12 ft, 46% of the run in the longest length, closers 7.1 ft, 7.1 ft",
+        "3 stones over 8.00 m: 1 of 12 ft, 46% of the run in the longest length, closers 7.1 ft, 7.1 ft",
+        "27 stones over 97.32 m: 26 of 12 ft, 98% of the run in the longest length, closers 7.3 ft",
+        "3 stones over 8.00 m: 1 of 12 ft, 46% of the run in the longest length, closers 7.1 ft, 7.1 ft",
+        "3 stones over 8.00 m: 1 of 12 ft, 46% of the run in the longest length, closers 7.1 ft, 7.1 ft",
+        "3 stones over 8.00 m: 1 of 12 ft, 46% of the run in the longest length, closers 7.1 ft, 7.1 ft"
+      ]
+    },
+    "yards": {
+      "model": "paving: tools/data/paving.json, laid by tools/paving_layout.py",
+      "children": {
+        "flag": {
+          "count": 440,
+          "cut": 0,
+          "ids": "<walk>/f<row>-<col>, a letter after it for each piece of a cut flag"
+        }
+      },
+      "frontages": {
+        "yards/1": [
+          15.005,
+          23.995
+        ],
+        "yards/2": [
+          -23.995,
+          -15.005
+        ],
+        "yards/4": [
+          -23.995,
+          -15.005
+        ],
+        "yards/5": [
+          15.005,
+          23.995
+        ],
+        "yards/7": [
+          15.005,
+          23.995
+        ],
+        "yards/8": [
+          -23.995,
+          -15.005
+        ],
+        "yards/10": [
+          -23.995,
+          -15.005
+        ],
+        "yards/11": [
+          15.005,
+          23.995
+        ],
+        "yards/13": [
+          15.005,
+          23.995
+        ],
+        "yards/14": [
+          -23.995,
+          -15.005
+        ],
+        "yards/17": [
+          -8.995,
+          -3.005
+        ],
+        "yards/19": [
+          3.005,
+          8.995
+        ],
+        "yards/21": [
+          -14.995,
+          -7.505
+        ],
+        "yards/23": [
+          0.005,
+          7.495
+        ]
+      },
+      "check": [
+        "30 flags, 0 of them cut round 0 openings; 1 frontages, each divided into flags as close to 5 ft as possible",
+        "flags 4.92 to 4.92 ft along the walk, in 5 rows of 4.91 ft",
+        "the flags and openings cover the walk's 67.34 m2 exactly",
+        "30 flags, 0 of them cut round 0 openings; 1 frontages, each divided into flags as close to 5 ft as possible",
+        "flags 4.92 to 4.92 ft along the walk, in 5 rows of 4.91 ft",
+        "the flags and openings cover the walk's 67.34 m2 exactly",
+        "30 flags, 0 of them cut round 0 openings; 1 frontages, each divided into flags as close to 5 ft as possible",
+        "flags 4.92 to 4.92 ft along the walk, in 5 rows of 4.91 ft",
+        "the flags and openings cover the walk's 67.34 m2 exactly",
+        "30 flags, 0 of them cut round 0 openings; 1 frontages, each divided into flags as close to 5 ft as possible",
+        "flags 4.92 to 4.92 ft along the walk, in 5 rows of 4.91 ft",
+        "the flags and openings cover the walk's 67.34 m2 exactly",
+        "30 flags, 0 of them cut round 0 openings; 1 frontages, each divided into flags as close to 5 ft as possible",
+        "flags 4.92 to 4.92 ft along the walk, in 5 rows of 4.91 ft",
+        "the flags and openings cover the walk's 67.34 m2 exactly",
+        "30 flags, 0 of them cut round 0 openings; 1 frontages, each divided into flags as close to 5 ft as possible",
+        "flags 4.92 to 4.92 ft along the walk, in 5 rows of 4.91 ft",
+        "the flags and openings cover the walk's 67.34 m2 exactly",
+        "30 flags, 0 of them cut round 0 openings; 1 frontages, each divided into flags as close to 5 ft as possible",
+        "flags 4.92 to 4.92 ft along the walk, in 5 rows of 4.91 ft",
+        "the flags and openings cover the walk's 67.34 m2 exactly",
+        "30 flags, 0 of them cut round 0 openings; 1 frontages, each divided into flags as close to 5 ft as possible",
+        "flags 4.92 to 4.92 ft along the walk, in 5 rows of 4.91 ft",
+        "the flags and openings cover the walk's 67.34 m2 exactly",
+        "30 flags, 0 of them cut round 0 openings; 1 frontages, each divided into flags as close to 5 ft as possible",
+        "flags 4.92 to 4.92 ft along the walk, in 5 rows of 4.91 ft",
+        "the flags and openings cover the walk's 67.34 m2 exactly",
+        "30 flags, 0 of them cut round 0 openings; 1 frontages, each divided into flags as close to 5 ft as possible",
+        "flags 4.92 to 4.92 ft along the walk, in 5 rows of 4.91 ft",
+        "the flags and openings cover the walk's 67.34 m2 exactly",
+        "40 flags, 0 of them cut round 0 openings; 1 frontages, each divided into flags as close to 5 ft as possible",
+        "flags 4.91 to 4.91 ft along the walk, in 10 rows of 4.92 ft",
+        "the flags and openings cover the walk's 89.79 m2 exactly",
+        "40 flags, 0 of them cut round 0 openings; 1 frontages, each divided into flags as close to 5 ft as possible",
+        "flags 4.91 to 4.91 ft along the walk, in 10 rows of 4.92 ft",
+        "the flags and openings cover the walk's 89.79 m2 exactly",
+        "30 flags, 0 of them cut round 0 openings; 1 frontages, each divided into flags as close to 5 ft as possible",
+        "flags 4.91 to 4.91 ft along the walk, in 6 rows of 4.92 ft",
+        "the flags and openings cover the walk's 67.34 m2 exactly",
+        "30 flags, 0 of them cut round 0 openings; 1 frontages, each divided into flags as close to 5 ft as possible",
+        "flags 4.91 to 4.91 ft along the walk, in 6 rows of 4.92 ft",
+        "the flags and openings cover the walk's 67.34 m2 exactly"
+      ]
+    }
+  },
+  "place": {
+    "frame": "the city block's: x east, y up from the road, z south, origin at the middle of the block (building lines x = +-45, z = +-30)",
+    "data": "tools/data/city_block.json",
+    "sidewalk": 0.15
+  },
+  "notes": {
+    "windows": "fill_<bay>: what fills that masonry bay's windows and doors, in the bay's frame: attach it to the bay with no offset",
+    "buildings": "roof_<width mm>_<depth mm> and floor_<width mm>_<depth mm>: a lot's roof deck and ground floor, inside its front and back walls; the walls are masonry bays"
+  },
+  "parts": [
+    {
+      "id": "walks",
+      "label": "Sidewalks",
+      "category": "ground",
+      "file": "walks.gltf",
+      "thumb": "thumbs/walks.png",
+      "size": [
+        121.699,
+        0.406,
+        88.042
+      ],
+      "tris": 18976,
+      "pivot_at": [
+        0.0,
+        -0.2564,
+        -0.0
+      ]
+    },
+    {
+      "id": "corners",
+      "label": "Corners, ramps and crosswalks",
+      "category": "ground",
+      "file": "corners.gltf",
+      "thumb": "thumbs/corners.png",
+      "size": [
+        114.384,
+        0.406,
+        81.346
+      ],
+      "tris": 15656,
+      "pivot_at": [
+        0.0,
+        -0.2564,
+        -0.0
+      ]
+    },
+    {
+      "id": "roads",
+      "label": "Roadways",
+      "category": "ground",
+      "file": "roads.gltf",
+      "thumb": "thumbs/roads.png",
+      "size": [
+        130.384,
+        0.406,
+        97.946
+      ],
+      "tris": 9944,
+      "pivot_at": [
+        0.0,
+        -0.2564,
+        -0.0
+      ]
+    },
+    {
+      "id": "yards",
+      "label": "Rear yards and fences",
+      "category": "yards",
+      "file": "yards.gltf",
+      "thumb": "thumbs/yards.png",
+      "size": [
+        48.03,
+        2.55,
+        60.155
+      ],
+      "tris": 12016,
+      "pivot_at": [
+        0.0,
+        0.0,
+        0.0325
+      ]
+    },
+    {
+      "id": "fill_storey_window",
+      "label": "Windows for the storey window bay, 3 m",
+      "category": "windows",
+      "file": "fill_storey_window.gltf",
+      "thumb": "thumbs/fill_storey_window.png",
+      "size": [
+        1.5,
+        2.325,
+        0.08
+      ],
+      "tris": 84
+    },
+    {
+      "id": "fill_upper_7500",
+      "label": "Windows for the upper storey, 7.5 m, four windows",
+      "category": "windows",
+      "file": "fill_upper_7500.gltf",
+      "thumb": "thumbs/fill_upper_7500.png",
+      "size": [
+        6.25,
+        1.725,
+        0.08
+      ],
+      "tris": 336
+    },
+    {
+      "id": "fill_upper_6000",
+      "label": "Windows for the upper storey, 6 m, three windows",
+      "category": "windows",
+      "file": "fill_upper_6000.gltf",
+      "thumb": "thumbs/fill_upper_6000.png",
+      "size": [
+        4.75,
+        1.725,
+        0.08
+      ],
+      "tris": 252
+    },
+    {
+      "id": "fill_upper_side",
+      "label": "Windows for the upper storey side bay, 3 m, one window",
+      "category": "windows",
+      "file": "fill_upper_side.gltf",
+      "thumb": "thumbs/fill_upper_side.png",
+      "size": [
+        1.0,
+        1.725,
+        0.08
+      ],
+      "tris": 84
+    },
+    {
+      "id": "fill_back_7500",
+      "label": "Windows and door for the back wall, ground storey, 7.5 m: a door and three windows",
+      "category": "windows",
+      "file": "fill_back_7500.gltf",
+      "thumb": "thumbs/fill_back_7500.png",
+      "size": [
+        6.25,
+        2.775,
+        0.14
+      ],
+      "tris": 348
+    },
+    {
+      "id": "fill_back_6000",
+      "label": "Windows and door for the back wall, ground storey, 6 m: a door and two windows",
+      "category": "windows",
+      "file": "fill_back_6000.gltf",
+      "thumb": "thumbs/fill_back_6000.png",
+      "size": [
+        4.75,
+        2.775,
+        0.14
+      ],
+      "tris": 264
+    },
+    {
+      "id": "roof_7500_20516",
+      "label": "Roof deck, 7.5 x 20.516 m",
+      "category": "buildings",
+      "file": "roof_7500_20516.gltf",
+      "thumb": "thumbs/roof_7500_20516.png",
+      "size": [
+        7.5,
+        0.25,
+        20.516
+      ],
+      "tris": 12
+    },
+    {
+      "id": "roof_6000_14516",
+      "label": "Roof deck, 6 x 14.516 m",
+      "category": "buildings",
+      "file": "roof_6000_14516.gltf",
+      "thumb": "thumbs/roof_6000_14516.png",
+      "size": [
+        6.0,
+        0.25,
+        14.516
+      ],
+      "tris": 12
+    },
+    {
+      "id": "floor_7500_20516",
+      "label": "Ground floor, 7.5 x 20.516 m",
+      "category": "buildings",
+      "file": "floor_7500_20516.gltf",
+      "thumb": "thumbs/floor_7500_20516.png",
+      "size": [
+        7.5,
+        0.45,
+        20.516
+      ],
+      "tris": 12
+    },
+    {
+      "id": "floor_6000_14516",
+      "label": "Ground floor, 6 x 14.516 m",
+      "category": "buildings",
+      "file": "floor_6000_14516.gltf",
+      "thumb": "thumbs/floor_6000_14516.png",
+      "size": [
+        6.0,
+        0.45,
+        14.516
+      ],
+      "tris": 12
+    }
+  ],
+  "vary": {
+    "block_sidewalk": "turn",
+    "block_asphalt": "blend",
+    "block_curb": "blend",
+    "block_soil": "blend"
+  }
+}

@@ -447,9 +447,9 @@ async def t_memory(page):
 
 async def t_masonry(page):
     """The brick-up kit: every part loads, a wall bay is 4 x 3 m and a storey bay 4 x 4.5 m, and the layout check
-    passed for every bay when it was built."""
+    passed for every bay when it was built (a parapet's has one more fact: its coping)."""
     kit = __import__("json").loads((SITE / "kit" / "masonry" / "kit.json").read_text())
-    assert all(len(c["check"]) == 6 for c in kit["composites"].values()), "layout check facts"
+    assert all(len(c["check"]) == 6 + ("coping" in c) for c in kit["composites"].values()), "layout check facts"
     await page.click("#menuBtn")
     await page.click("#kitList li:nth-child(3) .kit")  # Masonry
     for part in [p["id"] for p in kit["parts"]]:
@@ -542,6 +542,23 @@ async def t_scenes(page):
     assert await page.evaluate("location.search") == ""
     await undo(page)
     await wait_for(page, f"{ED}.objects.length === 1 && {ED}.objects[0].userData.part === 'crate'")
+
+
+async def t_block(page):
+    """The biggest place, a whole city block: a link opens it with every record, framed whole, and the camera's far
+    plane past its farthest corner, so no building is cut off."""
+    import json
+    n = len(json.loads((SITE / "kit" / "block" / "scenes" / "city_block.json").read_text())["objects"])
+    await page.goto(page.url.split("?")[0] + "?scene=city_block")
+    await page.evaluate("window.kitbash.ready")
+    await wait_for(page, f"{ED}.objects.length === {n}", 180000)
+    far, reach = await page.evaluate(f"""(() => {{ const ed = {ED}; ed.root.updateMatrixWorld(true); let reach = 0;
+      ed.root.traverse(m => {{ if (!m.isMesh) return; if (!m.geometry.boundingBox) m.geometry.computeBoundingBox();
+        const b = m.geometry.boundingBox.clone().applyMatrix4(m.matrixWorld), c = b.min.clone();
+        for (const x of [b.min.x, b.max.x]) for (const y of [b.min.y, b.max.y]) for (const z of [b.min.z, b.max.z])
+          reach = Math.max(reach, ed.camera.position.distanceTo(c.set(x, y, z))); }});
+      return [ed.camera.far, reach]; }})()""")
+    assert far >= reach, f"the far plane ({far:.0f} m) cuts the block off: its farthest corner is {reach:.0f} m away"
 
 
 GROUND_AT = f"""((x, z) => {{ const o = {ED}.selected, from = o.position.clone().set(x, 200, z);
@@ -724,8 +741,8 @@ async def t_vary(page):
 SCENARIOS = {"editor": t_editor, "tabs": t_tabs, "center": t_center, "handles": t_handles,
              "crop": t_crop, "lock": t_lock, "panels": t_panels, "import": t_import, "memory": t_memory,
              "race": t_race, "looks": t_looks, "masonry": t_masonry,
-             "terrain": t_terrain, "scenes": t_scenes, "dig": t_dig, "nature": t_nature, "leaves": t_leaves,
-             "vary": t_vary}
+             "terrain": t_terrain, "scenes": t_scenes, "block": t_block, "dig": t_dig, "nature": t_nature,
+             "leaves": t_leaves, "vary": t_vary}
 
 
 async def main(names):

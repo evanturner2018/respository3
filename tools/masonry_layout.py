@@ -1,7 +1,7 @@
 """Brick layout for a wall bay, from tools/data/masonry.json. Pure Python (no bpy), integer millimetres.
 
 A bay is a composite: one brick, a bond and the bay's numbers. `layout(spec, bay)` lists every piece:
-bricks (with a stable index: course and slot), stone sills and lintels, and mortar strips, and
+bricks (with a stable index: course and slot), stone sills, lintels and copings, and mortar strips, and
 `check(...)` proves the pieces tile the bay exactly. `damage(...)` applies a Damaged or Ruined state
 from its seed: missing and loose bricks, a broken top, and anything no longer connected to the ground
 falls (connectivity only, no stress).
@@ -17,10 +17,24 @@ def module(spec):
     return bl + j, bh + j, j // 2  # module length, course height, half joint
 
 
-def voids(spec, bay):
-    """Rectangles the bricks stay out of: openings (empty) and their stone sills and lintels."""
+def coping(spec, bay):
+    """A parapet's coping: its top `courses` laid as stones through the wall, proud of both faces, in equal lengths
+    of at most max_mm on the half-brick grid."""
     _, C, _ = module(spec)
-    out = []
+    s = bay["coping"]
+    W, H, off = bay["width_mm"], bay["height_mm"], spec["bond"]["offset_mm"]
+    n = -(-W // s["max_mm"])
+    while W % n or (W // n) % off:
+        n += 1
+    L = W // n
+    return [dict(kind="coping", x0=i * L, x1=(i + 1) * L, z0=H - s["courses"] * C, z1=H, proud=s["proud_mm"],
+                 proud_back=s["proud_mm"]) for i in range(n)]
+
+
+def voids(spec, bay):
+    """Rectangles the bricks stay out of: openings (empty), their stone sills and lintels, and a parapet's coping."""
+    _, C, _ = module(spec)
+    out = coping(spec, bay) if "coping" in bay else []
     for o in bay["openings"]:
         x0, z0, x1, z1 = o["x_mm"], o["z_mm"], o["x_mm"] + o["w_mm"], o["z_mm"] + o["h_mm"]
         out.append(dict(kind="opening", x0=x0, x1=x1, z0=z0, z1=z1))
@@ -176,6 +190,11 @@ def check(spec, lay):
         assert 0 <= v["x0"] < v["x1"] <= W and 0 <= v["z0"] < v["z1"] <= H, f"{v['kind']} is outside the bay"
     facts.append(f"every opening, sill and lintel edge is on the half-brick grid and on a course line; an opening is laid "
                  f"{2 * h} mm wider than its grid size, so its jambs are bare brick ends")
+    cope = [v for v in lay["voids"] if v["kind"] == "coping"]
+    if cope:
+        assert sum(v["x1"] - v["x0"] for v in cope) == W and all(v["z1"] == H for v in cope), "the coping must cap the bay"
+        facts.append(f"the coping caps the whole bay: {len(cope)} stones of {cope[0]['x1'] - cope[0]['x0']} mm through "
+                     f"the wall, {cope[0]['proud']} mm proud of both faces")
     total = 0
     nw = 0
     for c in range(lay["courses"]):

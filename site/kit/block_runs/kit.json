@@ -1,0 +1,2559 @@
+{
+  "kit": "block_runs",
+  "label": "City block: services",
+  "units": "metres",
+  "grid": 0.5,
+  "pivot": "bottom-centre",
+  "front": "+Z (three.js) / -Y (Blender)",
+  "looks": [
+    {
+      "id": "plain",
+      "label": "Plain",
+      "materials": {
+        "block_runs_*": {
+          "emissiveIntensity": 0
+        }
+      }
+    },
+    {
+      "id": "traced",
+      "label": "Traced",
+      "materials": {
+        "block_runs_*": {
+          "color": "#141414",
+          "emissiveIntensity": 1,
+          "metalness": 0,
+          "roughness": 1,
+          "envMapIntensity": 0
+        }
+      }
+    }
+  ],
+  "place": {
+    "id": "city_block",
+    "frame": "the place's frame (see its kit)"
+  },
+  "notes": "Generated from the place's runs by tools/build_runs_kit.py; one part per run, each sits at its pivot_at.",
+  "parts": [
+    {
+      "id": "run_west_water",
+      "label": "Cold: west water",
+      "category": "cold",
+      "file": "run_west_water.glb",
+      "thumb": "thumbs/run_west_water.png",
+      "size": [
+        0.403,
+        0.403,
+        104.0
+      ],
+      "tris": 88,
+      "pivot_at": [
+        -56.3748,
+        -1.7016,
+        -0.0
+      ]
+    },
+    {
+      "id": "run_east_water",
+      "label": "Cold: east water",
+      "category": "cold",
+      "file": "run_east_water.glb",
+      "thumb": "thumbs/run_east_water.png",
+      "size": [
+        0.403,
+        0.403,
+        104.0
+      ],
+      "tris": 88,
+      "pivot_at": [
+        56.3748,
+        -1.7016,
+        -0.0
+      ]
+    },
+    {
+      "id": "run_north_water",
+      "label": "Cold: north water",
+      "category": "cold",
+      "file": "run_north_water.glb",
+      "thumb": "thumbs/run_north_water.png",
+      "size": [
+        112.963,
+        0.273,
+        0.273
+      ],
+      "tris": 128,
+      "pivot_at": [
+        0.0,
+        -1.6366,
+        -40.3404
+      ]
+    },
+    {
+      "id": "run_south_water",
+      "label": "Cold: south water",
+      "category": "cold",
+      "file": "run_south_water.glb",
+      "thumb": "thumbs/run_south_water.png",
+      "size": [
+        112.963,
+        0.273,
+        0.273
+      ],
+      "tris": 128,
+      "pivot_at": [
+        0.0,
+        -1.6366,
+        40.3404
+      ]
+    },
+    {
+      "id": "run_west_gas",
+      "label": "Gas: west gas",
+      "category": "gas",
+      "file": "run_west_gas.glb",
+      "thumb": "thumbs/run_west_gas.png",
+      "size": [
+        0.273,
+        0.273,
+        104.0
+      ],
+      "tris": 88,
+      "pivot_at": [
+        -50.0676,
+        -1.2366,
+        -0.0
+      ]
+    },
+    {
+      "id": "run_east_gas",
+      "label": "Gas: east gas",
+      "category": "gas",
+      "file": "run_east_gas.glb",
+      "thumb": "thumbs/run_east_gas.png",
+      "size": [
+        0.273,
+        0.273,
+        104.0
+      ],
+      "tris": 88,
+      "pivot_at": [
+        50.0676,
+        -1.2366,
+        -0.0
+      ]
+    },
+    {
+      "id": "run_north_gas",
+      "label": "Gas: north gas",
+      "category": "gas",
+      "file": "run_north_gas.glb",
+      "thumb": "thumbs/run_north_gas.png",
+      "size": [
+        100.298,
+        0.208,
+        0.208
+      ],
+      "tris": 128,
+      "pivot_at": [
+        0.0,
+        -1.2041,
+        -34.078
+      ]
+    },
+    {
+      "id": "run_south_gas",
+      "label": "Gas: south gas",
+      "category": "gas",
+      "file": "run_south_gas.glb",
+      "thumb": "thumbs/run_south_gas.png",
+      "size": [
+        100.298,
+        0.208,
+        0.208
+      ],
+      "tris": 128,
+      "pivot_at": [
+        0.0,
+        -1.2041,
+        34.078
+      ]
+    },
+    {
+      "id": "run_west_power",
+      "label": "Power: west power",
+      "category": "power",
+      "file": "run_west_power.glb",
+      "thumb": "thumbs/run_west_power.png",
+      "size": [
+        0.107,
+        0.107,
+        104.0
+      ],
+      "tris": 44,
+      "pivot_at": [
+        -46.5076,
+        -0.8034,
+        -0.0
+      ]
+    },
+    {
+      "id": "run_east_power",
+      "label": "Power: east power",
+      "category": "power",
+      "file": "run_east_power.glb",
+      "thumb": "thumbs/run_east_power.png",
+      "size": [
+        0.107,
+        0.107,
+        104.0
+      ],
+      "tris": 44,
+      "pivot_at": [
+        46.5076,
+        -0.8034,
+        -0.0
+      ]
+    },
+    {
+      "id": "run_north_power",
+      "label": "Power: north power",
+      "category": "power",
+      "file": "run_north_power.glb",
+      "thumb": "thumbs/run_north_power.png",
+      "size": [
+        93.122,
+        0.12,
+        0.107
+      ],
+      "tris": 84,
+      "pivot_at": [
+        0.0,
+        -0.8098,
+        -30.898
+      ]
+    },
+    {
+      "id": "run_south_power",
+      "label": "Power: south power",
+      "category": "power",
+      "file": "run_south_power.glb",
+      "thumb": "thumbs/run_south_power.png",
+      "size": [
+        93.122,
+        0.12,
+        0.107
+      ],
+      "tris": 84,
+      "pivot_at": [
+        0.0,
+        -0.8098,
+        30.898
+      ]
+    },
+    {
+      "id": "run_west_sewer",
+      "label": "Drain: west sewer",
+      "category": "drain",
+      "file": "run_west_sewer.glb",
+      "thumb": "thumbs/run_west_sewer.png",
+      "size": [
+        0.467,
+        0.467,
+        104.0
+      ],
+      "tris": 44,
+      "pivot_at": [
+        -52.9248,
+        -3.7337,
+        -0.0
+      ]
+    },
+    {
+      "id": "run_east_sewer",
+      "label": "Drain: east sewer",
+      "category": "drain",
+      "file": "run_east_sewer.glb",
+      "thumb": "thumbs/run_east_sewer.png",
+      "size": [
+        0.467,
+        0.467,
+        104.0
+      ],
+      "tris": 44,
+      "pivot_at": [
+        52.9248,
+        -3.7337,
+        -0.0
+      ]
+    },
+    {
+      "id": "run_north_sewer",
+      "label": "Drain: north sewer",
+      "category": "drain",
+      "file": "run_north_sewer.glb",
+      "thumb": "thumbs/run_north_sewer.png",
+      "size": [
+        106.007,
+        0.353,
+        0.315
+      ],
+      "tris": 64,
+      "pivot_at": [
+        -0.0789,
+        -3.6764,
+        -37.0104
+      ]
+    },
+    {
+      "id": "run_south_sewer",
+      "label": "Drain: south sewer",
+      "category": "drain",
+      "file": "run_south_sewer.glb",
+      "thumb": "thumbs/run_south_sewer.png",
+      "size": [
+        106.007,
+        0.353,
+        0.315
+      ],
+      "tris": 64,
+      "pivot_at": [
+        -0.0789,
+        -3.6764,
+        37.0104
+      ]
+    },
+    {
+      "id": "run_lead_nw_av",
+      "label": "Drain: lead nw av",
+      "category": "drain",
+      "file": "run_lead_nw_av.glb",
+      "thumb": "thumbs/run_lead_nw_av.png",
+      "size": [
+        4.068,
+        1.676,
+        8.408
+      ],
+      "tris": 172,
+      "pivot_at": [
+        -51.0487,
+        -2.6764,
+        -32.8065
+      ]
+    },
+    {
+      "id": "run_lead_nw_side",
+      "label": "Drain: lead nw side",
+      "category": "drain",
+      "file": "run_lead_nw_side.glb",
+      "thumb": "thumbs/run_lead_nw_side.png",
+      "size": [
+        9.725,
+        1.676,
+        3.762
+      ],
+      "tris": 172,
+      "pivot_at": [
+        -48.0623,
+        -2.6764,
+        -35.2867
+      ]
+    },
+    {
+      "id": "run_lead_ne_av",
+      "label": "Drain: lead ne av",
+      "category": "drain",
+      "file": "run_lead_ne_av.glb",
+      "thumb": "thumbs/run_lead_ne_av.png",
+      "size": [
+        4.068,
+        1.676,
+        8.408
+      ],
+      "tris": 172,
+      "pivot_at": [
+        51.0487,
+        -2.6764,
+        -32.8065
+      ]
+    },
+    {
+      "id": "run_lead_ne_side",
+      "label": "Drain: lead ne side",
+      "category": "drain",
+      "file": "run_lead_ne_side.glb",
+      "thumb": "thumbs/run_lead_ne_side.png",
+      "size": [
+        9.725,
+        1.676,
+        3.762
+      ],
+      "tris": 172,
+      "pivot_at": [
+        48.0623,
+        -2.6764,
+        -35.2867
+      ]
+    },
+    {
+      "id": "run_lead_se_av",
+      "label": "Drain: lead se av",
+      "category": "drain",
+      "file": "run_lead_se_av.glb",
+      "thumb": "thumbs/run_lead_se_av.png",
+      "size": [
+        4.068,
+        1.676,
+        8.408
+      ],
+      "tris": 172,
+      "pivot_at": [
+        51.0487,
+        -2.6764,
+        32.8065
+      ]
+    },
+    {
+      "id": "run_lead_se_side",
+      "label": "Drain: lead se side",
+      "category": "drain",
+      "file": "run_lead_se_side.glb",
+      "thumb": "thumbs/run_lead_se_side.png",
+      "size": [
+        9.725,
+        1.676,
+        3.762
+      ],
+      "tris": 172,
+      "pivot_at": [
+        48.0623,
+        -2.6764,
+        35.2867
+      ]
+    },
+    {
+      "id": "run_lead_sw_av",
+      "label": "Drain: lead sw av",
+      "category": "drain",
+      "file": "run_lead_sw_av.glb",
+      "thumb": "thumbs/run_lead_sw_av.png",
+      "size": [
+        4.068,
+        1.676,
+        8.408
+      ],
+      "tris": 172,
+      "pivot_at": [
+        -51.0487,
+        -2.6764,
+        32.8065
+      ]
+    },
+    {
+      "id": "run_lead_sw_side",
+      "label": "Drain: lead sw side",
+      "category": "drain",
+      "file": "run_lead_sw_side.glb",
+      "thumb": "thumbs/run_lead_sw_side.png",
+      "size": [
+        9.725,
+        1.676,
+        3.762
+      ],
+      "tris": 172,
+      "pivot_at": [
+        -48.0623,
+        -2.6764,
+        35.2867
+      ]
+    },
+    {
+      "id": "run_west_bays_00_water_w",
+      "label": "Cold: west bays",
+      "category": "cold",
+      "file": "run_west_bays_00_water_w.glb",
+      "thumb": "thumbs/run_west_bays_00_water_w.png",
+      "size": [
+        11.583,
+        0.23,
+        0.164
+      ],
+      "tris": 176,
+      "pivot_at": [
+        -50.5833,
+        -1.5302,
+        -27.45
+      ]
+    },
+    {
+      "id": "run_west_bays_01_water_w",
+      "label": "Cold: west bays",
+      "category": "cold",
+      "file": "run_west_bays_01_water_w.glb",
+      "thumb": "thumbs/run_west_bays_01_water_w.png",
+      "size": [
+        11.583,
+        0.23,
+        0.164
+      ],
+      "tris": 176,
+      "pivot_at": [
+        -50.5833,
+        -1.5302,
+        -19.95
+      ]
+    },
+    {
+      "id": "run_west_bays_02_water_w",
+      "label": "Cold: west bays",
+      "category": "cold",
+      "file": "run_west_bays_02_water_w.glb",
+      "thumb": "thumbs/run_west_bays_02_water_w.png",
+      "size": [
+        11.583,
+        0.23,
+        0.164
+      ],
+      "tris": 176,
+      "pivot_at": [
+        -50.5833,
+        -1.5302,
+        -12.45
+      ]
+    },
+    {
+      "id": "run_west_bays_03_water_w",
+      "label": "Cold: west bays",
+      "category": "cold",
+      "file": "run_west_bays_03_water_w.glb",
+      "thumb": "thumbs/run_west_bays_03_water_w.png",
+      "size": [
+        11.583,
+        0.23,
+        0.164
+      ],
+      "tris": 176,
+      "pivot_at": [
+        -50.5833,
+        -1.5302,
+        -4.95
+      ]
+    },
+    {
+      "id": "run_west_bays_04_water_w",
+      "label": "Cold: west bays",
+      "category": "cold",
+      "file": "run_west_bays_04_water_w.glb",
+      "thumb": "thumbs/run_west_bays_04_water_w.png",
+      "size": [
+        11.583,
+        0.23,
+        0.164
+      ],
+      "tris": 176,
+      "pivot_at": [
+        -50.5833,
+        -1.5302,
+        2.55
+      ]
+    },
+    {
+      "id": "run_west_bays_05_water_w",
+      "label": "Cold: west bays",
+      "category": "cold",
+      "file": "run_west_bays_05_water_w.glb",
+      "thumb": "thumbs/run_west_bays_05_water_w.png",
+      "size": [
+        11.583,
+        0.23,
+        0.164
+      ],
+      "tris": 176,
+      "pivot_at": [
+        -50.5833,
+        -1.5302,
+        10.05
+      ]
+    },
+    {
+      "id": "run_west_bays_06_water_w",
+      "label": "Cold: west bays",
+      "category": "cold",
+      "file": "run_west_bays_06_water_w.glb",
+      "thumb": "thumbs/run_west_bays_06_water_w.png",
+      "size": [
+        11.583,
+        0.23,
+        0.164
+      ],
+      "tris": 176,
+      "pivot_at": [
+        -50.5833,
+        -1.5302,
+        17.55
+      ]
+    },
+    {
+      "id": "run_west_bays_07_water_w",
+      "label": "Cold: west bays",
+      "category": "cold",
+      "file": "run_west_bays_07_water_w.glb",
+      "thumb": "thumbs/run_west_bays_07_water_w.png",
+      "size": [
+        11.583,
+        0.23,
+        0.164
+      ],
+      "tris": 176,
+      "pivot_at": [
+        -50.5833,
+        -1.5302,
+        25.05
+      ]
+    },
+    {
+      "id": "run_west_bays_00_sewer_w",
+      "label": "Drain: west bays",
+      "category": "drain",
+      "file": "run_west_bays_00_sewer_w.glb",
+      "thumb": "thumbs/run_west_bays_00_sewer_w.png",
+      "size": [
+        8.128,
+        1.191,
+        0.163
+      ],
+      "tris": 108,
+      "pivot_at": [
+        -48.8607,
+        -3.5911,
+        -25.05
+      ]
+    },
+    {
+      "id": "run_west_bays_01_sewer_w",
+      "label": "Drain: west bays",
+      "category": "drain",
+      "file": "run_west_bays_01_sewer_w.glb",
+      "thumb": "thumbs/run_west_bays_01_sewer_w.png",
+      "size": [
+        8.128,
+        1.191,
+        0.163
+      ],
+      "tris": 108,
+      "pivot_at": [
+        -48.8607,
+        -3.5911,
+        -17.55
+      ]
+    },
+    {
+      "id": "run_west_bays_02_sewer_w",
+      "label": "Drain: west bays",
+      "category": "drain",
+      "file": "run_west_bays_02_sewer_w.glb",
+      "thumb": "thumbs/run_west_bays_02_sewer_w.png",
+      "size": [
+        8.128,
+        1.191,
+        0.163
+      ],
+      "tris": 108,
+      "pivot_at": [
+        -48.8607,
+        -3.5911,
+        -10.05
+      ]
+    },
+    {
+      "id": "run_west_bays_03_sewer_w",
+      "label": "Drain: west bays",
+      "category": "drain",
+      "file": "run_west_bays_03_sewer_w.glb",
+      "thumb": "thumbs/run_west_bays_03_sewer_w.png",
+      "size": [
+        8.128,
+        1.191,
+        0.163
+      ],
+      "tris": 108,
+      "pivot_at": [
+        -48.8607,
+        -3.5911,
+        -2.55
+      ]
+    },
+    {
+      "id": "run_west_bays_04_sewer_w",
+      "label": "Drain: west bays",
+      "category": "drain",
+      "file": "run_west_bays_04_sewer_w.glb",
+      "thumb": "thumbs/run_west_bays_04_sewer_w.png",
+      "size": [
+        8.128,
+        1.191,
+        0.163
+      ],
+      "tris": 108,
+      "pivot_at": [
+        -48.8607,
+        -3.5911,
+        4.95
+      ]
+    },
+    {
+      "id": "run_west_bays_05_sewer_w",
+      "label": "Drain: west bays",
+      "category": "drain",
+      "file": "run_west_bays_05_sewer_w.glb",
+      "thumb": "thumbs/run_west_bays_05_sewer_w.png",
+      "size": [
+        8.128,
+        1.191,
+        0.163
+      ],
+      "tris": 108,
+      "pivot_at": [
+        -48.8607,
+        -3.5911,
+        12.45
+      ]
+    },
+    {
+      "id": "run_west_bays_06_sewer_w",
+      "label": "Drain: west bays",
+      "category": "drain",
+      "file": "run_west_bays_06_sewer_w.glb",
+      "thumb": "thumbs/run_west_bays_06_sewer_w.png",
+      "size": [
+        8.128,
+        1.191,
+        0.163
+      ],
+      "tris": 108,
+      "pivot_at": [
+        -48.8607,
+        -3.5911,
+        19.95
+      ]
+    },
+    {
+      "id": "run_west_bays_07_sewer_w",
+      "label": "Drain: west bays",
+      "category": "drain",
+      "file": "run_west_bays_07_sewer_w.glb",
+      "thumb": "thumbs/run_west_bays_07_sewer_w.png",
+      "size": [
+        8.128,
+        1.191,
+        0.163
+      ],
+      "tris": 108,
+      "pivot_at": [
+        -48.8607,
+        -3.5911,
+        27.45
+      ]
+    },
+    {
+      "id": "run_west_bays_00_gas_w",
+      "label": "Gas: west bays",
+      "category": "gas",
+      "file": "run_west_bays_00_gas_w.glb",
+      "thumb": "thumbs/run_west_bays_00_gas_w.png",
+      "size": [
+        5.28,
+        0.233,
+        0.178
+      ],
+      "tris": 176,
+      "pivot_at": [
+        -47.4276,
+        -1.1327,
+        -29.25
+      ]
+    },
+    {
+      "id": "run_west_bays_01_gas_w",
+      "label": "Gas: west bays",
+      "category": "gas",
+      "file": "run_west_bays_01_gas_w.glb",
+      "thumb": "thumbs/run_west_bays_01_gas_w.png",
+      "size": [
+        5.28,
+        0.233,
+        0.178
+      ],
+      "tris": 176,
+      "pivot_at": [
+        -47.4276,
+        -1.1327,
+        -21.75
+      ]
+    },
+    {
+      "id": "run_west_bays_02_gas_w",
+      "label": "Gas: west bays",
+      "category": "gas",
+      "file": "run_west_bays_02_gas_w.glb",
+      "thumb": "thumbs/run_west_bays_02_gas_w.png",
+      "size": [
+        5.28,
+        0.233,
+        0.178
+      ],
+      "tris": 176,
+      "pivot_at": [
+        -47.4276,
+        -1.1327,
+        -14.25
+      ]
+    },
+    {
+      "id": "run_west_bays_03_gas_w",
+      "label": "Gas: west bays",
+      "category": "gas",
+      "file": "run_west_bays_03_gas_w.glb",
+      "thumb": "thumbs/run_west_bays_03_gas_w.png",
+      "size": [
+        5.28,
+        0.233,
+        0.178
+      ],
+      "tris": 176,
+      "pivot_at": [
+        -47.4276,
+        -1.1327,
+        -6.75
+      ]
+    },
+    {
+      "id": "run_west_bays_04_gas_w",
+      "label": "Gas: west bays",
+      "category": "gas",
+      "file": "run_west_bays_04_gas_w.glb",
+      "thumb": "thumbs/run_west_bays_04_gas_w.png",
+      "size": [
+        5.28,
+        0.233,
+        0.178
+      ],
+      "tris": 176,
+      "pivot_at": [
+        -47.4276,
+        -1.1327,
+        0.75
+      ]
+    },
+    {
+      "id": "run_west_bays_05_gas_w",
+      "label": "Gas: west bays",
+      "category": "gas",
+      "file": "run_west_bays_05_gas_w.glb",
+      "thumb": "thumbs/run_west_bays_05_gas_w.png",
+      "size": [
+        5.28,
+        0.233,
+        0.178
+      ],
+      "tris": 176,
+      "pivot_at": [
+        -47.4276,
+        -1.1327,
+        8.25
+      ]
+    },
+    {
+      "id": "run_west_bays_06_gas_w",
+      "label": "Gas: west bays",
+      "category": "gas",
+      "file": "run_west_bays_06_gas_w.glb",
+      "thumb": "thumbs/run_west_bays_06_gas_w.png",
+      "size": [
+        5.28,
+        0.233,
+        0.178
+      ],
+      "tris": 176,
+      "pivot_at": [
+        -47.4276,
+        -1.1327,
+        15.75
+      ]
+    },
+    {
+      "id": "run_west_bays_07_gas_w",
+      "label": "Gas: west bays",
+      "category": "gas",
+      "file": "run_west_bays_07_gas_w.glb",
+      "thumb": "thumbs/run_west_bays_07_gas_w.png",
+      "size": [
+        5.28,
+        0.233,
+        0.178
+      ],
+      "tris": 176,
+      "pivot_at": [
+        -47.4276,
+        -1.1327,
+        23.25
+      ]
+    },
+    {
+      "id": "run_west_bays_00_power_w",
+      "label": "Power: west bays",
+      "category": "power",
+      "file": "run_west_bays_00_power_w.glb",
+      "thumb": "thumbs/run_west_bays_00_power_w.png",
+      "size": [
+        1.658,
+        0.281,
+        0.056
+      ],
+      "tris": 76,
+      "pivot_at": [
+        -45.6788,
+        -1.0,
+        -23.25
+      ]
+    },
+    {
+      "id": "run_west_bays_01_power_w",
+      "label": "Power: west bays",
+      "category": "power",
+      "file": "run_west_bays_01_power_w.glb",
+      "thumb": "thumbs/run_west_bays_01_power_w.png",
+      "size": [
+        1.658,
+        0.281,
+        0.056
+      ],
+      "tris": 76,
+      "pivot_at": [
+        -45.6788,
+        -1.0,
+        -15.75
+      ]
+    },
+    {
+      "id": "run_west_bays_02_power_w",
+      "label": "Power: west bays",
+      "category": "power",
+      "file": "run_west_bays_02_power_w.glb",
+      "thumb": "thumbs/run_west_bays_02_power_w.png",
+      "size": [
+        1.658,
+        0.281,
+        0.056
+      ],
+      "tris": 76,
+      "pivot_at": [
+        -45.6788,
+        -1.0,
+        -8.25
+      ]
+    },
+    {
+      "id": "run_west_bays_03_power_w",
+      "label": "Power: west bays",
+      "category": "power",
+      "file": "run_west_bays_03_power_w.glb",
+      "thumb": "thumbs/run_west_bays_03_power_w.png",
+      "size": [
+        1.658,
+        0.281,
+        0.056
+      ],
+      "tris": 76,
+      "pivot_at": [
+        -45.6788,
+        -1.0,
+        -0.75
+      ]
+    },
+    {
+      "id": "run_west_bays_04_power_w",
+      "label": "Power: west bays",
+      "category": "power",
+      "file": "run_west_bays_04_power_w.glb",
+      "thumb": "thumbs/run_west_bays_04_power_w.png",
+      "size": [
+        1.658,
+        0.281,
+        0.056
+      ],
+      "tris": 76,
+      "pivot_at": [
+        -45.6788,
+        -1.0,
+        6.75
+      ]
+    },
+    {
+      "id": "run_west_bays_05_power_w",
+      "label": "Power: west bays",
+      "category": "power",
+      "file": "run_west_bays_05_power_w.glb",
+      "thumb": "thumbs/run_west_bays_05_power_w.png",
+      "size": [
+        1.658,
+        0.281,
+        0.056
+      ],
+      "tris": 76,
+      "pivot_at": [
+        -45.6788,
+        -1.0,
+        14.25
+      ]
+    },
+    {
+      "id": "run_west_bays_06_power_w",
+      "label": "Power: west bays",
+      "category": "power",
+      "file": "run_west_bays_06_power_w.glb",
+      "thumb": "thumbs/run_west_bays_06_power_w.png",
+      "size": [
+        1.658,
+        0.281,
+        0.056
+      ],
+      "tris": 76,
+      "pivot_at": [
+        -45.6788,
+        -1.0,
+        21.75
+      ]
+    },
+    {
+      "id": "run_west_bays_07_power_w",
+      "label": "Power: west bays",
+      "category": "power",
+      "file": "run_west_bays_07_power_w.glb",
+      "thumb": "thumbs/run_west_bays_07_power_w.png",
+      "size": [
+        1.658,
+        0.281,
+        0.056
+      ],
+      "tris": 76,
+      "pivot_at": [
+        -45.6788,
+        -1.0,
+        29.25
+      ]
+    },
+    {
+      "id": "run_east_bays_00_water_e",
+      "label": "Cold: east bays",
+      "category": "cold",
+      "file": "run_east_bays_00_water_e.glb",
+      "thumb": "thumbs/run_east_bays_00_water_e.png",
+      "size": [
+        11.546,
+        0.23,
+        0.164
+      ],
+      "tris": 176,
+      "pivot_at": [
+        50.602,
+        -1.5302,
+        -25.05
+      ]
+    },
+    {
+      "id": "run_east_bays_01_water_e",
+      "label": "Cold: east bays",
+      "category": "cold",
+      "file": "run_east_bays_01_water_e.glb",
+      "thumb": "thumbs/run_east_bays_01_water_e.png",
+      "size": [
+        11.546,
+        0.23,
+        0.164
+      ],
+      "tris": 176,
+      "pivot_at": [
+        50.602,
+        -1.5302,
+        -17.55
+      ]
+    },
+    {
+      "id": "run_east_bays_02_water_e",
+      "label": "Cold: east bays",
+      "category": "cold",
+      "file": "run_east_bays_02_water_e.glb",
+      "thumb": "thumbs/run_east_bays_02_water_e.png",
+      "size": [
+        11.546,
+        0.23,
+        0.164
+      ],
+      "tris": 176,
+      "pivot_at": [
+        50.602,
+        -1.5302,
+        -10.05
+      ]
+    },
+    {
+      "id": "run_east_bays_03_water_e",
+      "label": "Cold: east bays",
+      "category": "cold",
+      "file": "run_east_bays_03_water_e.glb",
+      "thumb": "thumbs/run_east_bays_03_water_e.png",
+      "size": [
+        11.546,
+        0.23,
+        0.164
+      ],
+      "tris": 176,
+      "pivot_at": [
+        50.602,
+        -1.5302,
+        -2.55
+      ]
+    },
+    {
+      "id": "run_east_bays_04_water_e",
+      "label": "Cold: east bays",
+      "category": "cold",
+      "file": "run_east_bays_04_water_e.glb",
+      "thumb": "thumbs/run_east_bays_04_water_e.png",
+      "size": [
+        11.546,
+        0.23,
+        0.164
+      ],
+      "tris": 176,
+      "pivot_at": [
+        50.602,
+        -1.5302,
+        4.95
+      ]
+    },
+    {
+      "id": "run_east_bays_05_water_e",
+      "label": "Cold: east bays",
+      "category": "cold",
+      "file": "run_east_bays_05_water_e.glb",
+      "thumb": "thumbs/run_east_bays_05_water_e.png",
+      "size": [
+        11.546,
+        0.23,
+        0.164
+      ],
+      "tris": 176,
+      "pivot_at": [
+        50.602,
+        -1.5302,
+        12.45
+      ]
+    },
+    {
+      "id": "run_east_bays_06_water_e",
+      "label": "Cold: east bays",
+      "category": "cold",
+      "file": "run_east_bays_06_water_e.glb",
+      "thumb": "thumbs/run_east_bays_06_water_e.png",
+      "size": [
+        11.546,
+        0.23,
+        0.164
+      ],
+      "tris": 176,
+      "pivot_at": [
+        50.602,
+        -1.5302,
+        19.95
+      ]
+    },
+    {
+      "id": "run_east_bays_07_water_e",
+      "label": "Cold: east bays",
+      "category": "cold",
+      "file": "run_east_bays_07_water_e.glb",
+      "thumb": "thumbs/run_east_bays_07_water_e.png",
+      "size": [
+        11.546,
+        0.23,
+        0.164
+      ],
+      "tris": 176,
+      "pivot_at": [
+        50.602,
+        -1.5302,
+        27.45
+      ]
+    },
+    {
+      "id": "run_east_bays_00_sewer_e",
+      "label": "Drain: east bays",
+      "category": "drain",
+      "file": "run_east_bays_00_sewer_e.glb",
+      "thumb": "thumbs/run_east_bays_00_sewer_e.png",
+      "size": [
+        8.128,
+        1.191,
+        0.163
+      ],
+      "tris": 108,
+      "pivot_at": [
+        48.8607,
+        -3.5911,
+        -27.45
+      ]
+    },
+    {
+      "id": "run_east_bays_01_sewer_e",
+      "label": "Drain: east bays",
+      "category": "drain",
+      "file": "run_east_bays_01_sewer_e.glb",
+      "thumb": "thumbs/run_east_bays_01_sewer_e.png",
+      "size": [
+        8.128,
+        1.191,
+        0.163
+      ],
+      "tris": 108,
+      "pivot_at": [
+        48.8607,
+        -3.5911,
+        -19.95
+      ]
+    },
+    {
+      "id": "run_east_bays_02_sewer_e",
+      "label": "Drain: east bays",
+      "category": "drain",
+      "file": "run_east_bays_02_sewer_e.glb",
+      "thumb": "thumbs/run_east_bays_02_sewer_e.png",
+      "size": [
+        8.128,
+        1.191,
+        0.163
+      ],
+      "tris": 108,
+      "pivot_at": [
+        48.8607,
+        -3.5911,
+        -12.45
+      ]
+    },
+    {
+      "id": "run_east_bays_03_sewer_e",
+      "label": "Drain: east bays",
+      "category": "drain",
+      "file": "run_east_bays_03_sewer_e.glb",
+      "thumb": "thumbs/run_east_bays_03_sewer_e.png",
+      "size": [
+        8.128,
+        1.191,
+        0.163
+      ],
+      "tris": 108,
+      "pivot_at": [
+        48.8607,
+        -3.5911,
+        -4.95
+      ]
+    },
+    {
+      "id": "run_east_bays_04_sewer_e",
+      "label": "Drain: east bays",
+      "category": "drain",
+      "file": "run_east_bays_04_sewer_e.glb",
+      "thumb": "thumbs/run_east_bays_04_sewer_e.png",
+      "size": [
+        8.128,
+        1.191,
+        0.163
+      ],
+      "tris": 108,
+      "pivot_at": [
+        48.8607,
+        -3.5911,
+        2.55
+      ]
+    },
+    {
+      "id": "run_east_bays_05_sewer_e",
+      "label": "Drain: east bays",
+      "category": "drain",
+      "file": "run_east_bays_05_sewer_e.glb",
+      "thumb": "thumbs/run_east_bays_05_sewer_e.png",
+      "size": [
+        8.128,
+        1.191,
+        0.163
+      ],
+      "tris": 108,
+      "pivot_at": [
+        48.8607,
+        -3.5911,
+        10.05
+      ]
+    },
+    {
+      "id": "run_east_bays_06_sewer_e",
+      "label": "Drain: east bays",
+      "category": "drain",
+      "file": "run_east_bays_06_sewer_e.glb",
+      "thumb": "thumbs/run_east_bays_06_sewer_e.png",
+      "size": [
+        8.128,
+        1.191,
+        0.163
+      ],
+      "tris": 108,
+      "pivot_at": [
+        48.8607,
+        -3.5911,
+        17.55
+      ]
+    },
+    {
+      "id": "run_east_bays_07_sewer_e",
+      "label": "Drain: east bays",
+      "category": "drain",
+      "file": "run_east_bays_07_sewer_e.glb",
+      "thumb": "thumbs/run_east_bays_07_sewer_e.png",
+      "size": [
+        8.128,
+        1.191,
+        0.163
+      ],
+      "tris": 108,
+      "pivot_at": [
+        48.8607,
+        -3.5911,
+        25.05
+      ]
+    },
+    {
+      "id": "run_east_bays_00_gas_e",
+      "label": "Gas: east bays",
+      "category": "gas",
+      "file": "run_east_bays_00_gas_e.glb",
+      "thumb": "thumbs/run_east_bays_00_gas_e.png",
+      "size": [
+        5.242,
+        0.233,
+        0.178
+      ],
+      "tris": 176,
+      "pivot_at": [
+        47.4464,
+        -1.1327,
+        -23.25
+      ]
+    },
+    {
+      "id": "run_east_bays_01_gas_e",
+      "label": "Gas: east bays",
+      "category": "gas",
+      "file": "run_east_bays_01_gas_e.glb",
+      "thumb": "thumbs/run_east_bays_01_gas_e.png",
+      "size": [
+        5.242,
+        0.233,
+        0.178
+      ],
+      "tris": 176,
+      "pivot_at": [
+        47.4464,
+        -1.1327,
+        -15.75
+      ]
+    },
+    {
+      "id": "run_east_bays_02_gas_e",
+      "label": "Gas: east bays",
+      "category": "gas",
+      "file": "run_east_bays_02_gas_e.glb",
+      "thumb": "thumbs/run_east_bays_02_gas_e.png",
+      "size": [
+        5.242,
+        0.233,
+        0.178
+      ],
+      "tris": 176,
+      "pivot_at": [
+        47.4464,
+        -1.1327,
+        -8.25
+      ]
+    },
+    {
+      "id": "run_east_bays_03_gas_e",
+      "label": "Gas: east bays",
+      "category": "gas",
+      "file": "run_east_bays_03_gas_e.glb",
+      "thumb": "thumbs/run_east_bays_03_gas_e.png",
+      "size": [
+        5.242,
+        0.233,
+        0.178
+      ],
+      "tris": 176,
+      "pivot_at": [
+        47.4464,
+        -1.1327,
+        -0.75
+      ]
+    },
+    {
+      "id": "run_east_bays_04_gas_e",
+      "label": "Gas: east bays",
+      "category": "gas",
+      "file": "run_east_bays_04_gas_e.glb",
+      "thumb": "thumbs/run_east_bays_04_gas_e.png",
+      "size": [
+        5.242,
+        0.233,
+        0.178
+      ],
+      "tris": 176,
+      "pivot_at": [
+        47.4464,
+        -1.1327,
+        6.75
+      ]
+    },
+    {
+      "id": "run_east_bays_05_gas_e",
+      "label": "Gas: east bays",
+      "category": "gas",
+      "file": "run_east_bays_05_gas_e.glb",
+      "thumb": "thumbs/run_east_bays_05_gas_e.png",
+      "size": [
+        5.242,
+        0.233,
+        0.178
+      ],
+      "tris": 176,
+      "pivot_at": [
+        47.4464,
+        -1.1327,
+        14.25
+      ]
+    },
+    {
+      "id": "run_east_bays_06_gas_e",
+      "label": "Gas: east bays",
+      "category": "gas",
+      "file": "run_east_bays_06_gas_e.glb",
+      "thumb": "thumbs/run_east_bays_06_gas_e.png",
+      "size": [
+        5.242,
+        0.233,
+        0.178
+      ],
+      "tris": 176,
+      "pivot_at": [
+        47.4464,
+        -1.1327,
+        21.75
+      ]
+    },
+    {
+      "id": "run_east_bays_07_gas_e",
+      "label": "Gas: east bays",
+      "category": "gas",
+      "file": "run_east_bays_07_gas_e.glb",
+      "thumb": "thumbs/run_east_bays_07_gas_e.png",
+      "size": [
+        5.242,
+        0.233,
+        0.178
+      ],
+      "tris": 176,
+      "pivot_at": [
+        47.4464,
+        -1.1327,
+        29.25
+      ]
+    },
+    {
+      "id": "run_east_bays_00_power_e",
+      "label": "Power: east bays",
+      "category": "power",
+      "file": "run_east_bays_00_power_e.glb",
+      "thumb": "thumbs/run_east_bays_00_power_e.png",
+      "size": [
+        1.658,
+        0.281,
+        0.056
+      ],
+      "tris": 76,
+      "pivot_at": [
+        45.6788,
+        -1.0,
+        -29.25
+      ]
+    },
+    {
+      "id": "run_east_bays_01_power_e",
+      "label": "Power: east bays",
+      "category": "power",
+      "file": "run_east_bays_01_power_e.glb",
+      "thumb": "thumbs/run_east_bays_01_power_e.png",
+      "size": [
+        1.658,
+        0.281,
+        0.056
+      ],
+      "tris": 76,
+      "pivot_at": [
+        45.6788,
+        -1.0,
+        -21.75
+      ]
+    },
+    {
+      "id": "run_east_bays_02_power_e",
+      "label": "Power: east bays",
+      "category": "power",
+      "file": "run_east_bays_02_power_e.glb",
+      "thumb": "thumbs/run_east_bays_02_power_e.png",
+      "size": [
+        1.658,
+        0.281,
+        0.056
+      ],
+      "tris": 76,
+      "pivot_at": [
+        45.6788,
+        -1.0,
+        -14.25
+      ]
+    },
+    {
+      "id": "run_east_bays_03_power_e",
+      "label": "Power: east bays",
+      "category": "power",
+      "file": "run_east_bays_03_power_e.glb",
+      "thumb": "thumbs/run_east_bays_03_power_e.png",
+      "size": [
+        1.658,
+        0.281,
+        0.056
+      ],
+      "tris": 76,
+      "pivot_at": [
+        45.6788,
+        -1.0,
+        -6.75
+      ]
+    },
+    {
+      "id": "run_east_bays_04_power_e",
+      "label": "Power: east bays",
+      "category": "power",
+      "file": "run_east_bays_04_power_e.glb",
+      "thumb": "thumbs/run_east_bays_04_power_e.png",
+      "size": [
+        1.658,
+        0.281,
+        0.056
+      ],
+      "tris": 76,
+      "pivot_at": [
+        45.6788,
+        -1.0,
+        0.75
+      ]
+    },
+    {
+      "id": "run_east_bays_05_power_e",
+      "label": "Power: east bays",
+      "category": "power",
+      "file": "run_east_bays_05_power_e.glb",
+      "thumb": "thumbs/run_east_bays_05_power_e.png",
+      "size": [
+        1.658,
+        0.281,
+        0.056
+      ],
+      "tris": 76,
+      "pivot_at": [
+        45.6788,
+        -1.0,
+        8.25
+      ]
+    },
+    {
+      "id": "run_east_bays_06_power_e",
+      "label": "Power: east bays",
+      "category": "power",
+      "file": "run_east_bays_06_power_e.glb",
+      "thumb": "thumbs/run_east_bays_06_power_e.png",
+      "size": [
+        1.658,
+        0.281,
+        0.056
+      ],
+      "tris": 76,
+      "pivot_at": [
+        45.6788,
+        -1.0,
+        15.75
+      ]
+    },
+    {
+      "id": "run_east_bays_07_power_e",
+      "label": "Power: east bays",
+      "category": "power",
+      "file": "run_east_bays_07_power_e.glb",
+      "thumb": "thumbs/run_east_bays_07_power_e.png",
+      "size": [
+        1.658,
+        0.281,
+        0.056
+      ],
+      "tris": 76,
+      "pivot_at": [
+        45.6788,
+        -1.0,
+        23.25
+      ]
+    },
+    {
+      "id": "run_north_bays_00_water_n",
+      "label": "Cold: north bays",
+      "category": "cold",
+      "file": "run_north_bays_00_water_n.glb",
+      "thumb": "thumbs/run_north_bays_00_water_n.png",
+      "size": [
+        0.135,
+        0.23,
+        10.544
+      ],
+      "tris": 176,
+      "pivot_at": [
+        -12.7312,
+        -1.5302,
+        -35.0682
+      ]
+    },
+    {
+      "id": "run_north_bays_01_water_n",
+      "label": "Cold: north bays",
+      "category": "cold",
+      "file": "run_north_bays_01_water_n.glb",
+      "thumb": "thumbs/run_north_bays_01_water_n.png",
+      "size": [
+        0.135,
+        0.23,
+        10.544
+      ],
+      "tris": 176,
+      "pivot_at": [
+        -6.7312,
+        -1.5302,
+        -35.0682
+      ]
+    },
+    {
+      "id": "run_north_bays_02_water_n",
+      "label": "Cold: north bays",
+      "category": "cold",
+      "file": "run_north_bays_02_water_n.glb",
+      "thumb": "thumbs/run_north_bays_02_water_n.png",
+      "size": [
+        0.135,
+        0.23,
+        10.544
+      ],
+      "tris": 176,
+      "pivot_at": [
+        -0.7312,
+        -1.5302,
+        -35.0682
+      ]
+    },
+    {
+      "id": "run_north_bays_03_water_n",
+      "label": "Cold: north bays",
+      "category": "cold",
+      "file": "run_north_bays_03_water_n.glb",
+      "thumb": "thumbs/run_north_bays_03_water_n.png",
+      "size": [
+        0.135,
+        0.23,
+        10.544
+      ],
+      "tris": 176,
+      "pivot_at": [
+        5.2688,
+        -1.5302,
+        -35.0682
+      ]
+    },
+    {
+      "id": "run_north_bays_04_water_n",
+      "label": "Cold: north bays",
+      "category": "cold",
+      "file": "run_north_bays_04_water_n.glb",
+      "thumb": "thumbs/run_north_bays_04_water_n.png",
+      "size": [
+        0.135,
+        0.23,
+        10.544
+      ],
+      "tris": 176,
+      "pivot_at": [
+        11.2688,
+        -1.5302,
+        -35.0682
+      ]
+    },
+    {
+      "id": "run_north_bays_00_sewer_n",
+      "label": "Drain: north bays",
+      "category": "drain",
+      "file": "run_north_bays_00_sewer_n.glb",
+      "thumb": "thumbs/run_north_bays_00_sewer_n.png",
+      "size": [
+        0.163,
+        1.191,
+        7.214
+      ],
+      "tris": 108,
+      "pivot_at": [
+        -10.35,
+        -3.5911,
+        -33.4035
+      ]
+    },
+    {
+      "id": "run_north_bays_01_sewer_n",
+      "label": "Drain: north bays",
+      "category": "drain",
+      "file": "run_north_bays_01_sewer_n.glb",
+      "thumb": "thumbs/run_north_bays_01_sewer_n.png",
+      "size": [
+        0.163,
+        1.191,
+        7.214
+      ],
+      "tris": 108,
+      "pivot_at": [
+        -4.35,
+        -3.5911,
+        -33.4035
+      ]
+    },
+    {
+      "id": "run_north_bays_02_sewer_n",
+      "label": "Drain: north bays",
+      "category": "drain",
+      "file": "run_north_bays_02_sewer_n.glb",
+      "thumb": "thumbs/run_north_bays_02_sewer_n.png",
+      "size": [
+        0.163,
+        1.191,
+        7.214
+      ],
+      "tris": 108,
+      "pivot_at": [
+        1.65,
+        -3.5911,
+        -33.4035
+      ]
+    },
+    {
+      "id": "run_north_bays_03_sewer_n",
+      "label": "Drain: north bays",
+      "category": "drain",
+      "file": "run_north_bays_03_sewer_n.glb",
+      "thumb": "thumbs/run_north_bays_03_sewer_n.png",
+      "size": [
+        0.163,
+        1.191,
+        7.214
+      ],
+      "tris": 108,
+      "pivot_at": [
+        7.65,
+        -3.5911,
+        -33.4035
+      ]
+    },
+    {
+      "id": "run_north_bays_04_sewer_n",
+      "label": "Drain: north bays",
+      "category": "drain",
+      "file": "run_north_bays_04_sewer_n.glb",
+      "thumb": "thumbs/run_north_bays_04_sewer_n.png",
+      "size": [
+        0.163,
+        1.191,
+        7.214
+      ],
+      "tris": 108,
+      "pivot_at": [
+        13.65,
+        -3.5911,
+        -33.4035
+      ]
+    },
+    {
+      "id": "run_north_bays_00_gas_n",
+      "label": "Gas: north bays",
+      "category": "gas",
+      "file": "run_north_bays_00_gas_n.glb",
+      "thumb": "thumbs/run_north_bays_00_gas_n.png",
+      "size": [
+        0.143,
+        0.233,
+        4.289
+      ],
+      "tris": 176,
+      "pivot_at": [
+        -9.3811,
+        -1.1327,
+        -31.9336
+      ]
+    },
+    {
+      "id": "run_north_bays_01_gas_n",
+      "label": "Gas: north bays",
+      "category": "gas",
+      "file": "run_north_bays_01_gas_n.glb",
+      "thumb": "thumbs/run_north_bays_01_gas_n.png",
+      "size": [
+        0.143,
+        0.233,
+        4.289
+      ],
+      "tris": 176,
+      "pivot_at": [
+        -3.3811,
+        -1.1327,
+        -31.9336
+      ]
+    },
+    {
+      "id": "run_north_bays_02_gas_n",
+      "label": "Gas: north bays",
+      "category": "gas",
+      "file": "run_north_bays_02_gas_n.glb",
+      "thumb": "thumbs/run_north_bays_02_gas_n.png",
+      "size": [
+        0.143,
+        0.233,
+        4.289
+      ],
+      "tris": 176,
+      "pivot_at": [
+        2.6189,
+        -1.1327,
+        -31.9336
+      ]
+    },
+    {
+      "id": "run_north_bays_03_gas_n",
+      "label": "Gas: north bays",
+      "category": "gas",
+      "file": "run_north_bays_03_gas_n.glb",
+      "thumb": "thumbs/run_north_bays_03_gas_n.png",
+      "size": [
+        0.143,
+        0.233,
+        4.289
+      ],
+      "tris": 176,
+      "pivot_at": [
+        8.6189,
+        -1.1327,
+        -31.9336
+      ]
+    },
+    {
+      "id": "run_north_bays_04_gas_n",
+      "label": "Gas: north bays",
+      "category": "gas",
+      "file": "run_north_bays_04_gas_n.glb",
+      "thumb": "thumbs/run_north_bays_04_gas_n.png",
+      "size": [
+        0.143,
+        0.233,
+        4.289
+      ],
+      "tris": 176,
+      "pivot_at": [
+        14.6189,
+        -1.1327,
+        -31.9336
+      ]
+    },
+    {
+      "id": "run_north_bays_00_power_n",
+      "label": "Power: north bays",
+      "category": "power",
+      "file": "run_north_bays_00_power_n.glb",
+      "thumb": "thumbs/run_north_bays_00_power_n.png",
+      "size": [
+        0.056,
+        0.281,
+        1.048
+      ],
+      "tris": 76,
+      "pivot_at": [
+        -14.6,
+        -1.0,
+        -30.374
+      ]
+    },
+    {
+      "id": "run_north_bays_01_power_n",
+      "label": "Power: north bays",
+      "category": "power",
+      "file": "run_north_bays_01_power_n.glb",
+      "thumb": "thumbs/run_north_bays_01_power_n.png",
+      "size": [
+        0.056,
+        0.281,
+        1.048
+      ],
+      "tris": 76,
+      "pivot_at": [
+        -8.6,
+        -1.0,
+        -30.374
+      ]
+    },
+    {
+      "id": "run_north_bays_02_power_n",
+      "label": "Power: north bays",
+      "category": "power",
+      "file": "run_north_bays_02_power_n.glb",
+      "thumb": "thumbs/run_north_bays_02_power_n.png",
+      "size": [
+        0.056,
+        0.281,
+        1.048
+      ],
+      "tris": 76,
+      "pivot_at": [
+        -2.6,
+        -1.0,
+        -30.374
+      ]
+    },
+    {
+      "id": "run_north_bays_03_power_n",
+      "label": "Power: north bays",
+      "category": "power",
+      "file": "run_north_bays_03_power_n.glb",
+      "thumb": "thumbs/run_north_bays_03_power_n.png",
+      "size": [
+        0.056,
+        0.281,
+        1.048
+      ],
+      "tris": 76,
+      "pivot_at": [
+        3.4,
+        -1.0,
+        -30.374
+      ]
+    },
+    {
+      "id": "run_north_bays_04_power_n",
+      "label": "Power: north bays",
+      "category": "power",
+      "file": "run_north_bays_04_power_n.glb",
+      "thumb": "thumbs/run_north_bays_04_power_n.png",
+      "size": [
+        0.056,
+        0.281,
+        1.048
+      ],
+      "tris": 76,
+      "pivot_at": [
+        9.4,
+        -1.0,
+        -30.374
+      ]
+    },
+    {
+      "id": "run_south_bays_00_water_s",
+      "label": "Cold: south bays",
+      "category": "cold",
+      "file": "run_south_bays_00_water_s.glb",
+      "thumb": "thumbs/run_south_bays_00_water_s.png",
+      "size": [
+        0.135,
+        0.23,
+        10.544
+      ],
+      "tris": 176,
+      "pivot_at": [
+        -12.4312,
+        -1.5302,
+        35.0682
+      ]
+    },
+    {
+      "id": "run_south_bays_01_water_s",
+      "label": "Cold: south bays",
+      "category": "cold",
+      "file": "run_south_bays_01_water_s.glb",
+      "thumb": "thumbs/run_south_bays_01_water_s.png",
+      "size": [
+        0.135,
+        0.23,
+        10.544
+      ],
+      "tris": 176,
+      "pivot_at": [
+        -4.9312,
+        -1.5302,
+        35.0682
+      ]
+    },
+    {
+      "id": "run_south_bays_02_water_s",
+      "label": "Cold: south bays",
+      "category": "cold",
+      "file": "run_south_bays_02_water_s.glb",
+      "thumb": "thumbs/run_south_bays_02_water_s.png",
+      "size": [
+        0.135,
+        0.23,
+        10.544
+      ],
+      "tris": 176,
+      "pivot_at": [
+        2.5688,
+        -1.5302,
+        35.0682
+      ]
+    },
+    {
+      "id": "run_south_bays_03_water_s",
+      "label": "Cold: south bays",
+      "category": "cold",
+      "file": "run_south_bays_03_water_s.glb",
+      "thumb": "thumbs/run_south_bays_03_water_s.png",
+      "size": [
+        0.135,
+        0.23,
+        10.544
+      ],
+      "tris": 176,
+      "pivot_at": [
+        10.0688,
+        -1.5302,
+        35.0682
+      ]
+    },
+    {
+      "id": "run_south_bays_00_sewer_s",
+      "label": "Drain: south bays",
+      "category": "drain",
+      "file": "run_south_bays_00_sewer_s.glb",
+      "thumb": "thumbs/run_south_bays_00_sewer_s.png",
+      "size": [
+        0.163,
+        1.191,
+        7.214
+      ],
+      "tris": 108,
+      "pivot_at": [
+        -10.05,
+        -3.5911,
+        33.4035
+      ]
+    },
+    {
+      "id": "run_south_bays_01_sewer_s",
+      "label": "Drain: south bays",
+      "category": "drain",
+      "file": "run_south_bays_01_sewer_s.glb",
+      "thumb": "thumbs/run_south_bays_01_sewer_s.png",
+      "size": [
+        0.163,
+        1.191,
+        7.214
+      ],
+      "tris": 108,
+      "pivot_at": [
+        -2.55,
+        -3.5911,
+        33.4035
+      ]
+    },
+    {
+      "id": "run_south_bays_02_sewer_s",
+      "label": "Drain: south bays",
+      "category": "drain",
+      "file": "run_south_bays_02_sewer_s.glb",
+      "thumb": "thumbs/run_south_bays_02_sewer_s.png",
+      "size": [
+        0.163,
+        1.191,
+        7.214
+      ],
+      "tris": 108,
+      "pivot_at": [
+        4.95,
+        -3.5911,
+        33.4035
+      ]
+    },
+    {
+      "id": "run_south_bays_03_sewer_s",
+      "label": "Drain: south bays",
+      "category": "drain",
+      "file": "run_south_bays_03_sewer_s.glb",
+      "thumb": "thumbs/run_south_bays_03_sewer_s.png",
+      "size": [
+        0.163,
+        1.191,
+        7.214
+      ],
+      "tris": 108,
+      "pivot_at": [
+        12.45,
+        -3.5911,
+        33.4035
+      ]
+    },
+    {
+      "id": "run_south_bays_00_gas_s",
+      "label": "Gas: south bays",
+      "category": "gas",
+      "file": "run_south_bays_00_gas_s.glb",
+      "thumb": "thumbs/run_south_bays_00_gas_s.png",
+      "size": [
+        0.143,
+        0.233,
+        4.289
+      ],
+      "tris": 176,
+      "pivot_at": [
+        -14.2311,
+        -1.1327,
+        31.9336
+      ]
+    },
+    {
+      "id": "run_south_bays_01_gas_s",
+      "label": "Gas: south bays",
+      "category": "gas",
+      "file": "run_south_bays_01_gas_s.glb",
+      "thumb": "thumbs/run_south_bays_01_gas_s.png",
+      "size": [
+        0.143,
+        0.233,
+        4.289
+      ],
+      "tris": 176,
+      "pivot_at": [
+        -6.7311,
+        -1.1327,
+        31.9336
+      ]
+    },
+    {
+      "id": "run_south_bays_02_gas_s",
+      "label": "Gas: south bays",
+      "category": "gas",
+      "file": "run_south_bays_02_gas_s.glb",
+      "thumb": "thumbs/run_south_bays_02_gas_s.png",
+      "size": [
+        0.143,
+        0.233,
+        4.289
+      ],
+      "tris": 176,
+      "pivot_at": [
+        0.7689,
+        -1.1327,
+        31.9336
+      ]
+    },
+    {
+      "id": "run_south_bays_03_gas_s",
+      "label": "Gas: south bays",
+      "category": "gas",
+      "file": "run_south_bays_03_gas_s.glb",
+      "thumb": "thumbs/run_south_bays_03_gas_s.png",
+      "size": [
+        0.143,
+        0.233,
+        4.289
+      ],
+      "tris": 176,
+      "pivot_at": [
+        8.2689,
+        -1.1327,
+        31.9336
+      ]
+    },
+    {
+      "id": "run_south_bays_00_power_s",
+      "label": "Power: south bays",
+      "category": "power",
+      "file": "run_south_bays_00_power_s.glb",
+      "thumb": "thumbs/run_south_bays_00_power_s.png",
+      "size": [
+        0.056,
+        0.281,
+        1.048
+      ],
+      "tris": 76,
+      "pivot_at": [
+        -8.25,
+        -1.0,
+        30.374
+      ]
+    },
+    {
+      "id": "run_south_bays_01_power_s",
+      "label": "Power: south bays",
+      "category": "power",
+      "file": "run_south_bays_01_power_s.glb",
+      "thumb": "thumbs/run_south_bays_01_power_s.png",
+      "size": [
+        0.056,
+        0.281,
+        1.048
+      ],
+      "tris": 76,
+      "pivot_at": [
+        -0.75,
+        -1.0,
+        30.374
+      ]
+    },
+    {
+      "id": "run_south_bays_02_power_s",
+      "label": "Power: south bays",
+      "category": "power",
+      "file": "run_south_bays_02_power_s.glb",
+      "thumb": "thumbs/run_south_bays_02_power_s.png",
+      "size": [
+        0.056,
+        0.281,
+        1.048
+      ],
+      "tris": 76,
+      "pivot_at": [
+        6.75,
+        -1.0,
+        30.374
+      ]
+    },
+    {
+      "id": "run_south_bays_03_power_s",
+      "label": "Power: south bays",
+      "category": "power",
+      "file": "run_south_bays_03_power_s.glb",
+      "thumb": "thumbs/run_south_bays_03_power_s.png",
+      "size": [
+        0.056,
+        0.281,
+        1.048
+      ],
+      "tris": 76,
+      "pivot_at": [
+        14.25,
+        -1.0,
+        30.374
+      ]
+    },
+    {
+      "id": "run_hydrants_n_00_hydrant_n",
+      "label": "Cold: hydrants n",
+      "category": "cold",
+      "file": "run_hydrants_n_00_hydrant_n.glb",
+      "thumb": "thumbs/run_hydrants_n_00_hydrant_n.png",
+      "size": [
+        0.494,
+        0.344,
+        7.842
+      ],
+      "tris": 188,
+      "pivot_at": [
+        -39.8,
+        -1.6545,
+        -36.4192
+      ]
+    },
+    {
+      "id": "run_hydrants_n_01_hydrant_n",
+      "label": "Cold: hydrants n",
+      "category": "cold",
+      "file": "run_hydrants_n_01_hydrant_n.glb",
+      "thumb": "thumbs/run_hydrants_n_01_hydrant_n.png",
+      "size": [
+        0.494,
+        0.344,
+        7.842
+      ],
+      "tris": 188,
+      "pivot_at": [
+        39.8,
+        -1.6545,
+        -36.4192
+      ]
+    },
+    {
+      "id": "run_hydrants_s_00_hydrant_s",
+      "label": "Cold: hydrants s",
+      "category": "cold",
+      "file": "run_hydrants_s_00_hydrant_s.glb",
+      "thumb": "thumbs/run_hydrants_s_00_hydrant_s.png",
+      "size": [
+        0.494,
+        0.344,
+        7.842
+      ],
+      "tris": 188,
+      "pivot_at": [
+        39.8,
+        -1.6545,
+        36.4192
+      ]
+    },
+    {
+      "id": "run_hydrants_s_01_hydrant_s",
+      "label": "Cold: hydrants s",
+      "category": "cold",
+      "file": "run_hydrants_s_01_hydrant_s.glb",
+      "thumb": "thumbs/run_hydrants_s_01_hydrant_s.png",
+      "size": [
+        0.494,
+        0.344,
+        7.842
+      ],
+      "tris": 188,
+      "pivot_at": [
+        -39.8,
+        -1.6545,
+        36.4192
+      ]
+    },
+    {
+      "id": "run_lamps_w_00_poles_w",
+      "label": "Power: lamps w",
+      "category": "power",
+      "file": "run_lamps_w_00_poles_w.glb",
+      "thumb": "thumbs/run_lamps_w_00_poles_w.png",
+      "size": [
+        1.615,
+        0.317,
+        0.031
+      ],
+      "tris": 76,
+      "pivot_at": [
+        -47.3152,
+        -0.7671,
+        -0.0
+      ]
+    },
+    {
+      "id": "run_lamps_w_01_poles_w",
+      "label": "Power: lamps w",
+      "category": "power",
+      "file": "run_lamps_w_01_poles_w.glb",
+      "thumb": "thumbs/run_lamps_w_01_poles_w.png",
+      "size": [
+        1.665,
+        0.317,
+        0.03
+      ],
+      "tris": 76,
+      "pivot_at": [
+        -47.3402,
+        -0.7671,
+        30.5
+      ]
+    },
+    {
+      "id": "run_signals_w_00_poles_w",
+      "label": "Power: signals w",
+      "category": "power",
+      "file": "run_signals_w_00_poles_w.glb",
+      "thumb": "thumbs/run_signals_w_00_poles_w.png",
+      "size": [
+        1.675,
+        0.317,
+        0.03
+      ],
+      "tris": 76,
+      "pivot_at": [
+        -47.3449,
+        -0.7671,
+        -30.42
+      ]
+    },
+    {
+      "id": "run_lamps_e_00_poles_e",
+      "label": "Power: lamps e",
+      "category": "power",
+      "file": "run_lamps_e_00_poles_e.glb",
+      "thumb": "thumbs/run_lamps_e_00_poles_e.png",
+      "size": [
+        1.615,
+        0.317,
+        0.031
+      ],
+      "tris": 76,
+      "pivot_at": [
+        47.3152,
+        -0.7671,
+        -0.0
+      ]
+    },
+    {
+      "id": "run_lamps_e_01_poles_e",
+      "label": "Power: lamps e",
+      "category": "power",
+      "file": "run_lamps_e_01_poles_e.glb",
+      "thumb": "thumbs/run_lamps_e_01_poles_e.png",
+      "size": [
+        1.665,
+        0.317,
+        0.03
+      ],
+      "tris": 76,
+      "pivot_at": [
+        47.3402,
+        -0.7671,
+        -30.5
+      ]
+    },
+    {
+      "id": "run_signals_e_00_poles_e",
+      "label": "Power: signals e",
+      "category": "power",
+      "file": "run_signals_e_00_poles_e.glb",
+      "thumb": "thumbs/run_signals_e_00_poles_e.png",
+      "size": [
+        1.675,
+        0.317,
+        0.03
+      ],
+      "tris": 76,
+      "pivot_at": [
+        47.3449,
+        -0.7671,
+        30.42
+      ]
+    },
+    {
+      "id": "run_lamps_n_00_poles_n",
+      "label": "Power: lamps n",
+      "category": "power",
+      "file": "run_lamps_n_00_poles_n.glb",
+      "thumb": "thumbs/run_lamps_n_00_poles_n.png",
+      "size": [
+        0.031,
+        0.317,
+        1.615
+      ],
+      "tris": 76,
+      "pivot_at": [
+        0.5,
+        -0.7671,
+        -31.7056
+      ]
+    },
+    {
+      "id": "run_lamps_n_01_poles_n",
+      "label": "Power: lamps n",
+      "category": "power",
+      "file": "run_lamps_n_01_poles_n.glb",
+      "thumb": "thumbs/run_lamps_n_01_poles_n.png",
+      "size": [
+        0.031,
+        0.317,
+        1.665
+      ],
+      "tris": 76,
+      "pivot_at": [
+        -45.05,
+        -0.7671,
+        -31.7306
+      ]
+    },
+    {
+      "id": "run_signals_n_00_poles_n",
+      "label": "Power: signals n",
+      "category": "power",
+      "file": "run_signals_n_00_poles_n.glb",
+      "thumb": "thumbs/run_signals_n_00_poles_n.png",
+      "size": [
+        0.031,
+        0.317,
+        1.675
+      ],
+      "tris": 76,
+      "pivot_at": [
+        45.42,
+        -0.7671,
+        -31.7353
+      ]
+    },
+    {
+      "id": "run_lamps_s_00_poles_s",
+      "label": "Power: lamps s",
+      "category": "power",
+      "file": "run_lamps_s_00_poles_s.glb",
+      "thumb": "thumbs/run_lamps_s_00_poles_s.png",
+      "size": [
+        0.031,
+        0.317,
+        1.615
+      ],
+      "tris": 76,
+      "pivot_at": [
+        0.0,
+        -0.7671,
+        31.7056
+      ]
+    },
+    {
+      "id": "run_lamps_s_01_poles_s",
+      "label": "Power: lamps s",
+      "category": "power",
+      "file": "run_lamps_s_01_poles_s.glb",
+      "thumb": "thumbs/run_lamps_s_01_poles_s.png",
+      "size": [
+        0.031,
+        0.317,
+        1.665
+      ],
+      "tris": 76,
+      "pivot_at": [
+        45.05,
+        -0.7671,
+        31.7306
+      ]
+    },
+    {
+      "id": "run_signals_s_00_poles_s",
+      "label": "Power: signals s",
+      "category": "power",
+      "file": "run_signals_s_00_poles_s.glb",
+      "thumb": "thumbs/run_signals_s_00_poles_s.png",
+      "size": [
+        0.031,
+        0.317,
+        1.675
+      ],
+      "tris": 76,
+      "pivot_at": [
+        -45.42,
+        -0.7671,
+        31.7353
+      ]
+    }
+  ]
+}

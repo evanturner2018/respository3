@@ -23,7 +23,7 @@ Each layer reads only what the layers before it made.
 | 1 rules | `rows.py` | places rows of parts: fixed, at, line, run, attach, on, scatter |
 | 2 routing | `services.py` | mains, and one branch per fixture port |
 | 3 needs graph | `graph.py` | what feeds what, back to the outside; audits ports and chains |
-| 4 checks | `checks.py` | code rules (clear, apart, within, run_length), clashes, tees |
+| 4 checks | `checks.py` | code rules (clear, apart, within, run_length, separate), clashes, tees |
 | 5 output | `output.py` | the layout for the viewer, world records, runs for the runs kit |
 
 `model.py` holds the place and its records, `geom.py` the maths, `plan.py` the top-view drawing.
@@ -34,7 +34,7 @@ Metres, three.js axes (Y up, the place's own frame). Keys run top to bottom in t
 
 **place**: `id`, `kit` (the kit most parts come from), `runs_kit` (the kit `tools/build_runs_kit.py <place>` builds
 from the runs; leave it out to lay out and trace before any pipe is modelled), `strict` (audit findings fail the
-build; set it on every new place).
+build; set it on every new place), `plan_note` (which way the plan faces, default "street at the bottom").
 
 **context**, **materials**: free notes copied into the records (materials: density, what burns). Places carry no
 age or destruction for now (DESIGN.md §8): what happens to a place over time is left to the game's simulated systems.
@@ -47,7 +47,9 @@ age or destruction for now (DESIGN.md §8): what happens to a place over time is
 
 **layers**: `[{id, rows: [...]}]`. A row places one kind of thing for one function. Every row has `id`, `why`, and
 `serves`: a need (`"customers"`), a record of another row (`{"row": id, "n": 0}`, or `{"row": id, "each": true}` for
-one each), or for attach and on rows the record it's attached to. `part` is a name or `[[name, weight], ...]`. Options:
+one each), or for attach and on rows the record it's attached to. `part` is a name or `[[name, weight], ...]`; an
+attach row's may also map the parent's part to its own (`{"front_shop": "facade_a", ...}`: a shopfront for each kind
+of bay; parents whose part isn't listed get nothing). Options:
 `count` (n or `[lo, hi]`), `chance`, `chance_parent`, `scale`, `locked`, `wall` (comes forward by half its depth),
 `open` (ports left unconnected on purpose). One kind key each:
 
@@ -56,8 +58,8 @@ one each), or for attach and on rows the record it's attached to. `part` is a na
 | `fixed` | `[part, ...]` modelled in the place's frame, set at their `pivot_at` |
 | `at` | `[[x, y, z, yaw, tilt], ...]` spots (y is the floor; mount is added) |
 | `line` | `{from, to, pitch or count, skip, yaw, jitter}` |
-| `run` | `{from, to, yaw, parts: [part, ...]}` laid end to end, each centred on its kit width; the widths must fill the run (walls of masonry bays) |
-| `attach` | `{to: row, offsets: [[x, y, z, yaw]], jitter, slide}` in each parent's frame |
+| `run` | `{from, to, yaw, parts: [part, ...], up}` laid end to end, each centred on its kit width; the widths must fill the run (walls of masonry bays). A part may be `{part, why, storeys}`: one lot's front in a street wall, with its own reason and how many storeys its building has. `up: {step, count}` lays the whole run `count` times, each `step` higher (a blank wall several storeys tall) |
+| `attach` | `{to: row, offsets: [[x, y, z, yaw]], jitter, slide, up}` in each parent's frame. `up: {step, each}` repeats the offsets on a parent that has `storeys`: `each: "floor"` on every floor above its ground storey, each `step` higher; `each: "roof"` once, on the roof over its top floor |
 | `on` | `{of: row, surface, yaw, turn, prefer: back/front/left/right, depth, margin, min}` packed on a surface |
 | `scatter` | `{region: [x0, z0, x1, z1], y, tilt: [...]}` |
 
@@ -81,9 +83,13 @@ stacks), `path`, `why`, and how it connects:
 `service`, `size_in`, `material`, `level` (the height it runs at), `first` (`x` or `z`), `drain: true` (runs from the
 fixture down to its main), `end` (the fitting: stop, valve, trap, airgap, box), `why`.
 
-**checks**: `clear` (`{id, rect: [x0, z0, x1, z1], y, allow, why}`: nothing in the zone), `apart` (`{a, b, min}`),
-`within` (`{a, b, max}`, from `port_a` to `port_b` if given), `run_length` (`{branch, max, from_source}`). Always run:
-no pipe through another, every branch on its own main, and the needs audit.
+**checks**: `clear` (`{id, rect: [x0, z0, x1, z1], y, allow, why}`: nothing in the zone), `apart` (`{a, b, min}`:
+box to box in plan; with `"centres": true` from each part's origin, else its pivot, for rules measured from a
+trunk or a pole), `within` (`{a, b, max}`, from `port_a` to `port_b` if given), `run_length`
+(`{branch, max, from_source}`), `separate`
+(`{a, b, min, cross, above}`: runs of `a` at least `min` from runs of `b` in plan, outside to outside, or where closer
+(crossing or alongside), at least `cross` apart in height with `above` (`a` or `b`) on top; water lines from sewers.
+Mains are named by id, branches by their row). Always run: no pipe through another, every branch on its own main, and the needs audit.
 
 ## The needs graph
 

@@ -97,6 +97,7 @@ export function createViewport(canvas) {
       const hfov = 2 * Math.atan(Math.tan(vfov / 2) * camera.aspect);
       const dist = (radius / Math.sin(Math.min(vfov, hfov) / 2)) * 1.05;
       camera.near = Math.max(0.005, dist / 200);
+      camera.far = Math.max(500, (dist + radius) * 1.5); // a place as big as a city block stays whole
       camera.updateProjectionMatrix();
       const dir = camera.position.clone().sub(controls.target).normalize();
       controls.target.copy(center);

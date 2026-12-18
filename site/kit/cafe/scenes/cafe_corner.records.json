@@ -5398,8 +5398,8 @@
    "serves": "street",
    "why": "The avenue's and the side street's sidewalks and roadways, with the corner, its ramps and crosswalks.",
    "p": [
-    22.835,
-    -0.3,
+    22.8125,
+    -0.2564,
     2.0788
    ],
    "q": [
@@ -5418,8 +5418,8 @@
    "why": "The avenue's and the side street's sidewalks and roadways, with the corner, its ramps and crosswalks.",
    "p": [
     -2.004,
-    -0.3,
-    -13.95
+    -0.2564,
+    -13.6227
    ],
    "q": [
     0,
@@ -5437,7 +5437,7 @@
    "why": "The avenue's and the side street's sidewalks and roadways, with the corner, its ramps and crosswalks.",
    "p": [
     -2.004,
-    -0.3,
+    -0.2564,
     2.0788
    ],
    "q": [
@@ -5456,8 +5456,8 @@
    "why": "The avenue's and the side street's sidewalks and roadways, with the corner, its ramps and crosswalks.",
    "p": [
     17.3486,
-    -0.3,
-    8.0998
+    -0.2564,
+    8.101
    ],
    "q": [
     0,
