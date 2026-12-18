@@ -127,35 +127,35 @@
 		{
 			"bufferView":0,
 			"componentType":5126,
-			"count":304,
+			"count":356,
 			"max":[
 				23.165000915527344,
 				0.45000001788139343,
-				2.8950002193450928
+				2.283600091934204
 			],
 			"min":[
 				-23.16499900817871,
 				0.20000001788139343,
-				-2.8949999809265137
+				-2.283599853515625
 			],
 			"type":"VEC3"
 		},
 		{
 			"bufferView":1,
 			"componentType":5126,
-			"count":304,
+			"count":356,
 			"type":"VEC3"
 		},
 		{
 			"bufferView":2,
 			"componentType":5126,
-			"count":304,
+			"count":356,
 			"type":"VEC2"
 		},
 		{
 			"bufferView":3,
 			"componentType":5123,
-			"count":756,
+			"count":900,
 			"type":"SCALAR"
 		},
 		{
@@ -165,12 +165,12 @@
 			"max":[
 				23.165000915527344,
 				0.44999998807907104,
-				2.5949995517730713
+				1.9835999011993408
 			],
 			"min":[
 				-23.165000915527344,
 				0,
-				2.444999933242798
+				1.8336002826690674
 			],
 			"type":"VEC3"
 		},
@@ -196,50 +196,50 @@
 	"bufferViews":[
 		{
 			"buffer":0,
-			"byteLength":3648,
+			"byteLength":4272,
 			"byteOffset":0,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":3648,
-			"byteOffset":3648,
+			"byteLength":4272,
+			"byteOffset":4272,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":2432,
-			"byteOffset":7296,
+			"byteLength":2848,
+			"byteOffset":8544,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":1512,
-			"byteOffset":9728,
+			"byteLength":1800,
+			"byteOffset":11392,
 			"target":34963
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":11240,
+			"byteOffset":13192,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":11528,
+			"byteOffset":13480,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":192,
-			"byteOffset":11816,
+			"byteOffset":13768,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":72,
-			"byteOffset":12008,
+			"byteOffset":13960,
 			"target":34963
 		}
 	],
@@ -251,7 +251,7 @@
 	],
 	"buffers":[
 		{
-			"byteLength":12080,
+			"byteLength":14032,
 			"uri":"avenue_sidewalk.bin"
 		}
 	]

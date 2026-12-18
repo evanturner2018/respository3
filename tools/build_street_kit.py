@@ -29,24 +29,71 @@ from kitlib import B, Bc, Cx, Cy, Cz, Lathe, Lump, Matrix, R, Ring, Tube, V, Vec
 TEX = tempfile.mkdtemp(prefix="street_tex_")
 
 # --------------------------------------------------------------------------- the plan (metres, café frame)
+FT = 0.3048
 WALL_OUT = -0.33        # café side wall outer face (building line on the side street)
 BLDG_Z = 0.1            # building line on the avenue
 WALK = 0.15             # sidewalk top
-CURB_AV = 5.59          # avenue curb face (z)
-CURB_SIDE = -4.9        # side street curb face (x)
+PARK, LANE = 8 * FT, 10 * FT                 # parking and travel lanes (NACTO: 7-9 ft parking, 10 ft travel)
+CURB_AV = BLDG_Z + 14 * FT                   # avenue curb face (z): a 14 ft sidewalk
+CURB_SIDE = WALL_OUT - 12 * FT               # side street curb face (x): a 12 ft sidewalk
 GUTTER = 0.3
-FAR_AV = 17.2           # far curb of the avenue
-FAR_SIDE = -14.0        # far edge of the side street
+FAR_AV = CURB_AV + PARK + 2 * LANE           # far curb of the avenue: 28 ft, parking on the café side only
+FAR_SIDE = CURB_SIDE - 2 * PARK - LANE       # far edge of the side street: 26 ft, parking both sides
 EAST, NORTH = 46.0, -28.0
 RETURN_R = 3.0          # curb return radius at the corner
 PIT = (1.52, 3.05)      # tree pit, z by x
-PIT_Z = 4.55
+PIT_Z = CURB_AV - 0.28 - PIT[0] / 2          # pits touch the curb's back
 PIT_X = (10.5, 18.5, 26.5, 34.5, 42.5)
 CELLAR_HOLE = (-1.65, -0.45, -17.5, -16.1)   # x0, x1, z0, z1
-TRENCH = (6.0, 7.3, 5.75, 7.6)               # x0, x1, z0, z1
+TRENCH = (6.0, 7.3, CURB_AV + 0.16, CURB_AV + 2.01)   # x0, x1, z0, z1: the dig, in the parking lane
 TRENCH_BOT = -2.0
-LANES = (5.59, 8.03, 11.38, 14.73, 17.2)     # parking, travel, travel, parking (z)
-SIDE_LANE = (-11.5, -7.3)                    # the side street's travel lane (x)
+LANES = (CURB_AV, CURB_AV + PARK, CURB_AV + PARK + LANE, FAR_AV, FAR_AV)   # parking, travel, travel, parking (z)
+SIDE_LANE = (CURB_SIDE - PARK - LANE, CURB_SIDE - PARK)                    # the side street's travel lane (x)
+XW_AV = (CURB_SIDE, CURB_SIDE + 3.0)         # the crosswalk across the avenue (x), 10 ft
+XW_SIDE = (CURB_AV - 3.4, CURB_AV - 0.4)     # the crosswalk across the side street (z)
+STOP_GAP = 1.2                               # stop bars 4 ft before the crosswalk (MUTCD 2009 §3B.16)
+# Crowns (LA's cross-section standard: C = 0.006 W + 0.10 ft), parabolic, highest on the centreline and level with
+# the gutters at the curbs. The avenue's runs through the intersection; the side street's fades out over TAPER
+# before it meets the avenue's edge.
+CROWN_AV = (0.006 * 28 + 0.10) * FT
+CROWN_SIDE = (0.006 * 26 + 0.10) * FT
+TAPER = 4.0
+# Curb inlets (catch basins): each grate's centre, in the gutter by its street's stop bar, reaching upstream of it
+BASIN = (0.9, 0.6)                           # grate along the curb, out from it
+BASINS = ((XW_AV[1] + STOP_GAP + 0.7, CURB_AV + 0.015 + BASIN[1] / 2, "avenue"),
+          (CURB_SIDE - 0.015 - BASIN[1] / 2, XW_SIDE[0] - STOP_GAP - 0.7, "side"))
+
+
+def crown(t, a, b, c):
+    """A parabolic crown c high over the cross-section a..b, at t: 0 at both gutters."""
+    if not a <= t <= b:
+        return 0.0
+    u = (2 * t - a - b) / (b - a)
+    return c * (1 - u * u)
+
+
+def road_y(x, z):
+    """How far the road surface at (x, z) stands above its gutters' level (read from the plan on every call)."""
+    if CURB_AV <= z <= FAR_AV:
+        return crown(z, CURB_AV, FAR_AV, CROWN_AV)
+    if FAR_SIDE <= x <= CURB_SIDE and z < CURB_AV:
+        return crown(x, FAR_SIDE, CURB_SIDE, CROWN_SIDE) * min(1.0, (CURB_AV - z) / TAPER)
+    return 0.0
+
+
+def every(a, b, step=0.5):
+    """Cut positions dividing a..b into equal pieces at most step long, ends included."""
+    n = max(1, math.ceil(abs(b - a) / step - 1e-9))
+    return [a + (b - a) * i / n for i in range(n + 1)]
+
+
+def basin_holes():
+    """The catch basins' grates as holes (x0, x1, z0, z1) for the gutters and roads they sit in."""
+    out = []
+    for x, z, street in BASINS:
+        a, d = (BASIN[0] / 2, BASIN[1] / 2) if street == "avenue" else (BASIN[1] / 2, BASIN[0] / 2)
+        out.append((x - a, x + a, z - d, z + d))
+    return out
 
 
 # --------------------------------------------------------------------------- materials
@@ -145,20 +192,32 @@ def ribbon(bm, pts, w, h, m, segs=10):
         f.material_index = _M[m]
 
 
-def slab(bm, x0, x1, z0, z1, y0, y1, m, holes=()):
-    """A slab with rectangular holes, as one welded mesh: blocks on a grid cut at every hole edge (so the top has no
-    seam lines where blocks meet), the blocks in a hole left out."""
+def slab(bm, x0, x1, z0, z1, y0, y1, m, holes=(), lift=None, cuts=((), ())):
+    """A slab with rectangular holes, as one welded mesh: blocks on a grid cut at every hole edge and at the extra
+    cuts (xs, zs) inside it (so the top has no seam lines where blocks meet), the blocks in a hole left out.
+    lift(x, z) raises the top surface there (a road's crown); the cuts let it follow the curve."""
     x0, x1, z0, z1 = min(x0, x1), max(x0, x1), min(z0, z1), max(z0, z1)
     hs = [(max(a, x0), min(b, x1), max(c, z0), min(d, z1)) for a, b, c, d in holes]
     hs = [h for h in hs if h[0] < h[1] and h[2] < h[3]]
-    xs = sorted({x0, x1, *(v for h in hs for v in h[:2])})
-    zs = sorted({z0, z1, *(v for h in hs for v in h[2:])})
+    xs = sorted({x0, x1, *(v for h in hs for v in h[:2]), *(v for v in cuts[0] if x0 < v < x1)})
+    zs = sorted({z0, z1, *(v for h in hs for v in h[2:]), *(v for v in cuts[1] if z0 < v < z1)})
+    xs = [v for i, v in enumerate(xs) if i == 0 or v - xs[i - 1] > 1e-4]
+    zs = [v for i, v in enumerate(zs) if i == 0 or v - zs[i - 1] > 1e-4]
     verts = []
     for a, b in zip(xs, xs[1:]):
         for c, d in zip(zs, zs[1:]):
             if not any(h[0] < (a + b) / 2 < h[1] and h[2] < (c + d) / 2 < h[3] for h in hs):
                 verts += B(bm, (a, b), (y0, y1), (c, d), m)
     weld(bm, verts)
+    if lift:
+        for v in {v for v in verts if v.is_valid}:
+            if v.co.z > y0 + 1e-6:                        # Blender axes: x, -z, y
+                v.co.z += lift(v.co.x, -v.co.y)
+
+
+def paint(bm, x0, x1, z0, z1, m="paint_white"):
+    """A road marking, 4 mm proud of the crowned road under it."""
+    slab(bm, x0, x1, z0, z1, 0.0, 0.004, m, lift=road_y, cuts=(every(x0, x1), every(z0, z1)))
 
 
 # =========================================================================== ground (modelled in the café's frame)
@@ -169,7 +228,7 @@ def p_avenue_sidewalk(bm):
     slab(bm, WALL_OUT, EAST, BLDG_Z, curb_in, -0.1, WALK, walk, pits)
     B(bm, (WALL_OUT, EAST), (-0.3, WALK), (curb_in, CURB_AV), "curb")                  # granite curb
     slab(bm, WALL_OUT, EAST, CURB_AV, CURB_AV + GUTTER, -0.1, 0.004, walk,            # concrete gutter strip
-         [(TRENCH[0], TRENCH[1], TRENCH[2], TRENCH[3])])
+         [TRENCH, *basin_holes()], lift=road_y)
 
 
 def p_side_sidewalk(bm):
@@ -177,14 +236,15 @@ def p_side_sidewalk(bm):
     curb_in = CURB_SIDE + 0.15
     slab(bm, curb_in, WALL_OUT, NORTH, BLDG_Z, -0.1, WALK, walk, [CELLAR_HOLE])
     B(bm, (CURB_SIDE, curb_in), (-0.3, WALK), (NORTH, BLDG_Z), "curb")
-    B(bm, (CURB_SIDE - GUTTER, CURB_SIDE), (-0.1, 0.004), (NORTH, BLDG_Z), walk)
+    slab(bm, CURB_SIDE - GUTTER, CURB_SIDE, NORTH, BLDG_Z, -0.1, 0.004, walk, basin_holes(), lift=road_y,
+         cuts=((), every(CURB_AV - TAPER, CURB_AV)))
 
 
 # the corner: a heightfield over the quadrant, its outside points pulled onto the curb line
 CX0, CX1, CZ0, CZ1 = CURB_SIDE, WALL_OUT, BLDG_Z, CURB_AV
 ARC_C = (CURB_SIDE + RETURN_R, CURB_AV - RETURN_R)
 RAMP_W, RAMP_RUN, DOMES = 1.2, 1.8, 0.6
-RAMP_AV_X, RAMP_SIDE_Z = -2.7, 3.1
+RAMP_AV_X, RAMP_SIDE_Z = sum(XW_AV) / 2 + 0.2, sum(XW_SIDE) / 2      # each ramp lands in its crosswalk
 
 
 def curb_dist(x, z):
@@ -272,7 +332,7 @@ def p_corner(bm):
             ln = math.hypot(nxo, nzo)
             return x + nxo / ln * GUTTER, z + nzo / ln * GUTTER
         a, b = out(x0, z0), out(x1, z1)
-        quad(bm, [(x0, 0.004, z0), (a[0], 0.004, a[1]), (b[0], 0.004, b[1]), (x1, 0.004, z1)], walk)
+        quad(bm, [(x, road_y(x, z) + 0.004, z) for x, z in ((x0, z0), a, b, (x1, z1))], walk)
     # detectable-warning pads: the bottom 0.6 m of each ramp, a few mm proud of its surface
     for along, centre in (("x", RAMP_AV_X), ("z", RAMP_SIDE_Z)):
         n = 8
@@ -299,35 +359,37 @@ def p_corner(bm):
 
 
 def p_road_avenue(bm):
-    ash = "asphalt"
-    paint = "paint_white"
-    slab(bm, FAR_SIDE, EAST, CURB_AV, FAR_AV, -0.25, 0.0, ash, [TRENCH])
+    slab(bm, FAR_SIDE, EAST, CURB_AV, FAR_AV, -0.25, 0.0, "asphalt", [TRENCH, *basin_holes()], lift=road_y,
+         cuts=((), every(CURB_AV, FAR_AV)))
     # far curb, on the other side of the avenue
     B(bm, (FAR_SIDE, EAST), (-0.3, WALK), (FAR_AV, FAR_AV + 0.15), "curb")
-    # dashed lane line at z 11.38 (3 m dash, 9 m gap), from the stop bar east
-    x = 0.4 + 3.0
-    while x < EAST - 1:
-        B(bm, (x, min(EAST, x + 3.0)), (0.0, 0.004), (LANES[2] - 0.05, LANES[2] + 0.05), paint)
-        x += 12.0
     # ladder crosswalk across the avenue: bars along x, 0.6 wide with 0.6 gaps, between two edge lines
     z = CURB_AV + 0.3
     while z + 0.6 <= FAR_AV - 0.2:
-        B(bm, (-4.4, -1.4), (0.0, 0.004), (z, z + 0.6), paint)
+        paint(bm, *XW_AV, z, z + 0.6)
         z += 1.2
-    for x0 in (-4.4, -1.6):
-        B(bm, (x0, x0 + 0.2), (0.0, 0.004), (CURB_AV + 0.3, FAR_AV - 0.1), paint)
-    B(bm, (-0.2, 0.4), (0.0, 0.004), (LANES[1], LANES[3]), paint)                        # stop bar
+    for x0 in (XW_AV[0], XW_AV[1] - 0.2):
+        paint(bm, x0, x0 + 0.2, CURB_AV + 0.3, FAR_AV - 0.1)
+    stop = XW_AV[1] + STOP_GAP
+    paint(bm, stop, stop + 0.6, LANES[1], LANES[3])                                        # stop bar
+    x = stop + 0.6 + 3.0                     # dashed lane line between the travel lanes: 3 m dashes, 9 m gaps
+    while x < EAST - 1:
+        paint(bm, x, min(EAST, x + 3.0), LANES[2] - 0.05, LANES[2] + 0.05)
+        x += 12.0
 
 
 def p_road_side(bm):
-    slab(bm, FAR_SIDE, CURB_SIDE, NORTH, CURB_AV, -0.25, 0.0, "asphalt")
+    # the side street, and the road in the curb return's square (under the corner, showing outside its curb line)
+    cx, cz = CURB_SIDE + RETURN_R, CURB_AV - RETURN_R
+    slab(bm, FAR_SIDE, cx, NORTH, CURB_AV, -0.25, 0.0, "asphalt", [(CURB_SIDE, cx, NORTH, cz), *basin_holes()],
+         lift=road_y, cuts=(every(FAR_SIDE, CURB_SIDE), every(CURB_AV - TAPER, CURB_AV)))
     x = FAR_SIDE + 0.3
     while x + 0.6 <= CURB_SIDE - 0.3:
-        B(bm, (x, x + 0.6), (0.0, 0.004), (1.6, 4.6), "paint_white")
+        paint(bm, x, x + 0.6, *XW_SIDE)
         x += 1.2
-    for z0 in (1.6, 4.4):
-        B(bm, (FAR_SIDE + 0.3, CURB_SIDE - 0.3), (0.0, 0.004), (z0, z0 + 0.2), "paint_white")
-    B(bm, SIDE_LANE, (0.0, 0.004), (0.6, 1.2), "paint_white")                              # stop bar
+    for z0 in (XW_SIDE[0], XW_SIDE[1] - 0.2):
+        paint(bm, FAR_SIDE + 0.3, CURB_SIDE - 0.3, z0, z0 + 0.2)
+    paint(bm, *SIDE_LANE, XW_SIDE[0] - STOP_GAP - 0.6, XW_SIDE[0] - STOP_GAP)              # stop bar
 
 
 # --------------------------------------------------------------------------- the dig
@@ -357,21 +419,29 @@ def p_trench(bm):
                 B(bm, (xe, xe + s * 0.02), (yy - 0.08, yy + 0.08), (zc - 0.06, zc + 0.06), "galv")
 
 
-PUMP = (8.3, 0.0, 7.2)
+PUMP = (8.3, 0.0, CURB_AV + 1.61)
+
+
+def on_road(pts):
+    return [(x, y + road_y(x, z), z) for x, y, z in pts]
 
 
 def p_pump_hose(bm):
     # suction: a stiff ribbed hose up from the trench bottom, over the edge, to the pump's inlet
-    Tube(bm, [(6.4, -1.85, 6.9), (6.4, -1.6, 7.3), (6.4, -0.6, 7.5), (6.4, -0.1, 7.56), (6.4, 0.05, 7.62),
-              (6.6, 0.05, 7.72), (7.3, 0.04, 7.7), (7.9, 0.06, 7.45), (PUMP[0] - 0.3, 0.2, PUMP[2] + 0.05)],
+    z1 = TRENCH[3]
+    Tube(bm, on_road([(6.4, -1.85, z1 - 0.7), (6.4, -1.6, z1 - 0.3), (6.4, -0.6, z1 - 0.1), (6.4, -0.1, z1 - 0.04),
+                      (6.4, 0.05, z1 + 0.02), (6.6, 0.05, z1 + 0.12), (7.3, 0.04, z1 + 0.1), (7.9, 0.06, z1 - 0.15),
+                      (PUMP[0] - 0.3, 0.2, PUMP[2] + 0.05)]),
          0.038, "hose_black", segs=10)
     # discharge: lay-flat hose from the pump's outlet, round the dig, west along the gutter to the catch basin
+    c = CURB_AV
+    bx = BASINS[0][0]
     pts = [(PUMP[0] + 0.05, 0.3, PUMP[2] - 0.2), (PUMP[0] + 0.15, 0.1, PUMP[2] - 0.5), (PUMP[0], 0.012, PUMP[2] - 0.9),
-           (8.0, 0.012, 6.2), (7.75, 0.012, 5.72), (7.45, 0.012, 5.67)]
-    pts += [(x, 0.012, 5.67) for x in (7.0, 6.5, 6.0)]
-    pts += [(5.6, 0.012, 5.71), (5.2, 0.012, 5.75)]
-    pts += [(x, 0.012, 5.75) for x in (4.0, 2.5, 1.3)]
-    pts += [(0.75, 0.012, 5.75), (0.55, 0.02, 5.75)]
+           (8.0, 0.012, PUMP[2] - 1.0), (7.75, 0.012, c + 0.13), (7.45, 0.012, c + 0.08)]
+    pts += [(x, 0.012, c + 0.08) for x in (7.0, 6.5, 6.0)]
+    pts += [(5.6, 0.012, c + 0.12), (5.2, 0.012, c + 0.16)]
+    pts += [(x, 0.012, c + 0.16) for x in (4.0, 3.0, bx + 1.0, bx + BASIN[0] / 2 + 0.05)]
+    pts = on_road(pts) + [(bx + 0.25, 0.01, c + 0.16)]                                  # its end on the grate
     ribbon(bm, pts, 0.11, 0.018, "hose", segs=8)
 
 
@@ -491,21 +561,28 @@ def blade(bm, c, yaw, seed):
         glyphs(bm, 7, (start.x, start.z, -start.y), 0.026, "sign_white", seed2, depth=0.004, yaw=turn)
 
 
+SIGNAL_BACK = 0.49     # the signal pole stands this far behind the avenue's curb face
+
+
 def p_signal_pole(bm):
+    """Mast-arm signal for westbound traffic: the arm runs out over the avenue (+z) with a head over the middle of
+    each travel lane; the push button, the ped signals and the avenue's name blade are on the crosswalk side (-x)."""
     h = 6.6
     pole(bm, h, 0.14, 0.11, m="pole")
     Lathe(bm, [(0.13, 0), (0.0, 0.12)], (0, h, 0), "pole", segs=12, cap_start=False)
     arm_y = 5.9
-    R(bm, (0, arm_y, 0), (0, arm_y + 0.15, 6.0), 0.085, "pole", segs=10)        # mast arm over the avenue
-    R(bm, (0, arm_y + 0.55, 0), (0, arm_y + 0.12, 2.6), 0.03, "pole", segs=6)    # tie rod
-    for z in (3.3, 5.6):                                                        # heads face +x (westbound traffic)
+    heads = [(LANES[i] + LANES[i + 1]) / 2 - (CURB_AV - SIGNAL_BACK) for i in (1, 2)]
+    arm = heads[-1] + 0.5
+    R(bm, (0, arm_y, 0), (0, arm_y + 0.15, arm), 0.085, "pole", segs=10)      # mast arm over the avenue
+    R(bm, (0, arm_y + 0.55, 0), (0, arm_y + 0.12, arm * 0.45), 0.03, "pole", segs=6)   # tie rod
+    for z in heads:                                                             # heads face +x (westbound traffic)
         R(bm, (0, arm_y + 0.1, z), (0, arm_y - 0.15, z), 0.02, "black", segs=6)
         signal_head(bm, (0, arm_y - 0.7, z), 90)
     ped_signal(bm, (0, 2.6, 0.28), 0)                                           # across the avenue
     ped_signal(bm, (-0.28, 2.6, 0), -90)                                        # across the side street
-    Bc(bm, (0.12, 0.2, 0.08), (0.16, 1.05, 0.04), "signal_yellow", yaw=45)      # push button
-    Cz(bm, 0.03, 0.01, (0.18, 1.07, 0.09), "galv", segs=10)
-    blade(bm, (0.6, h - 0.35, 0), 0, 41)                                        # along the avenue
+    Bc(bm, (0.12, 0.2, 0.08), (-0.16, 1.05, 0.04), "signal_yellow", yaw=-45)    # push button
+    Cz(bm, 0.03, 0.01, (-0.18, 1.07, 0.09), "galv", segs=10)
+    blade(bm, (-0.6, h - 0.35, 0), 0, 41)                                       # along the avenue
     blade(bm, (0, h - 0.1, -0.6), 90, 43)                                       # along the side street
 
 
@@ -605,8 +682,8 @@ def p_bike_rack(bm):
 
 
 def p_catch_basin(bm):
-    """Curb-inlet catch basin: the grate in the gutter (0.9 x 0.6, top flush at y 0) and the iron hood in the curb
-    face behind it (the -z edge of the part sits at the curb face)."""
+    """Curb-inlet catch basin: the grate in the gutter (0.9 x 0.6, its top at y 0, the depressed gutter's low point)
+    and the iron hood on the curb face behind it, over the dark throat (the curb face is at z = -0.315)."""
     B(bm, (-0.45, 0.45), (-0.05, 0.0), (-0.3, -0.25), "castiron")
     B(bm, (-0.45, 0.45), (-0.05, 0.0), (0.25, 0.3), "castiron")
     B(bm, (-0.45, -0.4), (-0.05, 0.0), (-0.25, 0.25), "castiron")
@@ -617,9 +694,11 @@ def p_catch_basin(bm):
     for x in (-0.15, 0.15):
         B(bm, (x - 0.01, x + 0.01), (-0.04, -0.003), (-0.25, 0.25), "castiron")
     B(bm, (-0.4, 0.4), (-0.4, -0.04), (-0.25, 0.25), "black")             # the dark below
-    B(bm, (-0.45, 0.45), (0.0, 0.15), (-0.32, -0.3), "castiron")          # curb hood, opening below its lip
+    B(bm, (-0.45, 0.45), (0.1, 0.15), (-0.32, -0.3), "castiron")          # curb hood, the throat below its lip
     B(bm, (-0.45, 0.45), (0.1, 0.15), (-0.3, -0.24), "castiron")
-    B(bm, (-0.4, 0.4), (0.0, 0.1), (-0.33, -0.32), "black")
+    for x in (-0.45, 0.4):
+        B(bm, (x, x + 0.05), (0.0, 0.1), (-0.32, -0.3), "castiron")
+    B(bm, (-0.4, 0.4), (0.0, 0.1), (-0.316, -0.31), "black")
 
 
 def disc_cover(bm, r, seed):
@@ -971,8 +1050,15 @@ if __name__ == "__main__":
         image_format="JPEG", crease=50,
         extra={"looks": LOOKS,
                "place": {"frame": "the café's: x east along the avenue from the café's side wall inner face, y up "
-                                  "from the road, z south (building line z = 0.1, curb face z = 5.59)",
-                         "sidewalk": WALK, "curb_avenue": CURB_AV, "curb_side": CURB_SIDE,
+                                  f"from the gutters, z south (building line z = {BLDG_Z}, curb face z = "
+                                  f"{CURB_AV:.3f})",
+                         "sidewalk": WALK, "curb_avenue": round(CURB_AV, 4), "curb_side": round(CURB_SIDE, 4),
+                         "far_avenue": round(FAR_AV, 4), "far_side": round(FAR_SIDE, 4),
+                         "lanes": [round(v, 4) for v in LANES], "side_lane": [round(v, 4) for v in SIDE_LANE],
+                         "crown": {"avenue": round(CROWN_AV, 4), "side": round(CROWN_SIDE, 4), "taper": TAPER,
+                                   "shape": "parabolic, 0 at the curbs; the avenue's runs through the "
+                                            "intersection, the side street's fades out over the taper before it"},
+                         "basins": [[round(x, 4), round(z, 4)] for x, z, _ in BASINS],
                          "traffic": "avenue one-way westbound, side street one-way southbound"},
                "notes": {"flush": "catch_basin, manhole_cover, valve_box and cellar_doors have their pivot at their "
                                   "top surface: place them at the surface they sit in (y 0 in the gutter, 0.15 in "
