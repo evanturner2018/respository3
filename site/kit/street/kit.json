@@ -71,6 +71,164 @@
       }
     }
   ],
+  "paving": {
+    "model": "recipe + deltas (DESIGN.md \u00a79 Composite parts); data in tools/data/paving.json",
+    "materials_table": {
+      "Material.Concrete": {
+        "density_kg_m3": 2400,
+        "break_energy_j": 900,
+        "conductivity_s_m": 0.001,
+        "sleep_linear_cm_s": 1.0,
+        "sleep_angular_deg_s": 2.0
+      },
+      "Material.Granite": {
+        "density_kg_m3": 2700,
+        "break_energy_j": 2500,
+        "conductivity_s_m": 0.0001,
+        "sleep_linear_cm_s": 1.0,
+        "sleep_angular_deg_s": 2.0
+      }
+    },
+    "flag": {
+      "nominal_m": 1.524,
+      "thickness_m": 0.1016,
+      "corner_thickness_m": 0.1778,
+      "edge_m": 0.006,
+      "material": "Material.Concrete",
+      "tags": [
+        "Is.Flag",
+        "Material.Concrete",
+        "Property.Breakable"
+      ],
+      "state": {
+        "Health": 1.0,
+        "Wet": 0.0
+      },
+      "texture": "street_sidewalk, one flag a tile: its tooled joint is drawn at the tile's edge, so each flag's UVs span its own cell",
+      "rule": "Each building's frontage is divided into flags as close to 5 ft as possible, and the walk's width the same way. A stretch of walk shorter than min_frontage_m joins the frontage beside it. Openings (tree pits, cellar doors) are cut on joints: their ends along the walk are joints, like a frontage's, and their sides cut the rows they cross. No cut piece may be thinner than min_cut_m.",
+      "min_frontage_m": 0.762,
+      "min_cut_m": 0.08,
+      "sources": [
+        "rcny_2_09",
+        "sdm_concrete"
+      ],
+      "mass_kg": 566
+    },
+    "curb": {
+      "top_m": 0.1524,
+      "depth_m": 0.4064,
+      "edge_m": 0.019,
+      "joint_m": 0.006,
+      "straight_m": [
+        1.2192,
+        3.6576
+      ],
+      "curved_m": [
+        0.9144,
+        2.4384
+      ],
+      "longest_share": 0.8,
+      "material": "Material.Granite",
+      "tags": [
+        "Is.Curb",
+        "Material.Granite",
+        "Property.Breakable"
+      ],
+      "state": {
+        "Health": 1.0,
+        "Wet": 0.0
+      },
+      "rule": "A straight run is set in stones of the longest length, with one closer (or two equal stones, if a closer would be under the shortest length) in the middle; a curb return in the fewest equal curved stones no longer than the longest curved length. Runs start and end at the return's tangent points.",
+      "sources": [
+        "ddc_curb",
+        "sdm_granite"
+      ],
+      "mass_kg": 612
+    }
+  },
+  "composites": {
+    "avenue_sidewalk": {
+      "model": "paving: tools/data/paving.json, laid by tools/paving_layout.py",
+      "children": {
+        "flag": {
+          "count": 90,
+          "cut": 20,
+          "ids": "<walk>/f<row>-<col>, a letter after it for each piece of a cut flag"
+        },
+        "curb_stone": {
+          "count": 13,
+          "ids": "<walk>/k<n>"
+        }
+      },
+      "frontages": {
+        "avenue_sidewalk": [
+          -0.33,
+          7.86,
+          15.36,
+          22.86,
+          30.36,
+          46.0
+        ]
+      },
+      "check": [
+        "90 flags, 20 of them cut round 5 openings; 5 frontages, each divided into flags as close to 5 ft as possible",
+        "flags 3.66 to 6.94 ft along the walk, in 3 rows of 4.50 ft",
+        "the flags and openings cover the walk's 190.64 m2 exactly",
+        "thinnest cut piece 128 mm, at an opening's side (its ends are joints)",
+        "13 stones over 46.99 m: 12 of 12 ft, 93% of the run in the longest length, closers 10.2 ft"
+      ]
+    },
+    "side_sidewalk": {
+      "model": "paving: tools/data/paving.json, laid by tools/paving_layout.py",
+      "children": {
+        "flag": {
+          "count": 39,
+          "cut": 2,
+          "ids": "<walk>/f<row>-<col>, a letter after it for each piece of a cut flag"
+        },
+        "curb_stone": {
+          "count": 9,
+          "ids": "<walk>/k<n>"
+        }
+      },
+      "frontages": {
+        "side_sidewalk": [
+          -28.0,
+          -21.75,
+          0.1
+        ]
+      },
+      "check": [
+        "39 flags, 2 of them cut round 1 openings; 2 frontages, each divided into flags as close to 5 ft as possible",
+        "flags 4.59 to 5.13 ft along the walk, in 2 rows of 5.75 ft",
+        "the flags and openings cover the walk's 98.50 m2 exactly",
+        "thinnest cut piece 120 mm, at an opening's side (its ends are joints)",
+        "9 stones over 29.37 m: 7 of 12 ft, 87% of the run in the longest length, closers 6.2 ft, 6.2 ft"
+      ]
+    },
+    "corner": {
+      "model": "paving: tools/data/paving.json, laid by tools/paving_layout.py",
+      "children": {
+        "flag": {
+          "count": 6,
+          "cut": 1,
+          "ids": "<walk>/f<row>-<col>, a letter after it for each piece of a cut flag"
+        },
+        "curb_stone": {
+          "count": 2,
+          "ids": "<walk>/k<n>"
+        },
+        "ramp": {
+          "count": 2,
+          "ids": "corner/ramp<n>"
+        }
+      },
+      "check": [
+        "6 flags and 2 cast ramps cover the 12.68 m2 inside the curb",
+        "2 curved stones of 7.7 ft round the 10 ft return"
+      ]
+    }
+  },
   "place": {
     "frame": "the caf\u00e9's: x east along the avenue from the caf\u00e9's side wall inner face, y up from the gutters, z south (building line z = 0.1, curb face z = 4.367)",
     "sidewalk": 0.15,
@@ -119,14 +277,14 @@
       "file": "avenue_sidewalk.gltf",
       "thumb": "thumbs/avenue_sidewalk.png",
       "size": [
-        46.33,
-        0.45,
+        46.985,
+        0.406,
         4.567
       ],
-      "tris": 312,
+      "tris": 2100,
       "pivot_at": [
-        22.835,
-        -0.3,
+        22.5077,
+        -0.2564,
         2.3836
       ]
     },
@@ -138,14 +296,14 @@
       "thumb": "thumbs/side_sidewalk.png",
       "size": [
         3.958,
-        0.45,
-        28.1
+        0.406,
+        29.364
       ],
-      "tris": 120,
+      "tris": 968,
       "pivot_at": [
         -2.3088,
-        -0.3,
-        -13.95
+        -0.2564,
+        -13.3179
       ]
     },
     {
@@ -156,13 +314,13 @@
       "thumb": "thumbs/corner.png",
       "size": [
         3.958,
-        0.45,
+        0.406,
         4.567
       ],
-      "tris": 3010,
+      "tris": 2178,
       "pivot_at": [
         -2.3088,
-        -0.3,
+        -0.2564,
         2.3836
       ]
     },
@@ -174,14 +332,14 @@
       "thumb": "thumbs/road_avenue.png",
       "size": [
         57.912,
-        0.45,
-        8.684
+        0.406,
+        8.687
       ],
-      "tris": 1784,
+      "tris": 2028,
       "pivot_at": [
         17.0438,
-        -0.3,
-        8.7094
+        -0.2564,
+        8.7106
       ]
     },
     {
@@ -633,6 +791,37 @@
         0.49
       ],
       "tris": 928
+    },
+    {
+      "id": "flag",
+      "label": "Sidewalk flag, 5 x 5 ft",
+      "category": "paving",
+      "file": "flag.gltf",
+      "thumb": "thumbs/flag.png",
+      "size": [
+        1.524,
+        0.102,
+        1.524
+      ],
+      "tris": 20
+    },
+    {
+      "id": "curb_stone",
+      "label": "Granite curb stone, 12 ft",
+      "category": "paving",
+      "file": "curb_stone.gltf",
+      "thumb": "thumbs/curb_stone.png",
+      "size": [
+        3.658,
+        0.406,
+        0.152
+      ],
+      "tris": 16,
+      "origin": [
+        -0.0,
+        -0.0,
+        0.0762
+      ]
     }
   ],
   "vary": {

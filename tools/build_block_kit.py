@@ -13,8 +13,10 @@ The streets are the street kit's café corner (tools/build_street_kit.py), so th
 roadway widths, crowns and materials, and its corner, built by its own p_corner with the crosswalks and stop bar off
 its own road parts, turned or mirrored onto each corner of the block. The roads are crowned as the café's are (road_y
 below is its road_y on all four streets): the avenues' crowns run through the intersections, the side streets' fade
-out before them, and the gutters and markings follow. Ground parts are modelled in the block's frame and carry
-pivot_at. Paved yards are the walks' concrete flags. The sash fills the masonry storey window bay's opening, in the
+out before them, and the gutters and markings follow. The walks, corners and paved yards are the street kit's paving
+composites (tools/data/paving.json): flags along each building's frontage (read from the place's wall runs), cut round
+the tree pits, and granite curb stones from one curb return to the next; the walks across the streets are flags too.
+Ground parts are modelled in the block's frame and carry pivot_at. The sash fills the masonry storey window bay's opening, in the
 bay's frame, so the side walls' windows aren't holes. A mass is the floors above a lot's masonry ground storey, not modelled yet: a plain box from the storey up
 to the roof, its front on the building line, with a parapet; below it a box set back behind the ground storey's wall
 (and behind the side wall on a corner lot, the _l or _r side), so the shop windows don't show it. Pivot bottom centre,
@@ -32,6 +34,7 @@ import bpy  # noqa: F401  (before bmesh)
 import bmesh
 
 import build_street_kit as st
+import paving_layout as pl
 import textures as tx
 from kitlib import B, _M, flat, mat, run
 
@@ -49,7 +52,7 @@ assert abs(AVR - (st.FAR_AV - st.CURB_AV)) < 1e-6 and abs(SDR - (st.CURB_SIDE - 
 CX, CZ = X + AVW, Z + SDW                       # near curb faces
 FX, FZ = CX + AVR, CZ + SDR                     # far curb faces
 REACH = SITE["reach"]                           # how far the roads run past the far curbs
-WALK, CURB, GUTTER = st.WALK, 0.15, st.GUTTER
+WALK, CURB, GUTTER = st.WALK, st.CURB_W, st.GUTTER
 STOREY, FLOOR, PARAPET = 4.5, 3.05, 0.9        # masonry ground storey, floors above, parapet
 
 TEX = st.TEX
@@ -61,7 +64,6 @@ MATERIALS.update({
     "sash": mat((0.08, 0.16, 0.11), rough=0.6),
     "glass": mat((0.02, 0.025, 0.03), rough=0.25),
 })
-YARD_GROUND = {"paving": "sidewalk", "soil": "soil"}   # paved yards are concrete flags, like the walks
 GROUND = ["sidewalk", "asphalt", "curb", "soil", "domes", "paint_white"]
 _xray = {f"block_{m}": {"opacity": 0.12} for m in GROUND}
 _ghost = {"block_mass": {"opacity": 0.15}, "block_roof": {"opacity": 0.15}}
@@ -199,26 +201,73 @@ def p_corners(bm):
         # traffic runs one way round the block, so each corner's stop bar is for the street arriving along it:
         # the avenue's where the corner is a turn of the café's, the side street's where it is a mirror
         onto(bm, sx, sz, avenue_stop if sx * sz > 0 else side_stop)
+    st.paving_uvs(bm)
 
 
 # --------------------------------------------------------------------------- walks and roads
-def p_walks(bm):
-    pits, basins = pit_holes(), basin_holes()
+def walk_runs():
+    """The block's four walks (paving_layout.walk): flags along each building's frontage, cut round the tree pits;
+    and their curbs, from one corner's curb return to the next. Each run: its layout, to_xz(u, v) (u along the walk,
+    v out from the building line), its curb run, the curb line's to_xz(t), and the way out to the road."""
+    pits, runs = pit_holes(), []
+    for s, name in ((-1, "west"), (1, "east")):                 # u = z
+        holes = [(z0, z1, *sorted((s * x0 - X, s * x1 - X))) for x0, x1, z0, z1 in pits]
+        lay = pl.walk(st.PAVING, -Z, Z, 0.0, AVW - CURB, ends=pl.frontage_ends(DATA, 2, s * X), holes=holes,
+                      name=f"walks/{name}")
+        curb = pl.curb_run(st.PAVING, -(CZ - st.RETURN_R), CZ - st.RETURN_R, name=f"walks/{name}")
+        runs.append((lay, lambda u, v, s=s: (s * (X + v), u), curb, lambda t, s=s: (s * CX, t), (s, 0.0)))
+    for s, name in ((-1, "north"), (1, "south")):               # u = x
+        holes = [(x0, x1, *sorted((s * z0 - Z, s * z1 - Z))) for x0, x1, z0, z1 in pits]
+        lay = pl.walk(st.PAVING, -X, X, 0.0, SDW - CURB, ends=pl.frontage_ends(DATA, 0, s * Z), holes=holes,
+                      name=f"walks/{name}")
+        curb = pl.curb_run(st.PAVING, -(CX - st.RETURN_R), CX - st.RETURN_R, name=f"walks/{name}")
+        runs.append((lay, lambda u, v, s=s: (u, s * (Z + v)), curb, lambda t, s=s: (t, s * CZ), (0.0, s)))
+    return runs
+
+
+def across_runs():
+    """The walks across the streets: flags, with no frontages or pits (the blocks over there aren't laid out)."""
+    runs = []
+    for s, name in ((-1, "west"), (1, "east")):
+        runs.append((pl.walk(st.PAVING, -CZ, CZ, 0.0, AVW - CURB, name=f"walks/across_{name}"),
+                     lambda u, v, s=s: (s * (FX + AVW - v), u)))
+    for s, name in ((-1, "north"), (1, "south")):
+        runs.append((pl.walk(st.PAVING, -CX, CX, 0.0, SDW - CURB, name=f"walks/across_{name}"),
+                     lambda u, v, s=s: (u, s * (FZ + SDW - v))))
+    return runs
+
+
+def road_curbs():
+    """The curbs this block doesn't own: the far sides of its streets, and the next blocks' beyond the side streets
+    and avenues. Each: its curb run, the curb line's to_xz(t), and the way out to the road."""
+    ez, ex = FZ + REACH, FX + REACH
+    out = []
     for s in (-1, 1):
-        # avenue walks (x = s * X .. s * CX), between the corners, and their gutters, which follow the road's crown
-        a, b = sorted((s * X, s * (CX - CURB)))
-        st.slab(bm, a, b, -Z, Z, -0.1, WALK, "sidewalk", pits)
-        B(bm, tuple(sorted((s * (CX - CURB), s * CX))), (-0.3, WALK), (-Z, Z), "curb")
+        for zs in ((-ez, -FZ), (-CZ, CZ), (FZ, ez)):
+            out.append((zs, lambda t, s=s: (s * FX, t), (-s, 0.0)))
+        for zs in ((-ez, -FZ), (FZ, ez)):
+            out.append((zs, lambda t, s=s: (s * CX, t), (s, 0.0)))
+        for xs in ((-ex, -FX), (-CX, CX), (FX, ex)):
+            out.append((xs, lambda t, s=s: (t, s * FZ), (0.0, -s)))
+        for xs in ((-ex, -FX), (FX, ex)):
+            out.append((xs, lambda t, s=s: (t, s * CZ), (0.0, s)))
+    return [(pl.curb_run(st.PAVING, *ab, name=f"roads/curb{i}"), at, o) for i, (ab, at, o) in enumerate(out)]
+
+
+WALKS, ACROSS, ROAD_CURBS = walk_runs(), across_runs(), road_curbs()
+
+
+def p_walks(bm):
+    basins = basin_holes()
+    for lay, to_xz, curb, along, out in WALKS:
+        st.lay_walk(bm, lay, to_xz)
+        st.lay_curb(bm, curb, along, out)
+    for lay, to_xz in ACROSS:
+        st.lay_walk(bm, lay, to_xz)
+    for s in (-1, 1):       # the gutters, which follow the roads' crowns
         st.slab(bm, s * CX, s * (CX + GUTTER), -Z, Z, -0.1, 0.004, "sidewalk", basins, lift=road_y)
-        # side street walks (z = s * Z .. s * CZ)
-        a, b = sorted((s * Z, s * (CZ - CURB)))
-        st.slab(bm, -X, X, a, b, -0.1, WALK, "sidewalk", pits)
-        B(bm, (-X, X), (-0.3, WALK), tuple(sorted((s * (CZ - CURB), s * CZ))), "curb")
         st.slab(bm, -X, X, s * CZ, s * (CZ + GUTTER), -0.1, 0.004, "sidewalk", basins, lift=road_y)
-
-
-def curb(bm, xs, zs):
-    B(bm, tuple(sorted(xs)), (-0.3, WALK), tuple(sorted(zs)), "curb")
+    st.paving_uvs(bm)
 
 
 def p_roads(bm):
@@ -242,18 +291,8 @@ def p_roads(bm):
         while d - 3.0 >= -first:
             paint(bm, xl - 0.05, xl + 0.05, *sorted((s * d, s * (d - 3.0))))
             d -= 12.0
-        # curbs this block doesn't own: the far sides, and the next blocks' beyond the side streets and avenues
-        for zs in ((-ez, -FZ), (-CZ, CZ), (FZ, ez)):
-            curb(bm, (s * FX, s * (FX + CURB)), zs)
-        for zs in ((-ez, -FZ), (FZ, ez)):
-            curb(bm, (s * CX, s * (CX - CURB)), zs)
-        for xs in ((-ex, -FX), (-CX, CX), (FX, ex)):
-            curb(bm, xs, (s * FZ, s * (FZ + CURB)))
-        for xs in ((-ex, -FX), (FX, ex)):
-            curb(bm, xs, (s * CZ, s * (CZ - CURB)))
-        # the walks across the street, plain (the blocks over there aren't laid out)
-        B(bm, tuple(sorted((s * (FX + CURB), s * (FX + AVW)))), (-0.1, WALK), (-CZ, CZ), "sidewalk")
-        B(bm, (-CX, CX), (-0.1, WALK), tuple(sorted((s * (FZ + CURB), s * (FZ + SDW)))), "sidewalk")
+    for run, at, out in ROAD_CURBS:
+        st.lay_curb(bm, run, at, out)
 
 
 # --------------------------------------------------------------------------- yards
@@ -282,13 +321,22 @@ def fence(bm, a, b, h):
     strip(0.1, 0.02, (y0 + 0.05, y0 + h), "fence")
 
 
+# paved yards are concrete flags, like the walks (u = x, v = z, no frontages)
+YARDS = {i: pl.walk(st.PAVING, x0 + 0.005, x1 - 0.005, z0 + 0.005, z1 - 0.005, name=f"yards/{i}")
+         for i, (x0, z0, x1, z1) in enumerate(yd["rect"] for yd in SITE["yards"]) if SITE["yards"][i]["ground"] == "paving"}
+
+
 def p_yards(bm):
     y = SITE["yard_y"]
-    for yd in SITE["yards"]:
+    for i, yd in enumerate(SITE["yards"]):
         x0, z0, x1, z1 = yd["rect"]
-        B(bm, (x0 + 0.005, x1 - 0.005), (0.0, y), (z0 + 0.005, z1 - 0.005), YARD_GROUND[yd["ground"]])
+        if i in YARDS:
+            st.lay_walk(bm, YARDS[i], lambda u, v: (u, v), y1=y)
+        else:
+            B(bm, (x0 + 0.005, x1 - 0.005), (0.0, y), (z0 + 0.005, z1 - 0.005), "soil")
     for f in SITE["fences"]:
         fence(bm, f["line"][0], f["line"][1], f["h"])
+    st.paving_uvs(bm)
 
 
 # --------------------------------------------------------------------------- side windows
@@ -330,11 +378,12 @@ def p_mass(name):
 
 # =========================================================================== parts
 PLACE = {"place_frame": True, "recenter": True, "bevel": 0}
+PAVED = dict(PLACE, uv="own")          # paved parts write their flags' UVs (st.paving_uvs projects the rest)
 PARTS = [
-    ("walks", "Sidewalks", "ground", p_walks, PLACE),
-    ("corners", "Corners, ramps and crosswalks", "ground", p_corners, PLACE),
+    ("walks", "Sidewalks", "ground", p_walks, PAVED),
+    ("corners", "Corners, ramps and crosswalks", "ground", p_corners, PAVED),
     ("roads", "Roadways", "ground", p_roads, PLACE),
-    ("yards", "Rear yards and fences", "yards", p_yards, PLACE),
+    ("yards", "Rear yards and fences", "yards", p_yards, PAVED),
     ("sash", "Sash window (storey window bay)", "windows", p_sash, {"recenter": False, "bevel": 0}),
 ]
 for name in mass_names():
@@ -345,7 +394,13 @@ for name in mass_names():
 if __name__ == "__main__":
     _same_crowns()
     run("block", "City block", MATERIALS, PARTS, fmt="gltf", uv="cube", image_format="JPEG", crease=50,
-        extra={"looks": LOOKS, "scenes": SCENES,
+        extra={"looks": LOOKS, "scenes": SCENES, "paving": "the street kit's (tools/data/paving.json)",
+               "composites": {
+                   "walks": st.paving_entry([w[0] for w in WALKS] + [a[0] for a in ACROSS], [w[2] for w in WALKS]),
+                   "corners": st.paving_entry(corner=st.CORNER, of="corners/<nw|ne|se|sw>/: the street kit's corner, "
+                                              "turned or mirrored onto each corner of the block"),
+                   "roads": st.paving_entry(curbs=[c[0] for c in ROAD_CURBS]),
+                   "yards": st.paving_entry(list(YARDS.values()))},
                "place": {"frame": "the city block's: x east, y up from the road, z south, origin at the middle of the "
                                   "block (building lines x = +-45, z = +-30)",
                          "data": "tools/data/city_block.json", "sidewalk": WALK},

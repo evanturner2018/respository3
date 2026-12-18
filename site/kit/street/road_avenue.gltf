@@ -153,13 +153,13 @@
 			"count":452,
 			"max":[
 				28.956199645996094,
-				0.38168641924858093,
-				4.19219970703125
+				0.33808639645576477,
+				4.190999984741211
 			],
 			"min":[
 				-28.956199645996094,
-				0.050000011920928955,
-				-4.34220027923584
+				0.006399989128112793,
+				-4.343400001525879
 			],
 			"type":"VEC3"
 		},
@@ -184,35 +184,35 @@
 		{
 			"bufferView":4,
 			"componentType":5126,
-			"count":24,
+			"count":448,
 			"max":[
-				28.956199645996094,
-				0.44999998807907104,
-				4.342199325561523
+				28.953201293945312,
+				0.40639999508857727,
+				4.343400001525879
 			],
 			"min":[
-				-28.956199645996094,
+				-28.953201293945312,
 				0,
-				4.19219970703125
+				4.190999984741211
 			],
 			"type":"VEC3"
 		},
 		{
 			"bufferView":5,
 			"componentType":5126,
-			"count":24,
+			"count":448,
 			"type":"VEC3"
 		},
 		{
 			"bufferView":6,
 			"componentType":5126,
-			"count":24,
+			"count":448,
 			"type":"VEC2"
 		},
 		{
 			"bufferView":7,
 			"componentType":5123,
-			"count":36,
+			"count":768,
 			"type":"SCALAR"
 		},
 		{
@@ -221,13 +221,13 @@
 			"count":1298,
 			"max":[
 				25.768600463867188,
-				0.3856765627861023,
-				4.19219970703125
+				0.34207653999328613,
+				4.190999984741211
 			],
 			"min":[
 				-21.031400680541992,
-				0.30000001192092896,
-				-4.042200088500977
+				0.2563999891281128,
+				-4.043399810791016
 			],
 			"type":"VEC3"
 		},
@@ -277,50 +277,50 @@
 		},
 		{
 			"buffer":0,
-			"byteLength":288,
+			"byteLength":5376,
 			"byteOffset":17800,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":288,
-			"byteOffset":18088,
+			"byteLength":5376,
+			"byteOffset":23176,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":192,
-			"byteOffset":18376,
+			"byteLength":3584,
+			"byteOffset":28552,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":72,
-			"byteOffset":18568,
+			"byteLength":1536,
+			"byteOffset":32136,
 			"target":34963
 		},
 		{
 			"buffer":0,
 			"byteLength":15576,
-			"byteOffset":18640,
+			"byteOffset":33672,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":15576,
-			"byteOffset":34216,
+			"byteOffset":49248,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":10384,
-			"byteOffset":49792,
+			"byteOffset":64824,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":7296,
-			"byteOffset":60176,
+			"byteOffset":75208,
 			"target":34963
 		}
 	],
@@ -332,7 +332,7 @@
 	],
 	"buffers":[
 		{
-			"byteLength":67472,
+			"byteLength":82504,
 			"uri":"road_avenue.bin"
 		}
 	]

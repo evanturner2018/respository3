@@ -1,0 +1,58 @@
+{
+  "about": "Paving composites (DESIGN.md §9 Composite parts, recipe plus deltas): a concrete sidewalk flag and a granite curb stone, and the rules that lay walks and corners from them. Lengths are metres (the sources give feet and inches). Read by tools/build_street_kit.py and tools/build_block_kit.py; tools/paving_layout.py lays the pieces out and checks them. Material numbers are starting values to tune.",
+  "materials": {
+    "Material.Concrete": {"density_kg_m3": 2400, "break_energy_j": 900, "conductivity_s_m": 0.001, "sleep_linear_cm_s": 1.0, "sleep_angular_deg_s": 2.0},
+    "Material.Granite": {"density_kg_m3": 2700, "break_energy_j": 2500, "conductivity_s_m": 0.0001, "sleep_linear_cm_s": 1.0, "sleep_angular_deg_s": 2.0}
+  },
+  "flag": {
+    "nominal_m": 1.524,
+    "thickness_m": 0.1016,
+    "corner_thickness_m": 0.1778,
+    "edge_m": 0.006,
+    "material": "Material.Concrete",
+    "tags": ["Is.Flag", "Material.Concrete", "Property.Breakable"],
+    "state": {"Health": 1.0, "Wet": 0.0},
+    "texture": "street_sidewalk, one flag a tile: its tooled joint is drawn at the tile's edge, so each flag's UVs span its own cell",
+    "rule": "Each building's frontage is divided into flags as close to 5 ft as possible, and the walk's width the same way. A stretch of walk shorter than min_frontage_m joins the frontage beside it. Openings (tree pits, cellar doors) are cut on joints: their ends along the walk are joints, like a frontage's, and their sides cut the rows they cross. No cut piece may be thinner than min_cut_m.",
+    "min_frontage_m": 0.762,
+    "min_cut_m": 0.08,
+    "sources": ["rcny_2_09", "sdm_concrete"]
+  },
+  "corner": {
+    "rule": "A corner quadrant is its own pour, 7 in thick: scored from the curb return's tangent lines into flags near 5 ft, a flag round the return's centre, and one cast ramp on each half of the return, between the curb and the ramp's top.",
+    "sources": ["rcny_2_09"]
+  },
+  "base": {
+    "thickness_m": 0.1524,
+    "about": "The 6 in. foundation under the flags. Not modelled: nothing sees it.",
+    "sources": ["rcny_2_09"]
+  },
+  "curb": {
+    "top_m": 0.1524,
+    "depth_m": 0.4064,
+    "edge_m": 0.019,
+    "joint_m": 0.006,
+    "straight_m": [1.2192, 3.6576],
+    "curved_m": [0.9144, 2.4384],
+    "longest_share": 0.8,
+    "material": "Material.Granite",
+    "tags": ["Is.Curb", "Material.Granite", "Property.Breakable"],
+    "state": {"Health": 1.0, "Wet": 0.0},
+    "rule": "A straight run is set in stones of the longest length, with one closer (or two equal stones, if a closer would be under the shortest length) in the middle; a curb return in the fewest equal curved stones no longer than the longest curved length. Runs start and end at the return's tangent points.",
+    "sources": ["ddc_curb", "sdm_granite"]
+  },
+  "sources": {
+    "rcny_2_09": {"title": "NYC DOT Highway Rules, 34 RCNY § 2-09 Sidewalk, Curb and Roadway Work",
+                  "url": "https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCrules/0-0-0-62402",
+                  "says": "Sidewalks are a single course of concrete 4 in. thick on a 6 in. foundation, 7 in. thick in driveways and corner quadrants. The frontage of each building is divided by five, and flags are 5' x 5' where feasible."},
+    "sdm_concrete": {"title": "NYC Street Design Manual: Unpigmented Concrete",
+                     "url": "https://nycstreetdesign.info/node/23",
+                     "says": "5 ft by 5 ft flags with tooled or saw-cut joints, on a 6 in. gravel base."},
+    "ddc_curb": {"title": "NYC DDC Standard Highway Specifications, SB26-001 Curbs, Headers and Slabs",
+                 "url": "https://www.nyc.gov/assets/ddc/downloads/publications/scops/SB26-001CurbsHeadersandSlabs-Signed.pdf",
+                 "says": "Granite curb: straight stones 4 to 12 ft long, curved 3 to 8 ft, at least 80% of straight curb in the longest length; 5 or 6 in. wide at the top, 16 in. deep; joints no wider than 1/4 in."},
+    "sdm_granite": {"title": "NYC Street Design Manual: Granite",
+                    "url": "https://www.nycstreetdesign.info/material/granite",
+                    "says": "Granite curb is 5 to 8 in. wide on top and 16 in. deep, with a lip, a batter and a rounded edge."}
+  }
+}

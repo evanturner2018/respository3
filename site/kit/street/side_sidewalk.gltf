@@ -127,119 +127,119 @@
 		{
 			"bufferView":0,
 			"componentType":5126,
-			"count":144,
+			"count":1624,
 			"max":[
-				1.9788000583648682,
-				0.45000001788139343,
-				14.050000190734863
+				1.9787999391555786,
+				0.40639999508857727,
+				13.417900085449219
 			],
 			"min":[
 				-1.9788000583648682,
-				0.20000001788139343,
-				-14.050000190734863
+				0.15639999508857727,
+				-14.682100296020508
 			],
 			"type":"VEC3"
 		},
 		{
 			"bufferView":1,
 			"componentType":5126,
-			"count":144,
+			"count":1624,
 			"type":"VEC3"
 		},
 		{
 			"bufferView":2,
 			"componentType":5126,
-			"count":144,
+			"count":1624,
 			"type":"VEC2"
 		},
 		{
 			"bufferView":3,
 			"componentType":5123,
-			"count":324,
+			"count":2472,
 			"type":"SCALAR"
 		},
 		{
 			"bufferView":4,
 			"componentType":5126,
-			"count":24,
+			"count":252,
 			"max":[
-				-1.5288000106811523,
-				0.44999998807907104,
-				14.050000190734863
+				-1.526400089263916,
+				0.40639999508857727,
+				14.682099342346191
 			],
 			"min":[
 				-1.678800106048584,
 				0,
-				-14.050000190734863
+				-14.679100036621094
 			],
 			"type":"VEC3"
 		},
 		{
 			"bufferView":5,
 			"componentType":5126,
-			"count":24,
+			"count":252,
 			"type":"VEC3"
 		},
 		{
 			"bufferView":6,
 			"componentType":5126,
-			"count":24,
+			"count":252,
 			"type":"VEC2"
 		},
 		{
 			"bufferView":7,
 			"componentType":5123,
-			"count":36,
+			"count":432,
 			"type":"SCALAR"
 		}
 	],
 	"bufferViews":[
 		{
 			"buffer":0,
-			"byteLength":1728,
+			"byteLength":19488,
 			"byteOffset":0,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":1728,
-			"byteOffset":1728,
+			"byteLength":19488,
+			"byteOffset":19488,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":1152,
-			"byteOffset":3456,
+			"byteLength":12992,
+			"byteOffset":38976,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":648,
-			"byteOffset":4608,
+			"byteLength":4944,
+			"byteOffset":51968,
 			"target":34963
 		},
 		{
 			"buffer":0,
-			"byteLength":288,
-			"byteOffset":5256,
+			"byteLength":3024,
+			"byteOffset":56912,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":288,
-			"byteOffset":5544,
+			"byteLength":3024,
+			"byteOffset":59936,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":192,
-			"byteOffset":5832,
+			"byteLength":2016,
+			"byteOffset":62960,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":72,
-			"byteOffset":6024,
+			"byteLength":864,
+			"byteOffset":64976,
 			"target":34963
 		}
 	],
@@ -251,7 +251,7 @@
 	],
 	"buffers":[
 		{
-			"byteLength":6096,
+			"byteLength":65840,
 			"uri":"side_sidewalk.bin"
 		}
 	]

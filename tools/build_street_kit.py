@@ -9,7 +9,9 @@ neighbours' shopfronts. Spec: project file clutter/Street kit spec.md. The neigh
 kit's front bays; the shopfront parts here fit and dress their openings, read from the same bays.
 
 Ground parts (sidewalks, corner, roads, trench, hose) are modelled in the café's frame and carry pivot_at, the
-spot they sit at. Frame: x east along the avenue (x = 0 is the café's side wall inner face, -0.33 its outer face),
+spot they sit at. The sidewalks and the corner are composites (DESIGN.md §9): concrete flags and granite curb stones
+from tools/data/paving.json, laid by tools/paving_layout.py (flags along each building's frontage, the corner its own
+pour with a cast ramp each side), listed in kit.json's composites; the flag and the curb stone are parts too. Frame: x east along the avenue (x = 0 is the café's side wall inner face, -0.33 its outer face),
 y up from the road surface, z south toward the avenue (the building line is z = 0.1). The avenue is one-way
 westbound, the side street one-way southbound. Props have their pivot at the bottom centre, front +z.
 
@@ -23,6 +25,7 @@ import random
 import tempfile
 
 import masonry_layout as ml
+import paving_layout as pl
 import textures as tx
 from kitlib import B, Bc, Cx, Cy, Cz, Lathe, Lump, Matrix, R, Ring, Tube, V, Vector, box, cyl, flat, glyphs, mat, run, rz, weld
 
@@ -220,149 +223,282 @@ def paint(bm, x0, x1, z0, z1, m="paint_white"):
     slab(bm, x0, x1, z0, z1, 0.0, 0.004, m, lift=road_y, cuts=(every(x0, x1), every(z0, z1)))
 
 
+# =========================================================================== paving (tools/paving_layout.py)
+# The walks and the corner are composites (DESIGN.md §9 Composite parts): concrete flags and granite curb stones from
+# tools/data/paving.json, laid by tools/paving_layout.py's rules. Each flag is its own piece, its top edge chamfered
+# (a tooled joint) and its top's UVs spanning its own cell, so the sidewalk texture's drawn joint frames it.
+PAVING = pl.load()
+FLAG_T, CORNER_T, EDGE = (PAVING["flag"][k] for k in ("thickness_m", "corner_thickness_m", "edge_m"))
+CURB_W, CURB_D, CURB_EDGE, CURB_JOINT = (PAVING["curb"][k] for k in ("top_m", "depth_m", "edge_m", "joint_m"))
+OWN = "own_uv"          # face layer: 1 where a builder wrote the face's UVs; paving_uvs() projects every other face
+UP = Vector((0, 0, 1))  # Blender's up
+
+
+def _layers(bm):
+    return bm.loops.layers.uv.verify(), bm.faces.layers.int.get(OWN) or bm.faces.layers.int.new(OWN)
+
+
+def _face(bm, verts, m, out, uvs=None):
+    """A face through Blender vertices, turned to look along `out` (Blender axes); uvs, if given, are its own."""
+    from kitlib import _M
+    layers = _layers(bm) if uvs is not None else None      # before the face: a new layer would orphan it
+    f = bm.faces.new(verts)
+    f.material_index = _M[m]
+    f.normal_update()
+    if f.normal.dot(out) < 0:
+        f.normal_flip()
+    if uvs is not None:
+        uv, own = layers
+        f[own] = 1
+        at = dict(zip(verts, uvs))
+        for loop in f.loops:
+            loop[uv].uv = at[loop.vert]
+    return f
+
+
+def paving_uvs(bm):
+    """UVs for every face no builder gave its own (curbs, gutters, the flags' sides): projected along the face's main
+    axis at its material's tile size, as kitlib's "cube" mapping does for parts that write none."""
+    from kitlib import _TILE
+    uv, own = _layers(bm)
+    bm.normal_update()
+    for f in bm.faces:
+        if f[own]:
+            continue
+        ax = max(range(3), key=lambda i: abs(f.normal[i]))
+        k = 1.0 / _TILE.get(f.material_index, 2.0)
+        for loop in f.loops:
+            loop[uv].uv = tuple(loop.vert.co[i] * k for i in range(3) if i != ax)
+
+
+def _inset(poly, e):
+    """A convex polygon [(x, z), ...] moved in by e on every side."""
+    cx, cz = sum(p[0] for p in poly) / len(poly), sum(p[1] for p in poly) / len(poly)
+    lines = []
+    for p, q in zip(poly, poly[1:] + poly[:1]):
+        dx, dz = q[0] - p[0], q[1] - p[1]
+        n = math.hypot(dx, dz)
+        nx, nz = -dz / n, dx / n
+        if nx * (cx - p[0]) + nz * (cz - p[1]) < 0:
+            nx, nz = -nx, -nz
+        lines.append(((p[0] + nx * e, p[1] + nz * e), (dx / n, dz / n)))
+    out = []
+    for (p, d), (q, f) in zip(lines[-1:] + lines[:-1], lines):     # where each side meets the one before it
+        den = d[0] * f[1] - d[1] * f[0]
+        if abs(den) < 1e-9:
+            out.append(q)
+        else:
+            s = ((q[0] - p[0]) * f[1] - (q[1] - p[1]) * f[0]) / den
+            out.append((p[0] + d[0] * s, p[1] + d[1] * s))
+    return out
+
+
+def flag(bm, poly, y0, y1, uv, m="sidewalk", edge=EDGE):
+    """A flag, or any piece cast flat: the convex polygon poly [(x, z), ...] from y0 up to y1, its top edge
+    chamfered by `edge` (a tooled joint). uv(x, z) gives the top's UVs (its cell's, so the texture's drawn joint
+    frames it). The top keeps its own vertices, so it shades flat while the chamfer shades round."""
+    _layers(bm)
+    top = _inset(poly, edge)
+    cx, cz = sum(p[0] for p in poly) / len(poly), sum(p[1] for p in poly) / len(poly)
+    T = [bm.verts.new(V((x, y1, z))) for x, z in top]
+    C = [bm.verts.new(V((x, y1, z))) for x, z in top]
+    O = [bm.verts.new(V((x, y1 - edge, z))) for x, z in poly]
+    D = [bm.verts.new(V((x, y0, z))) for x, z in poly]
+    _face(bm, T, m, UP, [uv(x, z) for x, z in top])
+    n = len(poly)
+    for i in range(n):
+        j = (i + 1) % n
+        out = V(((poly[i][0] + poly[j][0]) / 2 - cx, 0.0, (poly[i][1] + poly[j][1]) / 2 - cz))
+        _face(bm, (C[i], C[j], O[j], O[i]), m, out + UP * out.length, [uv(*top[i]), uv(*top[j]), uv(*poly[j]), uv(*poly[i])])
+        _face(bm, (O[i], O[j], D[j], D[i]), m, out)
+    _face(bm, D, m, -UP)
+
+
+def rect_uv(cell, col, row):
+    """A flag's UVs: its cell (a0, a1, b0, b1, in the coordinates uv is called with) is one texture tile, the tile
+    (col, row), so the viewer's "turn" varies each flag on its own."""
+    a0, a1, b0, b1 = cell
+    return lambda a, b: (col + (a - a0) / (a1 - a0), row + (b - b0) / (b1 - b0))
+
+
+def lay_walk(bm, lay, to_xz, y1=WALK, thick=FLAG_T):
+    """Lays a walk's flags (paving_layout.walk) with their tops at y1: to_xz(u, v) puts the walk's coordinates in
+    the part's frame (u along the walk, v out from the building line)."""
+    for f in lay["flags"]:
+        a, b, c, d = f["rect"]
+        corners = [(a, c), (b, c), (b, d), (a, d)]
+        at = rect_uv(f["cell"], f["col"], f["row"])
+        pts = [to_xz(u, v) for u, v in corners]
+        uvs = {p: at(u, v) for p, (u, v) in zip(pts, corners)}
+        (p0, q0), (p1, q1), (p2, q2) = pts[0], pts[1], pts[3]       # the affine map back from x, z to u, v
+        det = (p1 - p0) * (q2 - q0) - (p2 - p0) * (q1 - q0)
+
+        def uv(x, z, p0=p0, q0=q0, p1=p1, q1=q1, p2=p2, q2=q2, det=det, pts=pts, uvs=uvs):
+            s = ((x - p0) * (q2 - q0) - (p2 - p0) * (z - q0)) / det
+            t = ((p1 - p0) * (z - q0) - (x - p0) * (q1 - q0)) / det
+            (u0, v0), (u1, v1), (u2, v2) = uvs[pts[0]], uvs[pts[1]], uvs[pts[3]]
+            return (u0 + s * (u1 - u0) + t * (u2 - u0), v0 + s * (v1 - v0) + t * (v2 - v0))
+        flag(bm, pts, y1 - thick, y1, uv)
+
+
+def curb_stone(bm, line, tops, backs, y0, m="curb", edge=CURB_EDGE):
+    """A granite curb stone along `line` [((x, z) on the curb line, (x, z) out toward the road), ...], the curb's
+    width deep behind it: its top at tops[i] on the curb line and backs[i] behind, the front edge rounded off (less
+    where the curb is let down to a ramp), its bottom at y0."""
+    rings = []
+    for ((x, z), (ox, oz)), yf, yb in zip(line, tops, backs):
+        e = min(edge, max(0.003, yf / 3))
+        prof = [(0.0, y0), (0.0, yf - e), (e, yf), (CURB_W, yb), (CURB_W, y0)]     # (back from the curb line, up)
+        rings.append([bm.verts.new(V((x - ox * s, y, z - oz * s))) for s, y in prof])
+    for i in range(len(rings) - 1):
+        o = line[i][1]
+        ov = V((o[0], 0.0, o[1]))
+        for k, (a, b) in enumerate(((1, 0), (1, 1), (0, 1), (-1, 0), (0, -1))):   # front, edge, top, back, bottom
+            k1 = (k + 1) % 5
+            _face(bm, (rings[i][k], rings[i + 1][k], rings[i + 1][k1], rings[i][k1]), m, ov * a + UP * b)
+    (p, _), (q, _) = line[0], line[-1]
+    t = V((q[0] - p[0], 0.0, q[1] - p[1]))
+    _face(bm, rings[0], m, -t)
+    _face(bm, rings[-1], m, t)
+
+
+def lay_curb(bm, run, to_xz, out, y=WALK):
+    """Lays a straight curb's stones (paving_layout.curb_run), their tops at y: to_xz(s) is the point s along the
+    run on the curb line, out the way (x, z) to the road. Each stone stops half a joint short of its ends."""
+    for s in run["stones"]:
+        line = [(to_xz(s["a"] + CURB_JOINT / 2), out), (to_xz(s["b"] - CURB_JOINT / 2), out)]
+        curb_stone(bm, line, [y, y], [y, y], y - CURB_D)
+
+
+def band(bm, c, ths, rs, top, bottom, m, uv=None):
+    """A piece over the band rs[0]..rs[-1] round the curb return's centre c, from angle ths[0] to ths[-1]
+    (paving_layout.on_return): its top at top(r, th), its bottom at bottom(r, th); uv(th, r), if given, its top's
+    own UVs. Closed: top, bottom, both arcs and both ends."""
+    _layers(bm)
+
+    def at(r, t, y):
+        x, z = pl.on_return(c, r, t)
+        return bm.verts.new(V((x, y, z)))
+    T = [[at(r, t, top(r, t)) for r in rs] for t in ths]
+    D = [[at(r, t, bottom(r, t)) for r in rs] for t in ths]
+    ni, nk = len(ths), len(rs)
+    for i in range(ni - 1):
+        for k in range(nk - 1):
+            q = ((i, k), (i + 1, k), (i + 1, k + 1), (i, k + 1))
+            _face(bm, [T[a][b] for a, b in q], m, UP, [uv(ths[a], rs[b]) for a, b in q] if uv else None)
+            _face(bm, [D[a][b] for a, b in q], m, -UP)
+
+    def radial(t):
+        return V((-math.cos(t), 0.0, math.sin(t)))
+
+    def tangent(t):
+        return V((math.sin(t), 0.0, math.cos(t)))
+    for i in range(ni - 1):
+        t = (ths[i] + ths[i + 1]) / 2
+        for k, out in ((0, -radial(t)), (nk - 1, radial(t))):            # the inner and outer arcs
+            _face(bm, (T[i][k], T[i + 1][k], D[i + 1][k], D[i][k]), m, out)
+    for k in range(nk - 1):
+        for i, out in ((0, -tangent(ths[0])), (ni - 1, tangent(ths[-1]))):    # the two ends
+            _face(bm, (T[i][k], T[i][k + 1], D[i][k + 1], D[i][k]), m, out)
+
+
 # =========================================================================== ground (modelled in the café's frame)
+CAFE = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "cafe_corner.json")))
+AV_PITS = [(x - PIT[1] / 2, x + PIT[1] / 2, PIT_Z - PIT[0] / 2, PIT_Z + PIT[0] / 2) for x in PIT_X]
+# the avenue walk: u = x, v = z (out from the building line); the side street's: u = z, v = -x
+AV_WALK = pl.walk(PAVING, WALL_OUT, EAST, BLDG_Z, CURB_AV - CURB_W, ends=pl.frontage_ends(CAFE, 0, BLDG_Z),
+                  holes=AV_PITS, name="avenue_sidewalk")
+SIDE_WALK = pl.walk(PAVING, NORTH, BLDG_Z, -WALL_OUT, -(CURB_SIDE + CURB_W), ends=pl.frontage_ends(CAFE, 2, WALL_OUT),
+                    holes=[(z0, z1, -x1, -x0) for x0, x1, z0, z1 in [CELLAR_HOLE]], name="side_sidewalk")
+# the curbs run from the curb return's tangent points (the corner sets the return's own stones)
+AV_CURB = pl.curb_run(PAVING, CURB_SIDE + RETURN_R, EAST, name="avenue_sidewalk")
+SIDE_CURB = pl.curb_run(PAVING, NORTH, CURB_AV - RETURN_R, name="side_sidewalk")
+
+
 def p_avenue_sidewalk(bm):
-    walk = "sidewalk"
-    pits = [(x - PIT[1] / 2, x + PIT[1] / 2, PIT_Z - PIT[0] / 2, PIT_Z + PIT[0] / 2) for x in PIT_X]
-    curb_in = CURB_AV - 0.15
-    slab(bm, WALL_OUT, EAST, BLDG_Z, curb_in, -0.1, WALK, walk, pits)
-    B(bm, (WALL_OUT, EAST), (-0.3, WALK), (curb_in, CURB_AV), "curb")                  # granite curb
-    slab(bm, WALL_OUT, EAST, CURB_AV, CURB_AV + GUTTER, -0.1, 0.004, walk,            # concrete gutter strip
+    lay_walk(bm, AV_WALK, lambda u, v: (u, v))
+    lay_curb(bm, AV_CURB, lambda s: (s, CURB_AV), (0.0, 1.0))
+    slab(bm, WALL_OUT, EAST, CURB_AV, CURB_AV + GUTTER, -0.1, 0.004, "sidewalk",       # concrete gutter strip
          [TRENCH, *basin_holes()], lift=road_y)
+    paving_uvs(bm)
 
 
 def p_side_sidewalk(bm):
-    walk = "sidewalk"
-    curb_in = CURB_SIDE + 0.15
-    slab(bm, curb_in, WALL_OUT, NORTH, BLDG_Z, -0.1, WALK, walk, [CELLAR_HOLE])
-    B(bm, (CURB_SIDE, curb_in), (-0.3, WALK), (NORTH, BLDG_Z), "curb")
-    slab(bm, CURB_SIDE - GUTTER, CURB_SIDE, NORTH, BLDG_Z, -0.1, 0.004, walk, basin_holes(), lift=road_y,
+    lay_walk(bm, SIDE_WALK, lambda u, v: (-v, u))
+    lay_curb(bm, SIDE_CURB, lambda s: (CURB_SIDE, s), (-1.0, 0.0))
+    slab(bm, CURB_SIDE - GUTTER, CURB_SIDE, NORTH, BLDG_Z, -0.1, 0.004, "sidewalk", basin_holes(), lift=road_y,
          cuts=((), every(CURB_AV - TAPER, CURB_AV)))
+    paving_uvs(bm)
 
 
-# the corner: a heightfield over the quadrant, its outside points pulled onto the curb line
+# the corner quadrant, its own pour, round a curb return of RETURN_R
 CX0, CX1, CZ0, CZ1 = CURB_SIDE, WALL_OUT, BLDG_Z, CURB_AV
 ARC_C = (CURB_SIDE + RETURN_R, CURB_AV - RETURN_R)
-RAMP_W, RAMP_RUN, DOMES = 1.2, 1.8, 0.6
-RAMP_AV_X, RAMP_SIDE_Z = sum(XW_AV) / 2 + 0.2, sum(XW_SIDE) / 2      # each ramp lands in its crosswalk
+RAMP_W, RAMP_RUN, FLARE, DOMES = 1.2, 1.8, 0.6, 0.6      # 1:12 down the 0.15 m curb; 2 ft of detectable warning
+# Each ramp lands in its crosswalk, 0.2 m off the crosswalk's middle toward the return's, so the two sit evenly
+# either side of the corner's diagonal and their flares end before the return's tangent points. Angles round the
+# return: 0 at the side street's tangent point, 90 degrees at the avenue's (paving_layout.on_return).
+_AV_RAMP = math.acos((ARC_C[0] - (sum(XW_AV) / 2 + 0.2)) / RETURN_R)
+RAMP_TH = (math.pi / 2 - _AV_RAMP, _AV_RAMP)                     # the side street's ramp, the avenue's
+CORNER = pl.corner(PAVING, CX0, CX1, CZ0, CZ1, ARC_C, RETURN_R, RAMP_RUN, name="corner")
 
 
-def curb_dist(x, z):
-    """Signed distance inside the curb line (straight runs and the 3 m return), metres."""
-    cx, cz = ARC_C
-    if x < cx and z > cz:
-        return RETURN_R - math.hypot(x - cx, z - cz)
-    return min(CURB_AV - z, x - CURB_SIDE)
-
-
-def to_curb(x, z):
-    """The nearest point on the curb line, for a point outside it."""
-    cx, cz = ARC_C
-    if x < cx and z > cz:
-        d = math.hypot(x - cx, z - cz)
-        return cx + (x - cx) * RETURN_R / d, cz + (z - cz) * RETURN_R / d
-    return (x, min(z, CURB_AV)) if CURB_AV - z < x - CURB_SIDE else (max(x, CURB_SIDE), z)
-
-
-def ramp_at(x, z):
-    """Height drop and surface for a point: (top y, material) — ramps run down to the road at the curb."""
-    d = curb_dist(x, z)
-    y, m = WALK, "sidewalk"
-    for along, centre in (("x", RAMP_AV_X), ("z", RAMP_SIDE_Z)):
-        off = abs((x if along == "x" else z) - centre)
-        if off > RAMP_W / 2 + 0.6:
-            continue
-        k = min(1.0, max(0.0, d / RAMP_RUN))
-        side = max(0.0, (off - RAMP_W / 2) / 0.6)                   # flared sides
-        ry = WALK * max(k, side)
-        if ry < y:
-            y = ry
-    if d < 0.15 and y >= WALK - 1e-6:
-        m = "curb"
-    return y, m
+def ramp_y(d, th):
+    """The corner's surface d in from the curb line, th round the return: each ramp falls 1:12 to the gutter across
+    RAMP_W, its flares rising back to the walk over FLARE either side; where the two flares meet, the lower wins."""
+    k = min(1.0, max(0.0, d / RAMP_RUN))
+    y = WALK
+    for c in RAMP_TH:
+        side = min(1.0, max(0.0, (abs(th - c) * RETURN_R - RAMP_W / 2) / FLARE))
+        y = min(y, WALK * max(k, side))
+    return y
 
 
 def p_corner(bm):
-    walk = "sidewalk"
-    step = 0.1
-    nx, nz = int(round((CX1 - CX0) / step)), int(round((CZ1 - CZ0) / step))
-    xs = [CX0 + (CX1 - CX0) * i / nx for i in range(nx + 1)]
-    zs = [CZ0 + (CZ1 - CZ0) * k / nz for k in range(nz + 1)]
-    pt = {}
-    for i, x in enumerate(xs):
-        for k, z in enumerate(zs):
-            inside = curb_dist(x, z) >= 0
-            px, pz = (x, z) if inside else to_curb(x, z)
-            pt[i, k] = (px, ramp_at(px, pz)[0] if inside else ramp_at(px, pz)[0], pz, inside)
-    from kitlib import _M
-    verts = {key: bm.verts.new(V((p[0], p[1], p[2]))) for key, p in pt.items()}
-    for i in range(nx):
-        for k in range(nz):
-            keys = [(i, k), (i, k + 1), (i + 1, k + 1), (i + 1, k)]
-            if not any(pt[q][3] for q in keys):
-                continue
-            vs = [verts[q] for q in keys]
-            if len({tuple(round(c, 5) for c in v.co) for v in vs}) < 3:
-                continue
-            try:
-                f = bm.faces.new(vs)
-            except ValueError:
-                continue
-            f.normal_update()
-            if f.normal.z < 0:
-                f.normal_flip()
-            cxm = sum(pt[q][0] for q in keys) / 4
-            czm = sum(pt[q][2] for q in keys) / 4
-            m = ramp_at(cxm, czm)[1]
-            f.material_index = _M[walk if m == "sidewalk" else m]
-    # curb face: down from the top to the road along the curb line, then the gutter strip outside it
-    line = [(CURB_SIDE, z) for z in [CZ0 + (ARC_C[1] - CZ0) * t / 8 for t in range(8)]]
-    line += [(ARC_C[0] - RETURN_R * math.cos(a), ARC_C[1] + RETURN_R * math.sin(a))
-             for a in [math.pi / 2 * t / 24 for t in range(25)]]
-    line += [(x, CURB_AV) for x in [ARC_C[0] + (CX1 - ARC_C[0]) * t / 8 for t in range(1, 9)]]
+    """The corner quadrant, its own 7 in pour (paving_layout.corner): flags scored from the curb return's tangent
+    lines, a cast ramp either side of the return's diagonal falling to the gutter at each crosswalk, a detectable
+    warning pad at each ramp's foot, curved granite stones round the return, and the gutter strip outside it."""
+    for f in CORNER["flags"]:
+        flag(bm, f["poly"], WALK - CORNER_T, WALK, rect_uv(f["cell"], f["col"], f["row"]))
+    surface = lambda r, t: ramp_y(RETURN_R - r, t)          # noqa: E731
+    for j, r in enumerate(CORNER["ramps"]):
+        span = (r["a"], r["b"], r["r0"], r["r1"])
+        band(bm, ARC_C, pl.arc_angles(r["a"], r["b"]), every(r["r0"], r["r1"], 0.3), surface,
+             lambda rr, t: surface(rr, t) - CORNER_T, "sidewalk",
+             uv=lambda t, rr, j=j, s=span: (j + (t - s[0]) / (s[1] - s[0]), (rr - s[2]) / (s[3] - s[2])))
+    foot = RETURN_R - CURB_W - 0.02
+    for th in RAMP_TH:
+        half = RAMP_W / 2 / RETURN_R
+        band(bm, ARC_C, every(th - half, th + half, 0.04), every(foot - DOMES, foot, 0.2),
+             lambda r, t: surface(r, t) + 0.004, lambda r, t: surface(r, t) - 0.002, "domes")
+    gap = CURB_JOINT / 2 / RETURN_R
+    for s in CORNER["stones"]:
+        ths = pl.arc_angles(s["a"] + gap, s["b"] - gap)
+        line = [(pl.on_return(ARC_C, RETURN_R, t), (-math.cos(t), math.sin(t))) for t in ths]
+        curb_stone(bm, line, [ramp_y(0.0, t) for t in ths], [ramp_y(CURB_W, t) for t in ths], WALK - CURB_D)
+    # the concrete gutter strip, GUTTER out from the curb line, on the road's crown
+    line = [(CURB_SIDE, z) for z in every(CZ0, ARC_C[1], 0.6)[:-1]]
+    line += [pl.on_return(ARC_C, RETURN_R, t) for t in pl.arc_angles(0.0, math.pi / 2)]
+    line += [(x, CURB_AV) for x in every(ARC_C[0], CX1, 0.6)[1:]]
+
+    def out(x, z):
+        if x < ARC_C[0] and z > ARC_C[1]:
+            dx, dz = x - ARC_C[0], z - ARC_C[1]
+        else:
+            dx, dz = (0.0, 1.0) if z >= CURB_AV - 1e-6 else (-1.0, 0.0)
+        n = math.hypot(dx, dz)
+        return x + dx / n * GUTTER, z + dz / n * GUTTER
     for (x0, z0), (x1, z1) in zip(line, line[1:]):
-        y0, y1 = ramp_at(x0, z0 - 1e-4 if z0 >= CURB_AV else z0)[0], ramp_at(x1, z1)[0]
-        if max(y0, y1) > 0.002:
-            f = quad(bm, [(x0, -0.3, z0), (x1, -0.3, z1), (x1, max(y1, 0.0), z1), (x0, max(y0, 0.0), z0)], "curb")
-            f.normal_update()
-        # gutter: 0.3 m outward of the curb line
-        def out(x, z):
-            nxo, nzo = (x - ARC_C[0], z - ARC_C[1]) if (x < ARC_C[0] and z > ARC_C[1]) else \
-                ((0, 1) if z >= CURB_AV - 1e-6 else (-1, 0))
-            ln = math.hypot(nxo, nzo)
-            return x + nxo / ln * GUTTER, z + nzo / ln * GUTTER
-        a, b = out(x0, z0), out(x1, z1)
-        quad(bm, [(x, road_y(x, z) + 0.004, z) for x, z in ((x0, z0), a, b, (x1, z1))], walk)
-    # detectable-warning pads: the bottom 0.6 m of each ramp, a few mm proud of its surface
-    for along, centre in (("x", RAMP_AV_X), ("z", RAMP_SIDE_Z)):
-        n = 8
-        prev = None
-        for i in range(n + 1):
-            u = centre - RAMP_W / 2 + RAMP_W * i / n
-            if along == "x":
-                zc = to_curb(u, CURB_AV + 1)[1] - 0.02
-                a, b = (u, zc - DOMES), (u, zc)
-            else:
-                xc = to_curb(CURB_SIDE - 1, u)[0] + 0.02
-                a, b = (xc + DOMES, u), (xc, u)
-            ya, yb = ramp_at(*a)[0] + 0.004, ramp_at(*b)[0] + 0.004
-            cur = ((a[0], ya, a[1]), (b[0], yb, b[1]))
-            if prev:
-                f = quad(bm, [prev[0], prev[1], cur[1], cur[0]], "domes")
-            prev = cur
-    import bmesh
-    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-5)
-    bm.normal_update()
-    for f in bm.faces:            # every face of the corner looks up or outward
-        if f.normal.z < -0.1:
-            f.normal_flip()
+        pts = [(x0, z0), out(x0, z0), out(x1, z1), (x1, z1)]
+        _face(bm, [bm.verts.new(V((x, road_y(x, z) + 0.004, z))) for x, z in pts], "sidewalk", UP)
+    paving_uvs(bm)
 
 
 def p_road_avenue(bm):
     slab(bm, FAR_SIDE, EAST, CURB_AV, FAR_AV, -0.25, 0.0, "asphalt", [TRENCH, *basin_holes()], lift=road_y,
          cuts=((), every(CURB_AV, FAR_AV)))
     # far curb, on the other side of the avenue
-    B(bm, (FAR_SIDE, EAST), (-0.3, WALK), (FAR_AV, FAR_AV + 0.15), "curb")
+    lay_curb(bm, pl.curb_run(PAVING, FAR_SIDE, EAST, name="road_avenue/far"), lambda s: (s, FAR_AV), (0.0, -1.0))
     # ladder crosswalk across the avenue: bars along x, 0.6 wide with 0.6 gaps, between two edge lines
     z = CURB_AV + 0.3
     while z + 0.6 <= FAR_AV - 0.2:
@@ -988,12 +1124,60 @@ def p_facade_side(bm):
     facade(bm, "front_house", 109)
 
 
+# =========================================================================== the paving's primitives
+def p_flag(bm):
+    """One 5 x 5 ft sidewalk flag, 4 in thick, its tooled edge."""
+    h = PAVING["flag"]["nominal_m"] / 2
+    flag(bm, [(-h, -h), (h, -h), (h, h), (-h, h)], 0.0, FLAG_T, rect_uv((-h, h, -h, h), 0, 0))
+    paving_uvs(bm)
+
+
+def p_curb_stone(bm):
+    """One 12 ft granite curb stone, its rounded edge to the front (+z)."""
+    h = PAVING["curb"]["straight_m"][1] / 2
+    curb_stone(bm, [((-h, 0.0), (0.0, 1.0)), ((h, 0.0), (0.0, 1.0))], [CURB_D] * 2, [CURB_D] * 2, 0.0)
+    paving_uvs(bm)
+
+
+def paving_entry(walks=(), curbs=(), corner=None, of=None):
+    """kit.json's record of a paved part (a composite): its children and their ids, its frontages, and what its
+    layout's checks proved. of: the corner's ids are the street kit's corner's, under this prefix."""
+    flags = [f for w in walks for f in w["flags"]] + (corner["flags"] if corner else [])
+    stones = [s for c in curbs for s in c["stones"]] + (corner["stones"] if corner else [])
+    e = {"model": "paving: tools/data/paving.json, laid by tools/paving_layout.py", "children": {}}
+    if flags:
+        e["children"]["flag"] = {"count": len(flags), "cut": sum(1 for f in flags if f["cut"]),
+                                 "ids": "<walk>/f<row>-<col>, a letter after it for each piece of a cut flag"}
+    if stones:
+        e["children"]["curb_stone"] = {"count": len(stones), "ids": "<walk>/k<n>"}
+    if corner:
+        e["children"]["ramp"] = {"count": len(corner["ramps"]), "ids": "corner/ramp<n>"}
+    if of:
+        e["ids_under"] = of
+    if walks:
+        e["frontages"] = {w["name"]: [round(x, 3) for x in w["frontages"]] for w in walks}
+    e["check"] = [f for w in walks for f in pl.check_walk(PAVING, w)] + \
+        [f for c in curbs for f in pl.check_curb(PAVING, c)] + (pl.check_corner(PAVING, corner) if corner else [])
+    return e
+
+
+def paving_extra():
+    """kit.json's paving recipe: the material table and the two primitives, with their masses."""
+    f, c = PAVING["flag"], PAVING["curb"]
+    rho = {k: v["density_kg_m3"] for k, v in PAVING["materials"].items()}
+    return {"model": "recipe + deltas (DESIGN.md §9 Composite parts); data in tools/data/paving.json",
+            "materials_table": PAVING["materials"],
+            "flag": dict(f, mass_kg=round(f["nominal_m"] ** 2 * f["thickness_m"] * rho[f["material"]])),
+            "curb": dict(c, mass_kg=round(c["straight_m"][1] * c["top_m"] * c["depth_m"] * rho[c["material"]]))}
+
+
 # =========================================================================== parts
 PLACE = {"place_frame": True, "recenter": True, "bevel": 0}
+PAVED = dict(PLACE, uv="own")          # paved parts write their flags' UVs (paving_uvs projects the rest)
 PARTS = [
-    ("avenue_sidewalk", "Avenue sidewalk", "ground", p_avenue_sidewalk, PLACE),
-    ("side_sidewalk", "Side street sidewalk", "ground", p_side_sidewalk, PLACE),
-    ("corner", "Corner and ramps", "ground", p_corner, PLACE),
+    ("avenue_sidewalk", "Avenue sidewalk", "ground", p_avenue_sidewalk, PAVED),
+    ("side_sidewalk", "Side street sidewalk", "ground", p_side_sidewalk, PAVED),
+    ("corner", "Corner and ramps", "ground", p_corner, PAVED),
     ("road_avenue", "Avenue", "ground", p_road_avenue, PLACE),
     ("road_side", "Side street", "ground", p_road_side, PLACE),
     ("trench", "Service dig", "work", p_trench, PLACE),
@@ -1027,6 +1211,8 @@ PARTS = [
     ("facade_b", "Shopfront for a shop and door bay", "neighbours", p_facade_b, {}),
     ("facade_c", "Shopfront for a door, window and shop bay", "neighbours", p_facade_c, {}),
     ("facade_side", "Front for a house front bay", "neighbours", p_facade_side, {}),
+    ("flag", "Sidewalk flag, 5 x 5 ft", "paving", p_flag, {"recenter": True, "bevel": 0, "uv": "own"}),
+    ("curb_stone", "Granite curb stone, 12 ft", "paving", p_curb_stone, {"recenter": True, "bevel": 0, "uv": "own"}),
 ]
 
 # Flush parts (catch basin, covers, cellar doors) are modelled with their top at y = 0, and that is their pivot,
@@ -1037,7 +1223,7 @@ BOXY = {"muni_meter", "job_box", "road_plate", "cellar_doors"}
 
 
 def opts_for(pid, o):
-    if o.get("place_frame"):
+    if o.get("place_frame") or pid in ("flag", "curb_stone"):
         return o
     out = {"recenter": pid not in FLUSH and pid not in FACADES, "bevel": 0.004 if pid in BOXY else 0}
     if pid in FLUSH:
@@ -1048,7 +1234,10 @@ def opts_for(pid, o):
 if __name__ == "__main__":
     run("street", "Street corner", MATERIALS, [(*p[:4], opts_for(p[0], p[4])) for p in PARTS], fmt="gltf", uv="cube",
         image_format="JPEG", crease=50,
-        extra={"looks": LOOKS,
+        extra={"looks": LOOKS, "paving": paving_extra(),
+               "composites": {"avenue_sidewalk": paving_entry([AV_WALK], [AV_CURB]),
+                              "side_sidewalk": paving_entry([SIDE_WALK], [SIDE_CURB]),
+                              "corner": paving_entry(corner=CORNER)},
                "place": {"frame": "the café's: x east along the avenue from the café's side wall inner face, y up "
                                   f"from the gutters, z south (building line z = {BLDG_Z}, curb face z = "
                                   f"{CURB_AV:.3f})",

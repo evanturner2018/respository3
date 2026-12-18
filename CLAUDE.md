@@ -25,6 +25,15 @@ in mobile Safari and keep changes small and reliable. Prototype stage: prefer si
   road's height over its gutters, `slab(..., lift=road_y, cuts=...)` follows it, `paint()` drapes markings on it, and
   café rows on the road are placed at it. `BASINS` (catch basins) cut their grates' holes in the gutters and roads.
   Its facades are shopfronts for the masonry front bays, in the bay's frame (pivot at the bay's), placed on their bay.
+  Paving: walks and corners are composites (recipe + deltas, like masonry). `tools/data/paving.json` holds the flag
+  (5 ft, 4 in; 7 in in a corner quadrant), the granite curb stone (12 ft straight, 3 to 8 ft curved) and their rules,
+  with sources; `tools/paving_layout.py` lays them out and checks them (run it alone to see the checks): each
+  building's frontage (`frontage_ends`, from a place's wall runs) divided into flags as close to 5 ft as possible,
+  openings' ends as joints, curbs from one curb return's tangent point to the next, a corner as its own pour with a
+  cast ramp each side. The street kit builds them (`lay_walk`, `lay_curb`, `flag`, `curb_stone`, `band`): each flag is
+  its own piece whose top's UVs span its own cell, so the flag texture's joint frames it; paved parts use `uv: "own"`
+  and call `paving_uvs()` last. kit.json `composites` lists each paved part's children, ids and checks; the flag and
+  the curb stone are parts too. Other places lay their walks with the same calls (the city block does).
   Terrain: tiles from ImmSim's own ground generator (`tools/generate_ground.py`, a copy of the game repo's; keep them in step)
   run on `tools/data/terrain.json` (the generator's intent format, centimetres). M_Ground's layers (sediment, mud, soil,
   grass, rock, scree, plus gravel and moss) are baked from its masks into one texture per tile (`terrain_<tile>`); stones,

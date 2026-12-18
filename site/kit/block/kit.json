@@ -95,6 +95,286 @@
       }
     }
   ],
+  "paving": "the street kit's (tools/data/paving.json)",
+  "composites": {
+    "walks": {
+      "model": "paving: tools/data/paving.json, laid by tools/paving_layout.py",
+      "children": {
+        "flag": {
+          "count": 1028,
+          "cut": 80,
+          "ids": "<walk>/f<row>-<col>, a letter after it for each piece of a cut flag"
+        },
+        "curb_stone": {
+          "count": 86,
+          "ids": "<walk>/k<n>"
+        }
+      },
+      "frontages": {
+        "walks/west": [
+          -30.0,
+          -22.5,
+          -15.0,
+          -7.5,
+          0.0,
+          7.5,
+          15.0,
+          22.5,
+          30.0
+        ],
+        "walks/east": [
+          -30.0,
+          -22.5,
+          -15.0,
+          -7.5,
+          0.0,
+          7.5,
+          15.0,
+          22.5,
+          30.0
+        ],
+        "walks/north": [
+          -45.0,
+          -23.99,
+          -15,
+          -9.0,
+          -3.0,
+          3.0,
+          9.0,
+          15,
+          23.99,
+          45.0
+        ],
+        "walks/south": [
+          -45.0,
+          -23.99,
+          -15,
+          -7.5,
+          0.0,
+          7.5,
+          15,
+          23.99,
+          45.0
+        ],
+        "walks/across_west": [
+          -33.658,
+          33.658
+        ],
+        "walks/across_east": [
+          -33.658,
+          33.658
+        ],
+        "walks/across_north": [
+          -49.267,
+          49.267
+        ],
+        "walks/across_south": [
+          -49.267,
+          49.267
+        ]
+      },
+      "check": [
+        "120 flags, 16 of them cut round 4 openings; 8 frontages, each divided into flags as close to 5 ft as possible",
+        "flags 3.20 to 6.64 ft along the walk, in 3 rows of 4.50 ft",
+        "the flags and openings cover the walk's 246.89 m2 exactly",
+        "thinnest cut piece 128 mm, at an opening's side (its ends are joints)",
+        "120 flags, 16 of them cut round 4 openings; 8 frontages, each divided into flags as close to 5 ft as possible",
+        "flags 3.20 to 6.64 ft along the walk, in 3 rows of 4.50 ft",
+        "the flags and openings cover the walk's 246.89 m2 exactly",
+        "thinnest cut piece 128 mm, at an opening's side (its ends are joints)",
+        "132 flags, 24 of them cut round 6 openings; 9 frontages, each divided into flags as close to 5 ft as possible",
+        "flags 4.08 to 6.48 ft along the walk, in 2 rows of 5.75 ft",
+        "the flags and openings cover the walk's 315.47 m2 exactly",
+        "thinnest cut piece 108 mm, at an opening's side (its ends are joints)",
+        "132 flags, 24 of them cut round 6 openings; 8 frontages, each divided into flags as close to 5 ft as possible",
+        "flags 3.20 to 6.64 ft along the walk, in 2 rows of 5.75 ft",
+        "the flags and openings cover the walk's 315.47 m2 exactly",
+        "thinnest cut piece 108 mm, at an opening's side (its ends are joints)",
+        "132 flags, 0 of them cut round 0 openings; 1 frontages, each divided into flags as close to 5 ft as possible",
+        "flags 5.02 to 5.02 ft along the walk, in 3 rows of 4.50 ft",
+        "the flags and openings cover the walk's 276.99 m2 exactly",
+        "132 flags, 0 of them cut round 0 openings; 1 frontages, each divided into flags as close to 5 ft as possible",
+        "flags 5.02 to 5.02 ft along the walk, in 3 rows of 4.50 ft",
+        "the flags and openings cover the walk's 276.99 m2 exactly",
+        "130 flags, 0 of them cut round 0 openings; 1 frontages, each divided into flags as close to 5 ft as possible",
+        "flags 4.97 to 4.97 ft along the walk, in 2 rows of 5.75 ft",
+        "the flags and openings cover the walk's 345.38 m2 exactly",
+        "130 flags, 0 of them cut round 0 openings; 1 frontages, each divided into flags as close to 5 ft as possible",
+        "flags 4.97 to 4.97 ft along the walk, in 2 rows of 5.75 ft",
+        "the flags and openings cover the walk's 345.38 m2 exactly",
+        "17 stones over 61.32 m: 16 of 12 ft, 95% of the run in the longest length, closers 9.2 ft",
+        "17 stones over 61.32 m: 16 of 12 ft, 95% of the run in the longest length, closers 9.2 ft",
+        "26 stones over 92.53 m: 24 of 12 ft, 95% of the run in the longest length, closers 7.8 ft, 7.8 ft",
+        "26 stones over 92.53 m: 24 of 12 ft, 95% of the run in the longest length, closers 7.8 ft, 7.8 ft"
+      ]
+    },
+    "corners": {
+      "model": "paving: tools/data/paving.json, laid by tools/paving_layout.py",
+      "children": {
+        "flag": {
+          "count": 6,
+          "cut": 1,
+          "ids": "<walk>/f<row>-<col>, a letter after it for each piece of a cut flag"
+        },
+        "curb_stone": {
+          "count": 2,
+          "ids": "<walk>/k<n>"
+        },
+        "ramp": {
+          "count": 2,
+          "ids": "corner/ramp<n>"
+        }
+      },
+      "ids_under": "corners/<nw|ne|se|sw>/: the street kit's corner, turned or mirrored onto each corner of the block",
+      "check": [
+        "6 flags and 2 cast ramps cover the 12.68 m2 inside the curb",
+        "2 curved stones of 7.7 ft round the 10 ft return"
+      ]
+    },
+    "roads": {
+      "model": "paving: tools/data/paving.json, laid by tools/paving_layout.py",
+      "children": {
+        "curb_stone": {
+          "count": 140,
+          "ids": "<walk>/k<n>"
+        }
+      },
+      "check": [
+        "3 stones over 8.00 m: 1 of 12 ft, 46% of the run in the longest length, closers 7.1 ft, 7.1 ft",
+        "19 stones over 67.32 m: 18 of 12 ft, 98% of the run in the longest length, closers 4.9 ft",
+        "3 stones over 8.00 m: 1 of 12 ft, 46% of the run in the longest length, closers 7.1 ft, 7.1 ft",
+        "3 stones over 8.00 m: 1 of 12 ft, 46% of the run in the longest length, closers 7.1 ft, 7.1 ft",
+        "3 stones over 8.00 m: 1 of 12 ft, 46% of the run in the longest length, closers 7.1 ft, 7.1 ft",
+        "3 stones over 8.00 m: 1 of 12 ft, 46% of the run in the longest length, closers 7.1 ft, 7.1 ft",
+        "27 stones over 98.53 m: 26 of 12 ft, 97% of the run in the longest length, closers 11.3 ft",
+        "3 stones over 8.00 m: 1 of 12 ft, 46% of the run in the longest length, closers 7.1 ft, 7.1 ft",
+        "3 stones over 8.00 m: 1 of 12 ft, 46% of the run in the longest length, closers 7.1 ft, 7.1 ft",
+        "3 stones over 8.00 m: 1 of 12 ft, 46% of the run in the longest length, closers 7.1 ft, 7.1 ft",
+        "3 stones over 8.00 m: 1 of 12 ft, 46% of the run in the longest length, closers 7.1 ft, 7.1 ft",
+        "19 stones over 67.32 m: 18 of 12 ft, 98% of the run in the longest length, closers 4.9 ft",
+        "3 stones over 8.00 m: 1 of 12 ft, 46% of the run in the longest length, closers 7.1 ft, 7.1 ft",
+        "3 stones over 8.00 m: 1 of 12 ft, 46% of the run in the longest length, closers 7.1 ft, 7.1 ft",
+        "3 stones over 8.00 m: 1 of 12 ft, 46% of the run in the longest length, closers 7.1 ft, 7.1 ft",
+        "3 stones over 8.00 m: 1 of 12 ft, 46% of the run in the longest length, closers 7.1 ft, 7.1 ft",
+        "27 stones over 98.53 m: 26 of 12 ft, 97% of the run in the longest length, closers 11.3 ft",
+        "3 stones over 8.00 m: 1 of 12 ft, 46% of the run in the longest length, closers 7.1 ft, 7.1 ft",
+        "3 stones over 8.00 m: 1 of 12 ft, 46% of the run in the longest length, closers 7.1 ft, 7.1 ft",
+        "3 stones over 8.00 m: 1 of 12 ft, 46% of the run in the longest length, closers 7.1 ft, 7.1 ft"
+      ]
+    },
+    "yards": {
+      "model": "paving: tools/data/paving.json, laid by tools/paving_layout.py",
+      "children": {
+        "flag": {
+          "count": 440,
+          "cut": 0,
+          "ids": "<walk>/f<row>-<col>, a letter after it for each piece of a cut flag"
+        }
+      },
+      "frontages": {
+        "yards/1": [
+          15.005,
+          23.995
+        ],
+        "yards/2": [
+          -23.995,
+          -15.005
+        ],
+        "yards/4": [
+          -23.995,
+          -15.005
+        ],
+        "yards/5": [
+          15.005,
+          23.995
+        ],
+        "yards/7": [
+          15.005,
+          23.995
+        ],
+        "yards/8": [
+          -23.995,
+          -15.005
+        ],
+        "yards/10": [
+          -23.995,
+          -15.005
+        ],
+        "yards/11": [
+          15.005,
+          23.995
+        ],
+        "yards/13": [
+          15.005,
+          23.995
+        ],
+        "yards/14": [
+          -23.995,
+          -15.005
+        ],
+        "yards/17": [
+          -8.995,
+          -3.005
+        ],
+        "yards/19": [
+          3.005,
+          8.995
+        ],
+        "yards/21": [
+          -14.995,
+          -7.505
+        ],
+        "yards/23": [
+          0.005,
+          7.495
+        ]
+      },
+      "check": [
+        "30 flags, 0 of them cut round 0 openings; 1 frontages, each divided into flags as close to 5 ft as possible",
+        "flags 4.92 to 4.92 ft along the walk, in 5 rows of 4.91 ft",
+        "the flags and openings cover the walk's 67.34 m2 exactly",
+        "30 flags, 0 of them cut round 0 openings; 1 frontages, each divided into flags as close to 5 ft as possible",
+        "flags 4.92 to 4.92 ft along the walk, in 5 rows of 4.91 ft",
+        "the flags and openings cover the walk's 67.34 m2 exactly",
+        "30 flags, 0 of them cut round 0 openings; 1 frontages, each divided into flags as close to 5 ft as possible",
+        "flags 4.92 to 4.92 ft along the walk, in 5 rows of 4.91 ft",
+        "the flags and openings cover the walk's 67.34 m2 exactly",
+        "30 flags, 0 of them cut round 0 openings; 1 frontages, each divided into flags as close to 5 ft as possible",
+        "flags 4.92 to 4.92 ft along the walk, in 5 rows of 4.91 ft",
+        "the flags and openings cover the walk's 67.34 m2 exactly",
+        "30 flags, 0 of them cut round 0 openings; 1 frontages, each divided into flags as close to 5 ft as possible",
+        "flags 4.92 to 4.92 ft along the walk, in 5 rows of 4.91 ft",
+        "the flags and openings cover the walk's 67.34 m2 exactly",
+        "30 flags, 0 of them cut round 0 openings; 1 frontages, each divided into flags as close to 5 ft as possible",
+        "flags 4.92 to 4.92 ft along the walk, in 5 rows of 4.91 ft",
+        "the flags and openings cover the walk's 67.34 m2 exactly",
+        "30 flags, 0 of them cut round 0 openings; 1 frontages, each divided into flags as close to 5 ft as possible",
+        "flags 4.92 to 4.92 ft along the walk, in 5 rows of 4.91 ft",
+        "the flags and openings cover the walk's 67.34 m2 exactly",
+        "30 flags, 0 of them cut round 0 openings; 1 frontages, each divided into flags as close to 5 ft as possible",
+        "flags 4.92 to 4.92 ft along the walk, in 5 rows of 4.91 ft",
+        "the flags and openings cover the walk's 67.34 m2 exactly",
+        "30 flags, 0 of them cut round 0 openings; 1 frontages, each divided into flags as close to 5 ft as possible",
+        "flags 4.92 to 4.92 ft along the walk, in 5 rows of 4.91 ft",
+        "the flags and openings cover the walk's 67.34 m2 exactly",
+        "30 flags, 0 of them cut round 0 openings; 1 frontages, each divided into flags as close to 5 ft as possible",
+        "flags 4.92 to 4.92 ft along the walk, in 5 rows of 4.91 ft",
+        "the flags and openings cover the walk's 67.34 m2 exactly",
+        "40 flags, 0 of them cut round 0 openings; 1 frontages, each divided into flags as close to 5 ft as possible",
+        "flags 4.91 to 4.91 ft along the walk, in 10 rows of 4.92 ft",
+        "the flags and openings cover the walk's 89.79 m2 exactly",
+        "40 flags, 0 of them cut round 0 openings; 1 frontages, each divided into flags as close to 5 ft as possible",
+        "flags 4.91 to 4.91 ft along the walk, in 10 rows of 4.92 ft",
+        "the flags and openings cover the walk's 89.79 m2 exactly",
+        "30 flags, 0 of them cut round 0 openings; 1 frontages, each divided into flags as close to 5 ft as possible",
+        "flags 4.91 to 4.91 ft along the walk, in 6 rows of 4.92 ft",
+        "the flags and openings cover the walk's 67.34 m2 exactly",
+        "30 flags, 0 of them cut round 0 openings; 1 frontages, each divided into flags as close to 5 ft as possible",
+        "flags 4.91 to 4.91 ft along the walk, in 6 rows of 4.92 ft",
+        "the flags and openings cover the walk's 67.34 m2 exactly"
+      ]
+    }
+  },
   "place": {
     "frame": "the city block's: x east, y up from the road, z south, origin at the middle of the block (building lines x = +-45, z = +-30)",
     "data": "tools/data/city_block.json",
@@ -112,14 +392,14 @@
       "file": "walks.gltf",
       "thumb": "thumbs/walks.png",
       "size": [
-        99.134,
-        0.45,
-        67.915
+        124.138,
+        0.406,
+        90.48
       ],
-      "tris": 1152,
+      "tris": 22208,
       "pivot_at": [
         0.0,
-        -0.3,
+        -0.2564,
         -0.0
       ]
     },
@@ -131,13 +411,13 @@
       "thumb": "thumbs/corners.png",
       "size": [
         115.603,
-        0.45,
+        0.406,
         82.565
       ],
-      "tris": 18888,
+      "tris": 15560,
       "pivot_at": [
         0.0,
-        -0.3,
+        -0.2564,
         -0.0
       ]
     },
@@ -149,13 +429,13 @@
       "thumb": "thumbs/roads.png",
       "size": [
         131.603,
-        0.45,
+        0.406,
         99.165
       ],
-      "tris": 7972,
+      "tris": 9924,
       "pivot_at": [
         0.0,
-        -0.3,
+        -0.2564,
         -0.0
       ]
     },
@@ -170,7 +450,7 @@
         2.55,
         60.155
       ],
-      "tris": 3384,
+      "tris": 12016,
       "pivot_at": [
         0.0,
         0.0,
