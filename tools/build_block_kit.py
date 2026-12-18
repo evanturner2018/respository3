@@ -301,7 +301,7 @@ for name in mass_names():
     PARTS.append((name, label, "masses", p_mass(name), {"recenter": True, "bevel": 0}))
 
 if __name__ == "__main__":
-    run("block", "City block", MATERIALS, PARTS, fmt="gltf", uv="cube", image_format="JPEG",
+    run("block", "City block", MATERIALS, PARTS, fmt="gltf", uv="cube", image_format="JPEG", crease=50,
         extra={"looks": LOOKS, "scenes": SCENES,
                "place": {"frame": "the city block's: x east, y up from the road, z south, origin at the middle of the "
                                   "block (building lines x = +-45, z = +-30)",
