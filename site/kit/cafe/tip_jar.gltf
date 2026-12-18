@@ -39,13 +39,18 @@
 			"name":"cafe_glass",
 			"pbrMetallicRoughness":{
 				"baseColorFactor":[
-					0.05000000074505806,
-					0.07000000029802322,
-					0.07000000029802322,
+					1,
+					1,
+					1,
 					0.25
 				],
+				"baseColorTexture":{
+					"index":0
+				},
 				"metallicFactor":0,
-				"roughnessFactor":0.029999999329447746
+				"metallicRoughnessTexture":{
+					"index":1
+				}
 			}
 		}
 	],
@@ -74,11 +79,33 @@
 			]
 		}
 	],
+	"textures":[
+		{
+			"sampler":0,
+			"source":0
+		},
+		{
+			"sampler":0,
+			"source":1
+		}
+	],
+	"images":[
+		{
+			"mimeType":"image/jpeg",
+			"name":"glass_basecolor",
+			"uri":"textures/glass_basecolor.jpg"
+		},
+		{
+			"mimeType":"image/jpeg",
+			"name":"glass_roughness",
+			"uri":"textures/glass_roughness.jpg"
+		}
+	],
 	"accessors":[
 		{
 			"bufferView":0,
 			"componentType":5126,
-			"count":284,
+			"count":307,
 			"max":[
 				0.04135051369667053,
 				0.06744900345802307,
@@ -94,13 +121,13 @@
 		{
 			"bufferView":1,
 			"componentType":5126,
-			"count":284,
+			"count":307,
 			"type":"VEC3"
 		},
 		{
 			"bufferView":2,
 			"componentType":5126,
-			"count":284,
+			"count":307,
 			"type":"VEC2"
 		},
 		{
@@ -147,56 +174,62 @@
 	"bufferViews":[
 		{
 			"buffer":0,
-			"byteLength":3408,
+			"byteLength":3684,
 			"byteOffset":0,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":3408,
-			"byteOffset":3408,
+			"byteLength":3684,
+			"byteOffset":3684,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":2272,
-			"byteOffset":6816,
+			"byteLength":2456,
+			"byteOffset":7368,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":1920,
-			"byteOffset":9088,
+			"byteOffset":9824,
 			"target":34963
 		},
 		{
 			"buffer":0,
 			"byteLength":1032,
-			"byteOffset":11008,
+			"byteOffset":11744,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":1032,
-			"byteOffset":12040,
+			"byteOffset":12776,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":688,
-			"byteOffset":13072,
+			"byteOffset":13808,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":576,
-			"byteOffset":13760,
+			"byteOffset":14496,
 			"target":34963
+		}
+	],
+	"samplers":[
+		{
+			"magFilter":9729,
+			"minFilter":9987
 		}
 	],
 	"buffers":[
 		{
-			"byteLength":14336,
+			"byteLength":15072,
 			"uri":"tip_jar.bin"
 		}
 	]

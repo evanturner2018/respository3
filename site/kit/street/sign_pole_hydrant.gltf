@@ -95,25 +95,25 @@
 						"NORMAL":5,
 						"TEXCOORD_0":6
 					},
-					"indices":7,
+					"indices":3,
 					"material":1
 				},
 				{
 					"attributes":{
-						"POSITION":8,
-						"NORMAL":9,
-						"TEXCOORD_0":10
+						"POSITION":7,
+						"NORMAL":8,
+						"TEXCOORD_0":9
 					},
-					"indices":11,
+					"indices":3,
 					"material":2
 				},
 				{
 					"attributes":{
-						"POSITION":12,
-						"NORMAL":13,
-						"TEXCOORD_0":14
+						"POSITION":10,
+						"NORMAL":11,
+						"TEXCOORD_0":12
 					},
-					"indices":15,
+					"indices":13,
 					"material":3
 				}
 			]
@@ -184,12 +184,6 @@
 		},
 		{
 			"bufferView":7,
-			"componentType":5123,
-			"count":36,
-			"type":"SCALAR"
-		},
-		{
-			"bufferView":8,
 			"componentType":5126,
 			"count":24,
 			"max":[
@@ -205,27 +199,21 @@
 			"type":"VEC3"
 		},
 		{
-			"bufferView":9,
+			"bufferView":8,
 			"componentType":5126,
 			"count":24,
 			"type":"VEC3"
 		},
 		{
-			"bufferView":10,
+			"bufferView":9,
 			"componentType":5126,
 			"count":24,
 			"type":"VEC2"
 		},
 		{
-			"bufferView":11,
-			"componentType":5123,
-			"count":36,
-			"type":"SCALAR"
-		},
-		{
-			"bufferView":12,
+			"bufferView":10,
 			"componentType":5126,
-			"count":1904,
+			"count":1992,
 			"max":[
 				0.2090698480606079,
 				2.927999973297119,
@@ -239,19 +227,19 @@
 			"type":"VEC3"
 		},
 		{
-			"bufferView":13,
+			"bufferView":11,
 			"componentType":5126,
-			"count":1904,
+			"count":1992,
 			"type":"VEC3"
 		},
 		{
-			"bufferView":14,
+			"bufferView":12,
 			"componentType":5126,
-			"count":1904,
+			"count":1992,
 			"type":"VEC2"
 		},
 		{
-			"bufferView":15,
+			"bufferView":13,
 			"componentType":5123,
 			"count":2988,
 			"type":"SCALAR"
@@ -302,62 +290,50 @@
 		},
 		{
 			"buffer":0,
-			"byteLength":72,
-			"byteOffset":1608,
-			"target":34963
-		},
-		{
-			"buffer":0,
 			"byteLength":288,
-			"byteOffset":1680,
+			"byteOffset":1608,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":1968,
+			"byteOffset":1896,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":192,
-			"byteOffset":2256,
+			"byteOffset":2184,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":72,
-			"byteOffset":2448,
-			"target":34963
-		},
-		{
-			"buffer":0,
-			"byteLength":22848,
-			"byteOffset":2520,
+			"byteLength":23904,
+			"byteOffset":2376,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":22848,
-			"byteOffset":25368,
+			"byteLength":23904,
+			"byteOffset":26280,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":15232,
-			"byteOffset":48216,
+			"byteLength":15936,
+			"byteOffset":50184,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":5976,
-			"byteOffset":63448,
+			"byteOffset":66120,
 			"target":34963
 		}
 	],
 	"buffers":[
 		{
-			"byteLength":69424,
+			"byteLength":72096,
 			"uri":"sign_pole_hydrant.bin"
 		}
 	]

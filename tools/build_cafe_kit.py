@@ -94,7 +94,7 @@ MATERIALS = {
     "primer":       mat((0.36, 0.11, 0.06), rough=0.75),
     "jacket":       mat((0.26, 0.31, 0.34), metal=0.4, rough=0.5),
     "enamel_green": mat((0.10, 0.27, 0.20), metal=0.1, rough=0.25),
-    "glass":        mat((0.05, 0.07, 0.07), rough=0.03, alpha=0.25),
+    "glass":        mat((1, 1, 1), rough=1.0, alpha=0.25, tile=1.7, **flat(tx.make_glass(TEX))),   # each pane its own patch
     "glass_prism":  mat((0.55, 0.62, 0.58), rough=0.25, alpha=0.6),
     "glass_bottle": mat((0.35, 0.15, 0.02), rough=0.1, alpha=0.7),
     "mirror":       mat((0.90, 0.92, 0.92), metal=1.0, rough=0.02),
@@ -160,22 +160,29 @@ def text_lines(bm, lines, x0, y_top, z, cell, m, seed, line_gap=1.8, word=4):
 
 
 def wall(bm, along, a0, a1, t0, t1, y0, y1, m, holes=()):
-    """A wall running along 'x' or 'z' from a0 to a1, t0..t1 thick, y0..y1 high, with holes (h0, h1, hy0, hy1)."""
-    def piece(b0, b1, c0, c1):
-        if abs(b1 - b0) < 1e-4 or c1 - c0 < 1e-4:
-            return
-        if along == "x":
-            B(bm, (b0, b1), (c0, c1), (t0, t1), m)
-        else:
-            B(bm, (t0, t1), (c0, c1), (b0, b1), m)
+    """A wall running along 'x' or 'z' from a0 to a1, t0..t1 thick, y0..y1 high, with holes (h0, h1, hy0, hy1).
+    Built as one closed mesh: a grid of blocks cut at every hole edge, the blocks in a hole left out, the faces
+    where blocks meet removed and the rest welded, so no seam or crack shows where the pieces join."""
+    from kitlib import bmesh
     lo, hi = sorted((a0, a1))
-    cur = lo
-    for h0, h1, hy0, hy1 in sorted((min(h[:2]), max(h[:2]), h[2], h[3]) for h in holes):
-        piece(cur, h0, y0, y1)
-        piece(h0, h1, y0, max(y0, hy0))
-        piece(h0, h1, min(y1, hy1), y1)
-        cur = h1
-    piece(cur, hi, y0, y1)
+    hs = [(min(h[:2]), max(h[:2]), max(y0, h[2]), min(y1, h[3])) for h in holes]
+    xs = sorted({lo, hi, *(c for h in hs for c in h[:2] if lo < c < hi)})
+    ys = sorted({y0, y1, *(c for h in hs for c in h[2:] if y0 < c < y1)})
+    verts = []
+    for b0, b1 in zip(xs, xs[1:]):
+        for c0, c1 in zip(ys, ys[1:]):
+            if b1 - b0 < 1e-4 or c1 - c0 < 1e-4:
+                continue
+            bm_, cm = (b0 + b1) / 2, (c0 + c1) / 2
+            if any(h0 < bm_ < h1 and hy0 < cm < hy1 for h0, h1, hy0, hy1 in hs):
+                continue
+            verts += B(bm, (b0, b1), (c0, c1), (t0, t1), m) if along == "x" else B(bm, (t0, t1), (c0, c1), (b0, b1), m)
+    faces = {f for v in verts for f in v.link_faces}
+    at = {}
+    for f in faces:                                     # faces two blocks share sit at the same centre
+        at.setdefault(tuple(round(c, 5) for c in f.calc_center_median()), []).append(f)
+    bmesh.ops.delete(bm, geom=[f for fs in at.values() if len(fs) > 1 for f in fs], context="FACES_ONLY")
+    bmesh.ops.remove_doubles(bm, verts=[v for v in verts if v.is_valid], dist=1e-5)
 
 
 def faucet(bm, base, reach=0.12, height=0.12, m="chrome", handles=True, yaw_out=0):
@@ -1148,13 +1155,18 @@ META["table_outdoor"] = {"surfaces": {"top": [-0.2, 0.2, -0.2, 0.2, 0.74]}}
 
 
 def p_chair_outdoor(bm):
-    """Folding steel café chair."""
+    """Steel café chair: four legs standing on their own (the front pair raked forward, the rear pair back), the
+    back posts rising from the rear corners of the seat and leaning back about 11 degrees, slats following them."""
     B(bm, (-0.2, 0.2), (0.44, 0.46), (-0.2, 0.18), "castiron")
     for sx in (-1, 1):
-        R(bm, (sx * 0.19, 0, 0.2), (sx * 0.19, 0.85, -0.24), 0.012, "castiron")
-        R(bm, (sx * 0.19, 0, -0.22), (sx * 0.19, 0.45, 0.12), 0.012, "castiron")
+        R(bm, (sx * 0.19, 0, 0.21), (sx * 0.18, 0.44, 0.16), 0.012, "castiron")             # front leg
+        R(bm, (sx * 0.19, 0, -0.25), (sx * 0.18, 0.44, -0.19), 0.012, "castiron")           # rear leg
+        R(bm, (sx * 0.18, 0.44, -0.19), (sx * 0.18, 0.86, -0.27), 0.012, "castiron")        # back post
+        R(bm, (sx * 0.187, 0.15, 0.193), (sx * 0.187, 0.15, -0.23), 0.008, "castiron")      # side stretcher
+    R(bm, (-0.187, 0.15, -0.23), (0.187, 0.15, -0.23), 0.008, "castiron")                   # rear stretcher
     for y in (0.62, 0.72, 0.82):
-        B(bm, (-0.19, 0.19), (y, y + 0.05), (-0.24 + (0.85 - y) * 0.0, -0.21), "castiron")
+        z = -0.19 - (y + 0.025 - 0.44) * 0.08 / 0.42
+        Bc(bm, (0.36, 0.05, 0.015), (0, y + 0.025, z), "castiron", tilt=-11)
 
 
 # =========================================================================== toilet rooms
@@ -1968,7 +1980,7 @@ SCENES = [{"id": "cafe_corner", "label": "Café corner", "file": "scenes/cafe_co
 
 if __name__ == "__main__":
     run("cafe", "Café corner", MATERIALS, [(*p[:4], opts_for(p[0], p[2])) for p in PARTS], fmt="gltf", uv="cube",
-        image_format="JPEG",
+        image_format="JPEG", crease=50,
         extra={"looks": LOOKS, "scenes": SCENES,
                "place": {"frame": "x east along the avenue from the side wall's inner face, y up from the road, "
                                   "z south: storefront glass at z = 0, rear wall at z = -21.34",

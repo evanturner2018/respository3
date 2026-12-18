@@ -111,7 +111,7 @@
 		{
 			"bufferView":4,
 			"componentType":5126,
-			"count":297,
+			"count":332,
 			"max":[
 				0.06661926209926605,
 				0.2257680743932724,
@@ -127,13 +127,13 @@
 		{
 			"bufferView":5,
 			"componentType":5126,
-			"count":297,
+			"count":332,
 			"type":"VEC3"
 		},
 		{
 			"bufferView":6,
 			"componentType":5126,
-			"count":297,
+			"count":332,
 			"type":"VEC2"
 		},
 		{
@@ -170,32 +170,32 @@
 		},
 		{
 			"buffer":0,
-			"byteLength":3564,
+			"byteLength":3984,
 			"byteOffset":3104,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":3564,
-			"byteOffset":6668,
+			"byteLength":3984,
+			"byteOffset":7088,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":2376,
-			"byteOffset":10232,
+			"byteLength":2656,
+			"byteOffset":11072,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":1200,
-			"byteOffset":12608,
+			"byteOffset":13728,
 			"target":34963
 		}
 	],
 	"buffers":[
 		{
-			"byteLength":13808,
+			"byteLength":14928,
 			"uri":"herb_pot.bin"
 		}
 	]

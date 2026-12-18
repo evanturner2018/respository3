@@ -53,13 +53,18 @@
 			"name":"cafe_glass",
 			"pbrMetallicRoughness":{
 				"baseColorFactor":[
-					0.05000000074505806,
-					0.07000000029802322,
-					0.07000000029802322,
+					1,
+					1,
+					1,
 					0.25
 				],
+				"baseColorTexture":{
+					"index":0
+				},
 				"metallicFactor":0,
-				"roughnessFactor":0.029999999329447746
+				"metallicRoughnessTexture":{
+					"index":1
+				}
 			}
 		}
 	],
@@ -95,6 +100,28 @@
 					"material":2
 				}
 			]
+		}
+	],
+	"textures":[
+		{
+			"sampler":0,
+			"source":0
+		},
+		{
+			"sampler":0,
+			"source":1
+		}
+	],
+	"images":[
+		{
+			"mimeType":"image/jpeg",
+			"name":"glass_basecolor",
+			"uri":"textures/glass_basecolor.jpg"
+		},
+		{
+			"mimeType":"image/jpeg",
+			"name":"glass_roughness",
+			"uri":"textures/glass_roughness.jpg"
 		}
 	],
 	"accessors":[
@@ -273,6 +300,12 @@
 			"byteLength":72,
 			"byteOffset":5112,
 			"target":34963
+		}
+	],
+	"samplers":[
+		{
+			"magFilter":9729,
+			"minFilter":9987
 		}
 	],
 	"buffers":[

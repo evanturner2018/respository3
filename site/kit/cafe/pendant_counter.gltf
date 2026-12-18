@@ -136,7 +136,7 @@
 		{
 			"bufferView":0,
 			"componentType":5126,
-			"count":96,
+			"count":100,
 			"max":[
 				0.05849567428231239,
 				1.9100000858306885,
@@ -152,13 +152,13 @@
 		{
 			"bufferView":1,
 			"componentType":5126,
-			"count":96,
+			"count":100,
 			"type":"VEC3"
 		},
 		{
 			"bufferView":2,
 			"componentType":5126,
-			"count":96,
+			"count":100,
 			"type":"VEC2"
 		},
 		{
@@ -273,104 +273,104 @@
 	"bufferViews":[
 		{
 			"buffer":0,
-			"byteLength":1152,
+			"byteLength":1200,
 			"byteOffset":0,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":1152,
-			"byteOffset":1152,
+			"byteLength":1200,
+			"byteOffset":1200,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":768,
-			"byteOffset":2304,
+			"byteLength":800,
+			"byteOffset":2400,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":432,
-			"byteOffset":3072,
+			"byteOffset":3200,
 			"target":34963
 		},
 		{
 			"buffer":0,
 			"byteLength":1104,
-			"byteOffset":3504,
+			"byteOffset":3632,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":1104,
-			"byteOffset":4608,
+			"byteOffset":4736,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":736,
-			"byteOffset":5712,
+			"byteOffset":5840,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":480,
-			"byteOffset":6448,
+			"byteOffset":6576,
 			"target":34963
 		},
 		{
 			"buffer":0,
 			"byteLength":1632,
-			"byteOffset":6928,
+			"byteOffset":7056,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":1632,
-			"byteOffset":8560,
+			"byteOffset":8688,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":1088,
-			"byteOffset":10192,
+			"byteOffset":10320,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":828,
-			"byteOffset":11280,
+			"byteOffset":11408,
 			"target":34963
 		},
 		{
 			"buffer":0,
 			"byteLength":984,
-			"byteOffset":12108,
+			"byteOffset":12236,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":984,
-			"byteOffset":13092,
+			"byteOffset":13220,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":656,
-			"byteOffset":14076,
+			"byteOffset":14204,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":480,
-			"byteOffset":14732,
+			"byteOffset":14860,
 			"target":34963
 		}
 	],
 	"buffers":[
 		{
-			"byteLength":15212,
+			"byteLength":15340,
 			"uri":"pendant_counter.bin"
 		}
 	]

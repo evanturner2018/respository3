@@ -111,7 +111,7 @@
 		{
 			"bufferView":4,
 			"componentType":5126,
-			"count":75,
+			"count":76,
 			"max":[
 				0.04325542598962784,
 				0.07438680529594421,
@@ -127,13 +127,13 @@
 		{
 			"bufferView":5,
 			"componentType":5126,
-			"count":75,
+			"count":76,
 			"type":"VEC3"
 		},
 		{
 			"bufferView":6,
 			"componentType":5126,
-			"count":75,
+			"count":76,
 			"type":"VEC2"
 		},
 		{
@@ -170,32 +170,32 @@
 		},
 		{
 			"buffer":0,
-			"byteLength":900,
+			"byteLength":912,
 			"byteOffset":2056,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":900,
-			"byteOffset":2956,
+			"byteLength":912,
+			"byteOffset":2968,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":600,
-			"byteOffset":3856,
+			"byteLength":608,
+			"byteOffset":3880,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":480,
-			"byteOffset":4456,
+			"byteOffset":4488,
 			"target":34963
 		}
 	],
 	"buffers":[
 		{
-			"byteLength":4936,
+			"byteLength":4968,
 			"uri":"muffin.bin"
 		}
 	]

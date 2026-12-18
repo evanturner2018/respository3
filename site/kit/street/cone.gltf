@@ -168,7 +168,7 @@
 		{
 			"bufferView":8,
 			"componentType":5126,
-			"count":20,
+			"count":24,
 			"max":[
 				0.1899999976158142,
 				0.029999999329447746,
@@ -184,13 +184,13 @@
 		{
 			"bufferView":9,
 			"componentType":5126,
-			"count":20,
+			"count":24,
 			"type":"VEC3"
 		},
 		{
 			"bufferView":10,
 			"componentType":5126,
-			"count":20,
+			"count":24,
 			"type":"VEC2"
 		},
 		{
@@ -251,32 +251,32 @@
 		},
 		{
 			"buffer":0,
-			"byteLength":240,
+			"byteLength":288,
 			"byteOffset":7316,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":240,
-			"byteOffset":7556,
+			"byteLength":288,
+			"byteOffset":7604,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":160,
-			"byteOffset":7796,
+			"byteLength":192,
+			"byteOffset":7892,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":72,
-			"byteOffset":7956,
+			"byteOffset":8084,
 			"target":34963
 		}
 	],
 	"buffers":[
 		{
-			"byteLength":8028,
+			"byteLength":8156,
 			"uri":"cone.bin"
 		}
 	]

@@ -269,7 +269,7 @@
         6.72,
         7.202
       ],
-      "tris": 2166,
+      "tris": 4038,
       "origin": [
         -0.395,
         -0.0,
@@ -490,16 +490,16 @@
     },
     {
       "id": "spoil_pile",
-      "label": "Spoil pile",
+      "label": "Spoil container",
       "category": "work",
       "file": "spoil_pile.gltf",
       "thumb": "thumbs/spoil_pile.png",
       "size": [
-        2.254,
-        1.575,
-        1.82
+        3.002,
+        1.382,
+        1.6
       ],
-      "tris": 452
+      "tris": 5808
     },
     {
       "id": "trench_ladder",

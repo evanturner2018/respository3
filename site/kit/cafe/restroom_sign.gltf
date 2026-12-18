@@ -111,7 +111,7 @@
 		{
 			"bufferView":4,
 			"componentType":5126,
-			"count":248,
+			"count":284,
 			"max":[
 				0.03259807452559471,
 				0.16300010681152344,
@@ -127,13 +127,13 @@
 		{
 			"bufferView":5,
 			"componentType":5126,
-			"count":248,
+			"count":284,
 			"type":"VEC3"
 		},
 		{
 			"bufferView":6,
 			"componentType":5126,
-			"count":248,
+			"count":284,
 			"type":"VEC2"
 		},
 		{
@@ -170,32 +170,32 @@
 		},
 		{
 			"buffer":0,
-			"byteLength":2976,
+			"byteLength":3408,
 			"byteOffset":840,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":2976,
-			"byteOffset":3816,
+			"byteLength":3408,
+			"byteOffset":4248,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":1984,
-			"byteOffset":6792,
+			"byteLength":2272,
+			"byteOffset":7656,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":1008,
-			"byteOffset":8776,
+			"byteOffset":9928,
 			"target":34963
 		}
 	],
 	"buffers":[
 		{
-			"byteLength":9784,
+			"byteLength":10936,
 			"uri":"restroom_sign.bin"
 		}
 	]

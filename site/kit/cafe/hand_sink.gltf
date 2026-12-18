@@ -166,7 +166,7 @@
 		{
 			"bufferView":4,
 			"componentType":5126,
-			"count":842,
+			"count":860,
 			"max":[
 				0.10249999910593033,
 				0.625,
@@ -182,13 +182,13 @@
 		{
 			"bufferView":5,
 			"componentType":5126,
-			"count":842,
+			"count":860,
 			"type":"VEC3"
 		},
 		{
 			"bufferView":6,
 			"componentType":5126,
-			"count":842,
+			"count":860,
 			"type":"VEC2"
 		},
 		{
@@ -259,50 +259,50 @@
 		},
 		{
 			"buffer":0,
-			"byteLength":10104,
+			"byteLength":10320,
 			"byteOffset":1680,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":10104,
-			"byteOffset":11784,
+			"byteLength":10320,
+			"byteOffset":12000,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":6736,
-			"byteOffset":21888,
+			"byteLength":6880,
+			"byteOffset":22320,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":3816,
-			"byteOffset":28624,
+			"byteOffset":29200,
 			"target":34963
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":32440,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":288,
-			"byteOffset":32728,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":192,
 			"byteOffset":33016,
 			"target":34962
 		},
 		{
 			"buffer":0,
+			"byteLength":288,
+			"byteOffset":33304,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":192,
+			"byteOffset":33592,
+			"target":34962
+		},
+		{
+			"buffer":0,
 			"byteLength":72,
-			"byteOffset":33208,
+			"byteOffset":33784,
 			"target":34963
 		}
 	],
@@ -314,7 +314,7 @@
 	],
 	"buffers":[
 		{
-			"byteLength":33280,
+			"byteLength":33856,
 			"uri":"hand_sink.bin"
 		}
 	]

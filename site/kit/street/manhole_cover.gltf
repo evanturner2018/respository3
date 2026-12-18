@@ -54,7 +54,7 @@
 		{
 			"bufferView":0,
 			"componentType":5126,
-			"count":1094,
+			"count":1292,
 			"max":[
 				0.41499999165534973,
 				0.009000022895634174,
@@ -70,13 +70,13 @@
 		{
 			"bufferView":1,
 			"componentType":5126,
-			"count":1094,
+			"count":1292,
 			"type":"VEC3"
 		},
 		{
 			"bufferView":2,
 			"componentType":5126,
-			"count":1094,
+			"count":1292,
 			"type":"VEC2"
 		},
 		{
@@ -89,32 +89,32 @@
 	"bufferViews":[
 		{
 			"buffer":0,
-			"byteLength":13128,
+			"byteLength":15504,
 			"byteOffset":0,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":13128,
-			"byteOffset":13128,
+			"byteLength":15504,
+			"byteOffset":15504,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":8752,
-			"byteOffset":26256,
+			"byteLength":10336,
+			"byteOffset":31008,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":5856,
-			"byteOffset":35008,
+			"byteOffset":41344,
 			"target":34963
 		}
 	],
 	"buffers":[
 		{
-			"byteLength":40864,
+			"byteLength":47200,
 			"uri":"manhole_cover.bin"
 		}
 	]

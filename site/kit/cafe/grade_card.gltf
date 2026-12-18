@@ -134,7 +134,7 @@
 		{
 			"bufferView":4,
 			"componentType":5126,
-			"count":116,
+			"count":120,
 			"max":[
 				0.029899489134550095,
 				0.2598994970321655,
@@ -150,13 +150,13 @@
 		{
 			"bufferView":5,
 			"componentType":5126,
-			"count":116,
+			"count":120,
 			"type":"VEC3"
 		},
 		{
 			"bufferView":6,
 			"componentType":5126,
-			"count":116,
+			"count":120,
 			"type":"VEC2"
 		},
 		{
@@ -227,56 +227,56 @@
 		},
 		{
 			"buffer":0,
-			"byteLength":1392,
+			"byteLength":1440,
 			"byteOffset":19320,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":1392,
-			"byteOffset":20712,
+			"byteLength":1440,
+			"byteOffset":20760,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":928,
-			"byteOffset":22104,
+			"byteLength":960,
+			"byteOffset":22200,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":360,
-			"byteOffset":23032,
+			"byteOffset":23160,
 			"target":34963
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":23392,
+			"byteOffset":23520,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":23680,
+			"byteOffset":23808,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":192,
-			"byteOffset":23968,
+			"byteOffset":24096,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":72,
-			"byteOffset":24160,
+			"byteOffset":24288,
 			"target":34963
 		}
 	],
 	"buffers":[
 		{
-			"byteLength":24232,
+			"byteLength":24360,
 			"uri":"grade_card.bin"
 		}
 	]

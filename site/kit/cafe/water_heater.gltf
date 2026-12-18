@@ -268,7 +268,7 @@
 		{
 			"bufferView":8,
 			"componentType":5126,
-			"count":60,
+			"count":64,
 			"max":[
 				0.3360000252723694,
 				1.3119999170303345,
@@ -284,13 +284,13 @@
 		{
 			"bufferView":9,
 			"componentType":5126,
-			"count":60,
+			"count":64,
 			"type":"VEC3"
 		},
 		{
 			"bufferView":10,
 			"componentType":5126,
-			"count":60,
+			"count":64,
 			"type":"VEC2"
 		},
 		{
@@ -302,7 +302,7 @@
 		{
 			"bufferView":12,
 			"componentType":5126,
-			"count":368,
+			"count":408,
 			"max":[
 				-0.0035251230001449585,
 				0.9424748420715332,
@@ -318,13 +318,13 @@
 		{
 			"bufferView":13,
 			"componentType":5126,
-			"count":368,
+			"count":408,
 			"type":"VEC3"
 		},
 		{
 			"bufferView":14,
 			"componentType":5126,
-			"count":368,
+			"count":408,
 			"type":"VEC2"
 		},
 		{
@@ -453,98 +453,98 @@
 		},
 		{
 			"buffer":0,
-			"byteLength":720,
+			"byteLength":768,
 			"byteOffset":9064,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":720,
-			"byteOffset":9784,
+			"byteLength":768,
+			"byteOffset":9832,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":480,
-			"byteOffset":10504,
+			"byteLength":512,
+			"byteOffset":10600,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":264,
-			"byteOffset":10984,
+			"byteOffset":11112,
 			"target":34963
 		},
 		{
 			"buffer":0,
-			"byteLength":4416,
-			"byteOffset":11248,
+			"byteLength":4896,
+			"byteOffset":11376,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":4416,
-			"byteOffset":15664,
+			"byteLength":4896,
+			"byteOffset":16272,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":2944,
-			"byteOffset":20080,
+			"byteLength":3264,
+			"byteOffset":21168,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":1224,
-			"byteOffset":23024,
+			"byteOffset":24432,
 			"target":34963
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":24248,
+			"byteOffset":25656,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":24536,
+			"byteOffset":25944,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":192,
-			"byteOffset":24824,
+			"byteOffset":26232,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":72,
-			"byteOffset":25016,
+			"byteOffset":26424,
 			"target":34963
 		},
 		{
 			"buffer":0,
 			"byteLength":1776,
-			"byteOffset":25088,
+			"byteOffset":26496,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":1776,
-			"byteOffset":26864,
+			"byteOffset":28272,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":1184,
-			"byteOffset":28640,
+			"byteOffset":30048,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":1044,
-			"byteOffset":29824,
+			"byteOffset":31232,
 			"target":34963
 		}
 	],
@@ -556,7 +556,7 @@
 	],
 	"buffers":[
 		{
-			"byteLength":30868,
+			"byteLength":32276,
 			"uri":"water_heater.bin"
 		}
 	]
