@@ -83,8 +83,10 @@ stacks), `path`, `why`, and how it connects:
 `service`, `size_in`, `material`, `level` (the height it runs at), `first` (`x` or `z`), `drain: true` (runs from the
 fixture down to its main), `end` (the fitting: stop, valve, trap, airgap, box), `why`.
 
-**checks**: `clear` (`{id, rect: [x0, z0, x1, z1], y, allow, why}`: nothing in the zone), `apart` (`{a, b, min}`),
-`within` (`{a, b, max}`, from `port_a` to `port_b` if given), `run_length` (`{branch, max, from_source}`), `separate`
+**checks**: `clear` (`{id, rect: [x0, z0, x1, z1], y, allow, why}`: nothing in the zone), `apart` (`{a, b, min}`:
+box to box in plan; with `"centres": true` from each part's origin, else its pivot, for rules measured from a
+trunk or a pole), `within` (`{a, b, max}`, from `port_a` to `port_b` if given), `run_length`
+(`{branch, max, from_source}`), `separate`
 (`{a, b, min, cross, above}`: runs of `a` at least `min` from runs of `b` in plan, outside to outside, or where closer
 (crossing or alongside), at least `cross` apart in height with `above` (`a` or `b`) on top; water lines from sewers.
 Mains are named by id, branches by their row). Always run: no pipe through another, every branch on its own main, and the needs audit.

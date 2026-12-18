@@ -4,7 +4,9 @@ place.fail (the build exits non-zero), a kept one to the notes that records.json
 From the data's "checks":
   clear       keep-clear zones (rect [x0, z0, x1, z1], optional y [y0, y1], allow: rows that may be there); flush
               parts (covers, grates: meta "flush") never block one
-  apart       two sets of rows at least `min` apart in plan (hydrant and café tables)
+  apart       two sets of rows at least `min` apart in plan (hydrant and café tables): box to box, or with
+              "centres" from the parts' origins (a pole's foot, a tree pit's middle), where codes measure from
+              a trunk or a pole
   within      each record of rows `a` at most `max` from the nearest of rows `b` (port_a / port_b to measure from ports)
   run_length  a branch's pipe at most `max` long ("from_source": counting the mains back to their source)
   separate    runs of `a` kept clear of runs of `b` (water lines from sewers): at least `min` between their outsides
@@ -53,15 +55,27 @@ def clear(place, z, live, notes):
         f"clear zone {z['id']} ({z['why']}): " + (f"blocked by {', '.join(hits[:5])}" if hits else "clear"))
 
 
+def foot(place, r):
+    """Where a record stands in plan: its part's origin (a pole's foot), else its pivot (a pit's middle)."""
+    return place.world(r, place.meta(r.part).get("origin", [0, 0, 0]))
+
+
 def apart(place, k, live, notes):
     a = [r for r in live if r.row in listify(k["a"])]
     b = [r for r in live if r.row in listify(k["b"])]
-    worst = min((place.gap(r, s), r.id, s.id) for r in a for s in b if r is not s) if a and b else None
+    if k.get("centres"):
+        def dist(r, s):
+            p, q = foot(place, r), foot(place, s)
+            return math.hypot(p[0] - q[0], p[2] - q[2])
+    else:
+        dist = place.gap
+    worst = min((dist(r, s), r.id, s.id) for r in a for s in b if r is not s) if a and b else None
     if worst is None:
         notes.append(f"apart {k['id']}: nothing to compare")
         return
     put(place, notes, worst[0] >= k["min"] - 1e-6,
-        f"apart {k['id']} ({k['why']}): closest {worst[0]:.2f} m between {worst[1]} and {worst[2]}, needs {k['min']} m")
+        f"apart {k['id']} ({k['why']}): closest {worst[0]:.2f} m between {worst[1]} and {worst[2]}"
+        + (" (centre to centre)" if k.get("centres") else "") + f", needs {k['min']} m")
 
 
 def within(place, k, live, notes):

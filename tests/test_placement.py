@@ -160,6 +160,24 @@ def test_attach_part_can_follow_the_parents_part():
     assert not place.fail, place.fail
 
 
+def test_apart_can_measure_from_the_parts_origins():
+    def edit(centres, origin=None):
+        def e(d):
+            d["checks"]["apart"] = [{"id": "fridge_sink", "a": "fridge", "b": "sink", "min": 2.0, "why": "a test",
+                                     **({"centres": True} if centres else {})}]
+            if origin:
+                d["parts"].setdefault("fridge", {})["origin"] = origin
+        return e
+    boxes = demo(edit(False))                  # 1.65 m between the boxes
+    assert any("closest 1.65 m between" in f for f in boxes.fail), boxes.fail
+    mids = demo(edit(True))                    # 2.30 m between their middles
+    assert not mids.fail, mids.fail
+    assert any("closest 2.30 m between demo_room/fridge/00 and demo_room/sink/00 (centre to centre)" in n
+               for n in mids.notes), mids.notes
+    pole = demo(edit(True, origin=[1.0, 0, 0]))   # measured from the fridge's origin, 1 m toward the sink
+    assert any("closest 1.31 m between" in f for f in pole.fail), pole.fail
+
+
 def test_separate_keeps_water_off_the_sewer():
     def edit(min_=3.05, cross=0.46, y=0.3):
         def e(d):
