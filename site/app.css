@@ -124,6 +124,31 @@ button { cursor: pointer; }
 .part img { display: block; width: 64px; height: 64px; object-fit: contain; margin: 0 auto 2px; }
 .part:active { border-color: var(--accent); }
 
+/* ---- residents: clock, speed, one row per resident */
+#residents { padding: 8px 10px 4px; border-bottom: 1px solid var(--line); }
+.res-head { display: grid; grid-template-columns: 40px auto 1fr 40px; gap: 8px; align-items: center; }
+.res-head strong { font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.res-head .btn.icon { min-height: 34px; font-size: 15px; }
+#resSpeed { grid-template-columns: repeat(3, 1fr); }
+#resSpeed button { min-height: 30px; font-size: 11.5px; }
+#resTime { width: 100%; margin: 8px 0 4px; accent-color: var(--accent); }
+#resList { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; max-height: 32vh; overflow-y: auto; }
+.res { padding: 5px 8px; border-radius: 8px; background: var(--raised); cursor: pointer; }
+.res-top { display: flex; gap: 8px; align-items: baseline; }
+.res-top b { font-size: 13px; }
+.res-top .act { flex: 1; min-width: 0; color: var(--text); font-size: 12px; white-space: nowrap; overflow: hidden;
+  text-overflow: ellipsis; }
+.res .why { margin: 1px 0 3px; color: var(--muted); font-size: 11.5px; line-height: 1.3;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.res .bars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.bar { position: relative; display: block; height: 14px; border-radius: 4px; background: #13161b; overflow: hidden; }
+.bar i { position: absolute; left: 0; top: 0; bottom: 0; background: #59606c; }
+.bar i.low { background: var(--accent); }
+.bar em { position: relative; display: block; padding-left: 4px; font: 600 9.5px/14px inherit; font-style: normal;
+  color: var(--text); letter-spacing: 0.02em; }
+#resStock { margin: 4px 0 2px; }
+body.residents-on #tray { display: none; }
+
 /* ---- hidden panels: full-screen viewport */
 body.panels-hidden #bottom { display: none; }
 #showPanels { position: fixed; z-index: 12; left: 50%; transform: translateX(-50%);

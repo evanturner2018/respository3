@@ -1,0 +1,92 @@
+// The residents panel: play, pause, speed and a time slider for the residents' days, and one row per resident with
+// what they're doing, why, and their needs. Tapping a row frames that resident.
+const $ = (id) => document.getElementById(id);
+
+function clockText(t) {
+  const d = Math.floor(t / 86400), s = Math.floor(t % 86400);
+  const hh = String(Math.floor(s / 3600)).padStart(2, "0"), mm = String(Math.floor((s % 3600) / 60)).padStart(2, "0");
+  return `Day ${d + 1} · ${hh}:${mm}`;
+}
+
+const SPEED_LABEL = { 60: "1 min/s", 600: "10 min/s", 3600: "1 h/s" };
+
+export function initResidents(app) {
+  const res = app.residents;
+  const box = $("residents");
+  let rows = [];
+  let drawn = 0;
+
+  function build() {
+    box.hidden = !res.loaded;
+    document.body.classList.toggle("residents-on", res.loaded);
+    if (!res.loaded) return;
+    $("resPlay").textContent = res.playing ? "❚❚" : "▶";
+    $("resPlay").setAttribute("aria-label", res.playing ? "Pause" : "Play");
+    const seg = $("resSpeed");
+    seg.replaceChildren();
+    for (const s of res.speeds) {
+      const b = document.createElement("button");
+      b.textContent = SPEED_LABEL[s] || `${s}×`;
+      b.setAttribute("aria-pressed", String(s === res.speed));
+      b.onclick = () => { res.speed = s; build(); };
+      seg.appendChild(b);
+    }
+    const slider = $("resTime");
+    slider.min = res.data.start;
+    slider.max = res.data.end;
+    slider.step = 60;
+    const list = $("resList");
+    list.replaceChildren();
+    rows = res.now().map(({ r, node }) => {
+      const li = document.createElement("li");
+      li.className = "res";
+      li.dataset.resident = r.id;
+      li.innerHTML = `<div class="res-top"><b></b><span class="act"></span></div><p class="why"></p><div class="bars"></div>`;
+      li.querySelector("b").textContent = r.label;
+      const bars = li.querySelector(".bars");
+      const fills = res.data.needs.map((n) => {
+        const bar = document.createElement("span");
+        bar.className = "bar";
+        bar.title = n.label;
+        bar.innerHTML = `<i></i><em></em>`;
+        bar.querySelector("em").textContent = n.label;
+        bars.appendChild(bar);
+        return bar.querySelector("i");
+      });
+      li.onclick = () => app.frame(node, 4);
+      list.appendChild(li);
+      return { li, fills };
+    });
+    update(true);
+  }
+
+  /** Text and bars for the clock's time; at most a few times a second unless forced. */
+  function update(force = false) {
+    if (!res.loaded) return;
+    const now = performance.now();
+    if (!force && now - drawn < 200) return;
+    drawn = now;
+    $("resClock").textContent = clockText(res.t);
+    $("resTime").value = res.t;
+    res.now().forEach(({ r, act, needs }, i) => {
+      const row = rows[i];
+      if (!row) return;
+      row.li.querySelector(".act").textContent = act ? act[2] : "";
+      row.li.querySelector(".why").textContent = act ? act[4] : "";
+      const vals = [needs[0], needs[1], needs[2], Math.min(1, needs[3] / r.enough)];
+      vals.forEach((v, k) => {
+        row.fills[k].style.width = `${Math.round(v * 100)}%`;
+        row.fills[k].classList.toggle("low", v < 0.25);
+      });
+      row.fills[3].parentElement.title = `Money $${Math.round(needs[3])} of $${r.enough}`;
+    });
+    $("resStock").textContent = res.stocks().map((s) => `${s.label}: ${Math.floor(s.now)} of ${s.most}`).join(" · ");
+  }
+
+  $("resPlay").onclick = () => res.play();
+  $("resClose").onclick = () => res.clear();
+  $("resTime").oninput = (e) => { res.setTime(+e.target.value); update(true); };
+  res.onChange = build;
+  build();
+  return { update };
+}

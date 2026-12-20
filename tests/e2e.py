@@ -561,6 +561,60 @@ async def t_intersection(page):
     assert far >= reach, f"the far plane ({far:.0f} m) cuts the place off: its farthest corner is {reach:.0f} m away"
 
 
+async def t_residents(page):
+    """Residents: their example scene opens the intersection with one gray capsule per resident, each lying in its
+    bed at the start. Moving the clock moves them along their recorded tracks: at a meal the resident sits on its
+    tavern seat and its row says what it's doing and why. Play runs the clock; residents are never saved with the
+    scene, and leave with their place (Undo back to the scene before)."""
+    import json
+    kit = json.loads((SITE / "kit" / "residents" / "kit.json").read_text())
+    s = kit["scenes"][0]
+    days = json.loads((SITE / "kit" / "residents" / s["residents"]).read_text())
+    n = len(json.loads((SITE / "kit" / "residents" / s["file"]).read_text())["objects"])
+    RES = "window.kitbash.residents"
+    await add(page, "crate")  # a scene of the user's own to come back to
+    await page.wait_for_timeout(600)  # let the autosave land
+    await page.goto(page.url.split("?")[0] + f"?scene={s['id']}")
+    await page.evaluate("window.kitbash.ready")
+    await wait_for(page, f"{ED}.objects.length === {n} && {RES}.loaded", 180000)
+    assert await page.is_visible("#residents")
+    rows = await page.evaluate("[...document.querySelectorAll('#resList .res b')].map(b => b.textContent)")
+    assert rows == [r["label"] for r in days["residents"]]
+    abed = [i for i, r in enumerate(days["residents"]) if r["acts"][0][2] == "Sleeping" and r["acts"][0][0] == days["start"]]
+    assert abed, "someone is still asleep at the start"
+    lying = await page.evaluate(f"{RES}.people.map(p => Math.abs(p.body.rotation.x - Math.PI / 2) < 1e-6)")
+    assert all(lying[i] for i in abed), (lying, abed)
+    assert (await page.evaluate(f"{ED}.serialize().looks")) == s["looks"]
+
+    # a meal: halfway through it, the resident sits on the record its act names, and says so
+    r = days["residents"][0]
+    meal = next(a for a in r["acts"] if a[2].startswith("Eating"))
+    t = (meal[0] + meal[1]) / 2 + 300
+    await page.evaluate(f"{RES}.setTime({t})")
+    await page.wait_for_timeout(300)
+    seat = next(o for o in json.loads((SITE / "kit" / "residents" / s["file"]).read_text())["objects"]
+                if o.get("id") == meal[3])
+    got = await page.evaluate(f"(() => {{ const p = {RES}.people[0]; return [p.node.position.x, p.node.position.z,"
+                              f" p.body.scale.y]; }})()")
+    assert abs(got[0] - seat["p"][0]) < 0.01 and abs(got[1] - seat["p"][2]) < 0.01, (got, seat["p"])
+    assert got[2] < 1, "seated"
+    row = await page.evaluate("[...document.querySelectorAll('#resList .res')][0].innerText")
+    assert meal[2] in row and meal[4][:40] in row, row
+
+    # play runs the clock on, pause stops it; nothing of the residents is in the saved scene. (The whole place
+    # takes seconds a frame in the test's software renderer, too slow for Playwright's taps: press in the page.)
+    press = "(id) => document.getElementById(id).click()"
+    await page.evaluate(press, "resPlay")
+    await wait_for(page, f"{RES}.t > {t + 60}", 60000)
+    await page.evaluate(press, "resPlay")
+    assert not await page.evaluate(f"{RES}.playing")
+    assert "resident" not in json.dumps(await page.evaluate(f"{ED}.serialize()"))
+    # Undo brings the user's scene back, without the residents
+    await page.evaluate(press, "undoBtn")
+    await wait_for(page, f"{ED}.objects.length === 1 && !{RES}.loaded")
+    assert not await page.is_visible("#residents")
+
+
 GROUND_AT = f"""((x, z) => {{ const o = {ED}.selected, from = o.position.clone().set(x, 200, z);
   {ED}.ray.set(from, from.clone().set(0, -1, 0));
   const hit = {ED}.ray.intersectObject(o, true).find((h) => h.object.name.startsWith('ground_'));
@@ -742,7 +796,7 @@ SCENARIOS = {"editor": t_editor, "tabs": t_tabs, "center": t_center, "handles": 
              "crop": t_crop, "lock": t_lock, "panels": t_panels, "import": t_import, "memory": t_memory,
              "race": t_race, "looks": t_looks, "masonry": t_masonry,
              "terrain": t_terrain, "scenes": t_scenes, "intersection": t_intersection, "dig": t_dig,
-             "nature": t_nature, "leaves": t_leaves, "vary": t_vary}
+             "nature": t_nature, "leaves": t_leaves, "vary": t_vary, "residents": t_residents}
 
 
 async def main(names):

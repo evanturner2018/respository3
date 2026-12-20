@@ -10,6 +10,8 @@ import { initLibrary } from "./ui/library.js";
 import { initSidebar } from "./ui/sidebar.js";
 import { initInspector } from "./ui/inspector.js";
 import { initToolbar } from "./ui/toolbar.js";
+import { Residents } from "./residents.js";
+import { initResidents } from "./ui/residents.js";
 
 const SCENE_KEY = "scene.v1";
 const DEFAULTS = { snap: 0.5, rotStep: 90, scaleStep: 0.1, tab: "move", gizmo: "off", panelsHidden: false, lighting: "day",
@@ -50,8 +52,9 @@ const autosave = store.debounce(() => store.save(SCENE_KEY, editor.serialize()),
 document.addEventListener("visibilitychange", () => { if (document.hidden) autosave.flush(); });
 window.addEventListener("pagehide", () => autosave.flush());
 
+const residents = new Residents(scene); // a scene's residents, played back; never saved or exported
 const app = {
-  viewport, controls, editor, crop, settings,
+  viewport, controls, editor, crop, settings, residents,
   saveSettings: () => store.save("settings", settings),
   frame: (target = editor.root, minRadius) => viewport.frame(controls, target, minRadius),
 };
@@ -59,10 +62,16 @@ app.sidebar = initSidebar(app);
 app.library = initLibrary(app);
 ui.inspector = initInspector(app);
 ui.toolbar = initToolbar(app);
-ui.sceneChanged = () => { ui.toolbar.sceneChanged(); app.sidebar.sceneChanged(); app.library.sceneChanged(); autosave(); };
+ui.residents = initResidents(app);
+ui.sceneChanged = () => {
+  // residents live in their place: when the scene no longer holds it (cleared, undone, replaced), they go too
+  const place = residents.data?.place;
+  if (place && !editor.objects.some((o) => o.userData.id?.startsWith(place + "/"))) residents.clear();
+  ui.toolbar.sceneChanged(); app.sidebar.sceneChanged(); app.library.sceneChanged(); autosave();
+};
 ui.selectionChanged = (obj) => { ui.inspector.selectionChanged(obj); app.sidebar.selectionChanged(obj); };
 
-viewport.start(() => controls.update());
+viewport.start(() => { controls.update(); residents.tick(); ui.residents.update(); });
 
 async function init() {
   await app.library.init();
@@ -78,4 +87,4 @@ async function init() {
 }
 
 // handles for tests and debugging in the browser console
-window.kitbash = { editor, renderer: viewport.renderer, ready: init().catch((e) => { fail(e); throw e; }) };
+window.kitbash = { editor, residents, renderer: viewport.renderer, ready: init().catch((e) => { fail(e); throw e; }) };

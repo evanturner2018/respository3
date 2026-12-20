@@ -1,0 +1,158 @@
+// Residents: plays back the days tools/residents.py simulated for a place, as gray capsules with their names.
+// The simulation runs offline; this only moves each capsule along its recorded track by the clock, and says what
+// each resident is doing, why, and how its needs stand. Nothing here is saved with the scene or exported.
+import * as THREE from "three";
+import { disposeTree } from "./dispose.js";
+
+const R = 0.2, H = 1.7;                      // a capsule's radius and height (m)
+const SPEEDS = [60, 600, 3600];              // simulated seconds per second
+const POSE_STAND = 0, POSE_SIT = 1, POSE_LIE = 2;
+
+/** The last index i with list[i][0] <= t (list sorted by its first item), or -1. */
+function before(list, t) {
+  let lo = 0, hi = list.length - 1, i = -1;
+  while (lo <= hi) {
+    const mid = (lo + hi) >> 1;
+    if (list[mid][0] <= t) { i = mid; lo = mid + 1; } else hi = mid - 1;
+  }
+  return i;
+}
+
+function nameTag(text) {
+  const c = document.createElement("canvas");
+  c.width = 256; c.height = 64;
+  const g = c.getContext("2d");
+  g.fillStyle = "rgba(20, 23, 29, 0.78)";
+  g.beginPath(); g.roundRect(4, 8, 248, 48, 24); g.fill();
+  g.fillStyle = "#e6e9ee"; g.font = "600 30px -apple-system, Segoe UI, Roboto, sans-serif";
+  g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(text, 128, 33);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  // drawn over everything, so a resident inside a building can still be found
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthTest: false, transparent: true }));
+  s.scale.set(0.9, 0.225, 1);
+  s.renderOrder = 10;
+  return s;
+}
+
+export class Residents {
+  constructor(scene) {
+    this.scene = scene;
+    this.group = new THREE.Group();
+    this.group.name = "residents";
+    scene.add(this.group);
+    this.data = null;
+    this.t = 0;
+    this.playing = false;
+    this.speed = SPEEDS[1];
+    this.onChange = null;                    // the panel redraws on load, clear and play/pause
+    this._last = performance.now();
+  }
+
+  get speeds() { return SPEEDS; }
+  get loaded() { return !!this.data; }
+
+  async load(url) {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(`Couldn't load the residents (${res.status})`);
+    const data = await res.json();
+    if (data.format !== "kitbash-residents") throw new Error("Not a residents file");
+    this.clear();
+    this.data = data;
+    const geo = new THREE.CapsuleGeometry(R, H - 2 * R, 4, 12);
+    const mat = new THREE.MeshStandardMaterial({ color: 0x9aa0a8, roughness: 0.75 });
+    this.people = data.residents.map((r) => {
+      const body = new THREE.Mesh(geo, mat);
+      body.name = r.label;
+      const tag = nameTag(r.label);
+      const node = new THREE.Group();
+      node.add(body, tag);
+      node.userData.resident = r.id;
+      this.group.add(node);
+      return { r, node, body, tag };
+    });
+    this.setTime(data.start);
+    this.playing = false;
+    this.onChange?.();
+  }
+
+  clear() {
+    disposeTree(this.group);
+    this.group.clear();
+    this.data = null;
+    this.people = [];
+    this.playing = false;
+    this.onChange?.();
+  }
+
+  play(on = !this.playing) {
+    if (!this.data) return;
+    if (on && this.t >= this.data.end) this.t = this.data.start;
+    this.playing = on;
+    this._last = performance.now();
+    this.onChange?.();
+  }
+
+  setTime(t) {
+    if (!this.data) return;
+    this.t = Math.min(this.data.end, Math.max(this.data.start, t));
+    for (const p of this.people) this._place(p);
+  }
+
+  /** Called every frame: advances the clock while playing. */
+  tick() {
+    const now = performance.now();
+    const dt = Math.min(0.25, (now - this._last) / 1000);
+    this._last = now;
+    if (!this.data || !this.playing) return;
+    this.setTime(this.t + dt * this.speed);
+    if (this.t >= this.data.end) this.play(false);
+  }
+
+  _place({ r, node, body, tag }) {
+    const tr = r.track;
+    const i = Math.max(0, before(tr, this.t));
+    const a = tr[i], b = tr[Math.min(i + 1, tr.length - 1)];
+    const f = b[0] > a[0] ? Math.min(1, (this.t - a[0]) / (b[0] - a[0])) : 0;
+    const x = a[1] + (b[1] - a[1]) * f, y = a[2] + (b[2] - a[2]) * f, z = a[3] + (b[3] - a[3]) * f;
+    const pose = a[4];
+    node.position.set(x, y, z);
+    body.rotation.set(0, 0, 0);
+    body.scale.set(1, 1, 1);
+    if (pose === POSE_LIE) {                 // along the bed, head to its head end, on the mattress
+      body.rotation.set(Math.PI / 2, 0, 0);
+      node.rotation.set(0, a[5], 0);
+      body.position.set(0, R, 0);
+      tag.position.set(0, 0.6, 0);
+    } else if (pose === POSE_SIT) {           // shorter, its base on the seat
+      node.rotation.set(0, 0, 0);
+      body.scale.set(1, 0.72, 1);
+      body.position.set(0, (H * 0.72) / 2 - 0.12, 0);
+      tag.position.set(0, H * 0.72 + 0.25, 0);
+    } else {
+      node.rotation.set(0, 0, 0);
+      body.position.set(0, H / 2, 0);
+      tag.position.set(0, H + 0.25, 0);
+    }
+  }
+
+  /** What each resident is doing at the clock's time: { r, act: [start, end, label, record, why], needs: [...] }. */
+  now() {
+    if (!this.data) return [];
+    const d = this.data;
+    const k = Math.min(Math.floor((this.t - d.start) / d.sample_s), d.residents[0].needs.length - 1);
+    return this.people.map(({ r, node }) => {
+      const j = before(r.acts, this.t);
+      const act = j >= 0 && this.t < r.acts[j][1] ? r.acts[j] : null;
+      return { r, node, act, needs: r.needs[Math.max(0, k)] };
+    });
+  }
+
+  /** Each stock's level at the clock's time. */
+  stocks() {
+    if (!this.data) return [];
+    const d = this.data;
+    const k = Math.max(0, Math.floor((this.t - d.start) / d.sample_s));
+    return d.stocks.map((s) => ({ ...s, now: s.v[Math.min(k, s.v.length - 1)] }));
+  }
+}

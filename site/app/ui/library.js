@@ -89,8 +89,10 @@ export function initLibrary(app) {
     const layout = await res.json();
     if (s.looks) layout.looks = { ...layout.looks, ...s.looks }; // another view of the same layout
     await loadKitsFor(layout);
+    app.residents.clear();
     const errors = await editor.load(layout);
     editor.commit(); // an undo step: Undo brings back the scene that was there
+    if (s.residents) await app.residents.load(s.base + s.residents); // their days play at the bottom
     const place = editor.objects.filter((o) => o.userData.kit === s.kit); // the place itself, not the streets around it
     app.frame(place.length ? place : undefined);
     if (errors.length) toast(`${errors.length} part(s) couldn't load: ${errors[0]}`, { error: true });
