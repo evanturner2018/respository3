@@ -8,7 +8,7 @@
   {
    "id": "residents",
    "label": "Residents, three days",
-   "note": "4 residents of the intersection, moved only by their needs: home, food, work and water. Play to watch them.",
+   "note": "8 residents of the intersection, moved only by their needs: rest, food, water, company and money. They sleep, eat, work, keep the night watch, haul the salvage yard's scrap and meet at the tavern. Play to watch them.",
    "file": "../intersection/scenes/intersection.json",
    "residents": "intersection.json",
    "looks": {

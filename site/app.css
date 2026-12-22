@@ -140,11 +140,12 @@ button { cursor: pointer; }
   text-overflow: ellipsis; }
 .res .why { margin: 1px 0 3px; color: var(--muted); font-size: 11.5px; line-height: 1.3;
   display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
-.res .bars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.res .bars { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; }
 .bar { position: relative; display: block; height: 14px; border-radius: 4px; background: #13161b; overflow: hidden; }
 .bar i { position: absolute; left: 0; top: 0; bottom: 0; background: #59606c; }
 .bar i.low { background: var(--accent); }
-.bar em { position: relative; display: block; padding-left: 4px; font: 600 9.5px/14px inherit; font-style: normal;
+.bar em { position: relative; display: block; padding-left: 4px; font-size: 9.5px; line-height: 14px; font-weight: 600;
+  font-style: normal; white-space: nowrap;
   color: var(--text); letter-spacing: 0.02em; }
 #resStock { margin: 4px 0 2px; }
 body.residents-on #tray { display: none; }

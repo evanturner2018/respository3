@@ -154,7 +154,9 @@ def placed(obj, pts):
 class Nav:
     """Spots a resident can stand on (nodes) and the steps between them, with shortest paths over them."""
 
-    def __init__(self, scene, open_parts=(), skip_kits=()):
+    def __init__(self, scene, open_parts=(), skip_kits=(), keep_out=()):
+        """keep_out: boxes ({"min": [x, y, z], "max": [x, y, z]}) filled as if solid, for ground that something
+        will stand on later (a stack that grows), so no walk is planned through it."""
         objs = [o for o in scene["objects"] if o["kit"] not in skip_kits
                 and not any(fnmatch.fnmatch(o["part"], pat) for pat in open_parts)]
         lo, hi = np.full(3, np.inf), np.full(3, -np.inf)
@@ -169,6 +171,10 @@ class Nav:
         for o in objs:
             i = np.floor((placed(o, part_points(o["kit"], o["part"])) - self.origin) / size).astype(np.int64)
             occ[i[:, 0], i[:, 1], i[:, 2]] = True
+        for box in keep_out:
+            a = np.floor((np.array(box["min"]) - self.origin) / size).astype(int).clip(0, np.array(shape) - 1)
+            b = np.floor((np.array(box["max"]) - self.origin) / size).astype(int).clip(0, np.array(shape) - 1)
+            occ[a[0]:b[0] + 1, a[1]:b[1] + 1, a[2]:b[2] + 1] = True
         self.occ = occ
         self._walkable()
         self._edges()
