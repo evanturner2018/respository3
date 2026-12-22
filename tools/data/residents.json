@@ -1,0 +1,284 @@
+{
+  "about": "The smallest living loop (DESIGN.md \u00a76.5): four residents of the intersection, each moved only by their own needs, using the place's real beds, seats, benches and taps. Four services: home (a bed to sleep in, an armchair to sit in), food (the tavern), work (the garage's benches and the tavern's kitchen) and water (a home's sink or a street hydrant). Things advertise what they give; a resident weighs every offer against its needs and picks the best. Nothing is scheduled: when they sleep, eat and work comes out of the needs. Units: hours, metres, dollars. tools/residents.py runs it; edit this file, never the output.",
+  "place": {
+    "id": "intersection",
+    "scene": "site/kit/intersection/scenes/intersection.json",
+    "records": "site/kit/intersection/scenes/intersection.records.json",
+    "open": [
+      "door*",
+      "*_door",
+      "gate_rolling",
+      "grass"
+    ],
+    "why_open": "Doors and the salvage yard's gate stand open, and grass is walked through: none of them is left in the walkable ground's voxels.",
+    "looks": {
+      "masonry": "xray",
+      "tavern": "xray",
+      "rowhouse": "xray",
+      "loft": "xray",
+      "quonset": "xray",
+      "salvage": "xray"
+    },
+    "why_looks": "The example scene opens the buildings' kits in their xray looks, walls and floors see-through, so residents show indoors; the streets stay solid to walk on."
+  },
+  "clock": {
+    "start_h": 6.0,
+    "days": 3,
+    "step_min": 1,
+    "sample_min": 10
+  },
+  "walk": {
+    "speed_mps": 1.3,
+    "source": "Bohannon & Andrews 2011, Normal walking speed: a descriptive meta-analysis (Physiotherapy 97:182-189): adults under 60 walk 1.3 to 1.43 m/s"
+  },
+  "needs": {
+    "energy": {
+      "label": "Rest",
+      "awake_h": 20,
+      "why": "Rest runs down over a waking day (to a fifth after 16 hours) and comes back in 8 hours of sleep",
+      "source": "CDC, About Sleep: adults 18-60 need 7 or more hours a night (https://www.cdc.gov/sleep/about/index.html)"
+    },
+    "food": {
+      "label": "Food",
+      "awake_h": 9,
+      "asleep_h": 24,
+      "why": "A full stomach lasts about 9 waking hours, so three meals fill a day; asleep, the body burns far less"
+    },
+    "water": {
+      "label": "Water",
+      "awake_h": 5,
+      "asleep_h": 16,
+      "why": "A drink every couple of waking hours; less is lost asleep"
+    },
+    "money": {
+      "label": "Money",
+      "why": "Pressure grows as a resident's cash falls below what they think is enough"
+    }
+  },
+  "urge": {
+    "power": 2,
+    "idle": 0.3,
+    "walk_min_half": 15,
+    "switch": 1.25,
+    "review_min": 10,
+    "why": "A need's urge is (1 - level)^power, so low needs press much harder than half-full ones: food at 45% presses 0.3, at 20% 0.64. An offer's score is its urge, halved by a 15 minute walk. Anything under the idle score waits at home. A resident in the middle of something long (sleep, work, sitting) looks again every 10 minutes and changes only for an offer 25% better, so nobody flickers between two things."
+  },
+  "body_clock": {
+    "peak_h": 3.5,
+    "swing": 0.9,
+    "pull": 0.4,
+    "why": "Sleep's urge is rest's urge times 1 + swing * c, plus pull * c at night (c > 0), where c = cos(2 pi (t - peak) / 24) is the body clock: strongest at 3:30 at night, weakest in mid afternoon. So tiredness builds over the day, but the night pulls a resident to bed and back to bed after waking for a drink, after the two-process model of sleep (sleep pressure from time awake, plus a 24 hour circadian rhythm). Each resident's clock_h shifts their clock (an early riser's is negative).",
+    "source": "Borbely et al. 2016, The two-process model of sleep regulation: a reappraisal (J Sleep Res 25:131-143)"
+  },
+  "services": [
+    {
+      "id": "sleep",
+      "service": "home",
+      "label": "Sleeping",
+      "parts": [
+        "rowhouse/bed"
+      ],
+      "at": "home",
+      "own": true,
+      "pose": "lie",
+      "lie_m": 0.6,
+      "urge": "energy",
+      "clock": true,
+      "per_h": {
+        "energy": 0.125
+      },
+      "most_h": 10,
+      "until": {
+        "energy": 0.99
+      },
+      "asleep": true,
+      "why": "Each resident sleeps in their own bed: a bed gives back an eighth of full rest an hour. A sleeper stays in bed until rested and the body clock says morning (its factor under 1.6, about 6:40 for an average sleeper), and wakes earlier only for an urge over 0.8 or after 10 hours",
+      "wake": 0.8,
+      "wake_clock": 1.6
+    },
+    {
+      "id": "sit",
+      "service": "home",
+      "label": "Sitting at home",
+      "parts": [
+        "rowhouse/armchair"
+      ],
+      "at": "home",
+      "pose": "sit",
+      "seat_m": 0.42,
+      "idle": true,
+      "most_h": 0.5,
+      "why": "With nothing pressing, a resident goes home and sits in an armchair"
+    },
+    {
+      "id": "eat",
+      "service": "food",
+      "label": "Eating at the tavern",
+      "parts": [
+        "cafe/stool",
+        "salvage/chair"
+      ],
+      "at": "tavern",
+      "pose": "sit",
+      "seat_m": {
+        "cafe/stool": 0.76,
+        "salvage/chair": 0.46
+      },
+      "urge": "food",
+      "minutes": 30,
+      "gives": {
+        "food": 0.6
+      },
+      "price": 12,
+      "takes": {
+        "tavern_meals": 1
+      },
+      "why": "A meal at the bar or a table: well over half a stomach for $12, while the tavern has a meal cooked"
+    },
+    {
+      "id": "cook",
+      "service": "work",
+      "label": "Cooking at the tavern",
+      "parts": [
+        "cafe/work_table"
+      ],
+      "at": "tavern",
+      "pose": "stand",
+      "urge": "money",
+      "staff_meal": 0.5,
+      "per_h": {
+        "money": 10
+      },
+      "makes_h": {
+        "tavern_meals": 6
+      },
+      "most_h": 4,
+      "until_full": "tavern_meals",
+      "why": "The tavern's kitchen wants a cook once it holds fewer than 12 meals, and keeps them until it holds 24: the cook makes six meals an hour, earns $10 an hour and eats from the pot. So a broke or hungry resident can always eat by cooking, and the tavern only runs out while nobody does",
+      "open_below": 12
+    },
+    {
+      "id": "repair",
+      "service": "work",
+      "label": "Working at the garage",
+      "parts": [
+        "quonset/bench"
+      ],
+      "at": "garage",
+      "pose": "stand",
+      "urge": "money",
+      "per_h": {
+        "money": 14
+      },
+      "most_h": 8,
+      "tiring": 1.25,
+      "why": "A bench at the garage pays $14 an hour, and the work tires a resident a quarter faster"
+    },
+    {
+      "id": "drink",
+      "service": "water",
+      "label": "Drinking at home",
+      "parts": [
+        "rowhouse/sink_kitchen"
+      ],
+      "at": "home",
+      "pose": "stand",
+      "urge": "water",
+      "minutes": 3,
+      "gives": {
+        "water": 0.6
+      },
+      "why": "A glass of water at the home's own kitchen sink"
+    },
+    {
+      "id": "hydrant",
+      "service": "water",
+      "label": "Drinking at a hydrant",
+      "parts": [
+        "street/hydrant"
+      ],
+      "at": "any",
+      "pose": "stand",
+      "urge": "water",
+      "minutes": 3,
+      "gives": {
+        "water": 0.6
+      },
+      "why": "Away from home, the nearest water is a street hydrant"
+    }
+  ],
+  "stocks": {
+    "tavern_meals": {
+      "label": "Meals at the tavern",
+      "start": 8,
+      "most": 24,
+      "why": "What the tavern has cooked and not yet sold; the kitchen stops cooking when it holds 24"
+    }
+  },
+  "residents": [
+    {
+      "id": "avery",
+      "label": "Avery",
+      "bed": "intersection/tavern_bed_2/00",
+      "money": 40,
+      "enough": 80,
+      "clock_h": -1.5,
+      "pace": {},
+      "start": {
+        "energy": 0.95,
+        "food": 0.5,
+        "water": 0.6
+      },
+      "why": "Lives in the tavern's floor 2 flat; an early riser"
+    },
+    {
+      "id": "blair",
+      "label": "Blair",
+      "bed": "intersection/tavern_bed_3/00",
+      "money": 60,
+      "enough": 80,
+      "clock_h": 2.0,
+      "pace": {},
+      "start": {
+        "energy": 0.95,
+        "food": 0.6,
+        "water": 0.5
+      },
+      "why": "Lives in the floor 3 flat; a night owl"
+    },
+    {
+      "id": "casey",
+      "label": "Casey",
+      "bed": "intersection/rowhouse_beds/00",
+      "money": 6,
+      "enough": 80,
+      "clock_h": 0.0,
+      "pace": {
+        "food": 1.25
+      },
+      "start": {
+        "energy": 0.95,
+        "food": 0.4,
+        "water": 0.6
+      },
+      "why": "Lives in the rowhouse; gets hungry fast and starts nearly broke"
+    },
+    {
+      "id": "drew",
+      "label": "Drew",
+      "bed": "intersection/rowhouse_beds/01",
+      "money": 30,
+      "enough": 120,
+      "clock_h": 0.5,
+      "pace": {
+        "water": 1.3
+      },
+      "start": {
+        "energy": 0.95,
+        "food": 0.6,
+        "water": 0.5
+      },
+      "why": "Shares the rowhouse; thirsty, and saving up"
+    }
+  ]
+}

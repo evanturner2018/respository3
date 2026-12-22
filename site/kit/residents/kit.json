@@ -1,0 +1,24 @@
+{
+ "kit": "residents",
+ "label": "Residents",
+ "units": "m",
+ "note": "Made by tools/residents.py from tools/data/residents.json; edit the data, never this file.",
+ "parts": [],
+ "scenes": [
+  {
+   "id": "residents",
+   "label": "Residents, three days",
+   "note": "4 residents of the intersection, moved only by their needs: home, food, work and water. Play to watch them.",
+   "file": "../intersection/scenes/intersection.json",
+   "residents": "intersection.json",
+   "looks": {
+    "masonry": "xray",
+    "tavern": "xray",
+    "rowhouse": "xray",
+    "loft": "xray",
+    "quonset": "xray",
+    "salvage": "xray"
+   }
+  }
+ ]
+}

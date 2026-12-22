@@ -61,6 +61,12 @@
       "manifest": "intersection_runs/kit.json"
     },
     {
+      "id": "residents",
+      "label": "Residents",
+      "note": "People moved by their needs \u00b7 played back in their place",
+      "manifest": "residents/kit.json"
+    },
+    {
       "id": "tavern",
       "label": "Tavern",
       "note": "Corner tied house \u00b7 turret, storefront, sash, floors, stairs, bar",
