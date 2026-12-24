@@ -52,7 +52,8 @@ const autosave = store.debounce(() => store.save(SCENE_KEY, editor.serialize()),
 document.addEventListener("visibilitychange", () => { if (document.hidden) autosave.flush(); });
 window.addEventListener("pagehide", () => autosave.flush());
 
-const residents = new Residents(scene); // a scene's residents, played back; never saved or exported
+// a scene's residents, played back; never saved or exported. They find the placed parts they move by record id.
+const residents = new Residents(scene, (id) => editor.objects.find((o) => o.userData.id === id));
 const app = {
   viewport, controls, editor, crop, settings, residents,
   saveSettings: () => store.save("settings", settings),

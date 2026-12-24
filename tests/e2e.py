@@ -565,7 +565,8 @@ async def t_residents(page):
     """Residents: their example scene opens the intersection with one gray capsule per resident, each lying in its
     bed at the start. Moving the clock moves them along their recorded tracks: at a meal the resident sits on its
     tavern seat and its row says what it's doing and why. Play runs the clock; residents are never saved with the
-    scene, and leave with their place (Undo back to the scene before)."""
+    scene, and leave with their place (Undo back to the scene before). A piece they haul is shown by a stand-in
+    where the trace puts it, the placed part hidden but saved where it stands, and back when the residents close."""
     import json
     kit = json.loads((SITE / "kit" / "residents" / "kit.json").read_text())
     s = kit["scenes"][0]
@@ -600,6 +601,28 @@ async def t_residents(page):
     assert got[2] < 1, "seated"
     row = await page.evaluate("[...document.querySelectorAll('#resList .res')][0].innerText")
     assert meal[2] in row and meal[4][:40] in row, row
+    bars = await page.evaluate("[...document.querySelectorAll('#resList .res')][0].querySelectorAll('.bar').length")
+    assert bars == len(days["needs"]), bars
+
+    # a hauled piece: once wheeled off, a stand-in shows it where its keys put it and the placed part is hidden
+    # (not drawn or picked) but still saved where it stands; before its first key, the placed part is back
+    m = next(m for m in days["moves"] if "radiator" in m["id"])
+    obj = f"{ED}.objects.find((o) => o.userData.id === {json.dumps(m['id'])})"
+    hidden = f"(() => {{ let n = 0; {obj}.traverse((o) => {{ if (o.layers.test({ED}.ray.layers)) n++; }}); return n === 0; }})()"
+    ghost = f"{RES}.moved.find((g) => g.obj === {obj}).ghost"
+    await page.evaluate(f"{RES}.setTime({m['keys'][-1][0] + 60})")
+    assert await page.evaluate(hidden), "the placed piece is hidden while it's away"
+    got = await page.evaluate(f"[{ghost}.visible, {ghost}.position.x, {ghost}.position.y, {ghost}.position.z]")
+    assert got[0] and all(abs(got[i] - m["keys"][-1][i]) < 0.01 for i in (1, 2, 3)), (got, m["keys"][-1])
+    saved = await page.evaluate(f"{ED}.serialize().objects.find((o) => o.id === {json.dumps(m['id'])}).p")
+    placed = next(o for o in json.loads((SITE / "kit" / "residents" / s["file"]).read_text())["objects"]
+                  if o.get("id") == m["id"])
+    assert all(abs(a - b) < 1e-3 for a, b in zip(saved, placed["p"])), (saved, placed["p"])
+    stock = await page.text_content("#resStock")
+    assert all(st["label"] in stock for st in days["stocks"]), stock
+    await page.evaluate(f"{RES}.setTime({days['start']})")
+    assert not await page.evaluate(hidden) and not await page.evaluate(f"{ghost}.visible")
+    await page.evaluate(f"{RES}.setTime({m['keys'][-1][0] + 60})")
 
     # play runs the clock on, pause stops it; nothing of the residents is in the saved scene. (The whole place
     # takes seconds a frame in the test's software renderer, too slow for Playwright's taps: press in the page.)
@@ -609,6 +632,10 @@ async def t_residents(page):
     await page.evaluate(press, "resPlay")
     assert not await page.evaluate(f"{RES}.playing")
     assert "resident" not in json.dumps(await page.evaluate(f"{ED}.serialize()"))
+    # closing the residents puts the hidden pieces back and takes the stand-ins away
+    await page.evaluate(press, "resClose")
+    await wait_for(page, f"!{RES}.loaded")
+    assert not await page.evaluate(hidden) and await page.evaluate(f"{RES}.group.children.length") == 0
     # Undo brings the user's scene back, without the residents
     await page.evaluate(press, "undoBtn")
     await wait_for(page, f"{ED}.objects.length === 1 && !{RES}.loaded")

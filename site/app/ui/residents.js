@@ -73,12 +73,12 @@ export function initResidents(app) {
       if (!row) return;
       row.li.querySelector(".act").textContent = act ? act[2] : "";
       row.li.querySelector(".why").textContent = act ? act[4] : "";
-      const vals = [needs[0], needs[1], needs[2], Math.min(1, needs[3] / r.enough)];
-      vals.forEach((v, k) => {
+      res.data.needs.forEach((n, k) => {                     // money as a share of what's enough for them
+        const v = n.id === "money" ? Math.min(1, needs[k] / r.enough) : needs[k];
         row.fills[k].style.width = `${Math.round(v * 100)}%`;
         row.fills[k].classList.toggle("low", v < 0.25);
+        if (n.id === "money") row.fills[k].parentElement.title = `Money $${Math.round(needs[k])} of $${r.enough}`;
       });
-      row.fills[3].parentElement.title = `Money $${Math.round(needs[3])} of $${r.enough}`;
     });
     $("resStock").textContent = res.stocks().map((s) => `${s.label}: ${Math.floor(s.now)} of ${s.most}`).join(" · ");
   }

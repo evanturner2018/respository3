@@ -2,9 +2,11 @@
 
     python3 tests/test_residents.py          (or: python3 -m pytest tests/test_residents.py)
 
-One run of the sim on tools/data/residents.json (about 15 s) backs every test: its own checks pass, it writes exactly
-the files committed in site/kit/residents/, and the tracks it recorded walk only over the walkable ground, no faster
-than a person walks, and put each resident at the thing it's using.
+One run of the sim on tools/data/residents.json (about 25 s) backs every test: its own checks pass, it writes exactly
+the files committed in site/kit/residents/, the tracks it recorded walk only over the walkable ground, no faster than a
+person walks, and put each resident at the thing it's using, and the pieces of the place it moved (the salvage yard's
+hand truck and scrap) only move beside their hauler and end where they're set down, clear of each other and of the
+rest of the place.
 """
 import functools
 import json
@@ -108,6 +110,64 @@ def test_residents_are_at_what_they_use():
             assert abs(p[1] - rec["p"][1]) < 1.2, (r.label, rid, p, rec["p"])
             svc = next(v for v in s.svcs.values() if v["label"] == label)
             assert pose == residents.POSES[svc["pose"]], (r.label, label, pose)
+
+
+def footprint(p, yaw, size, scale=(1, 1, 1)):
+    """A placed part's box from its size, as [x0, x1, z0, z1, y0, y1]: the bounds of its turned footprint."""
+    hx, hz = size[0] * scale[0] / 2, size[2] * scale[2] / 2
+    c, sn = math.cos(yaw), math.sin(yaw)
+    xs, zs = zip(*[(p[0] + x * c + z * sn, p[2] - x * sn + z * c) for x in (-hx, hx) for z in (-hz, hz)])
+    return [min(xs), max(xs), min(zs), max(zs), p[1], p[1] + size[1] * scale[1]]
+
+
+def overlap(a, b, floor=0.02):
+    return a[0] < b[1] and b[0] < a[1] and a[2] < b[3] and b[2] < a[3] and a[4] + floor < b[5] and b[4] + floor < a[5]
+
+
+def test_moved_pieces_go_with_their_hauler():
+    """A moved piece's keys keep time, and at each one a resident hauling is beside it (it never moves by itself);
+    hauled pieces end on the load-out stack and the hand truck where it was."""
+    s = sim()
+    hauls = {r.label: [(a, b) for a, b, lab, rid, why in r.acts if lab == s.haul_svc["label"]] for r in s.res}
+    reach = s.haul_svc["haul"]["stack"]["reach_m"] + 0.05
+    assert s.moves, "nothing was moved"
+    for rid, keys in s.moves.items():
+        rec = s.records[rid]
+        for a, b in zip(keys, keys[1:]):
+            assert b[0] >= a[0], (rid, a, b)
+        for k in keys:
+            near = [r.label for r in s.res for a, b in hauls[r.label] if a - 1 <= k[0] <= b + 1
+                    and math.hypot(at(r.track, k[0])[0][0] - k[1], at(r.track, k[0])[0][2] - k[3]) <= reach]
+            assert near, f"{rid} moves on its own at {residents.hhmm(k[0])}: {k}"
+        if rid in {sl.id for sl in s.slots["haul"]}:
+            assert keys[-1][1:] == [round(v, 3) for v in rec["p"]] + [0.0], (rid, keys[-1])
+    places = {st["piece"]: st for st in s.stack if st["piece"]}
+    assert len(places) == sum(r.hauled for r in s.res) == len(s.moves) - 1
+    for rid, st in places.items():
+        assert s.moves[rid][-1][1:4] == [round(v, 3) for v in st["p"]], (rid, s.moves[rid][-1], st["p"])
+
+
+def test_stacked_pieces_stand_clear():
+    """The hauled pieces stand in the load-out stack's kept-out box, clear of each other and of every other part of
+    the place (what stands on the ground under them aside)."""
+    s = sim()
+    box = s.data["place"]["keep_out"][0]
+    set_down = []
+    for st in s.stack:
+        if st["piece"]:
+            rec = s.records[st["piece"]]
+            set_down.append((st["piece"], footprint(st["p"], st["yaw"], navgrid.part_size(rec["kit"], rec["part"]))))
+    for i, (rid, a) in enumerate(set_down):
+        assert box["min"][0] <= a[0] and a[1] <= box["max"][0] and box["min"][2] <= a[2] and a[3] <= box["max"][2], \
+            f"{rid} stands outside the kept-out box: {a}"
+        for rid2, b in set_down[i + 1:]:
+            assert not overlap(a, b), (rid, rid2)
+    for o in s.scene["objects"]:
+        sc = o.get("s", 1.0)
+        b = footprint(o["p"], residents.yaw_of(o["q"]), navgrid.part_size(o["kit"], o["part"]),
+                      [sc] * 3 if isinstance(sc, (int, float)) else sc)
+        for rid, a in set_down:
+            assert not overlap(a, b), f"{rid} on the stack runs into {o.get('id', o['part'])}"
 
 
 if __name__ == "__main__":

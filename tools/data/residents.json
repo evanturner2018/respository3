@@ -1,5 +1,5 @@
 {
-  "about": "The smallest living loop (DESIGN.md \u00a76.5): four residents of the intersection, each moved only by their own needs, using the place's real beds, seats, benches and taps. Four services: home (a bed to sleep in, an armchair to sit in), food (the tavern), work (the garage's benches and the tavern's kitchen) and water (a home's sink or a street hydrant). Things advertise what they give; a resident weighs every offer against its needs and picks the best. Nothing is scheduled: when they sleep, eat and work comes out of the needs. Units: hours, metres, dollars. tools/residents.py runs it; edit this file, never the output.",
+  "about": "A small living loop (DESIGN.md §6.5): eight residents of the intersection, each moved only by their own needs, using the place's real beds, seats, benches, taps and salvage. Services: home (a side of a double bed, a seat at home), food (the tavern), work (the garage's benches, the tavern's kitchen, the salvage yard's night watch, and hauling its scrap radiators to the scale), water (a home's sink or a street hydrant) and company (the tavern, or anywhere others are). Things advertise what they give; a resident weighs every offer against its needs and picks the best. Nothing is scheduled: when they sleep, eat, work and meet comes out of the needs and the services' opening hours. Units: hours, metres, dollars, kilograms. tools/residents.py runs it; edit this file, never the output.",
   "place": {
     "id": "intersection",
     "scene": "site/kit/intersection/scenes/intersection.json",
@@ -19,7 +19,22 @@
       "quonset": "xray",
       "salvage": "xray"
     },
-    "why_looks": "The example scene opens the buildings' kits in their xray looks, walls and floors see-through, so residents show indoors; the streets stay solid to walk on."
+    "why_looks": "The example scene opens the buildings' kits in their xray looks, walls and floors see-through, so residents show indoors; the streets stay solid to walk on.",
+    "keep_out": [
+      {
+        "min": [
+          -22.45,
+          0.15,
+          32.85
+        ],
+        "max": [
+          -19.3,
+          1.2,
+          34.5
+        ],
+        "why": "The salvage yard's load-out stack, where hauled radiators are set down: kept clear in the walkable ground so no walk is planned through what will stand there"
+      }
+    ]
   },
   "clock": {
     "start_h": 6.0,
@@ -36,19 +51,31 @@
       "label": "Rest",
       "awake_h": 20,
       "why": "Rest runs down over a waking day (to a fifth after 16 hours) and comes back in 8 hours of sleep",
-      "source": "CDC, About Sleep: adults 18-60 need 7 or more hours a night (https://www.cdc.gov/sleep/about/index.html)"
+      "source": "CDC, About Sleep: adults 18-60 need 7 or more hours a night (https://www.cdc.gov/sleep/about/index.html)",
+      "empty_h": 2
     },
     "food": {
       "label": "Food",
       "awake_h": 9,
       "asleep_h": 24,
-      "why": "A full stomach lasts about 9 waking hours, so three meals fill a day; asleep, the body burns far less"
+      "why": "A full stomach lasts about 9 waking hours, so three meals fill a day; asleep, the body burns far less",
+      "empty_h": 2
     },
     "water": {
       "label": "Water",
       "awake_h": 5,
       "asleep_h": 16,
-      "why": "A drink every couple of waking hours; less is lost asleep"
+      "why": "A drink every couple of waking hours; less is lost asleep",
+      "empty_h": 2
+    },
+    "company": {
+      "label": "Company",
+      "awake_h": 10,
+      "asleep_h": 48,
+      "with_h": 1,
+      "why": "Company runs down over about 10 waking hours alone and fills in an hour awake within talking range (4 m, the same floor) of another awake resident who has settled (at a table, a bench, a bed's edge): housemates in the same room, co-workers at the next bench, people at the bar",
+      "source": "BLS American Time Use Survey 2025 (released June 2026): people spent 35 minutes a day socializing and communicating as a main activity (https://www.bls.gov/news.release/archives/atus_06252026.pdf); most company comes alongside other things, so here any shared place counts",
+      "talk_m": 4
     },
     "money": {
       "label": "Money",
@@ -92,23 +119,31 @@
         "energy": 0.99
       },
       "asleep": true,
-      "why": "Each resident sleeps in their own bed: a bed gives back an eighth of full rest an hour. A sleeper stays in bed until rested and the body clock says morning (its factor under 1.6, about 6:40 for an average sleeper), and wakes earlier only for an urge over 0.8 or after 10 hours",
+      "why": "Each resident sleeps in their own bed: a bed gives back an eighth of full rest an hour. A sleeper stays in bed until rested and the body clock says morning (its factor under 1.6, about 6:40 for an average sleeper), and wakes earlier only for an urge over 0.8 or after 10 hours. Each double bed has two sides, 35 cm either side of its middle, so two residents can share it",
       "wake": 0.8,
-      "wake_clock": 1.6
+      "wake_clock": 1.6,
+      "sides_m": 0.35
     },
     {
       "id": "sit",
       "service": "home",
       "label": "Sitting at home",
       "parts": [
-        "rowhouse/armchair"
+        "rowhouse/armchair",
+        "salvage/chair"
       ],
       "at": "home",
       "pose": "sit",
-      "seat_m": 0.42,
+      "seat_m": {
+        "rowhouse/armchair": 0.42,
+        "salvage/chair": 0.46
+      },
       "idle": true,
       "most_h": 0.5,
-      "why": "With nothing pressing, a resident goes home and sits in an armchair"
+      "why": "With nothing pressing, a resident goes home and sits in an armchair or on a chair at the table; a housemate within talking range is company",
+      "leave_out": {
+        "intersection/rowhouse_garden_chair/00": "The sunken garden behind the rowhouse has no door to it yet (the garden level's only door is at the front), so its chair can't be reached"
+      }
     },
     {
       "id": "eat",
@@ -133,7 +168,41 @@
       "takes": {
         "tavern_meals": 1
       },
-      "why": "A meal at the bar or a table: well over half a stomach for $12, while the tavern has a meal cooked"
+      "why": "A meal at the bar or a table: well over half a stomach for $12, while the tavern has a meal cooked. The tavern serves from 7 am to 2 am, like a bar with a kitchen (a meal started before closing is finished)",
+      "hours": [
+        7,
+        2
+      ]
+    },
+    {
+      "id": "socialize",
+      "service": "company",
+      "label": "With others at the tavern",
+      "parts": [
+        "cafe/stool",
+        "salvage/chair"
+      ],
+      "at": "tavern",
+      "pose": "sit",
+      "seat_m": {
+        "cafe/stool": 0.76,
+        "salvage/chair": 0.46
+      },
+      "urge": "company",
+      "hours": [
+        7,
+        2
+      ],
+      "most_h": 1.5,
+      "until": {
+        "company": 0.95
+      },
+      "company": {
+        "base": 0.5,
+        "each": 0.3,
+        "stay": 0.3
+      },
+      "why": "A lonely resident goes to the tavern and sits at the bar or a table, more readily the more others are already there within talking range: the offer is the company urge times 0.5 for an empty bar, plus 0.3 for each resident near the seat, up to the whole urge. While others are near they stay (the urge to stay is at least 0.3, as much as sitting at home) until company is back to 95% or 1.5 hours have passed; alone, they soon go. Free; it shares the tavern's seats with meals"
     },
     {
       "id": "cook",
@@ -154,8 +223,12 @@
       },
       "most_h": 4,
       "until_full": "tavern_meals",
-      "why": "The tavern's kitchen wants a cook once it holds fewer than 12 meals, and keeps them until it holds 24: the cook makes six meals an hour, earns $10 an hour and eats from the pot. So a broke or hungry resident can always eat by cooking, and the tavern only runs out while nobody does",
-      "open_below": 12
+      "why": "The tavern's kitchen wants a cook once it holds fewer than 12 meals, and keeps them until it holds 24: the cook makes six meals an hour, earns $10 an hour and eats from the pot. So a broke or hungry resident can always eat by cooking, and the tavern only runs out while nobody does. The kitchen keeps the tavern's hours, 7 am to 2 am",
+      "open_below": 12,
+      "hours": [
+        7,
+        2
+      ]
     },
     {
       "id": "repair",
@@ -172,7 +245,83 @@
       },
       "most_h": 8,
       "tiring": 1.25,
-      "why": "A bench at the garage pays $14 an hour, and the work tires a resident a quarter faster"
+      "why": "A bench at the garage pays $14 an hour, 7 am to 7 pm, and the work tires a resident a quarter faster",
+      "hours": [
+        7,
+        19
+      ]
+    },
+    {
+      "id": "watch",
+      "service": "work",
+      "label": "Keeping the night watch",
+      "parts": [
+        "salvage/chair"
+      ],
+      "at": "watchman",
+      "pose": "sit",
+      "seat_m": 0.46,
+      "urge": "money",
+      "per_h": {
+        "money": 12
+      },
+      "hours": [
+        20,
+        6
+      ],
+      "most_h": 10,
+      "why": "The salvage yard pays $12 an hour for someone at the hut's desk through the night, 8 pm to 6 am, watching the gate; whoever is awake and short of money takes it. It's a shift: once on it, the watchman leaves only for an urge stronger than 0.6 (very thirsty, very tired) and comes back to the desk until 6 am or 10 hours have passed; going to bed ends the shift",
+      "shift": 0.6
+    },
+    {
+      "id": "haul",
+      "service": "work",
+      "label": "Hauling scrap at the salvage yard",
+      "parts": [
+        "salvage/hand_truck"
+      ],
+      "at": "watchman",
+      "pose": "stand",
+      "urge": "money",
+      "hours": [
+        8,
+        17
+      ],
+      "most_h": 4,
+      "tiring": 1.5,
+      "haul": {
+        "parts": [
+          "salvage/salvage_radiator",
+          "salvage/salvage_radiator_tall"
+        ],
+        "scale": "intersection/salvage_scale/00",
+        "platform_m": 0.12,
+        "pay_kg": 0.04,
+        "load_min": 3,
+        "weigh_min": 2,
+        "stack_min": 2,
+        "last_trip_min": 15,
+        "truck_ahead_m": 0.45,
+        "load_ahead_m": 0.55,
+        "load_lift_m": 0.08,
+        "stock": "yard_scrap",
+        "stack": {
+          "origin": [
+            -22.0,
+            0.1,
+            33.0
+          ],
+          "cols": 4,
+          "rows": 5,
+          "dx": 0.75,
+          "dz": 0.32,
+          "yaw_deg": 0,
+          "reach_m": 2.0
+        },
+        "why": "The yard sells its cast-iron radiators by weight: a hauler takes the yard's hand truck from beside the scale, wheels the nearest radiator left from its row to the scale, weighs it (the watchman's ledger), sets it on the load-out stack by the south fence and parks the truck again. A radiator weighs 70 to 75 kg, three times the 23 kg the NIOSH lifting equation allows by hand, so it goes on the hand truck; there is one, so one hauler at a time. The yard pays the hauler $0.04 a kilo at the scale, about a fifth of what cast-iron scrap brings, near $3 a radiator",
+        "source": "Load constant: the revised NIOSH lifting equation (Waters et al. 1993, Ergonomics 36:749-776), whose load constant is 23 kg, in NIOSH's Applications Manual for the Revised NIOSH Lifting Equation (https://www.cdc.gov/niosh/publications/numbered/94-110.html). Price: US yards pay $0.07 to $0.14 a pound ($0.15 to $0.31 a kilo) for cast iron (https://meltvalue.com/scrap-iron-price, December 2026)"
+      },
+      "why": "A paid job that moves the place itself: pieces leave their rows and stand on the stack, and the trace keeps where each was when. Open 8 am to 5 pm; no load is started that would run past closing. Heavy work tires a resident half again as fast"
     },
     {
       "id": "drink",
@@ -213,6 +362,12 @@
       "start": 8,
       "most": 24,
       "why": "What the tavern has cooked and not yet sold; the kitchen stops cooking when it holds 24"
+    },
+    "yard_scrap": {
+      "label": "Scrap radiators in the yard",
+      "start": 20,
+      "most": 20,
+      "why": "The salvage yard's cast-iron radiators still in their rows; each one hauled to the stack leaves one fewer"
     }
   },
   "residents": [
@@ -227,9 +382,10 @@
       "start": {
         "energy": 0.95,
         "food": 0.5,
-        "water": 0.6
+        "water": 0.6,
+        "company": 0.7
       },
-      "why": "Lives in the tavern's floor 2 flat; an early riser"
+      "why": "Lives in the tavern's floor 2 flat with Emery; an early riser"
     },
     {
       "id": "blair",
@@ -242,7 +398,8 @@
       "start": {
         "energy": 0.95,
         "food": 0.6,
-        "water": 0.5
+        "water": 0.5,
+        "company": 0.7
       },
       "why": "Lives in the floor 3 flat; a night owl"
     },
@@ -254,12 +411,13 @@
       "enough": 80,
       "clock_h": 0.0,
       "pace": {
-        "food": 1.25
+        "food": 1.15
       },
       "start": {
         "energy": 0.95,
         "food": 0.4,
-        "water": 0.6
+        "water": 0.6,
+        "company": 0.7
       },
       "why": "Lives in the rowhouse; gets hungry fast and starts nearly broke"
     },
@@ -276,9 +434,80 @@
       "start": {
         "energy": 0.95,
         "food": 0.6,
-        "water": 0.5
+        "water": 0.5,
+        "company": 0.7
       },
       "why": "Shares the rowhouse; thirsty, and saving up"
+    },
+    {
+      "id": "emery",
+      "label": "Emery",
+      "bed": "intersection/tavern_bed_2/00",
+      "money": 15,
+      "enough": 100,
+      "clock_h": 8.0,
+      "pace": {
+        "company": 1.3
+      },
+      "start": {
+        "energy": 0.4,
+        "food": 0.6,
+        "water": 0.55,
+        "company": 0.7
+      },
+      "why": "Shares Avery's bed in the floor 2 flat; their body clock runs eight hours late, so they sleep by day, and they start the run just in from a night out. Gets lonely a little faster than most"
+    },
+    {
+      "id": "finley",
+      "label": "Finley",
+      "bed": "intersection/tavern_bed_3/01",
+      "money": 35,
+      "enough": 80,
+      "clock_h": 0.0,
+      "pace": {
+        "company": 1.6
+      },
+      "start": {
+        "energy": 0.95,
+        "food": 0.55,
+        "water": 0.55,
+        "company": 0.5
+      },
+      "why": "Blair's flatmate on floor 3; gets lonely fast"
+    },
+    {
+      "id": "gale",
+      "label": "Gale",
+      "bed": "intersection/rowhouse_beds/00",
+      "money": 50,
+      "enough": 60,
+      "clock_h": -0.5,
+      "pace": {
+        "company": 0.5
+      },
+      "start": {
+        "energy": 0.95,
+        "food": 0.55,
+        "water": 0.55,
+        "company": 0.7
+      },
+      "why": "Shares Casey's bed in the rowhouse; a homebody, content alone and with little"
+    },
+    {
+      "id": "harper",
+      "label": "Harper",
+      "bed": "intersection/rowhouse_beds/01",
+      "money": 10,
+      "enough": 100,
+      "clock_h": -1.0,
+      "pace": {},
+      "start": {
+        "energy": 0.95,
+        "food": 0.55,
+        "water": 0.55,
+        "company": 0.7
+      },
+      "why": "Shares Drew's bed in the rowhouse; starts with $10 and needs work"
     }
   ]
 }

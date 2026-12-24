@@ -1,12 +1,15 @@
 // Residents: plays back the days tools/residents.py simulated for a place, as gray capsules with their names.
 // The simulation runs offline; this only moves each capsule along its recorded track by the clock, and says what
-// each resident is doing, why, and how its needs stand. Nothing here is saved with the scene or exported.
+// each resident is doing, why, and how its needs stand. Pieces of the place they move (the trace's `moves`) are shown
+// by stand-ins that share the placed part's geometry, the placed part hidden from view while it's away. Nothing here
+// is saved with the scene or exported: the placed parts stay where they are.
 import * as THREE from "three";
 import { disposeTree } from "./dispose.js";
 
 const R = 0.2, H = 1.7;                      // a capsule's radius and height (m)
 const SPEEDS = [60, 600, 3600];              // simulated seconds per second
 const POSE_STAND = 0, POSE_SIT = 1, POSE_LIE = 2;
+const UP = new THREE.Vector3(0, 1, 0);
 
 /** The last index i with list[i][0] <= t (list sorted by its first item), or -1. */
 function before(list, t) {
@@ -35,9 +38,17 @@ function nameTag(text) {
   return s;
 }
 
+/** Turns layer 0 (drawn and picked) on or off for an object and everything under it. */
+function shown(obj, on) {
+  obj.traverse((o) => (on ? o.layers.enable(0) : o.layers.disable(0)));
+}
+
 export class Residents {
-  constructor(scene) {
+  /** find(id): the placed part with that record id, if the scene holds it. */
+  constructor(scene, find = () => null) {
     this.scene = scene;
+    this.find = find;
+    this.moved = [];                         // { keys, obj, ghost, q }: placed parts the residents move
     this.group = new THREE.Group();
     this.group.name = "residents";
     scene.add(this.group);
@@ -71,12 +82,30 @@ export class Residents {
       this.group.add(node);
       return { r, node, body, tag };
     });
+    for (const m of data.moves || []) {
+      const obj = this.find(m.id);
+      if (!obj) continue;
+      obj.updateWorldMatrix(true, true);
+      const ghost = obj.clone(true);         // shares the part's geometry and materials: never freed from here
+      ghost.userData = { standsIn: m.id };
+      const q = new THREE.Quaternion(), s = new THREE.Vector3();
+      obj.matrixWorld.decompose(new THREE.Vector3(), q, s);
+      ghost.scale.copy(s);
+      ghost.visible = false;
+      this.group.add(ghost);
+      this.moved.push({ keys: m.keys, obj, ghost, q });
+    }
     this.setTime(data.start);
     this.playing = false;
     this.onChange?.();
   }
 
   clear() {
+    for (const m of this.moved) {            // the placed parts come back; their stand-ins leave before the freeing
+      shown(m.obj, true);
+      this.group.remove(m.ghost);
+    }
+    this.moved = [];
     disposeTree(this.group);
     this.group.clear();
     this.data = null;
@@ -97,6 +126,21 @@ export class Residents {
     if (!this.data) return;
     this.t = Math.min(this.data.end, Math.max(this.data.start, t));
     for (const p of this.people) this._place(p);
+    for (const m of this.moved) this._move(m);
+  }
+
+  _move({ keys, obj, ghost, q }) {
+    const i = before(keys, this.t);
+    const away = i >= 0;                     // before its first key a piece is where it was placed
+    shown(obj, !away);
+    ghost.visible = away;
+    if (!away) return;
+    const a = keys[i], b = keys[Math.min(i + 1, keys.length - 1)];
+    const f = b[0] > a[0] ? Math.min(1, (this.t - a[0]) / (b[0] - a[0])) : 0;
+    let turn = b[4] - a[4];
+    turn -= Math.round(turn / (2 * Math.PI)) * 2 * Math.PI;
+    ghost.position.set(a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f, a[3] + (b[3] - a[3]) * f);
+    ghost.quaternion.setFromAxisAngle(UP, a[4] + turn * f).multiply(q);
   }
 
   /** Called every frame: advances the clock while playing. */

@@ -96,12 +96,17 @@ in mobile Safari and keep changes small and reliable. Prototype stage: prefer si
   `tools/residents.py tools/data/residents.json` simulates their days offline and writes `site/kit/residents/`
   (a kit with no parts, only its scene, and `<place>.json`, the trace); edit the data, never those files. The data
   names each service's parts (`kit/part`), where they must serve (`at`: "home" is the place the resident's bed
-  record serves, else a record's `serves`, or "any"), what they give and cost, and the needs, urge rules and body
-  clock, with sources. Walkable ground comes from the scene's own geometry (`tools/navgrid.py`, `--png` draws it):
-  20 cm cells, 1.8 m head room, 0.3 m steps, parts matching `open` (doors, gates) left out. Trace format
-  `kitbash-residents` v1: `residents[].track` keys `[t, x, y, z, pose, yaw]` (seconds; pose 0 stand, 1 sit, 2 lie;
-  the viewer moves straight between keys, so a resident holds a pose by a key at each end), `acts`
-  `[start, end, label, record id, why]` and `needs` samples every `sample_s`. A kit.json scene entry with
+  record serves, else a record's `serves`, or "any"), what they give and cost, opening `hours`, and the needs, urge
+  rules and body clock, with sources. A bed with `sides_m` sleeps two; a `shift` is a job its resident comes back to
+  until it closes; a `company` offer grows with the residents in talking range (company fills near others); a `haul`
+  service moves placed records (wheels each piece to a scale and a load-out stack). Walkable ground comes from the
+  scene's own geometry (`tools/navgrid.py`, `--png` draws it): 20 cm cells, 1.8 m head room, 0.3 m steps, parts
+  matching `open` (doors, gates) left out, `place.keep_out` boxes (where hauled pieces are set down) filled. Trace
+  format `kitbash-residents` v1: `residents[].track` keys `[t, x, y, z, pose, yaw]` (seconds; pose 0 stand, 1 sit,
+  2 lie; the viewer moves straight between keys, so a resident holds a pose by a key at each end), `acts`
+  `[start, end, label, record id, why]`, `needs` samples every `sample_s` (in the order of the trace's `needs`;
+  money in dollars) and `moves` `[{id, keys: [t, x, y, z, turn]}]` (a placed record's pivot, and its turn about Y
+  from how it was placed; before its first key it's where it was placed). A kit.json scene entry with
   `residents` loads the trace over its layout. After changing the sim or the place, rerun it, then
   `python3 tests/test_residents.py`.
 - A kit.json may carry `looks`: style presets the viewer applies to the kit's shared materials
@@ -145,7 +150,9 @@ in mobile Safari and keep changes small and reliable. Prototype stage: prefer si
     PBR, textures capped at 2048 px, LOD0 only). Imported kits never leave the device; their ids start `local_`.
   - `crop.js` geometry clipping + the crop box tool; `exporter.js` scene .glb + share sheet.
   - `residents.js` plays a scene's residents back (capsules, names, the clock); `ui/residents.js` its panel. Never
-    saved with the scene or exported; they leave when their place does.
+    saved with the scene or exported; they leave when their place does. A piece they move is drawn by a stand-in
+    that shares the placed part's geometry (taken out of the group before it's freed) while the placed part is
+    hidden (layer 0 off: not drawn or picked, still saved and exported where it stands).
   - `vary.js` breaks up tiling textures' repeats for the materials in kit.json `vary` (a shader patch; viewer only).
   - `ground.js` solid ground: meshes a part's volume per chunk (surface nets), digs, saves changed chunks as `v`,
     drops loose rubble into holes, and shades how open each spot is to the sky in vertex colours (no shadows here).
