@@ -342,6 +342,12 @@ class Sim:
 
         if drive == "idle":
             reason = f"Nothing pressing ({', '.join(lv(n) for n in r.kind.order)})"
+            for s2 in self.svcs.values():                        # unless what presses is where it won't go
+                if r.kind.id in s2["for"] and s2.get("crowd", {}).get("each", 0) < 0:
+                    u, n = self.offer_urge(r, s2, t)
+                    there = {q.id: q for sl in self.slots[s2["id"]] for q in self.crowd(r, s2, sl.use_at, t)[1]}
+                    if u > r.kind.u["idle"] and there:
+                        reason = f"{r.kind.needs[n]['low']} ({lv(n)}) but put off by {names(there.values())}"
         elif drive == "shift":
             reason = "Back on shift"
         elif drive == "clock":
