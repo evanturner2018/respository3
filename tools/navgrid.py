@@ -1,11 +1,13 @@
 """Walkable ground for a place, from its scene's own geometry: a small Recast, so residents walk where a body fits.
 
 Every placed part's triangles are sampled into voxels (CELL across, LAYER up). A voxel top is a spot to stand when
-there is HEAD room above it, and it isn't a one-cell gap between things at body height (walls, furniture, railings:
-anything between KNEE and HEAD above it). Spots join their eight neighbours when the step between them is at most STEP, so paths climb stairs,
-stoops and curbs and go through doorways, but never through walls or furniture. Doors count as open: parts whose
-names match `open` are left out of the voxels. Nothing here is authored per place: a new place, or an edited one,
-gets its walkable ground from what is placed.
+there is head room above it for the body, and, for a body wider than a cell, it isn't a one-cell gap between things
+at body height (walls, furniture, railings: anything between knee and head above it). Spots join their eight
+neighbours when the step between them is at most the body's step, so paths climb stairs, stoops and curbs and go
+through doorways, but never through walls or furniture. The body is a kind's (`BODY` is a person's): a raccoon's
+ground runs under tables and through gaps a person can't pass. Parts whose names match `open` (doors a person opens)
+are left out of the voxels. Nothing here is authored per place: a new place, or an edited one, gets its walkable
+ground from what is placed.
 
     python3 tools/navgrid.py site/kit/intersection/scenes/intersection.json [--png walk.png]
 
@@ -24,7 +26,10 @@ import numpy as np
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KITS = os.path.join(REPO, "site", "kit")
 CELL, LAYER = 0.2, 0.1               # voxel size across and up (m)
-HEAD, KNEE, STEP = 1.8, 0.4, 0.3     # head room over a spot; where an obstacle starts counting; the highest step
+BODY = {"head_m": 1.8,               # head room over a spot
+        "knee_m": 0.4,               # where an obstacle starts counting
+        "step_m": 0.3,               # the highest step
+        "gap_m": 0.4}                # the narrowest gap it passes (wider than a cell: one-cell gaps are shut)
 SAMPLE = 0.09                        # spacing of the points sampled on a part's large triangles (under half a cell)
 CLIMB = 1.0                          # a metre climbed costs this many metres more than a metre walked (stairs)
 SLOPE_TOL = 0.2                      # how far the ground may lie off a straightened walk's line (half a stair's rise, and a layer)
@@ -154,9 +159,12 @@ def placed(obj, pts):
 class Nav:
     """Spots a resident can stand on (nodes) and the steps between them, with shortest paths over them."""
 
-    def __init__(self, scene, open_parts=(), skip_kits=(), keep_out=()):
+    def __init__(self, scene, open_parts=(), skip_kits=(), keep_out=(), body=None):
         """keep_out: boxes ({"min": [x, y, z], "max": [x, y, z]}) filled as if solid, for ground that something
-        will stand on later (a stack that grows), so no walk is planned through it."""
+        will stand on later (a stack that grows), so no walk is planned through it. body: the walker's head room,
+        knee, step and gap (BODY's keys; a person's by default)."""
+        b = {**BODY, **(body or {})}
+        self.head, self.knee, self.step, self.gap = b["head_m"], b["knee_m"], b["step_m"], b["gap_m"]
         objs = [o for o in scene["objects"] if o["kit"] not in skip_kits
                 and not any(fnmatch.fnmatch(o["part"], pat) for pat in open_parts)]
         lo, hi = np.full(3, np.inf), np.full(3, -np.inf)
@@ -183,7 +191,7 @@ class Nav:
     def _walkable(self):
         occ = self.occ
         nx, ny, nz = occ.shape
-        H, K = round(HEAD / LAYER), round(KNEE / LAYER)
+        H, K = round(self.head / LAYER), round(self.knee / LAYER)
         cs = np.zeros((nx, ny + 1 + H, nz), dtype=np.int32)
         cs[:, 1:ny + 1] = np.cumsum(occ, axis=1)
         cs[:, ny + 1:] = cs[:, ny:ny + 1]
@@ -194,8 +202,9 @@ class Nav:
         head_clear = above(0, H) == 0
         body = above(K, H) > 0                                           # something at body height in this column
         squeeze = np.zeros_like(body)                                    # a gap one cell wide is too narrow to pass
-        squeeze[1:-1] |= body[:-2] & body[2:]
-        squeeze[:, :, 1:-1] |= body[:, :, :-2] & body[:, :, 2:]
+        if self.gap > CELL:
+            squeeze[1:-1] |= body[:-2] & body[2:]
+            squeeze[:, :, 1:-1] |= body[:, :, :-2] & body[:, :, 2:]
         self.walk = top & head_clear & ~squeeze
         self.idx = np.full(occ.shape, -1, dtype=np.int64)
         self.cells = np.argwhere(self.walk)                              # (x, k, z) per node
@@ -205,7 +214,7 @@ class Nav:
     def _neighbour(self, cells, dx, dz):
         """For each cell, the node in the column (dx, dz) away within a step of its height (the nearest), else -1."""
         nx, ny, nz = self.occ.shape
-        S = round(STEP / LAYER)
+        S = round(self.step / LAYER)
         x, k, z = cells[:, 0] + dx, cells[:, 1], cells[:, 2] + dz
         inside = (x >= 0) & (x < nx) & (z >= 0) & (z < nz)
         found = np.full(len(cells), -1, dtype=np.int64)
@@ -330,7 +339,7 @@ class Nav:
         n = max(2, int(math.hypot(pb[0] - pa[0], pb[2] - pa[2]) / (CELL / 2)) + 1)
         ka, kb = int(self.cells[a, 1]), int(self.cells[b, 1])
         k = ka
-        S, T = round(STEP / LAYER), round(SLOPE_TOL / LAYER)
+        S, T = round(self.step / LAYER), round(SLOPE_TOL / LAYER)
         for t in np.linspace(0, 1, n)[1:]:
             ix = int((pa[0] + (pb[0] - pa[0]) * t - self.origin[0]) / CELL)
             iz = int((pa[2] + (pb[2] - pa[2]) * t - self.origin[2]) / CELL)

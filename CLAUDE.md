@@ -92,23 +92,37 @@ in mobile Safari and keep changes small and reliable. Prototype stage: prefer si
   parts are keyed by part name, so a new part's name must not repeat another kit's (the salvage kit's radiators are
   `salvage_radiator`). Every flag and curb stone is its own record of the paving layer, which comes last so it is cut
   round everything placed before it.
-  Residents (`residents`): people moved only by their needs, in a place that already exists (DESIGN.md §6.5).
-  `tools/residents.py tools/data/residents.json` simulates their days offline and writes `site/kit/residents/`
-  (a kit with no parts, only its scene, and `<place>.json`, the trace); edit the data, never those files. The data
-  names each service's parts (`kit/part`), where they must serve (`at`: "home" is the place the resident's bed
-  record serves, else a record's `serves`, or "any"), what they give and cost, opening `hours`, and the needs, urge
-  rules and body clock, with sources. A bed with `sides_m` sleeps two; a `shift` is a job its resident comes back to
-  until it closes; a `company` offer grows with the residents in talking range (company fills near others); a `haul`
-  service moves placed records (wheels each piece to a scale and a load-out stack). Walkable ground comes from the
-  scene's own geometry (`tools/navgrid.py`, `--png` draws it): 20 cm cells, 1.8 m head room, 0.3 m steps, parts
-  matching `open` (doors, gates) left out, `place.keep_out` boxes (where hauled pieces are set down) filled. Trace
-  format `kitbash-residents` v1: `residents[].track` keys `[t, x, y, z, pose, yaw]` (seconds; pose 0 stand, 1 sit,
-  2 lie; the viewer moves straight between keys, so a resident holds a pose by a key at each end), `acts`
-  `[start, end, label, record id, why]`, `needs` samples every `sample_s` (in the order of the trace's `needs`;
-  money in dollars) and `moves` `[{id, keys: [t, x, y, z, turn]}]` (a placed record's pivot, and its turn about Y
-  from how it was placed; before its first key it's where it was placed). A kit.json scene entry with
-  `residents` loads the trace over its layout. After changing the sim or the place, rerun it, then
-  `python3 tests/test_residents.py`.
+  Residents (`residents`): anything that lives in a place that already exists (people, a raccoon), each moved only
+  by its needs (DESIGN.md §6.5). The simulation is `site/app/life.js`, one copy: the viewer runs it live as its
+  clock plays (the drawer's Live tab), and `tools/residents.py tools/data/residents.json` runs it with node
+  (`tools/life_run.mjs`) to check it. What it needs from the place's geometry is prepared by that Python tool:
+  `site/kit/residents/<place>.world.json` (the data, the records used, each offer's spot, and per kind every walk
+  between those spots: its length by `[from][to]`, and for each pair (from before to) its path as cells `[x, layer,
+  z]` flattened, walked back reversed) and `kit.json` (the place listed as a live scene, `live: <world file>`); edit
+  the data, never those files. Seed 0 runs the data as written; a new run shuffles starting needs by its seed. The
+  sim knows no kind by name: a kind in the data's `kinds` is a `body` (size, speed, and the
+  head room, knee, step and gap its own walkable ground is built for; `open` parts it passes), `needs` (levels that
+  drain over `awake_h` and `asleep_h` hours, null for none; `held` amounts like money, whose level is the amount over
+  the resident's `enough`; `with_h` fills near others of its kind; `low` is the word its reasons use), a
+  `body_clock`, `near_m` (how far others count as near) and `checks` (rows: hours a day, times a day, hours, hours
+  near others, or `apart_from` kinds). Each service names the kinds it's `for`, its parts (`kit/part`), where they
+  must serve (`at`: "home" is the place the resident's home record serves, else a record's `serves`, or "any"), the
+  needs its `urge` meets (with weights), what it takes or gives once (`start`) and by the hour (`per_h`): a need, a
+  holding or a place stock, by name; and opening `hours`. A bed with `sides_m` sleeps two; `own` is only the
+  resident's own home (bed or den); a `shift` is a job its resident comes back to until it closes; a `crowd` scales
+  an offer by who (`who` kinds) is near its spot, up for company, down for a wary animal; a `haul` service moves
+  placed records (wheels each piece to a scale and a load-out stack). Reasons are made from the data's words.
+  Walkable ground comes from the scene's own geometry, per kind (`tools/navgrid.py`, `--png` draws it): 20 cm
+  cells, the body's head room and step, parts matching `open` left out, `place.keep_out` boxes (where hauled pieces
+  are set down) filled. The run writes trace format `kitbash-residents` v2 as it goes (`seed`; the act under way has
+  a null end): `kinds` `[{id, label, size: [w, h, l], color, needs:
+  [{id, label, unit?}]}]`, `residents[].kind`, `.enough` (by held need), `.track` keys `[t, x, y, z, pose, yaw]`
+  (seconds; pose 0 stand, 1 sit, 2 lie; yaw faces the way it walks; the viewer moves straight between keys, so a
+  resident holds a pose by a key at each end), `acts` `[start, end, label, record id, why]`, `needs` samples every
+  `sample_s` (in the order of its kind's `needs`; held ones in their unit) and `moves` `[{id, keys: [t, x, y, z,
+  turn]}]` (a placed record's pivot, and its turn about Y from how it was placed; before its first key it's where it
+  was placed). The viewer draws a kind taller than long standing, else lying along its heading. After changing the
+  sim, the data or the place, rerun the tool, then `python3 tests/test_residents.py`.
 - A kit.json may carry `looks`: style presets the viewer applies to the kit's shared materials
   (`{id, label, materials: {"<name or prefix*>": {roughness, metalness, emissiveIntensity, opacity, envMapIntensity,
   color: "#rrggbb"}}}`). The first look is the default, applied on load (usually the kit as built, `materials: {}`).
@@ -149,7 +163,8 @@ in mobile Safari and keep changes small and reliable. Prototype stage: prefer si
     `importer.js` picked files (Fab .zip, .glb/.gltf/.fbx/.obj) to normalised parts (metres, bottom-centre pivot,
     PBR, textures capped at 2048 px, LOD0 only). Imported kits never leave the device; their ids start `local_`.
   - `crop.js` geometry clipping + the crop box tool; `exporter.js` scene .glb + share sheet.
-  - `residents.js` plays a scene's residents back (capsules, names, the clock); `ui/residents.js` its panel. Never
+  - `life.js` the residents' simulation (no DOM or three.js; node runs it too); `residents.js` runs it live and
+    draws it (capsules, names, the clock); `ui/residents.js` its panel. Never
     saved with the scene or exported; they leave when their place does. A piece they move is drawn by a stand-in
     that shares the placed part's geometry (taken out of the group before it's freed) while the placed part is
     hidden (layer 0 off: not drawn or picked, still saved and exported where it stands).

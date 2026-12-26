@@ -30,11 +30,22 @@
 
 <div id="scrim" hidden></div>
 <aside id="sidebar" aria-label="Kits and scene">
+  <div class="tabs" id="drawerTabs" role="tablist" aria-label="Build or watch">
+    <button role="tab" data-drawer="build" aria-selected="true">Build</button>
+    <button role="tab" data-drawer="live" aria-selected="false">▶ Live</button>
+  </div>
+  <div id="livePanel" hidden>
+    <h2>Live places</h2>
+    <div class="stack" id="liveList"></div>
+    <p class="hint small">Opens the place with whatever lives there, and plays. Each resident does only what its
+      needs call for, worked out as the clock runs. ↻ New run starts everyone from slightly different needs, so their
+      days unfold differently. Replaces your scene; Undo brings yours back.</p>
+  </div>
+  <div id="buildPanel">
   <div id="sceneBox" hidden>
     <h2>Example scenes</h2>
     <div class="stack" id="sceneList"></div>
-    <p class="hint small">Replaces your scene; Undo brings yours back. Tap a part to see why it's there.
-      Scenes with residents play their days at the bottom.</p>
+    <p class="hint small">Replaces your scene; Undo brings yours back. Tap a part to see why it's there.</p>
   </div>
   <h2>Kits</h2>
   <ul id="kitList"></ul>
@@ -64,6 +75,7 @@
   <p class="hint">Tap a part in the tray to add it. Tap a placed part to select it, then drag it to move it.
     The Move, Rotate, Scale and Snap tabs adjust it precisely. Drag empty space to orbit, pinch to zoom.
     The scene saves on this device automatically.</p>
+  </div>
 </aside>
 
 <div id="bottom">
@@ -75,6 +87,7 @@
       <button id="resClose" class="btn icon" aria-label="Hide the residents">✕</button>
     </div>
     <input id="resTime" type="range" aria-label="Time">
+    <div class="res-run"><span id="resRun"></span><button id="resNew" class="btn">↻ New run</button></div>
     <ul id="resList"></ul>
     <p id="resStock" class="hint small"></p>
   </div>

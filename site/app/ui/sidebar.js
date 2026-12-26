@@ -1,4 +1,5 @@
-// The ☰ drawer: scene actions and the list of placed objects (select, zoom to, lock/unlock).
+// The ☰ drawer: Build (kits, example scenes, scene actions and the list of placed objects: select, zoom to,
+// lock/unlock) and Live (places with residents to watch).
 import * as THREE from "three";
 import { toast } from "../feedback.js";
 
@@ -16,6 +17,13 @@ export function initSidebar(app) {
   }
   $("menuBtn").onclick = () => setOpen(true);
   $("scrim").onclick = () => setOpen(false);
+
+  function showTab(name) {
+    for (const b of $("drawerTabs").children) b.setAttribute("aria-selected", String(b.dataset.drawer === name));
+    $("buildPanel").hidden = name !== "build";
+    $("livePanel").hidden = name !== "live";
+  }
+  $("drawerTabs").onclick = (e) => { const b = e.target.closest("[data-drawer]"); if (b) showTab(b.dataset.drawer); };
 
   function renderObjects() {
     const list = $("objList");
@@ -70,6 +78,7 @@ export function initSidebar(app) {
 
   return {
     close: () => setOpen(false),
+    showTab,
     sceneChanged() { if (isOpen()) renderObjects(); },
     selectionChanged(obj) {
       [...$("objList").children].forEach((li, i) => li.firstChild.setAttribute("aria-current", String(editor.objects[i] === obj)));
