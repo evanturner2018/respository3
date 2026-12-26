@@ -562,9 +562,10 @@ async def t_intersection(page):
 
 
 async def t_residents(page):
-    """Residents: their example scene opens the intersection with one gray capsule per resident, each lying in its
-    bed at the start. Moving the clock moves them along their recorded tracks: at a meal the resident sits on its
-    tavern seat and its row says what it's doing and why. Play runs the clock; residents are never saved with the
+    """Residents: their example scene opens the intersection with one capsule per resident, sized and coloured by its
+    kind, each person lying in its bed at the start. Moving the clock moves them along their recorded tracks: at a
+    meal the resident sits on its tavern seat and its row says what it's doing and why, with a bar for each of its
+    kind's needs; on a raid the raccoon's long body stands by the tavern's trash, facing the way it went. Play runs the clock; residents are never saved with the
     scene, and leave with their place (Undo back to the scene before). A piece they haul is shown by a stand-in
     where the trace puts it, the placed part hidden but saved where it stands, and back when the residents close."""
     import json
@@ -602,7 +603,20 @@ async def t_residents(page):
     row = await page.evaluate("[...document.querySelectorAll('#resList .res')][0].innerText")
     assert meal[2] in row and meal[4][:40] in row, row
     bars = await page.evaluate("[...document.querySelectorAll('#resList .res')][0].querySelectorAll('.bar').length")
-    assert bars == len(days["needs"]), bars
+    assert bars == len(next(k for k in days["kinds"] if k["id"] == r["kind"])["needs"]), bars
+
+    # the raccoon: a long, low body that lies along its heading, by the trash while it raids it
+    i, c = next((i, c) for i, c in enumerate(days["residents"]) if c["kind"] == "raccoon")
+    raid = next(a for a in c["acts"] if a[2].startswith("Raiding"))
+    await page.evaluate(f"{RES}.setTime({(raid[0] + raid[1]) / 2})")
+    await page.wait_for_timeout(300)
+    bin_ = next(o for o in json.loads((SITE / "kit" / "residents" / s["file"]).read_text())["objects"]
+                if o.get("id") == raid[3])
+    got = await page.evaluate(f"(() => {{ const p = {RES}.people[{i}]; return [p.node.position.x, p.node.position.z,"
+                              f" p.body.rotation.x, p.kind.long]; }})()")
+    assert math.hypot(got[0] - bin_["p"][0], got[1] - bin_["p"][2]) < 2 and abs(got[2] - math.pi / 2) < 1e-6 and got[3], got
+    bars = await page.evaluate(f"[...document.querySelectorAll('#resList .res')][{i}].querySelectorAll('.bar').length")
+    assert bars == len(next(k for k in days["kinds"] if k["id"] == "raccoon")["needs"]), bars
 
     # a hauled piece: once wheeled off, a stand-in shows it where its keys put it and the placed part is hidden
     # (not drawn or picked) but still saved where it stands; before its first key, the placed part is back

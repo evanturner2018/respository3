@@ -1,12 +1,12 @@
-// Residents: plays back the days tools/residents.py simulated for a place, as gray capsules with their names.
-// The simulation runs offline; this only moves each capsule along its recorded track by the clock, and says what
-// each resident is doing, why, and how its needs stand. Pieces of the place they move (the trace's `moves`) are shown
+// Residents: plays back the days tools/residents.py simulated for a place, as capsules with their names, one size
+// and colour per kind (a person stands, a raccoon's long body lies along the way it faces). The simulation runs
+// offline; this only moves each capsule along its recorded track by the clock, and says what each resident is
+// doing, why, and how its needs stand. Pieces of the place they move (the trace's `moves`) are shown
 // by stand-ins that share the placed part's geometry, the placed part hidden from view while it's away. Nothing here
 // is saved with the scene or exported: the placed parts stay where they are.
 import * as THREE from "three";
 import { disposeTree } from "./dispose.js";
 
-const R = 0.2, H = 1.7;                      // a capsule's radius and height (m)
 const SPEEDS = [60, 600, 3600];              // simulated seconds per second
 const POSE_STAND = 0, POSE_SIT = 1, POSE_LIE = 2;
 const UP = new THREE.Vector3(0, 1, 0);
@@ -70,17 +70,22 @@ export class Residents {
     if (data.format !== "kitbash-residents") throw new Error("Not a residents file");
     this.clear();
     this.data = data;
-    const geo = new THREE.CapsuleGeometry(R, H - 2 * R, 4, 12);
-    const mat = new THREE.MeshStandardMaterial({ color: 0x9aa0a8, roughness: 0.75 });
+    // a kind's body: size [width, height, length] (m); upright when it's taller than long, else lying along Z
+    this.kinds = Object.fromEntries(data.kinds.map((k) => {
+      const [w, h, l] = k.size, long = l > h, r = (long ? h : w) / 2;
+      return [k.id, { ...k, long, r, h, geo: new THREE.CapsuleGeometry(r, (long ? l : h) - 2 * r, 4, 12),
+        mat: new THREE.MeshStandardMaterial({ color: k.color, roughness: 0.75 }) }];
+    }));
     this.people = data.residents.map((r) => {
-      const body = new THREE.Mesh(geo, mat);
+      const kind = this.kinds[r.kind];
+      const body = new THREE.Mesh(kind.geo, kind.mat);
       body.name = r.label;
       const tag = nameTag(r.label);
       const node = new THREE.Group();
       node.add(body, tag);
       node.userData.resident = r.id;
       this.group.add(node);
-      return { r, node, body, tag };
+      return { r, kind, node, body, tag };
     });
     for (const m of data.moves || []) {
       const obj = this.find(m.id);
@@ -153,7 +158,7 @@ export class Residents {
     if (this.t >= this.data.end) this.play(false);
   }
 
-  _place({ r, node, body, tag }) {
+  _place({ r, kind, node, body, tag }) {
     const tr = r.track;
     const i = Math.max(0, before(tr, this.t));
     const a = tr[i], b = tr[Math.min(i + 1, tr.length - 1)];
@@ -163,7 +168,13 @@ export class Residents {
     node.position.set(x, y, z);
     body.rotation.set(0, 0, 0);
     body.scale.set(1, 1, 1);
-    if (pose === POSE_LIE) {                 // along the bed, head to its head end, on the mattress
+    const R = kind.r, H = kind.h;
+    if (kind.long) {                         // on all fours, along the way it faces (or its den), whatever the pose
+      body.rotation.set(Math.PI / 2, 0, 0);
+      node.rotation.set(0, a[5], 0);
+      body.position.set(0, R, 0);
+      tag.position.set(0, H + 0.25, 0);
+    } else if (pose === POSE_LIE) {          // along the bed, head to its head end, on the mattress
       body.rotation.set(Math.PI / 2, 0, 0);
       node.rotation.set(0, a[5], 0);
       body.position.set(0, R, 0);
@@ -179,6 +190,9 @@ export class Residents {
       tag.position.set(0, H + 0.25, 0);
     }
   }
+
+  /** A resident's kind: its label, size, colour and needs ({id, label, unit?}, in its samples' order). */
+  kind(r) { return this.kinds[r.kind]; }
 
   /** What each resident is doing at the clock's time: { r, act: [start, end, label, record, why], needs: [...] }. */
   now() {

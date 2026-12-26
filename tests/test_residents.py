@@ -3,10 +3,11 @@
     python3 tests/test_residents.py          (or: python3 -m pytest tests/test_residents.py)
 
 One run of the sim on tools/data/residents.json (about 25 s) backs every test: its own checks pass, it writes exactly
-the files committed in site/kit/residents/, the tracks it recorded walk only over the walkable ground, no faster than a
-person walks, and put each resident at the thing it's using, and the pieces of the place it moved (the salvage yard's
-hand truck and scrap) only move beside their hauler and end where they're set down, clear of each other and of the
-rest of the place.
+the files committed in site/kit/residents/, the tracks it recorded walk only over each kind's own walkable ground, no
+faster than that kind walks, and put each resident at the thing it's using, and the pieces of the place it moved (the
+salvage yard's hand truck and scrap) only move beside their hauler and end where they're set down, clear of each other
+and of the rest of the place. Kinds differ only by data: a raccoon's ground isn't a person's, and the crowd rule that
+draws people to company puts a raccoon off where people are.
 """
 import functools
 import json
@@ -61,8 +62,8 @@ def test_committed_files_are_current():
 
 def test_tracks_keep_time_and_walking_pace():
     s = sim()
-    top = s.data["walk"]["speed_mps"] * 1.05
     for r in s.res:
+        top = r.kind.speed * 1.05
         tr = r.track
         assert tr[0][0] == s.t0 and tr[-1][0] == s.t1, r.label
         for a, b in zip(tr, tr[1:]):
@@ -76,9 +77,9 @@ def test_walks_stay_on_walkable_ground():
     """Every stretch walked crosses only spots a body fits, the ground under it at the height the viewer moves the
     body there (give or take a layer): no walking through walls, furniture or air, nor sinking into a stair."""
     s = sim()
-    nav = s.nav
     S = round(navgrid.SLOPE_TOL / navgrid.LAYER) + 1
     for r in s.res:
+        nav = r.kind.nav
         for a, b in zip(r.track, r.track[1:]):
             if a[4] or b[4] or a[1:4] == b[1:4]:
                 continue
@@ -110,6 +111,40 @@ def test_residents_are_at_what_they_use():
             assert abs(p[1] - rec["p"][1]) < 1.2, (r.label, rid, p, rec["p"])
             svc = next(v for v in s.svcs.values() if v["label"] == label)
             assert pose == residents.POSES[svc["pose"]], (r.label, label, pose)
+
+
+def test_each_kind_walks_its_own_ground():
+    """A raccoon's walkable ground comes from its own body: it runs where a person has no head room, and with the
+    doors shut to it, it can't reach the tavern's stools that people eat on."""
+    s = sim()
+    man, coon = s.kinds["human"].nav, s.kinds["raccoon"].nav
+    low = [c for c in coon.cells if man.idx[tuple(c)] < 0]
+    assert len(low) > 1000, f"only {len(low)} spots for a raccoon that a person can't stand on"
+    stool = next(r for r in s.records.values() if r["part"] == "stool" and r.get("serves") == "tavern")
+    assert s.spot(s.kinds["human"], stool["p"], navgrid.part_size("cafe", "stool")) is not None
+    assert s.spot(s.kinds["raccoon"], stool["p"], navgrid.part_size("cafe", "stool")) is None
+    assert all(sl.kind.id == "human" for sid in ("eat", "sleep", "repair") for sl in s.slots[sid])
+
+
+def test_crowd_draws_people_and_puts_a_raccoon_off():
+    """One rule for both: a crowd factor counts whom the offer names near its spot. A person settled by the tavern's
+    dumpster puts the raccoon off raiding it (0.3 of the offer, none with two); company counts only people, so a
+    raccoon at the bar would be no one's company."""
+    s = residents.Sim(json.load(open(DATA)))
+    coon = next(r for r in s.res if r.kind.id == "raccoon")
+    people = [r for r in s.res if r.kind.id == "human"]
+    forage, bin_ = s.svcs["forage"], s.slots["forage"][0]
+    assert s.crowd(coon, forage, bin_.use_at, 0)[0] == 1.0
+    stools = [sl for sl in s.slots["eat"]]
+    for q, at in zip(people[:2], (bin_, stools[0])):
+        q.act = {"svc": s.svcs["eat"], "slot": at, "arrive": 0}
+    people[0].act["slot"] = type("Spot", (), {"use_at": [bin_.use_at[0] + 2, bin_.use_at[1], bin_.use_at[2]]})()
+    f, there = s.crowd(coon, forage, bin_.use_at, 0)
+    assert there == [people[0]] and abs(f - 0.3) < 1e-9, (f, there)
+    people[1].act["slot"] = people[0].act["slot"]
+    assert s.crowd(coon, forage, bin_.use_at, 0)[0] == 0.0
+    coon.act = {"svc": s.svcs["forage"], "slot": stools[1], "arrive": 0}
+    assert coon not in s.others_near(people[2], stools[1].use_at, 0), "a raccoon isn't company"
 
 
 def footprint(p, yaw, size, scale=(1, 1, 1)):

@@ -1,9 +1,11 @@
 {
-  "about": "A small living loop (DESIGN.md §6.5): eight residents of the intersection, each moved only by their own needs, using the place's real beds, seats, benches, taps and salvage. Services: home (a side of a double bed, a seat at home), food (the tavern), work (the garage's benches, the tavern's kitchen, the salvage yard's night watch, and hauling its scrap radiators to the scale), water (a home's sink or a street hydrant) and company (the tavern, or anywhere others are). Things advertise what they give; a resident weighs every offer against its needs and picks the best. Nothing is scheduled: when they sleep, eat, work and meet comes out of the needs and the services' opening hours. Units: hours, metres, dollars, kilograms. tools/residents.py runs it; edit this file, never the output.",
+  "about": "A small living loop (DESIGN.md §6.5): eight people and a raccoon living at the intersection, each moved only by their own needs, using the place's real beds, seats, benches, taps and salvage. Services: home (a side of a double bed, a seat at home), food (the tavern), work (the garage's benches, the tavern's kitchen, the salvage yard's night watch, and hauling its scrap radiators to the scale), water (a home's sink or a street hydrant) and company (the tavern, or anywhere others are). Things advertise what they give; a resident weighs every offer against its needs and picks the best. Nothing is scheduled: when they sleep, eat, work and meet comes out of the needs and the services' opening hours. Units: hours, metres, dollars, kilograms. tools/residents.py runs it; edit this file, never the output.",
   "place": {
     "id": "intersection",
     "scene": "site/kit/intersection/scenes/intersection.json",
     "records": "site/kit/intersection/scenes/intersection.records.json",
+    "label": "Residents, three days",
+    "note": "8 people and a raccoon at the intersection, moved only by their needs. The people sleep, eat, work, keep the night watch, haul the salvage yard's scrap and meet at the tavern; the raccoon sleeps by day in a storm drain and raids the tavern's trash at night, when nobody is about. Play to watch them.",
     "open": [
       "door*",
       "*_door",
@@ -42,46 +44,6 @@
     "step_min": 1,
     "sample_min": 10
   },
-  "walk": {
-    "speed_mps": 1.3,
-    "source": "Bohannon & Andrews 2011, Normal walking speed: a descriptive meta-analysis (Physiotherapy 97:182-189): adults under 60 walk 1.3 to 1.43 m/s"
-  },
-  "needs": {
-    "energy": {
-      "label": "Rest",
-      "awake_h": 20,
-      "why": "Rest runs down over a waking day (to a fifth after 16 hours) and comes back in 8 hours of sleep",
-      "source": "CDC, About Sleep: adults 18-60 need 7 or more hours a night (https://www.cdc.gov/sleep/about/index.html)",
-      "empty_h": 2
-    },
-    "food": {
-      "label": "Food",
-      "awake_h": 9,
-      "asleep_h": 24,
-      "why": "A full stomach lasts about 9 waking hours, so three meals fill a day; asleep, the body burns far less",
-      "empty_h": 2
-    },
-    "water": {
-      "label": "Water",
-      "awake_h": 5,
-      "asleep_h": 16,
-      "why": "A drink every couple of waking hours; less is lost asleep",
-      "empty_h": 2
-    },
-    "company": {
-      "label": "Company",
-      "awake_h": 10,
-      "asleep_h": 48,
-      "with_h": 1,
-      "why": "Company runs down over about 10 waking hours alone and fills in an hour awake within talking range (4 m, the same floor) of another awake resident who has settled (at a table, a bench, a bed's edge): housemates in the same room, co-workers at the next bench, people at the bar",
-      "source": "BLS American Time Use Survey 2025 (released June 2026): people spent 35 minutes a day socializing and communicating as a main activity (https://www.bls.gov/news.release/archives/atus_06252026.pdf); most company comes alongside other things, so here any shared place counts",
-      "talk_m": 4
-    },
-    "money": {
-      "label": "Money",
-      "why": "Pressure grows as a resident's cash falls below what they think is enough"
-    }
-  },
   "urge": {
     "power": 2,
     "idle": 0.3,
@@ -90,12 +52,204 @@
     "review_min": 10,
     "why": "A need's urge is (1 - level)^power, so low needs press much harder than half-full ones: food at 45% presses 0.3, at 20% 0.64. An offer's score is its urge, halved by a 15 minute walk. Anything under the idle score waits at home. A resident in the middle of something long (sleep, work, sitting) looks again every 10 minutes and changes only for an offer 25% better, so nobody flickers between two things."
   },
-  "body_clock": {
-    "peak_h": 3.5,
-    "swing": 0.9,
-    "pull": 0.4,
-    "why": "Sleep's urge is rest's urge times 1 + swing * c, plus pull * c at night (c > 0), where c = cos(2 pi (t - peak) / 24) is the body clock: strongest at 3:30 at night, weakest in mid afternoon. So tiredness builds over the day, but the night pulls a resident to bed and back to bed after waking for a drink, after the two-process model of sleep (sleep pressure from time awake, plus a 24 hour circadian rhythm). Each resident's clock_h shifts their clock (an early riser's is negative).",
-    "source": "Borbely et al. 2016, The two-process model of sleep regulation: a reappraisal (J Sleep Res 25:131-143)"
+  "kinds": {
+    "human": {
+      "label": "Person",
+      "body": {
+        "size_m": [
+          0.4,
+          1.7,
+          0.4
+        ],
+        "head_m": 1.8,
+        "knee_m": 0.4,
+        "step_m": 0.3,
+        "gap_m": 0.4,
+        "speed_mps": 1.3,
+        "color": "#9aa0a8",
+        "why": "A standing adult: 1.8 m of head room, steps up to 30 cm (a stair's rise), and too wide for a gap one 20 cm cell across; the viewer draws a 40 cm wide, 1.7 m capsule",
+        "source": "Bohannon & Andrews 2011, Normal walking speed: a descriptive meta-analysis (Physiotherapy 97:182-189): adults under 60 walk 1.3 to 1.43 m/s"
+      },
+      "near_m": 4,
+      "why_near": "Talking range: others within 4 m on the same floor count as company, and as a crowd at the tavern",
+      "body_clock": {
+        "peak_h": 3.5,
+        "swing": 0.9,
+        "pull": 0.4,
+        "why": "Sleep's urge is rest's urge times 1 + swing * c, plus pull * c at night (c > 0), where c = cos(2 pi (t - peak) / 24) is the body clock: strongest at 3:30 at night, weakest in mid afternoon. So tiredness builds over the day, but the night pulls a resident to bed and back to bed after waking for a drink, after the two-process model of sleep (sleep pressure from time awake, plus a 24 hour circadian rhythm). Each resident's clock_h shifts their clock (an early riser's is negative).",
+        "source": "Borbely et al. 2016, The two-process model of sleep regulation: a reappraisal (J Sleep Res 25:131-143)"
+      },
+      "needs": {
+        "energy": {
+          "label": "Rest",
+          "awake_h": 20,
+          "why": "Rest runs down over a waking day (to a fifth after 16 hours) and comes back in 8 hours of sleep",
+          "source": "CDC, About Sleep: adults 18-60 need 7 or more hours a night (https://www.cdc.gov/sleep/about/index.html)",
+          "empty_h": 2,
+          "low": "Tired",
+          "asleep_h": null
+        },
+        "food": {
+          "label": "Food",
+          "awake_h": 9,
+          "asleep_h": 24,
+          "why": "A full stomach lasts about 9 waking hours, so three meals fill a day; asleep, the body burns far less",
+          "empty_h": 2,
+          "low": "Hungry"
+        },
+        "water": {
+          "label": "Water",
+          "awake_h": 5,
+          "asleep_h": 16,
+          "why": "A drink every couple of waking hours; less is lost asleep",
+          "empty_h": 2,
+          "low": "Thirsty"
+        },
+        "company": {
+          "label": "Company",
+          "awake_h": 10,
+          "asleep_h": 48,
+          "with_h": 1,
+          "why": "Company runs down over about 10 waking hours alone and fills in an hour awake within talking range (4 m, the same floor) of another awake resident who has settled (at a table, a bench, a bed's edge): housemates in the same room, co-workers at the next bench, people at the bar",
+          "source": "BLS American Time Use Survey 2025 (released June 2026): people spent 35 minutes a day socializing and communicating as a main activity (https://www.bls.gov/news.release/archives/atus_06252026.pdf); most company comes alongside other things, so here any shared place counts",
+          "low": "Lonely"
+        },
+        "money": {
+          "label": "Money",
+          "why": "Money is held, not drained: its level is what a resident has as a share of what they think is enough, and its urge is 1 - level (straight, not squared), so it presses steadily as cash runs down",
+          "low": "Short of money",
+          "held": true,
+          "unit": "$",
+          "power": 1
+        }
+      },
+      "checks": [
+        {
+          "what": "sleeps in their own bed every day",
+          "services": [
+            "sleep"
+          ],
+          "hours_a_day": 6
+        },
+        {
+          "what": "eats",
+          "services": [
+            "eat",
+            "cook"
+          ],
+          "times_a_day": 2
+        },
+        {
+          "what": "drinks",
+          "services": [
+            "drink",
+            "hydrant"
+          ],
+          "times_a_day": 3
+        },
+        {
+          "what": "works",
+          "services": [
+            "cook",
+            "repair",
+            "watch",
+            "haul"
+          ],
+          "hours": 0.1
+        },
+        {
+          "what": "spends time with others every day",
+          "near_hours_a_day": 1
+        }
+      ]
+    },
+    "raccoon": {
+      "label": "Raccoon",
+      "body": {
+        "size_m": [
+          0.25,
+          0.3,
+          0.8
+        ],
+        "head_m": 0.4,
+        "knee_m": 0.1,
+        "step_m": 0.5,
+        "gap_m": 0.15,
+        "speed_mps": 0.6,
+        "color": "#5f5a53",
+        "why": "A grown raccoon: 23 to 30 cm at the shoulder and 40 to 70 cm long with a 20 to 40 cm tail, so it needs 40 cm of head room, gets under tables and through gaps a person can't, and hops up a half-metre ledge (its climbing comes later). It forages at a slow walk (0.6 m/s, an estimate) and can sprint at 16 to 24 km/h; the viewer draws it as a low 80 cm capsule",
+        "source": "Wikipedia, Raccoon (https://en.wikipedia.org/wiki/Raccoon): shoulder height 23-30 cm, head and body 40-70 cm, tail 20-40 cm, top speed 16-24 km/h; the walking pace is an estimate"
+      },
+      "open": [
+        "grass"
+      ],
+      "why_open": "A raccoon opens no doors and no gate: only grass is walked through, so it keeps to the streets, yards and alleys",
+      "near_m": 12,
+      "why_near": "How far off a raccoon minds people: an offer with a person settled within 8 m (same floor) is worth less to it, and it leaves one when someone settles there. An estimate: no study gives raccoons' flight distance from people",
+      "body_clock": {
+        "peak_h": 13.0,
+        "swing": 0.9,
+        "pull": 0.4,
+        "why": "The same two-process clock as a person's, turned round: sleepiest at 1 pm, most awake at 1 am, so it lies up through the day and comes out after dark",
+        "source": "Animal Diversity Web, Procyon lotor (https://animaldiversity.org/accounts/Procyon_lotor/): nocturnal, seldom active in daytime"
+      },
+      "needs": {
+        "energy": {
+          "label": "Rest",
+          "low": "Tired",
+          "awake_h": 20,
+          "asleep_h": null,
+          "empty_h": 2,
+          "why": "As a person's, for now: rest runs down over the night and comes back in a day's sleep"
+        },
+        "food": {
+          "label": "Food",
+          "low": "Hungry",
+          "awake_h": 8,
+          "asleep_h": 48,
+          "empty_h": 3,
+          "why": "A full stomach lasts about 8 waking hours, so it forages a few times a night; asleep it burns far less (estimates)"
+        },
+        "water": {
+          "label": "Water",
+          "low": "Thirsty",
+          "awake_h": 8,
+          "asleep_h": 48,
+          "empty_h": 3,
+          "why": "A drink or two a night (an estimate)"
+        }
+      },
+      "checks": [
+        {
+          "what": "sleeps in its den every day",
+          "services": [
+            "den"
+          ],
+          "hours_a_day": 6
+        },
+        {
+          "what": "forages",
+          "services": [
+            "forage"
+          ],
+          "times_a_day": 1
+        },
+        {
+          "what": "drinks",
+          "services": [
+            "drain_drink"
+          ],
+          "times_a_day": 1
+        },
+        {
+          "what": "keeps clear of people",
+          "apart_from": [
+            "human"
+          ],
+          "m": 3
+        }
+      ]
+    }
   },
   "services": [
     {
@@ -109,7 +263,9 @@
       "own": true,
       "pose": "lie",
       "lie_m": 0.6,
-      "urge": "energy",
+      "urge": {
+        "energy": 1
+      },
       "clock": true,
       "per_h": {
         "energy": 0.125
@@ -122,7 +278,10 @@
       "why": "Each resident sleeps in their own bed: a bed gives back an eighth of full rest an hour. A sleeper stays in bed until rested and the body clock says morning (its factor under 1.6, about 6:40 for an average sleeper), and wakes earlier only for an urge over 0.8 or after 10 hours. Each double bed has two sides, 35 cm either side of its middle, so two residents can share it",
       "wake": 0.8,
       "wake_clock": 1.6,
-      "sides_m": 0.35
+      "sides_m": 0.35,
+      "for": [
+        "human"
+      ]
     },
     {
       "id": "sit",
@@ -143,7 +302,10 @@
       "why": "With nothing pressing, a resident goes home and sits in an armchair or on a chair at the table; a housemate within talking range is company",
       "leave_out": {
         "intersection/rowhouse_garden_chair/00": "The sunken garden behind the rowhouse has no door to it yet (the garden level's only door is at the front), so its chair can't be reached"
-      }
+      },
+      "for": [
+        "human"
+      ]
     },
     {
       "id": "eat",
@@ -159,20 +321,26 @@
         "cafe/stool": 0.76,
         "salvage/chair": 0.46
       },
-      "urge": "food",
+      "urge": {
+        "food": 1
+      },
       "minutes": 30,
-      "gives": {
-        "food": 0.6
-      },
-      "price": 12,
-      "takes": {
-        "tavern_meals": 1
-      },
-      "why": "A meal at the bar or a table: well over half a stomach for $12, while the tavern has a meal cooked. The tavern serves from 7 am to 2 am, like a bar with a kitchen (a meal started before closing is finished)",
+      "why": "A meal at the bar or a table: well over half a stomach for $12, while the tavern has a meal cooked. The tavern serves from 7 am to 2 am, like a bar with a kitchen (a meal started before closing is finished). Each meal leaves about 0.1 kg of scraps in the tavern's trash (an estimate: plate waste is most of what restaurants throw away)",
       "hours": [
         7,
         2
-      ]
+      ],
+      "for": [
+        "human"
+      ],
+      "start": {
+        "money": -12,
+        "tavern_meals": -1,
+        "tavern_scraps": 0.1
+      },
+      "per_h": {
+        "food": 1.2
+      }
     },
     {
       "id": "socialize",
@@ -188,7 +356,9 @@
         "cafe/stool": 0.76,
         "salvage/chair": 0.46
       },
-      "urge": "company",
+      "urge": {
+        "company": 1
+      },
       "hours": [
         7,
         2
@@ -197,12 +367,15 @@
       "until": {
         "company": 0.95
       },
-      "company": {
+      "why": "A lonely resident goes to the tavern and sits at the bar or a table, more readily the more others are already there within talking range: the offer is the company urge times 0.5 for an empty bar, plus 0.3 for each resident near the seat, up to the whole urge. While others are near they stay (the urge to stay is at least 0.3, as much as sitting at home) until company is back to 95% or 1.5 hours have passed; alone, they soon go. Free; it shares the tavern's seats with meals",
+      "for": [
+        "human"
+      ],
+      "crowd": {
         "base": 0.5,
         "each": 0.3,
         "stay": 0.3
-      },
-      "why": "A lonely resident goes to the tavern and sits at the bar or a table, more readily the more others are already there within talking range: the offer is the company urge times 0.5 for an empty bar, plus 0.3 for each resident near the seat, up to the whole urge. While others are near they stay (the urge to stay is at least 0.3, as much as sitting at home) until company is back to 95% or 1.5 hours have passed; alone, they soon go. Free; it shares the tavern's seats with meals"
+      }
     },
     {
       "id": "cook",
@@ -213,12 +386,12 @@
       ],
       "at": "tavern",
       "pose": "stand",
-      "urge": "money",
-      "staff_meal": 0.5,
-      "per_h": {
-        "money": 10
+      "urge": {
+        "money": 1,
+        "food": 0.8
       },
-      "makes_h": {
+      "per_h": {
+        "money": 10,
         "tavern_meals": 6
       },
       "most_h": 4,
@@ -228,7 +401,13 @@
       "hours": [
         7,
         2
-      ]
+      ],
+      "for": [
+        "human"
+      ],
+      "start": {
+        "food": 0.5
+      }
     },
     {
       "id": "repair",
@@ -239,16 +418,21 @@
       ],
       "at": "garage",
       "pose": "stand",
-      "urge": "money",
+      "urge": {
+        "money": 1
+      },
       "per_h": {
-        "money": 14
+        "money": 14,
+        "energy": -0.0125
       },
       "most_h": 8,
-      "tiring": 1.25,
       "why": "A bench at the garage pays $14 an hour, 7 am to 7 pm, and the work tires a resident a quarter faster",
       "hours": [
         7,
         19
+      ],
+      "for": [
+        "human"
       ]
     },
     {
@@ -261,7 +445,9 @@
       "at": "watchman",
       "pose": "sit",
       "seat_m": 0.46,
-      "urge": "money",
+      "urge": {
+        "money": 1
+      },
       "per_h": {
         "money": 12
       },
@@ -271,7 +457,10 @@
       ],
       "most_h": 10,
       "why": "The salvage yard pays $12 an hour for someone at the hut's desk through the night, 8 pm to 6 am, watching the gate; whoever is awake and short of money takes it. It's a shift: once on it, the watchman leaves only for an urge stronger than 0.6 (very thirsty, very tired) and comes back to the desk until 6 am or 10 hours have passed; going to bed ends the shift",
-      "shift": 0.6
+      "shift": 0.6,
+      "for": [
+        "human"
+      ]
     },
     {
       "id": "haul",
@@ -282,13 +471,14 @@
       ],
       "at": "watchman",
       "pose": "stand",
-      "urge": "money",
+      "urge": {
+        "money": 1
+      },
       "hours": [
         8,
         17
       ],
       "most_h": 4,
-      "tiring": 1.5,
       "haul": {
         "parts": [
           "salvage/salvage_radiator",
@@ -296,7 +486,9 @@
         ],
         "scale": "intersection/salvage_scale/00",
         "platform_m": 0.12,
-        "pay_kg": 0.04,
+        "pay_kg": {
+          "money": 0.04
+        },
         "load_min": 3,
         "weigh_min": 2,
         "stack_min": 2,
@@ -321,7 +513,13 @@
         "why": "The yard sells its cast-iron radiators by weight: a hauler takes the yard's hand truck from beside the scale, wheels the nearest radiator left from its row to the scale, weighs it (the watchman's ledger), sets it on the load-out stack by the south fence and parks the truck again. A radiator weighs 70 to 75 kg, three times the 23 kg the NIOSH lifting equation allows by hand, so it goes on the hand truck; there is one, so one hauler at a time. The yard pays the hauler $0.04 a kilo at the scale, about a fifth of what cast-iron scrap brings, near $3 a radiator",
         "source": "Load constant: the revised NIOSH lifting equation (Waters et al. 1993, Ergonomics 36:749-776), whose load constant is 23 kg, in NIOSH's Applications Manual for the Revised NIOSH Lifting Equation (https://www.cdc.gov/niosh/publications/numbered/94-110.html). Price: US yards pay $0.07 to $0.14 a pound ($0.15 to $0.31 a kilo) for cast iron (https://meltvalue.com/scrap-iron-price, December 2026)"
       },
-      "why": "A paid job that moves the place itself: pieces leave their rows and stand on the stack, and the trace keeps where each was when. Open 8 am to 5 pm; no load is started that would run past closing. Heavy work tires a resident half again as fast"
+      "why": "A paid job that moves the place itself: pieces leave their rows and stand on the stack, and the trace keeps where each was when. Open 8 am to 5 pm; no load is started that would run past closing. Heavy work tires a resident half again as fast",
+      "for": [
+        "human"
+      ],
+      "per_h": {
+        "energy": -0.025
+      }
     },
     {
       "id": "drink",
@@ -332,12 +530,17 @@
       ],
       "at": "home",
       "pose": "stand",
-      "urge": "water",
-      "minutes": 3,
-      "gives": {
-        "water": 0.6
+      "urge": {
+        "water": 1
       },
-      "why": "A glass of water at the home's own kitchen sink"
+      "minutes": 3,
+      "why": "A glass of water at the home's own kitchen sink",
+      "for": [
+        "human"
+      ],
+      "per_h": {
+        "water": 12.0
+      }
     },
     {
       "id": "hydrant",
@@ -348,12 +551,119 @@
       ],
       "at": "any",
       "pose": "stand",
-      "urge": "water",
-      "minutes": 3,
-      "gives": {
-        "water": 0.6
+      "urge": {
+        "water": 1
       },
-      "why": "Away from home, the nearest water is a street hydrant"
+      "minutes": 3,
+      "why": "Away from home, the nearest water is a street hydrant",
+      "for": [
+        "human"
+      ],
+      "per_h": {
+        "water": 12.0
+      }
+    },
+    {
+      "id": "den",
+      "service": "home",
+      "label": "Sleeping in the storm drain",
+      "for": [
+        "raccoon"
+      ],
+      "parts": [
+        "street/catch_basin"
+      ],
+      "at": "any",
+      "own": true,
+      "pose": "lie",
+      "lie_m": -0.8,
+      "urge": {
+        "energy": 1
+      },
+      "clock": true,
+      "per_h": {
+        "energy": 0.125
+      },
+      "most_h": 12,
+      "until": {
+        "energy": 0.99
+      },
+      "asleep": true,
+      "wake": 0.8,
+      "wake_clock": 1.6,
+      "why": "Its den is its own catch basin: it goes in through the curb inlet and sleeps in the sump and pipe 80 cm below the grate, coming out when rested and its clock says night",
+      "source": "Raccoons den in rain sewers (Animal Diversity Web) and were the animal most often seen in Florida's stormwater pipes, resting and travelling there and coming and going by curb inlets (Ivory et al., UF/IFAS fact sheet UW554, https://ask.ifas.ufl.edu/publication/UW554)"
+    },
+    {
+      "id": "den_rest",
+      "service": "home",
+      "label": "Resting in the storm drain",
+      "for": [
+        "raccoon"
+      ],
+      "parts": [
+        "street/catch_basin"
+      ],
+      "at": "any",
+      "own": true,
+      "pose": "lie",
+      "lie_m": -0.8,
+      "idle": true,
+      "most_h": 0.5,
+      "why": "With nothing pressing, it lies up in its drain"
+    },
+    {
+      "id": "forage",
+      "service": "food",
+      "label": "Raiding the tavern's trash",
+      "for": [
+        "raccoon"
+      ],
+      "parts": [
+        "alley/dumpster",
+        "alley/trash_bags"
+      ],
+      "at": "tavern",
+      "pose": "stand",
+      "urge": {
+        "food": 1
+      },
+      "per_h": {
+        "food": 1.0,
+        "tavern_scraps": -0.25
+      },
+      "crowd": {
+        "who": [
+          "human"
+        ],
+        "base": 1,
+        "each": -0.7,
+        "stay": 0
+      },
+      "why": "The tavern's dumpster and the bags beside it hold what its diners left: a raccoon feeds on it for half an hour at a time, eating an eighth of a kilo and filling half its stomach (estimates), while there are scraps. People put it off: each person settled within its 8 m counts 0.7 against the offer, so with one there it would rather wait, and with two it won't come",
+      "source": "Urban raccoons eat trash (Animal Diversity Web) and break into all but the most secure bins (Wikipedia, Raccoon)",
+      "minutes": 30
+    },
+    {
+      "id": "drain_drink",
+      "service": "water",
+      "label": "Drinking in a storm drain",
+      "for": [
+        "raccoon"
+      ],
+      "parts": [
+        "street/catch_basin"
+      ],
+      "at": "any",
+      "pose": "stand",
+      "urge": {
+        "water": 1
+      },
+      "minutes": 2,
+      "per_h": {
+        "water": 18
+      },
+      "why": "Rain the crowned roads shed stands in each catch basin's sump, below its outlet"
     }
   ],
   "stocks": {
@@ -368,47 +678,56 @@
       "start": 20,
       "most": 20,
       "why": "The salvage yard's cast-iron radiators still in their rows; each one hauled to the stack leaves one fewer"
+    },
+    "tavern_scraps": {
+      "label": "Scraps in the tavern's trash (kg)",
+      "start": 1.0,
+      "most": 40,
+      "why": "What the tavern's diners left, in its dumpster and bags: each meal adds about 0.1 kg, a raccoon takes a quarter kilo an hour; the trash is never collected in three days, so it holds at most 40 kg"
     }
   },
   "residents": [
     {
       "id": "avery",
       "label": "Avery",
-      "bed": "intersection/tavern_bed_2/00",
-      "money": 40,
-      "enough": 80,
       "clock_h": -1.5,
       "pace": {},
       "start": {
         "energy": 0.95,
         "food": 0.5,
         "water": 0.6,
-        "company": 0.7
+        "company": 0.7,
+        "money": 40
       },
-      "why": "Lives in the tavern's floor 2 flat with Emery; an early riser"
+      "why": "Lives in the tavern's floor 2 flat with Emery; an early riser",
+      "kind": "human",
+      "home": "intersection/tavern_bed_2/00",
+      "enough": {
+        "money": 80
+      }
     },
     {
       "id": "blair",
       "label": "Blair",
-      "bed": "intersection/tavern_bed_3/00",
-      "money": 60,
-      "enough": 80,
       "clock_h": 2.0,
       "pace": {},
       "start": {
         "energy": 0.95,
         "food": 0.6,
         "water": 0.5,
-        "company": 0.7
+        "company": 0.7,
+        "money": 60
       },
-      "why": "Lives in the floor 3 flat; a night owl"
+      "why": "Lives in the floor 3 flat; a night owl",
+      "kind": "human",
+      "home": "intersection/tavern_bed_3/00",
+      "enough": {
+        "money": 80
+      }
     },
     {
       "id": "casey",
       "label": "Casey",
-      "bed": "intersection/rowhouse_beds/00",
-      "money": 6,
-      "enough": 80,
       "clock_h": 0.0,
       "pace": {
         "food": 1.15
@@ -417,16 +736,19 @@
         "energy": 0.95,
         "food": 0.4,
         "water": 0.6,
-        "company": 0.7
+        "company": 0.7,
+        "money": 6
       },
-      "why": "Lives in the rowhouse; gets hungry fast and starts nearly broke"
+      "why": "Lives in the rowhouse; gets hungry fast and starts nearly broke",
+      "kind": "human",
+      "home": "intersection/rowhouse_beds/00",
+      "enough": {
+        "money": 80
+      }
     },
     {
       "id": "drew",
       "label": "Drew",
-      "bed": "intersection/rowhouse_beds/01",
-      "money": 30,
-      "enough": 120,
       "clock_h": 0.5,
       "pace": {
         "water": 1.3
@@ -435,16 +757,19 @@
         "energy": 0.95,
         "food": 0.6,
         "water": 0.5,
-        "company": 0.7
+        "company": 0.7,
+        "money": 30
       },
-      "why": "Shares the rowhouse; thirsty, and saving up"
+      "why": "Shares the rowhouse; thirsty, and saving up",
+      "kind": "human",
+      "home": "intersection/rowhouse_beds/01",
+      "enough": {
+        "money": 120
+      }
     },
     {
       "id": "emery",
       "label": "Emery",
-      "bed": "intersection/tavern_bed_2/00",
-      "money": 15,
-      "enough": 100,
       "clock_h": 8.0,
       "pace": {
         "company": 1.3
@@ -453,16 +778,19 @@
         "energy": 0.4,
         "food": 0.6,
         "water": 0.55,
-        "company": 0.7
+        "company": 0.7,
+        "money": 15
       },
-      "why": "Shares Avery's bed in the floor 2 flat; their body clock runs eight hours late, so they sleep by day, and they start the run just in from a night out. Gets lonely a little faster than most"
+      "why": "Shares Avery's bed in the floor 2 flat; their body clock runs eight hours late, so they sleep by day, and they start the run just in from a night out. Gets lonely a little faster than most",
+      "kind": "human",
+      "home": "intersection/tavern_bed_2/00",
+      "enough": {
+        "money": 100
+      }
     },
     {
       "id": "finley",
       "label": "Finley",
-      "bed": "intersection/tavern_bed_3/01",
-      "money": 35,
-      "enough": 80,
       "clock_h": 0.0,
       "pace": {
         "company": 1.6
@@ -471,16 +799,19 @@
         "energy": 0.95,
         "food": 0.55,
         "water": 0.55,
-        "company": 0.5
+        "company": 0.5,
+        "money": 35
       },
-      "why": "Blair's flatmate on floor 3; gets lonely fast"
+      "why": "Blair's flatmate on floor 3; gets lonely fast",
+      "kind": "human",
+      "home": "intersection/tavern_bed_3/01",
+      "enough": {
+        "money": 80
+      }
     },
     {
       "id": "gale",
       "label": "Gale",
-      "bed": "intersection/rowhouse_beds/00",
-      "money": 50,
-      "enough": 60,
       "clock_h": -0.5,
       "pace": {
         "company": 0.5
@@ -489,25 +820,48 @@
         "energy": 0.95,
         "food": 0.55,
         "water": 0.55,
-        "company": 0.7
+        "company": 0.7,
+        "money": 50
       },
-      "why": "Shares Casey's bed in the rowhouse; a homebody, content alone and with little"
+      "why": "Shares Casey's bed in the rowhouse; a homebody, content alone and with little",
+      "kind": "human",
+      "home": "intersection/rowhouse_beds/00",
+      "enough": {
+        "money": 60
+      }
     },
     {
       "id": "harper",
       "label": "Harper",
-      "bed": "intersection/rowhouse_beds/01",
-      "money": 10,
-      "enough": 100,
       "clock_h": -1.0,
       "pace": {},
       "start": {
         "energy": 0.95,
         "food": 0.55,
         "water": 0.55,
-        "company": 0.7
+        "company": 0.7,
+        "money": 10
       },
-      "why": "Shares Drew's bed in the rowhouse; starts with $10 and needs work"
+      "why": "Shares Drew's bed in the rowhouse; starts with $10 and needs work",
+      "kind": "human",
+      "home": "intersection/rowhouse_beds/01",
+      "enough": {
+        "money": 100
+      }
+    },
+    {
+      "id": "raccoon",
+      "label": "Raccoon",
+      "kind": "raccoon",
+      "home": "intersection/basins/02",
+      "clock_h": 0.0,
+      "pace": {},
+      "start": {
+        "energy": 0.45,
+        "food": 0.7,
+        "water": 0.7
+      },
+      "why": "Dens in the storm drain at the tavern's corner; in at dawn from a night out"
     }
   ]
 }

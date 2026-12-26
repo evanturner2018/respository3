@@ -44,7 +44,7 @@ export function initResidents(app) {
       li.innerHTML = `<div class="res-top"><b></b><span class="act"></span></div><p class="why"></p><div class="bars"></div>`;
       li.querySelector("b").textContent = r.label;
       const bars = li.querySelector(".bars");
-      const fills = res.data.needs.map((n) => {
+      const fills = res.kind(r).needs.map((n) => {
         const bar = document.createElement("span");
         bar.className = "bar";
         bar.title = n.label;
@@ -73,11 +73,11 @@ export function initResidents(app) {
       if (!row) return;
       row.li.querySelector(".act").textContent = act ? act[2] : "";
       row.li.querySelector(".why").textContent = act ? act[4] : "";
-      res.data.needs.forEach((n, k) => {                     // money as a share of what's enough for them
-        const v = n.id === "money" ? Math.min(1, needs[k] / r.enough) : needs[k];
+      res.kind(r).needs.forEach((n, k) => {                 // an amount held (money) as a share of what's enough
+        const v = n.unit ? Math.min(1, needs[k] / r.enough[n.id]) : needs[k];
         row.fills[k].style.width = `${Math.round(v * 100)}%`;
         row.fills[k].classList.toggle("low", v < 0.25);
-        if (n.id === "money") row.fills[k].parentElement.title = `Money $${Math.round(needs[k])} of $${r.enough}`;
+        if (n.unit) row.fills[k].parentElement.title = `${n.label} ${n.unit}${Math.round(needs[k])} of ${n.unit}${r.enough[n.id]}`;
       });
     });
     $("resStock").textContent = res.stocks().map((s) => `${s.label}: ${Math.floor(s.now)} of ${s.most}`).join(" · ");
