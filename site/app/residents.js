@@ -1,17 +1,30 @@
 // Residents: whatever lives in a place, live. The simulation (life.js) runs as the clock plays, on what
-// tools/residents.py prepared from the place (its world file), and this draws it: capsules with their names, one size
-// and colour per kind (a person stands, a raccoon's long body lies along the way it faces), moved along the tracks the
-// simulation writes, and what each resident is doing, why, and how its needs stand. A new run starts everyone from
-// slightly different needs, so their days unfold differently. Pieces of the place they move (the trace's `moves`)
-// are shown by stand-ins that share the placed part's geometry, the placed part hidden from view while it's away.
-// Nothing here is saved with the scene or exported: the placed parts stay where they are.
+// tools/residents.py prepared from the place (its world file), and this draws it: a capsule per resident, sized by its
+// kind (a person stands, a raccoon's long body lies along the way it faces) and in a bright colour of its own, moved
+// along the tracks the simulation writes, and what each resident is doing, why, and how its needs stand. Each one
+// flies a flag with its name: a pole straight up from its head to one height above the place's highest point, so
+// every name reads on one level against the sky and its pole leads down to where it is (drawn faint through walls
+// and roofs); where flags would cover each other on screen, some fly on the other side or rise just enough to clear.
+// A new run starts everyone from slightly different needs, so their days unfold differently. Pieces of the place
+// they move (the trace's `moves`) are shown by stand-ins that share the placed part's geometry, the placed part
+// hidden from view while it's away. Nothing here is saved with the scene or exported: the placed parts stay where
+// they are.
 import * as THREE from "three";
+import { LineSegments2 } from "three/addons/lines/LineSegments2.js";
+import { LineSegmentsGeometry } from "three/addons/lines/LineSegmentsGeometry.js";
+import { LineMaterial } from "three/addons/lines/LineMaterial.js";
 import { disposeTree } from "./dispose.js";
 import { Life } from "./life.js";
 
 const SPEEDS = [60, 600, 3600];              // simulated seconds per second
 const POSE_STAND = 0, POSE_SIT = 1, POSE_LIE = 2;
 const UP = new THREE.Vector3(0, 1, 0);
+// one bright colour per resident, in order, then round again: saturated, so the tone mapping leaves them bright, and
+// all light enough for dark text
+const COLORS = ["#ff3b30", "#ffd60a", "#2f7bff", "#00e676", "#ff2d95", "#ff9f0a", "#00e5ff", "#bf5af2", "#a8ff3e"];
+const SKY_M = 6;                             // the flags fly this far above the place's highest point
+const POLE_PX = 3;                           // pole width on screen (CSS px), however far away
+const FLAG_H = 0.024;                        // flag height (m) per metre from the camera: one size on screen
 
 /** The last index i with list[i][0] <= t (list sorted by its first item), or -1. */
 function before(list, t) {
@@ -23,21 +36,40 @@ function before(list, t) {
   return i;
 }
 
-function nameTag(text) {
+/** A flag with a resident's name in its colour, flying from the top of its pole (the pole runs up one edge).
+ *  Always the same size on screen, and drawn over everything. */
+function flag(text, color) {
   const c = document.createElement("canvas");
-  c.width = 256; c.height = 64;
   const g = c.getContext("2d");
-  g.fillStyle = "rgba(20, 23, 29, 0.78)";
-  g.beginPath(); g.roundRect(4, 8, 248, 48, 24); g.fill();
-  g.fillStyle = "#e6e9ee"; g.font = "600 30px -apple-system, Segoe UI, Roboto, sans-serif";
-  g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(text, 128, 33);
+  const font = "700 56px -apple-system, Segoe UI, Roboto, sans-serif";
+  g.font = font;
+  c.width = Math.ceil(g.measureText(text).width) + 48; c.height = 88;
+  g.fillStyle = "#0d0f12";                   // a dark rim keeps it clear against a pale sky
+  g.beginPath(); g.roundRect(0, 0, c.width, c.height, 12); g.fill();
+  g.fillStyle = color;
+  g.beginPath(); g.roundRect(5, 5, c.width - 10, c.height - 10, 8); g.fill();
+  g.font = font; g.fillStyle = "#0d0f12";
+  g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(text, c.width / 2, c.height / 2 + 3);
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
-  // drawn over everything, so a resident inside a building can still be found
-  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthTest: false, transparent: true }));
-  s.scale.set(0.9, 0.225, 1);
-  s.renderOrder = 10;
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthTest: false, transparent: true,
+    sizeAttenuation: false, toneMapped: false }));
+  s.center.set(0, 1);                        // its top left corner at the pole's top (top right: on the left)
+  s.scale.set((FLAG_H * c.width) / c.height, FLAG_H, 1);
+  s.renderOrder = 11;
   return s;
+}
+
+/** A pole one metre tall, from its base up (scaled to its length), POLE_PX wide on screen: solid where it's seen, and
+ *  faint where walls or roofs hide it, so it can be followed down to its resident. */
+function pole(geo, color) {
+  const line = (opts) => new LineSegments2(geo, new LineMaterial({ color, linewidth: POLE_PX, toneMapped: false,
+    ...opts }));
+  const solid = line({});
+  const faint = line({ depthTest: false, transparent: true, opacity: 0.4 });
+  faint.renderOrder = 10;
+  solid.add(faint);
+  return solid;
 }
 
 /** Turns layer 0 (drawn and picked) on or off for an object and everything under it. */
@@ -46,10 +78,11 @@ function shown(obj, on) {
 }
 
 export class Residents {
-  /** find(id): the placed part with that record id, if the scene holds it. */
-  constructor(scene, find = () => null) {
+  /** find(id): the placed part with that record id, if the scene holds it; parts(place): the place's placed parts. */
+  constructor(scene, find = () => null, parts = () => []) {
     this.scene = scene;
     this.find = find;
+    this.parts = parts;
     this.moved = [];                         // { keys, obj, ghost, q }: placed parts the residents move
     this.group = new THREE.Group();
     this.group.name = "residents";
@@ -86,19 +119,26 @@ export class Residents {
     // a kind's body: size [width, height, length] (m); upright when it's taller than long, else lying along Z
     this.kinds = Object.fromEntries(data.kinds.map((k) => {
       const [w, h, l] = k.size, long = l > h, r = (long ? h : w) / 2;
-      return [k.id, { ...k, long, r, h, geo: new THREE.CapsuleGeometry(r, (long ? l : h) - 2 * r, 4, 12),
-        mat: new THREE.MeshStandardMaterial({ color: k.color, roughness: 0.75 }) }];
+      return [k.id, { ...k, long, r, h, geo: new THREE.CapsuleGeometry(r, (long ? l : h) - 2 * r, 4, 12) }];
     }));
-    this.people = data.residents.map((r) => {
+    // the flags' one height: above the place's highest point (its roofs, chimneys and trees)
+    const box = new THREE.Box3();
+    for (const o of this.parts(data.place)) box.expandByObject(o);
+    this.sky = (box.isEmpty() ? 0 : box.max.y) + SKY_M;
+    const poleGeo = new LineSegmentsGeometry().setPositions([0, 0, 0, 0, 1, 0]);
+    this.people = data.residents.map((r, i) => {
       const kind = this.kinds[r.kind];
-      const body = new THREE.Mesh(kind.geo, kind.mat);
+      const color = COLORS[i % COLORS.length];
+      const body = new THREE.Mesh(kind.geo, new THREE.MeshStandardMaterial({ color, emissive: color,
+        emissiveIntensity: 0.45, roughness: 0.55 }));   // lit from within too: bright by night as well as by day
       body.name = r.label;
-      const tag = nameTag(r.label);
+      const stick = pole(poleGeo, color);
+      const tag = flag(r.label, color);
       const node = new THREE.Group();
-      node.add(body, tag);
+      node.add(body, stick, tag);
       node.userData.resident = r.id;
       this.group.add(node);
-      return { r, kind, node, body, tag };
+      return { r, kind, color, node, body, pole: stick, tag, top: 0, lift: 0 };
     });
     this.seen = 0;                           // the trace's moves given a stand-in so far
     this.setTime(data.start);
@@ -172,17 +212,61 @@ export class Residents {
     ghost.quaternion.setFromAxisAngle(UP, a[4] + turn * f).multiply(q);
   }
 
-  /** Called every frame: advances the clock while playing. */
-  tick() {
+  /** Called every frame: advances the clock while playing, and keeps the flags clear of each other on screen. */
+  tick(camera) {
     const now = performance.now();
     const dt = Math.min(0.25, (now - this._last) / 1000);
     this._last = now;
-    if (!this.data || !this.playing) return;
-    this.setTime(this.t + dt * this.speed);
-    if (this.t >= this.data.end) this.play(false);
+    if (!this.data) return;
+    if (this.playing) {
+      this.setTime(this.t + dt * this.speed);
+      if (this.t >= this.data.end) this.play(false);
+    }
+    if (camera) this._lift(camera);
   }
 
-  _place({ r, kind, node, body, tag }) {
+  /** The flags all fly at the sky's height, to the right of their poles, unless some would cover others on screen:
+   *  then each in turn (in the residents' order) flies on the left, or rises up its pole just far enough to clear
+   *  those before it, so every name can be read. */
+  _lift(camera) {
+    camera.updateMatrixWorld();
+    const tan = Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2);
+    const h = FLAG_H / tan;                  // a flag's height on screen, in NDC (the view is 2 high)
+    const v = new THREE.Vector3(), placed = [];
+    const at = (x, y, z) => v.set(x, y, z).project(camera);
+    for (const p of this.people) {
+      p.lift = 0;
+      p.tag.center.x = 0;
+      const { x, z } = p.node.position;
+      const depth = -v.set(x, this.sky, z).applyMatrix4(camera.matrixWorldInverse).z;
+      if (depth > 0) {                       // in front of the camera
+        const w = p.tag.scale.x / (tan * camera.aspect), m = FLAG_H * depth;   // its width on screen; its height, m
+        const y0 = at(x, this.sky, z).y, rise = (at(x, this.sky + m, z).y - y0) / h;  // less when looking down
+        const step = (1.15 * m) / Math.max(0.3, rise);  // about a flag's height on screen, in metres up the pole
+        for (let k = 0; k < 2 * this.people.length; k++) {    // to the right of its pole, then the left, then higher
+          const left = k % 2, { x: sx, y: sy } = at(x, this.sky + (k >> 1) * step, z);
+          const r = [sx - left * w, sy - h, sx + (1 - left) * w, sy];
+          if (placed.some((q) => r[0] < q[2] && q[0] < r[2] && r[1] < q[3] && q[1] < r[3])) continue;
+          p.lift = (k >> 1) * step;
+          p.tag.center.x = left;
+          placed.push(r);
+          break;
+        }
+      }
+      this._fly(p);
+    }
+  }
+
+  /** A resident's pole, from the top of its body up to its flag at the sky's height (plus its lift). */
+  _fly(p) {
+    const fly = this.sky + p.lift - p.node.position.y;
+    p.pole.position.set(0, p.top, 0);
+    p.pole.scale.set(1, Math.max(0.01, fly - p.top), 1);
+    p.tag.position.set(0, fly, 0);
+  }
+
+  _place(p) {
+    const { r, kind, node, body } = p;
     const tr = r.track;
     const i = Math.max(0, before(tr, this.t));
     const a = tr[i], b = tr[Math.min(i + 1, tr.length - 1)];
@@ -193,41 +277,37 @@ export class Residents {
     body.rotation.set(0, 0, 0);
     body.scale.set(1, 1, 1);
     const R = kind.r, H = kind.h;
-    if (kind.long) {                         // on all fours, along the way it faces (or its den), whatever the pose
+    if (kind.long || pose === POSE_LIE) {    // on all fours along the way it faces (or its den), or along the bed
       body.rotation.set(Math.PI / 2, 0, 0);
       node.rotation.set(0, a[5], 0);
       body.position.set(0, R, 0);
-      tag.position.set(0, H + 0.25, 0);
-    } else if (pose === POSE_LIE) {          // along the bed, head to its head end, on the mattress
-      body.rotation.set(Math.PI / 2, 0, 0);
-      node.rotation.set(0, a[5], 0);
-      body.position.set(0, R, 0);
-      tag.position.set(0, 0.6, 0);
+      p.top = 2 * R;                         // the top of the body, where its pole starts
     } else if (pose === POSE_SIT) {           // shorter, its base on the seat
       node.rotation.set(0, 0, 0);
       body.scale.set(1, 0.72, 1);
       body.position.set(0, (H * 0.72) / 2 - 0.12, 0);
-      tag.position.set(0, H * 0.72 + 0.25, 0);
+      p.top = H * 0.72 - 0.12;
     } else {
       node.rotation.set(0, 0, 0);
       body.position.set(0, H / 2, 0);
-      tag.position.set(0, H + 0.25, 0);
+      p.top = H;
     }
+    this._fly(p);
   }
 
   /** A resident's kind: its label, size, colour and needs ({id, label, unit?}, in its samples' order). */
   kind(r) { return this.kinds[r.kind]; }
 
-  /** What each resident is doing at the clock's time: { r, act: [start, end, label, record, why], needs: [...] }
-   *  (an act under way has no end yet). */
+  /** What each resident is doing at the clock's time: { r, color, body, act: [start, end, label, record, why],
+   *  needs: [...] } (an act under way has no end yet). */
   now() {
     if (!this.data) return [];
     const d = this.data;
     const k = Math.min(Math.floor((this.t - d.start) / d.sample_s), d.residents[0].needs.length - 1);
-    return this.people.map(({ r, node }) => {
+    return this.people.map(({ r, color, body }) => {
       const j = before(r.acts, this.t);
       const act = j >= 0 && this.t < (r.acts[j][1] ?? Infinity) ? r.acts[j] : null;
-      return { r, node, act, needs: r.needs[Math.max(0, k)] };
+      return { r, color, body, act, needs: r.needs[Math.max(0, k)] };
     });
   }
 

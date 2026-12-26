@@ -567,7 +567,11 @@ async def t_residents(page):
     """Residents live: the drawer's Live tab lists the places with residents, apart from the static scenes. One tap
     opens the intersection and plays: one capsule per resident, sized and coloured by its kind, each person lying in
     its bed at the start, its days worked out by life.js as the clock runs (the same run node gives for the data as
-    written). At a meal the resident sits on its tavern seat and its row says what it's doing and why, with a bar for
+    written). Each resident is drawn in a bright colour of its own (its body, its row's dot, and the pole and flag with
+    its name): the flags fly at one height above the place's highest point, each on a pole up from the top of its
+    body, and where flags would cover each other on screen some fly on the other side or higher, so none do. Tapping a
+    row frames the resident, not its pole. At a meal the resident sits on its tavern seat and its row says what it's
+    doing and why, with a bar for
     each of its kind's needs; on a raid the raccoon's long body stands by the tavern's trash, facing the way it went.
     A piece they haul is shown by a stand-in where the run puts it, the placed part hidden but saved where it stands,
     and back when the residents close. New run starts everyone over from shuffled needs. Residents are never saved
@@ -616,6 +620,51 @@ async def t_residents(page):
         assert a["acts"] == b["acts"] and a["track"] == b["track"], f"{a['label']} lives other days in the viewer"
     rows = await page.evaluate("[...document.querySelectorAll('#resList .res b')].map(b => b.textContent)")
     assert rows == [r["label"] for r in days["residents"]]
+
+    # each resident in a bright colour of its own, the same on its body, its pole, its flag and its row's dot; the
+    # flags at one height above the place's highest point (or lifted clear of others), each pole from the top of its
+    # body to its flag, and no two flags covering each other on screen
+    import colorsys
+    await page.evaluate(f"{RES}.setTime({days['start']} + 8 * 3600)")
+    await page.evaluate(f"{RES}.tick({ED}.camera)")
+    got = await page.evaluate(f"""(() => {{ const R = {RES}, ed = {ED}, cam = ed.camera;
+      const top = (o) => {{ let y = -Infinity; o.updateWorldMatrix(true, true); o.traverse((m) => {{ if (!m.isMesh) return;
+        if (!m.geometry.boundingBox) m.geometry.computeBoundingBox();
+        y = Math.max(y, m.geometry.boundingBox.clone().applyMatrix4(m.matrixWorld).max.y); }}); return y; }};
+      const place = Math.max(...ed.objects.filter((o) => o.userData.id?.startsWith(R.data.place + "/")).map(top));
+      const tan = Math.tan(cam.fov * Math.PI / 360);
+      const dots = [...document.querySelectorAll('#resList .res .dot')].map((d) => getComputedStyle(d).backgroundColor);
+      return {{ place, sky: R.sky, dots, people: R.people.map((p) => {{
+        const f = p.tag.getWorldPosition(p.tag.position.clone()), b = p.pole.getWorldPosition(p.pole.position.clone());
+        const s = f.clone().project(cam), h = p.tag.scale.y / tan, w = p.tag.scale.x / (tan * cam.aspect);
+        const x0 = s.x - p.tag.center.x * w;
+        return {{ color: p.color, body: "#" + p.body.material.color.getHexString(),
+          pole: "#" + p.pole.material.color.getHexString(), glow: p.body.material.emissiveIntensity,
+          fixed: !p.tag.material.sizeAttenuation && !p.tag.material.depthTest, flag: f.y, lift: p.lift,
+          bottom: b.y, length: p.pole.scale.y, body_top: top(p.body), rect: [x0, s.y - h, x0 + w, s.y],
+          front: s.z < 1 }}; }}) }}; }})()""")
+    people = got["people"]
+    assert len({p["color"] for p in people}) == len(people), "each resident its own colour"
+    for p, dot in zip(people, got["dots"]):
+        r, g, b = (int(p["color"][i:i + 2], 16) / 255 for i in (1, 3, 5))
+        _, sat, val = colorsys.rgb_to_hsv(r, g, b)
+        assert sat >= 0.6 and val >= 0.9 and p["glow"] > 0, ("bright", p["color"])
+        assert p["body"] == p["pole"] == p["color"], p
+        assert dot == f"rgb({round(r * 255)}, {round(g * 255)}, {round(b * 255)})", (dot, p["color"])
+        assert p["fixed"], "a flag is one size on screen and drawn over everything"
+        assert abs(p["flag"] - (got["sky"] + p["lift"])) < 1e-3 and p["lift"] >= 0, p
+        assert abs(p["bottom"] - p["body_top"]) < 0.05 and abs(p["bottom"] + p["length"] - p["flag"]) < 1e-3, p
+    assert got["sky"] >= got["place"] + 5, ("the flags fly above the place", got["sky"], got["place"])
+    assert any(p["lift"] == 0 for p in people)
+    shown = [p["rect"] for p in people if p["front"]]
+    for i, a in enumerate(shown):
+        for b in shown[i + 1:]:
+            assert not (a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3]), ("flags overlap", a, b)
+    # tapping a row frames that resident's body, not the pole up to its flag
+    await page.evaluate("document.querySelector('#resList .res').click()")
+    far = await page.evaluate(f"""(() => {{ const p = {RES}.people[0], c = p.body.getWorldPosition(p.body.position.clone());
+      return [{ED}.camera.position.distanceTo({ED}.controls.target), {ED}.controls.target.distanceTo(c)]; }})()""")
+    assert far[0] < 30 and far[1] < 1, far
 
     # a meal: halfway through it, the resident sits on the record its act names, and says so
     r = days["residents"][0]

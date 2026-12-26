@@ -115,14 +115,16 @@ in mobile Safari and keep changes small and reliable. Prototype stage: prefer si
   Walkable ground comes from the scene's own geometry, per kind (`tools/navgrid.py`, `--png` draws it): 20 cm
   cells, the body's head room and step, parts matching `open` left out, `place.keep_out` boxes (where hauled pieces
   are set down) filled. The run writes trace format `kitbash-residents` v2 as it goes (`seed`; the act under way has
-  a null end): `kinds` `[{id, label, size: [w, h, l], color, needs:
+  a null end): `kinds` `[{id, label, size: [w, h, l], needs:
   [{id, label, unit?}]}]`, `residents[].kind`, `.enough` (by held need), `.track` keys `[t, x, y, z, pose, yaw]`
   (seconds; pose 0 stand, 1 sit, 2 lie; yaw faces the way it walks; the viewer moves straight between keys, so a
   resident holds a pose by a key at each end), `acts` `[start, end, label, record id, why]`, `needs` samples every
   `sample_s` (in the order of its kind's `needs`; held ones in their unit) and `moves` `[{id, keys: [t, x, y, z,
   turn]}]` (a placed record's pivot, and its turn about Y from how it was placed; before its first key it's where it
-  was placed). The viewer draws a kind taller than long standing, else lying along its heading. After changing the
-  sim, the data or the place, rerun the tool, then `python3 tests/test_residents.py`.
+  was placed). The viewer draws a kind taller than long standing, else lying along its heading, each resident in a
+  bright colour of its own, flying a flag with its name on a pole from its head up to one height above the place's
+  highest point (so every name reads on one level and its pole leads down to it). After changing the sim, the data
+  or the place, rerun the tool, then `python3 tests/test_residents.py`.
 - A kit.json may carry `looks`: style presets the viewer applies to the kit's shared materials
   (`{id, label, materials: {"<name or prefix*>": {roughness, metalness, emissiveIntensity, opacity, envMapIntensity,
   color: "#rrggbb"}}}`). The first look is the default, applied on load (usually the kit as built, `materials: {}`).
@@ -164,7 +166,7 @@ in mobile Safari and keep changes small and reliable. Prototype stage: prefer si
     PBR, textures capped at 2048 px, LOD0 only). Imported kits never leave the device; their ids start `local_`.
   - `crop.js` geometry clipping + the crop box tool; `exporter.js` scene .glb + share sheet.
   - `life.js` the residents' simulation (no DOM or three.js; node runs it too); `residents.js` runs it live and
-    draws it (capsules, names, the clock); `ui/residents.js` its panel. Never
+    draws it (bright capsules, name flags on poles above the place, the clock); `ui/residents.js` its panel. Never
     saved with the scene or exported; they leave when their place does. A piece they move is drawn by a stand-in
     that shares the placed part's geometry (taken out of the group before it's freed) while the placed part is
     hidden (layer 0 off: not drawn or picked, still saved and exported where it stands).
