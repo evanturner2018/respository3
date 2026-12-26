@@ -148,6 +148,11 @@ button { cursor: pointer; }
   font-style: normal; white-space: nowrap;
   color: var(--text); letter-spacing: 0.02em; }
 #resStock { margin: 4px 0 2px; }
+.res-run { display: flex; gap: 8px; align-items: center; margin: 0 0 6px; color: var(--muted); font-size: 12px; }
+.res-run span { flex: 1; min-width: 0; }
+.res-run .btn { min-height: 30px; padding: 4px 10px; font-size: 12px; }
+#drawerTabs { margin-bottom: 14px; }
+#drawerTabs button { padding: 8px 0; font-size: 13px; }
 body.residents-on #tray { display: none; }
 
 /* ---- hidden panels: full-screen viewport */

@@ -488,13 +488,15 @@ MAT = f"""(name => {{ let v = null; {ED}.root.traverse(o => {{ for (const m of [
 
 
 async def t_scenes(page):
-    """Example scenes: every kit's ready-made scenes sit at the top of the drawer whichever kit is selected. One tap
+    """Example scenes: every kit's ready-made static scenes sit at the top of the drawer whichever kit is selected
+    (places with residents are under Live instead). One tap
     loads a generated place with its record ids and reasons, the services kit opens in its first look (no glow), and
     Undo brings back the scene that was there. A listed view can set looks (services traced), and a link with
     ?scene=<id> opens one straight away."""
     import json
     kits = json.loads((SITE / "kit" / "index.json").read_text())["kits"]
-    listed = [s for k in kits for s in json.loads((SITE / "kit" / k["manifest"]).read_text()).get("scenes", [])]
+    listed = [s for k in kits for s in json.loads((SITE / "kit" / k["manifest"]).read_text()).get("scenes", [])
+              if not s.get("live")]
     kit = json.loads((SITE / "kit" / "cafe" / "kit.json").read_text())
     scene = json.loads((SITE / "kit" / "cafe" / kit["scenes"][0]["file"]).read_text())
     n = len(scene["objects"])
@@ -562,31 +564,58 @@ async def t_intersection(page):
 
 
 async def t_residents(page):
-    """Residents: their example scene opens the intersection with one capsule per resident, sized and coloured by its
-    kind, each person lying in its bed at the start. Moving the clock moves them along their recorded tracks: at a
-    meal the resident sits on its tavern seat and its row says what it's doing and why, with a bar for each of its
-    kind's needs; on a raid the raccoon's long body stands by the tavern's trash, facing the way it went. Play runs the clock; residents are never saved with the
-    scene, and leave with their place (Undo back to the scene before). A piece they haul is shown by a stand-in
-    where the trace puts it, the placed part hidden but saved where it stands, and back when the residents close."""
+    """Residents live: the drawer's Live tab lists the places with residents, apart from the static scenes. One tap
+    opens the intersection and plays: one capsule per resident, sized and coloured by its kind, each person lying in
+    its bed at the start, its days worked out by life.js as the clock runs (the same run node gives for the data as
+    written). At a meal the resident sits on its tavern seat and its row says what it's doing and why, with a bar for
+    each of its kind's needs; on a raid the raccoon's long body stands by the tavern's trash, facing the way it went.
+    A piece they haul is shown by a stand-in where the run puts it, the placed part hidden but saved where it stands,
+    and back when the residents close. New run starts everyone over from shuffled needs. Residents are never saved
+    with the scene, and leave with their place (Undo back to the scene before)."""
     import json
+    import subprocess
     kit = json.loads((SITE / "kit" / "residents" / "kit.json").read_text())
     s = kit["scenes"][0]
-    days = json.loads((SITE / "kit" / "residents" / s["residents"]).read_text())
-    n = len(json.loads((SITE / "kit" / "residents" / s["file"]).read_text())["objects"])
+    objects = json.loads((SITE / "kit" / "residents" / s["file"]).read_text())["objects"]
+    n = len(objects)
     RES = "window.kitbash.residents"
+    press = "(id) => document.getElementById(id).click()"   # the place takes seconds a frame here: press in the page
     await add(page, "crate")  # a scene of the user's own to come back to
     await page.wait_for_timeout(600)  # let the autosave land
-    await page.goto(page.url.split("?")[0] + f"?scene={s['id']}")
-    await page.evaluate("window.kitbash.ready")
+    await page.click("#menuBtn")
+    assert await page.is_visible("#buildPanel") and not await page.is_visible("#livePanel")
+    await page.click('#drawerTabs [data-drawer="live"]')
+    assert await page.is_visible("#livePanel") and not await page.is_visible("#buildPanel")
+    assert await page.evaluate("[...document.querySelectorAll('#liveList .scene span')].map(b => b.textContent)") == \
+        [s["label"]]
+    assert await page.evaluate("[...document.querySelectorAll('#sceneList .scene')].every(b => b.dataset.scene !== "
+                               f"{json.dumps(s['id'])})"), "a live place isn't among the static scenes"
+    await page.click("#liveList .scene")
     await wait_for(page, f"{ED}.objects.length === {n} && {RES}.loaded", 180000)
+    assert await page.evaluate(f"{RES}.playing"), "it plays as it opens"
+    await page.evaluate(f"{RES}.play(false)")
     assert await page.is_visible("#residents")
-    rows = await page.evaluate("[...document.querySelectorAll('#resList .res b')].map(b => b.textContent)")
-    assert rows == [r["label"] for r in days["residents"]]
-    abed = [i for i, r in enumerate(days["residents"]) if r["acts"][0][2] == "Sleeping" and r["acts"][0][0] == days["start"]]
-    assert abed, "someone is still asleep at the start"
+    assert await page.evaluate(f"{RES}.life.seed") == 0
+    assert "as written" in await page.text_content("#resRun")
+    assert (await page.evaluate(f"{ED}.serialize().looks")) == s["looks"]
+
+    # at the start everyone asleep at home lies down; then the clock runs their lives to the end of the days, the
+    # same days node lives from the same world file
+    await page.evaluate(f"{RES}.setTime({RES}.data.start)")
+    first = await page.evaluate(f"{RES}.data.residents.map(r => r.acts[0])")
+    abed = [i for i, a in enumerate(first) if a[2] == "Sleeping" and a[0] == await page.evaluate(f"{RES}.data.start")]
+    assert abed, "someone is asleep at the start"
     lying = await page.evaluate(f"{RES}.people.map(p => Math.abs(p.body.rotation.x - Math.PI / 2) < 1e-6)")
     assert all(lying[i] for i in abed), (lying, abed)
-    assert (await page.evaluate(f"{ED}.serialize().looks")) == s["looks"]
+    await page.evaluate(f"{RES}.setTime({RES}.data.end)")
+    days = await page.evaluate(f"{RES}.data")
+    ran = json.loads(subprocess.run(["node", str(ROOT / "tools" / "life_run.mjs"),
+                                     str(SITE / "kit" / "residents" / s["live"]), "0"],
+                                    capture_output=True, text=True, check=True).stdout)["trace"]
+    for a, b in zip(days["residents"], ran["residents"]):
+        assert a["acts"] == b["acts"] and a["track"] == b["track"], f"{a['label']} lives other days in the viewer"
+    rows = await page.evaluate("[...document.querySelectorAll('#resList .res b')].map(b => b.textContent)")
+    assert rows == [r["label"] for r in days["residents"]]
 
     # a meal: halfway through it, the resident sits on the record its act names, and says so
     r = days["residents"][0]
@@ -594,8 +623,7 @@ async def t_residents(page):
     t = (meal[0] + meal[1]) / 2 + 300
     await page.evaluate(f"{RES}.setTime({t})")
     await page.wait_for_timeout(300)
-    seat = next(o for o in json.loads((SITE / "kit" / "residents" / s["file"]).read_text())["objects"]
-                if o.get("id") == meal[3])
+    seat = next(o for o in objects if o.get("id") == meal[3])
     got = await page.evaluate(f"(() => {{ const p = {RES}.people[0]; return [p.node.position.x, p.node.position.z,"
                               f" p.body.scale.y]; }})()")
     assert abs(got[0] - seat["p"][0]) < 0.01 and abs(got[1] - seat["p"][2]) < 0.01, (got, seat["p"])
@@ -610,8 +638,7 @@ async def t_residents(page):
     raid = next(a for a in c["acts"] if a[2].startswith("Raiding"))
     await page.evaluate(f"{RES}.setTime({(raid[0] + raid[1]) / 2})")
     await page.wait_for_timeout(300)
-    bin_ = next(o for o in json.loads((SITE / "kit" / "residents" / s["file"]).read_text())["objects"]
-                if o.get("id") == raid[3])
+    bin_ = next(o for o in objects if o.get("id") == raid[3])
     got = await page.evaluate(f"(() => {{ const p = {RES}.people[{i}]; return [p.node.position.x, p.node.position.z,"
                               f" p.body.rotation.x, p.kind.long]; }})()")
     assert math.hypot(got[0] - bin_["p"][0], got[1] - bin_["p"][2]) < 2 and abs(got[2] - math.pi / 2) < 1e-6 and got[3], got
@@ -629,8 +656,7 @@ async def t_residents(page):
     got = await page.evaluate(f"[{ghost}.visible, {ghost}.position.x, {ghost}.position.y, {ghost}.position.z]")
     assert got[0] and all(abs(got[i] - m["keys"][-1][i]) < 0.01 for i in (1, 2, 3)), (got, m["keys"][-1])
     saved = await page.evaluate(f"{ED}.serialize().objects.find((o) => o.id === {json.dumps(m['id'])}).p")
-    placed = next(o for o in json.loads((SITE / "kit" / "residents" / s["file"]).read_text())["objects"]
-                  if o.get("id") == m["id"])
+    placed = next(o for o in objects if o.get("id") == m["id"])
     assert all(abs(a - b) < 1e-3 for a, b in zip(saved, placed["p"])), (saved, placed["p"])
     stock = await page.text_content("#resStock")
     assert all(st["label"] in stock for st in days["stocks"]), stock
@@ -638,14 +664,21 @@ async def t_residents(page):
     assert not await page.evaluate(hidden) and not await page.evaluate(f"{ghost}.visible")
     await page.evaluate(f"{RES}.setTime({m['keys'][-1][0] + 60})")
 
-    # play runs the clock on, pause stops it; nothing of the residents is in the saved scene. (The whole place
-    # takes seconds a frame in the test's software renderer, too slow for Playwright's taps: press in the page.)
-    press = "(id) => document.getElementById(id).click()"
+    # play runs the clock on, pause stops it; nothing of the residents is in the saved scene
     await page.evaluate(press, "resPlay")
-    await wait_for(page, f"{RES}.t > {t + 60}", 60000)
+    await wait_for(page, f"{RES}.t > {m['keys'][-1][0] + 120}", 60000)
     await page.evaluate(press, "resPlay")
     assert not await page.evaluate(f"{RES}.playing")
     assert "resident" not in json.dumps(await page.evaluate(f"{ED}.serialize()"))
+
+    # a new run: everyone starts over, from needs shuffled by its seed, and plays
+    await page.evaluate(press, "resNew")
+    seed = await page.evaluate(f"{RES}.life.seed")
+    assert seed and await page.evaluate(f"{RES}.playing"), seed
+    assert f"Run {seed}" in await page.text_content("#resRun")
+    assert await page.evaluate(f"{RES}.t - {RES}.data.start") < 3600, "it starts at the beginning of the days"
+    await page.evaluate(f"{RES}.play(false)")
+
     # closing the residents puts the hidden pieces back and takes the stand-ins away
     await page.evaluate(press, "resClose")
     await wait_for(page, f"!{RES}.loaded")

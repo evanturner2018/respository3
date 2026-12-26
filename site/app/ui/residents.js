@@ -1,5 +1,6 @@
-// The residents panel: play, pause, speed and a time slider for the residents' days, and one row per resident with
-// what they're doing, why, and their needs. Tapping a row frames that resident.
+// The residents panel: play, pause, speed and a time slider for the residents' days (run live as the clock goes),
+// a new run, and one row per resident with what they're doing, why, and their needs. Tapping a row frames that
+// resident.
 const $ = (id) => document.getElementById(id);
 
 function clockText(t) {
@@ -31,6 +32,8 @@ export function initResidents(app) {
       b.onclick = () => { res.speed = s; build(); };
       seg.appendChild(b);
     }
+    $("resRun").textContent = res.life.seed ? `Run ${res.life.seed}: starting needs shuffled`
+      : "Starting needs as written in the data";
     const slider = $("resTime");
     slider.min = res.data.start;
     slider.max = res.data.end;
@@ -85,6 +88,7 @@ export function initResidents(app) {
 
   $("resPlay").onclick = () => res.play();
   $("resClose").onclick = () => res.clear();
+  $("resNew").onclick = () => res.run();
   $("resTime").oninput = (e) => { res.setTime(+e.target.value); update(true); };
   res.onChange = build;
   build();

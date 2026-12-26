@@ -12,7 +12,7 @@ export function initLibrary(app) {
   const { editor, viewport } = app;
   let index = [];   // kit entries: built-in, then device-only
   let current = null;
-  let examples = []; // every built-in kit's ready-made scenes, shown whichever kit is selected
+  let examples = []; // every built-in kit's ready-made scenes, shown whichever kit is selected (live ones under Live)
 
   function renderKits() {
     const list = $("kitList");
@@ -65,8 +65,8 @@ export function initLibrary(app) {
     const kits = await Promise.all(index.filter((e) => !e.local).map((e) => loadKit(e).catch(() => null)));
     examples = kits.flatMap((kit) => (kit?.scenes || []).map((s) => ({ ...s, kit: kit.id, base: kit.base })));
     renderKits(); // every manifest is in now, so each kit shows its thumbnail
-    const list = $("sceneList");
-    list.replaceChildren();
+    $("sceneList").replaceChildren();
+    $("liveList").replaceChildren();
     for (const s of examples) {
       const b = document.createElement("button");
       b.className = "btn scene";
@@ -75,9 +75,9 @@ export function initLibrary(app) {
       b.querySelector("span").textContent = s.label;
       b.querySelector("small").textContent = s.note || "";
       b.onclick = () => openScene(s).catch(fail);
-      list.appendChild(b);
+      $(s.live ? "liveList" : "sceneList").appendChild(b);
     }
-    $("sceneBox").hidden = !examples.length;
+    $("sceneBox").hidden = !examples.some((s) => !s.live);
   }
 
   async function openScene(s) {
@@ -92,7 +92,10 @@ export function initLibrary(app) {
     app.residents.clear();
     const errors = await editor.load(layout);
     editor.commit(); // an undo step: Undo brings back the scene that was there
-    if (s.residents) await app.residents.load(s.base + s.residents); // their days play at the bottom
+    if (s.live) {                       // its residents live at the bottom, and the drawer opens on Live
+      await app.residents.load(s.base + s.live);
+      app.sidebar.showTab("live");
+    }
     const place = editor.objects.filter((o) => o.userData.kit === s.kit); // the place itself, not the streets around it
     app.frame(place.length ? place : undefined);
     if (errors.length) toast(`${errors.length} part(s) couldn't load: ${errors[0]}`, { error: true });

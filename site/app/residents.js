@@ -1,11 +1,13 @@
-// Residents: plays back the days tools/residents.py simulated for a place, as capsules with their names, one size
-// and colour per kind (a person stands, a raccoon's long body lies along the way it faces). The simulation runs
-// offline; this only moves each capsule along its recorded track by the clock, and says what each resident is
-// doing, why, and how its needs stand. Pieces of the place they move (the trace's `moves`) are shown
-// by stand-ins that share the placed part's geometry, the placed part hidden from view while it's away. Nothing here
-// is saved with the scene or exported: the placed parts stay where they are.
+// Residents: whatever lives in a place, live. The simulation (life.js) runs as the clock plays, on what
+// tools/residents.py prepared from the place (its world file), and this draws it: capsules with their names, one size
+// and colour per kind (a person stands, a raccoon's long body lies along the way it faces), moved along the tracks the
+// simulation writes, and what each resident is doing, why, and how its needs stand. A new run starts everyone from
+// slightly different needs, so their days unfold differently. Pieces of the place they move (the trace's `moves`)
+// are shown by stand-ins that share the placed part's geometry, the placed part hidden from view while it's away.
+// Nothing here is saved with the scene or exported: the placed parts stay where they are.
 import * as THREE from "three";
 import { disposeTree } from "./dispose.js";
+import { Life } from "./life.js";
 
 const SPEEDS = [60, 600, 3600];              // simulated seconds per second
 const POSE_STAND = 0, POSE_SIT = 1, POSE_LIE = 2;
@@ -63,13 +65,24 @@ export class Residents {
   get speeds() { return SPEEDS; }
   get loaded() { return !!this.data; }
 
+  /** Loads a place's world file and starts its residents from the data as written, playing. */
   async load(url) {
     const res = await fetch(url);
     if (!res.ok) throw new Error(`Couldn't load the residents (${res.status})`);
-    const data = await res.json();
-    if (data.format !== "kitbash-residents") throw new Error("Not a residents file");
+    const world = await res.json();
+    if (world.format !== "kitbash-residents-world") throw new Error("Not a residents file");
     this.clear();
-    this.data = data;
+    this.world = world;
+    this.run(0);
+  }
+
+  /** Starts the residents over: seed 0 from the data as written, any other from needs shuffled by that seed. */
+  run(seed = 1 + Math.floor(Math.random() * 99999)) {
+    const world = this.world;
+    this.clear();
+    this.world = world;
+    this.life = new Life(world, seed);
+    const data = this.data = this.life.trace;
     // a kind's body: size [width, height, length] (m); upright when it's taller than long, else lying along Z
     this.kinds = Object.fromEntries(data.kinds.map((k) => {
       const [w, h, l] = k.size, long = l > h, r = (long ? h : w) / 2;
@@ -87,7 +100,16 @@ export class Residents {
       this.group.add(node);
       return { r, kind, node, body, tag };
     });
-    for (const m of data.moves || []) {
+    this.seen = 0;                           // the trace's moves given a stand-in so far
+    this.setTime(data.start);
+    this.play(true);
+  }
+
+  /** Stand-ins for pieces the residents have started to move since the last look. */
+  _standIns() {
+    const moves = this.data.moves;
+    for (; this.seen < moves.length; this.seen++) {
+      const m = moves[this.seen];
       const obj = this.find(m.id);
       if (!obj) continue;
       obj.updateWorldMatrix(true, true);
@@ -100,9 +122,6 @@ export class Residents {
       this.group.add(ghost);
       this.moved.push({ keys: m.keys, obj, ghost, q });
     }
-    this.setTime(data.start);
-    this.playing = false;
-    this.onChange?.();
   }
 
   clear() {
@@ -114,6 +133,8 @@ export class Residents {
     disposeTree(this.group);
     this.group.clear();
     this.data = null;
+    this.life = null;
+    this.world = null;
     this.people = [];
     this.playing = false;
     this.onChange?.();
@@ -127,9 +148,12 @@ export class Residents {
     this.onChange?.();
   }
 
+  /** Sets the clock, running the residents' lives on to it first if they haven't got that far. */
   setTime(t) {
     if (!this.data) return;
     this.t = Math.min(this.data.end, Math.max(this.data.start, t));
+    this.life.advance(this.t + 1);            // every minute up to and including the clock's
+    this._standIns();
     for (const p of this.people) this._place(p);
     for (const m of this.moved) this._move(m);
   }
@@ -194,14 +218,15 @@ export class Residents {
   /** A resident's kind: its label, size, colour and needs ({id, label, unit?}, in its samples' order). */
   kind(r) { return this.kinds[r.kind]; }
 
-  /** What each resident is doing at the clock's time: { r, act: [start, end, label, record, why], needs: [...] }. */
+  /** What each resident is doing at the clock's time: { r, act: [start, end, label, record, why], needs: [...] }
+   *  (an act under way has no end yet). */
   now() {
     if (!this.data) return [];
     const d = this.data;
     const k = Math.min(Math.floor((this.t - d.start) / d.sample_s), d.residents[0].needs.length - 1);
     return this.people.map(({ r, node }) => {
       const j = before(r.acts, this.t);
-      const act = j >= 0 && this.t < r.acts[j][1] ? r.acts[j] : null;
+      const act = j >= 0 && this.t < (r.acts[j][1] ?? Infinity) ? r.acts[j] : null;
       return { r, node, act, needs: r.needs[Math.max(0, k)] };
     });
   }
