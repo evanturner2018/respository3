@@ -1,6 +1,6 @@
 // The residents panel: play, pause, speed and a time slider for the residents' days (run live as the clock goes),
-// a new run, and one row per resident with what they're doing, why, and their needs. Tapping a row frames that
-// resident.
+// a new run, and one row per resident (a dot in its colour, as its body and flag are drawn) with what they're doing,
+// why, and their needs. Tapping a row frames that resident.
 const $ = (id) => document.getElementById(id);
 
 function clockText(t) {
@@ -40,11 +40,13 @@ export function initResidents(app) {
     slider.step = 60;
     const list = $("resList");
     list.replaceChildren();
-    rows = res.now().map(({ r, node }) => {
+    rows = res.now().map(({ r, color, body }) => {
       const li = document.createElement("li");
       li.className = "res";
       li.dataset.resident = r.id;
-      li.innerHTML = `<div class="res-top"><b></b><span class="act"></span></div><p class="why"></p><div class="bars"></div>`;
+      li.innerHTML = `<div class="res-top"><i class="dot"></i><b></b><span class="act"></span></div><p class="why"></p>`
+        + `<div class="bars"></div>`;
+      li.querySelector(".dot").style.background = color;
       li.querySelector("b").textContent = r.label;
       const bars = li.querySelector(".bars");
       const fills = res.kind(r).needs.map((n) => {
@@ -56,7 +58,7 @@ export function initResidents(app) {
         bars.appendChild(bar);
         return bar.querySelector("i");
       });
-      li.onclick = () => app.frame(node, 4);
+      li.onclick = () => app.frame(body, 4);
       list.appendChild(li);
       return { li, fills };
     });

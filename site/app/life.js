@@ -563,7 +563,7 @@ export class Life {
       format: "kitbash-residents", version: 2, place: this.world.place.id, seed: this.seed,
       start: this.t0, end: this.t1, sample_s: c.sample_min * 60,
       kinds: Object.values(this.kinds).map((k) => ({
-        id: k.id, label: k.label, size: k.body.size_m, color: k.body.color,
+        id: k.id, label: k.label, size: k.body.size_m,
         needs: k.order.map((n) => ({ id: n, label: k.needs[n].label, ...(k.needs[n].held ? { unit: k.needs[n].unit } : {}) })),
       })),
       stocks: Object.entries(this.data.stocks).map(([k, v]) => ({ id: k, label: v.label, most: v.most, v: [] })),

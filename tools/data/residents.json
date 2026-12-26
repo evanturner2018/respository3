@@ -66,7 +66,6 @@
         "step_m": 0.3,
         "gap_m": 0.4,
         "speed_mps": 1.3,
-        "color": "#9aa0a8",
         "why": "A standing adult: 1.8 m of head room, steps up to 30 cm (a stair's rise), and too wide for a gap one 20 cm cell across; the viewer draws a 40 cm wide, 1.7 m capsule",
         "source": "Bohannon & Andrews 2011, Normal walking speed: a descriptive meta-analysis (Physiotherapy 97:182-189): adults under 60 walk 1.3 to 1.43 m/s"
       },
@@ -176,7 +175,6 @@
         "step_m": 0.5,
         "gap_m": 0.15,
         "speed_mps": 0.6,
-        "color": "#5f5a53",
         "why": "A grown raccoon: 23 to 30 cm at the shoulder and 40 to 70 cm long with a 20 to 40 cm tail, so it needs 40 cm of head room, gets under tables and through gaps a person can't, and hops up a half-metre ledge (its climbing comes later). It forages at a slow walk (0.6 m/s, an estimate) and can sprint at 16 to 24 km/h; the viewer draws it as a low 80 cm capsule",
         "source": "Wikipedia, Raccoon (https://en.wikipedia.org/wiki/Raccoon): shoulder height 23-30 cm, head and body 40-70 cm, tail 20-40 cm, top speed 16-24 km/h; the walking pace is an estimate"
       },

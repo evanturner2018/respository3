@@ -52,8 +52,10 @@ const autosave = store.debounce(() => store.save(SCENE_KEY, editor.serialize()),
 document.addEventListener("visibilitychange", () => { if (document.hidden) autosave.flush(); });
 window.addEventListener("pagehide", () => autosave.flush());
 
-// a scene's residents, played back; never saved or exported. They find the placed parts they move by record id.
-const residents = new Residents(scene, (id) => editor.objects.find((o) => o.userData.id === id));
+// a scene's residents, played back; never saved or exported. They find the placed parts they move by record id, and
+// their place's parts (its records' ids start with the place's) to fly their flags above.
+const residents = new Residents(scene, (id) => editor.objects.find((o) => o.userData.id === id),
+  (place) => editor.objects.filter((o) => o.userData.id?.startsWith(place + "/")));
 const app = {
   viewport, controls, editor, crop, settings, residents,
   saveSettings: () => store.save("settings", settings),
@@ -72,7 +74,7 @@ ui.sceneChanged = () => {
 };
 ui.selectionChanged = (obj) => { ui.inspector.selectionChanged(obj); app.sidebar.selectionChanged(obj); };
 
-viewport.start(() => { controls.update(); residents.tick(); ui.residents.update(); });
+viewport.start(() => { controls.update(); residents.tick(camera); ui.residents.update(); });
 
 async function init() {
   await app.library.init();
