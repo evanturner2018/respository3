@@ -166,8 +166,9 @@ in mobile Safari and keep changes small and reliable. Prototype stage: prefer si
     PBR, textures capped at 2048 px, LOD0 only). Imported kits never leave the device; their ids start `local_`.
   - `crop.js` geometry clipping + the crop box tool; `exporter.js` scene .glb + share sheet.
   - `life.js` the residents' simulation (no DOM or three.js; node runs it too); `residents.js` runs it live and
-    draws it (bright capsules, name flags on poles above the place, the clock); `ui/residents.js` its panel. Never
-    saved with the scene or exported; they leave when their place does. A piece they move is drawn by a stand-in
+    draws it (bright capsules, name flags on poles above the place, the clock); `ui/residents.js` its panel, which
+    folds down to its top row and back up while the residents carry on. Never saved with the scene or exported; they
+    leave only when their place does. A piece they move is drawn by a stand-in
     that shares the placed part's geometry (taken out of the group before it's freed) while the placed part is
     hidden (layer 0 off: not drawn or picked, still saved and exported where it stands).
   - `vary.js` breaks up tiling textures' repeats for the materials in kit.json `vary` (a shader patch; viewer only).

@@ -573,9 +573,10 @@ async def t_residents(page):
     row frames the resident, not its pole. At a meal the resident sits on its tavern seat and its row says what it's
     doing and why, with a bar for
     each of its kind's needs; on a raid the raccoon's long body stands by the tavern's trash, facing the way it went.
-    A piece they haul is shown by a stand-in where the run puts it, the placed part hidden but saved where it stands,
-    and back when the residents close. New run starts everyone over from shuffled needs. Residents are never saved
-    with the scene, and leave with their place (Undo back to the scene before)."""
+    A piece they haul is shown by a stand-in where the run puts it, the placed part hidden but saved where it stands.
+    New run starts everyone over from shuffled needs. The panel folds down to its top row and back up, the residents
+    and their flags staying all the while. Residents are never saved with the scene, and leave with their place (Undo
+    back to the scene before), stand-ins and all."""
     import json
     import subprocess
     kit = json.loads((SITE / "kit" / "residents" / "kit.json").read_text())
@@ -728,13 +729,23 @@ async def t_residents(page):
     assert await page.evaluate(f"{RES}.t - {RES}.data.start") < 3600, "it starts at the beginning of the days"
     await page.evaluate(f"{RES}.play(false)")
 
-    # closing the residents puts the hidden pieces back and takes the stand-ins away
-    await page.evaluate(press, "resClose")
-    await wait_for(page, f"!{RES}.loaded")
-    assert not await page.evaluate(hidden) and await page.evaluate(f"{RES}.group.children.length") == 0
-    # Undo brings the user's scene back, without the residents
+    # the panel folds down to its top row and back up: the residents and their flags stay all the while
+    await page.evaluate(f"{RES}.setTime({RES}.data.start + 8 * 3600)")
+    flags = f"{RES}.loaded && {RES}.people.every((p) => p.tag.visible && p.pole.visible && p.tag.parent.parent)"
+    await page.evaluate(press, "resFold")
+    assert not await page.is_visible("#resList") and not await page.is_visible("#resTime")
+    assert await page.is_visible("#resPlay") and await page.is_visible("#resFold")
+    assert await page.evaluate(flags), "the flags stay with the panel folded"
+    await page.evaluate(press, "resPlay")
+    await wait_for(page, f"{RES}.t > {RES}.data.start + 8 * 3600 + 120", 60000)
+    await page.evaluate(press, "resPlay")
+    await page.evaluate(press, "resFold")
+    assert await page.is_visible("#resList") and await page.is_visible("#resTime")
+    assert await page.evaluate(flags)
+    # Undo brings the user's scene back, and the residents leave with their place: stand-ins and flags too
     await page.evaluate(press, "undoBtn")
     await wait_for(page, f"{ED}.objects.length === 1 && !{RES}.loaded")
+    assert await page.evaluate(f"{RES}.group.children.length + {RES}.moved.length") == 0
     assert not await page.is_visible("#residents")
 
 

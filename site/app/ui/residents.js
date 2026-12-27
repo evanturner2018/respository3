@@ -1,6 +1,7 @@
 // The residents panel: play, pause, speed and a time slider for the residents' days (run live as the clock goes),
 // a new run, and one row per resident (a dot in its colour, as its body and flag are drawn) with what they're doing,
-// why, and their needs. Tapping a row frames that resident.
+// why, and their needs. Tapping a row frames that resident. It folds down to its top row and back up; the residents
+// and their flags stay either way, and leave only with their place.
 const $ = (id) => document.getElementById(id);
 
 function clockText(t) {
@@ -16,10 +17,20 @@ export function initResidents(app) {
   const box = $("residents");
   let rows = [];
   let drawn = 0;
+  let folded = false;
+
+  function fold(on) {
+    folded = on;
+    $("resMore").hidden = on;
+    $("resFold").textContent = on ? "▴" : "▾";
+    $("resFold").setAttribute("aria-expanded", String(!on));
+    $("resFold").setAttribute("aria-label", on ? "Show the residents' details" : "Fold the panel down");
+  }
 
   function build() {
     box.hidden = !res.loaded;
     document.body.classList.toggle("residents-on", res.loaded);
+    $("showPanels").textContent = res.loaded ? "▴ Residents" : "▴ Parts & tools";   // what the hidden panels hold
     if (!res.loaded) return;
     $("resPlay").textContent = res.playing ? "❚❚" : "▶";
     $("resPlay").setAttribute("aria-label", res.playing ? "Pause" : "Play");
@@ -89,10 +100,11 @@ export function initResidents(app) {
   }
 
   $("resPlay").onclick = () => res.play();
-  $("resClose").onclick = () => res.clear();
+  $("resFold").onclick = () => fold(!folded);
   $("resNew").onclick = () => res.run();
   $("resTime").oninput = (e) => { res.setTime(+e.target.value); update(true); };
   res.onChange = build;
+  fold(false);
   build();
   return { update };
 }
