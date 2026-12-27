@@ -84,12 +84,14 @@
       <button id="resPlay" class="btn icon" aria-label="Play">▶</button>
       <strong id="resClock"></strong>
       <div class="seg" id="resSpeed" role="group" aria-label="Speed"></div>
-      <button id="resClose" class="btn icon" aria-label="Hide the residents">✕</button>
+      <button id="resFold" class="btn icon" aria-label="Fold the panel down" aria-expanded="true">▾</button>
     </div>
-    <input id="resTime" type="range" aria-label="Time">
-    <div class="res-run"><span id="resRun"></span><button id="resNew" class="btn">↻ New run</button></div>
-    <ul id="resList"></ul>
-    <p id="resStock" class="hint small"></p>
+    <div id="resMore">
+      <input id="resTime" type="range" aria-label="Time">
+      <div class="res-run"><span id="resRun"></span><button id="resNew" class="btn">↻ New run</button></div>
+      <ul id="resList"></ul>
+      <p id="resStock" class="hint small"></p>
+    </div>
   </div>
   <div id="inspector" hidden>
     <div class="insp-head"><strong id="selName"></strong><span id="selInfo"></span>
